@@ -1,0 +1,172 @@
+{
+  "s1": {
+    "text": "A Lua mostra a mesma cara.",
+    "seconds": 0.658,
+    "words": [
+      {
+        "text": "A",
+        "start": 0.0,
+        "end": 0.073
+      },
+      {
+        "text": "Lua",
+        "start": 0.073,
+        "end": 0.146
+      },
+      {
+        "text": "mostra",
+        "start": 0.146,
+        "end": 0.292
+      },
+      {
+        "text": "a",
+        "start": 0.292,
+        "end": 0.366
+      },
+      {
+        "text": "mesma",
+        "start": 0.366,
+        "end": 0.512
+      },
+      {
+        "text": "cara.",
+        "start": 0.512,
+        "end": 0.658
+      }
+    ]
+  },
+  "s2": {
+    "text": "Só que ela gira.",
+    "seconds": 0.917,
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.0,
+        "end": 0.153
+      },
+      {
+        "text": "que",
+        "start": 0.153,
+        "end": 0.306
+      },
+      {
+        "text": "ela",
+        "start": 0.306,
+        "end": 0.611
+      },
+      {
+        "text": "gira.",
+        "start": 0.611,
+        "end": 0.917
+      }
+    ]
+  },
+  "s3": {
+    "text": "No ritmo da volta.",
+    "seconds": 1.295,
+    "words": [
+      {
+        "text": "No",
+        "start": 0.0,
+        "end": 0.216
+      },
+      {
+        "text": "ritmo",
+        "start": 0.216,
+        "end": 0.648
+      },
+      {
+        "text": "da",
+        "start": 0.648,
+        "end": 0.863
+      },
+      {
+        "text": "volta.",
+        "start": 0.863,
+        "end": 1.295
+      }
+    ]
+  },
+  "s4": {
+    "text": "A gravidade travou o relógio.",
+    "seconds": 1.801,
+    "words": [
+      {
+        "text": "A",
+        "start": 0.0,
+        "end": 0.164
+      },
+      {
+        "text": "gravidade",
+        "start": 0.164,
+        "end": 0.818
+      },
+      {
+        "text": "travou",
+        "start": 0.818,
+        "end": 1.146
+      },
+      {
+        "text": "o",
+        "start": 1.146,
+        "end": 1.31
+      },
+      {
+        "text": "relógio.",
+        "start": 1.31,
+        "end": 1.801
+      }
+    ]
+  },
+  "s5": {
+    "text": "E ela se afasta três vírgula oito por ano.",
+    "seconds": 2.503,
+    "words": [
+      {
+        "text": "E",
+        "start": 0.0,
+        "end": 0.156
+      },
+      {
+        "text": "ela",
+        "start": 0.156,
+        "end": 0.469
+      },
+      {
+        "text": "se",
+        "start": 0.469,
+        "end": 0.626
+      },
+      {
+        "text": "afasta",
+        "start": 0.626,
+        "end": 1.095
+      },
+      {
+        "text": "três",
+        "start": 1.095,
+        "end": 1.252
+      },
+      {
+        "text": "vírgula",
+        "start": 1.252,
+        "end": 1.721
+      },
+      {
+        "text": "oito",
+        "start": 1.721,
+        "end": 2.034
+      },
+      {
+        "text": "por",
+        "start": 2.034,
+        "end": 2.19
+      },
+      {
+        "text": "ano.",
+        "start": 2.19,
+        "end": 2.503
+      }
+    ]
+  }
+}
