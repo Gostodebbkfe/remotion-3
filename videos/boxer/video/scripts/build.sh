@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build completo do vídeo no sandbox (sem o Chrome do Remotion):
-#   1) reempacota o preview e sobe o servidor
+#   1) reempacota o preview e sobe o servidor (deixe rodando; Ctrl+C encerra)
+#      NÃO usa pkill: neste sandbox ele mata o próprio grupo e derruba a sessão.
 #   2) renderiza os 300 frames por CDP
 #   3) mixa o áudio e monta o MP4 com loudnorm
 # Uso: bash scripts/build.sh
@@ -8,10 +9,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 echo "== 1/3 bundle + servidor =="
-pkill -f serve-bundle.mjs 2>/dev/null || true
 PORT=3999 COMP=Boxer10s node scripts/serve-bundle.mjs > /tmp/serve.log 2>&1 &
 SERVE_PID=$!
-trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
 for i in $(seq 1 60); do grep -q "\[serve\]" /tmp/serve.log && break; sleep 2; done
 grep "\[serve\]" /tmp/serve.log
 
