@@ -1,0 +1,167 @@
+{
+  "s1": {
+    "text": "No boxer, os pistões deitam.",
+    "seconds": 1.331,
+    "words": [
+      {
+        "text": "No",
+        "start": 0.0,
+        "end": 0.166
+      },
+      {
+        "text": "boxer,",
+        "start": 0.166,
+        "end": 0.499
+      },
+      {
+        "text": "os",
+        "start": 0.499,
+        "end": 0.666
+      },
+      {
+        "text": "pistões",
+        "start": 0.666,
+        "end": 0.999
+      },
+      {
+        "text": "deitam.",
+        "start": 0.999,
+        "end": 1.331
+      }
+    ]
+  },
+  "s2": {
+    "text": "Dois a dois, frente a frente.",
+    "seconds": 1.688,
+    "words": [
+      {
+        "text": "Dois",
+        "start": 0.0,
+        "end": 0.211
+      },
+      {
+        "text": "a",
+        "start": 0.211,
+        "end": 0.422
+      },
+      {
+        "text": "dois,",
+        "start": 0.422,
+        "end": 0.633
+      },
+      {
+        "text": "frente",
+        "start": 0.633,
+        "end": 1.055
+      },
+      {
+        "text": "a",
+        "start": 1.055,
+        "end": 1.266
+      },
+      {
+        "text": "frente.",
+        "start": 1.266,
+        "end": 1.688
+      }
+    ]
+  },
+  "s3": {
+    "text": "Cada par divide um pino.",
+    "seconds": 1.55,
+    "words": [
+      {
+        "text": "Cada",
+        "start": 0.0,
+        "end": 0.344
+      },
+      {
+        "text": "par",
+        "start": 0.344,
+        "end": 0.517
+      },
+      {
+        "text": "divide",
+        "start": 0.517,
+        "end": 1.033
+      },
+      {
+        "text": "um",
+        "start": 1.033,
+        "end": 1.205
+      },
+      {
+        "text": "pino.",
+        "start": 1.205,
+        "end": 1.55
+      }
+    ]
+  },
+  "s4": {
+    "text": "Um sobe enquanto o outro desce.",
+    "seconds": 1.781,
+    "words": [
+      {
+        "text": "Um",
+        "start": 0.0,
+        "end": 0.162
+      },
+      {
+        "text": "sobe",
+        "start": 0.162,
+        "end": 0.486
+      },
+      {
+        "text": "enquanto",
+        "start": 0.486,
+        "end": 0.972
+      },
+      {
+        "text": "o",
+        "start": 0.972,
+        "end": 1.134
+      },
+      {
+        "text": "outro",
+        "start": 1.134,
+        "end": 1.457
+      },
+      {
+        "text": "desce.",
+        "start": 1.457,
+        "end": 1.781
+      }
+    ]
+  },
+  "s5": {
+    "text": "Baixo, curto e sem vibração.",
+    "seconds": 1.429,
+    "words": [
+      {
+        "text": "Baixo,",
+        "start": 0.0,
+        "end": 0.318
+      },
+      {
+        "text": "curto",
+        "start": 0.318,
+        "end": 0.635
+      },
+      {
+        "text": "e",
+        "start": 0.635,
+        "end": 0.794
+      },
+      {
+        "text": "sem",
+        "start": 0.794,
+        "end": 0.953
+      },
+      {
+        "text": "vibração.",
+        "start": 0.953,
+        "end": 1.429
+      }
+    ]
+  }
+}
