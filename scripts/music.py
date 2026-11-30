@@ -18,18 +18,28 @@ import soundfile as sf
 from scipy.signal import butter, fftconvolve, sosfilt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "audio" / "music.wav"
+
+import argparse
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--dur", type=float, default=20.0, help="duracao em segundos")
+_ap.add_argument("--cuts", type=str, default="0,3.6,7.6,12.4,16.2,20", help="cortes das cenas (s)")
+_ap.add_argument("--out", type=str, default="public/audio/music.wav")
+_args = _ap.parse_args()
+
+OUT = ROOT / _args.out
 
 SR = 48000
-DUR = 20.0
+DUR = _args.dur
 N = int(SR * DUR)
 BPM = 104
 BEAT = 60 / BPM
 BAR = BEAT * 4
 rng = np.random.default_rng(2024)
 
-# cortes das cenas (segundos)
-S = [0.0, 3.6, 7.6, 12.4, 16.2, 20.0]
+# cortes das cenas (segundos) — vem de --cuts
+S = [float(v) for v in _args.cuts.split(",")]
+assert len(S) == 6, "informe 6 cortes"
 
 # acordes em D maior
 CH = {
