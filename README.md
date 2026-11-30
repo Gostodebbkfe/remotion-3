@@ -9,24 +9,38 @@ cenário "Entrega de presentes".
 
 ## Download direto (hospedado no GitHub)
 
-**Vídeo (MP4, 17,5 MB):**
-<https://github.com/Gostodebbkfe/remotion-3/raw/natal-2025-v1/dist/feliz-natal-2025.mp4>
-
-**Pôster (PNG):**
-<https://github.com/Gostodebbkfe/remotion-3/raw/natal-2025-v1/dist/poster.png>
-
-Para embutir em página ou usar com `curl`, a URL da API do GitHub também entrega o arquivo com
-`Content-Length` e sem exigir login:
+**Vídeo — link de download direto (17,5 MB, MP4):**
 
 ```
+https://api.github.com/repos/Gostodebbkfe/remotion-3/contents/dist/feliz-natal-2025.mp4?ref=natal-2025-v1
+```
+
+**Pôster — link de download direto (PNG):**
+
+```
+https://api.github.com/repos/Gostodebbkfe/remotion-3/contents/dist/poster.png?ref=natal-2025-v1
+```
+
+O endpoint `contents` do GitHub exige o cabeçalho `Accept: application/vnd.github.raw` para devolver o
+binário; no navegador, use a página do arquivo em
+<https://github.com/Gostodebbkfe/remotion-3/blob/natal-2025-v1/dist/feliz-natal-2025.mp4> e clique em
+**Download**.
+
+```bash
 curl -L -H "Accept: application/vnd.github.raw" \
   "https://api.github.com/repos/Gostodebbkfe/remotion-3/contents/dist/feliz-natal-2025.mp4?ref=natal-2025-v1" \
   -o feliz-natal-2025.mp4
 ```
 
-Os links usam a tag `natal-2025-v1`, então continuam válidos mesmo que a branch seja alterada depois.
-(Os assets de release não puderam ser enviados: o host de upload do GitHub está bloqueado no ambiente
-de criação; por isso o arquivo fica versionado em `dist/`.)
+Ou baixe pelo clone do repositório: a tag `natal-2025-v1` fixa a versão do arquivo.
+
+```bash
+git clone --depth 1 --branch natal-2025-v1 https://github.com/Gostodebbkfe/remotion-3.git
+```
+
+> Observação: os *assets* de release não puderam ser enviados porque o host de upload do GitHub
+> (`uploads.github.com`) está bloqueado no ambiente de criação; por isso o MP4 fica versionado em
+> `dist/` e o link aponta para a tag `natal-2025-v1`.
 
 ## Como o layout foi usado
 
