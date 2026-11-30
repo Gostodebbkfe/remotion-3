@@ -7,6 +7,27 @@ cenário "Entrega de presentes".
 **Arquivo final:** [`out/feliz-natal-2025.mp4`](out/feliz-natal-2025.mp4) (H.264 + AAC, 1080×1920, 30 fps, 600 frames)
 **Pôster:** [`out/poster.png`](out/poster.png)
 
+## Download direto (hospedado no GitHub)
+
+**Vídeo (MP4, 17,5 MB):**
+<https://github.com/Gostodebbkfe/remotion-3/raw/natal-2025-v1/dist/feliz-natal-2025.mp4>
+
+**Pôster (PNG):**
+<https://github.com/Gostodebbkfe/remotion-3/raw/natal-2025-v1/dist/poster.png>
+
+Para embutir em página ou usar com `curl`, a URL da API do GitHub também entrega o arquivo com
+`Content-Length` e sem exigir login:
+
+```
+curl -L -H "Accept: application/vnd.github.raw" \
+  "https://api.github.com/repos/Gostodebbkfe/remotion-3/contents/dist/feliz-natal-2025.mp4?ref=natal-2025-v1" \
+  -o feliz-natal-2025.mp4
+```
+
+Os links usam a tag `natal-2025-v1`, então continuam válidos mesmo que a branch seja alterada depois.
+(Os assets de release não puderam ser enviados: o host de upload do GitHub está bloqueado no ambiente
+de criação; por isso o arquivo fica versionado em `dist/`.)
+
 ## Como o layout foi usado
 
 | Elemento do layout | Onde aparece no vídeo |
