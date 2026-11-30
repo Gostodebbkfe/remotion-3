@@ -1,0 +1,28 @@
+{
+  "name": "natal-papai-noel-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeo de 20 s de Natal em Remotion, construído a partir do layout de personagem do Papai Noel e do cenário de entrega de presentes",
+  "scripts": {
+    "studio": "remotion studio --no-open --port 3000",
+    "dev": "remotion studio --no-open --port 3000",
+    "still": "remotion still Natal2025 out/preview.png",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render Natal2025 out/feliz-natal-2025.mp4 --codec=h264 --crf=18 --audio-bitrate=256k",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/great-vibes": "5.3.0",
+    "@fontsource/montserrat": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
+    "@remotion/cli": "4.0.547",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "typescript": "5.8.3"
+  }
+}
