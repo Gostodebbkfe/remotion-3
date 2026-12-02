@@ -1,0 +1,1541 @@
+{
+  "s1": {
+    "text": "Você quer erguer uma estátua gigante no topo de um penhasco de setecentos metros. Mas, se ela for de pedra maciça, pesa demais e racha na primeira ventania.",
+    "seconds": 11.414,
+    "words": [
+      {
+        "text": "Você",
+        "start": 0.01,
+        "end": 0.359
+      },
+      {
+        "text": "quer",
+        "start": 0.369,
+        "end": 0.585
+      },
+      {
+        "text": "erguer",
+        "start": 0.595,
+        "end": 0.991
+      },
+      {
+        "text": "uma",
+        "start": 1.001,
+        "end": 1.326
+      },
+      {
+        "text": "estátua",
+        "start": 1.336,
+        "end": 1.887
+      },
+      {
+        "text": "gigante",
+        "start": 1.897,
+        "end": 2.449
+      },
+      {
+        "text": "no",
+        "start": 2.459,
+        "end": 2.628
+      },
+      {
+        "text": "topo",
+        "start": 2.638,
+        "end": 2.987
+      },
+      {
+        "text": "de",
+        "start": 2.997,
+        "end": 3.166
+      },
+      {
+        "text": "um",
+        "start": 3.176,
+        "end": 3.345
+      },
+      {
+        "text": "penhasco",
+        "start": 3.355,
+        "end": 3.93
+      },
+      {
+        "text": "de",
+        "start": 3.94,
+        "end": 4.11
+      },
+      {
+        "text": "setecentos",
+        "start": 4.12,
+        "end": 4.874
+      },
+      {
+        "text": "metros.",
+        "start": 4.884,
+        "end": 5.28
+      },
+      {
+        "text": "Mas,",
+        "start": 5.88,
+        "end": 6.073
+      },
+      {
+        "text": "se",
+        "start": 6.083,
+        "end": 6.252
+      },
+      {
+        "text": "ela",
+        "start": 6.262,
+        "end": 6.587
+      },
+      {
+        "text": "for",
+        "start": 6.597,
+        "end": 6.79
+      },
+      {
+        "text": "de",
+        "start": 6.8,
+        "end": 6.97
+      },
+      {
+        "text": "pedra",
+        "start": 6.98,
+        "end": 7.352
+      },
+      {
+        "text": "maciça,",
+        "start": 7.362,
+        "end": 7.89
+      },
+      {
+        "text": "pesa",
+        "start": 8.34,
+        "end": 8.742
+      },
+      {
+        "text": "demais",
+        "start": 8.752,
+        "end": 9.207
+      },
+      {
+        "text": "e",
+        "start": 9.217,
+        "end": 9.386
+      },
+      {
+        "text": "racha",
+        "start": 9.396,
+        "end": 9.825
+      },
+      {
+        "text": "na",
+        "start": 9.835,
+        "end": 10.031
+      },
+      {
+        "text": "primeira",
+        "start": 10.041,
+        "end": 10.702
+      },
+      {
+        "text": "ventania.",
+        "start": 10.712,
+        "end": 11.374
+      }
+    ]
+  },
+  "s2": {
+    "text": "E pior: lá em cima mal cabe um canteiro de obras e caminhão não sobe. Então você usa o trenzinho de cremalheira na encosta para levar cimento, aço e operários.",
+    "seconds": 10.263,
+    "words": [
+      {
+        "text": "E",
+        "start": 0.01,
+        "end": 0.183
+      },
+      {
+        "text": "pior:",
+        "start": 0.193,
+        "end": 0.45
+      },
+      {
+        "text": "lá",
+        "start": 0.85,
+        "end": 0.999
+      },
+      {
+        "text": "em",
+        "start": 1.009,
+        "end": 1.158
+      },
+      {
+        "text": "cima",
+        "start": 1.168,
+        "end": 1.475
+      },
+      {
+        "text": "mal",
+        "start": 1.485,
+        "end": 1.655
+      },
+      {
+        "text": "cabe",
+        "start": 1.665,
+        "end": 1.972
+      },
+      {
+        "text": "um",
+        "start": 1.982,
+        "end": 2.131
+      },
+      {
+        "text": "canteiro",
+        "start": 2.141,
+        "end": 2.649
+      },
+      {
+        "text": "de",
+        "start": 2.659,
+        "end": 2.808
+      },
+      {
+        "text": "obras",
+        "start": 2.818,
+        "end": 3.147
+      },
+      {
+        "text": "e",
+        "start": 3.157,
+        "end": 3.284
+      },
+      {
+        "text": "caminhão",
+        "start": 3.294,
+        "end": 3.803
+      },
+      {
+        "text": "não",
+        "start": 3.813,
+        "end": 3.982
+      },
+      {
+        "text": "sobe.",
+        "start": 3.992,
+        "end": 4.3
+      },
+      {
+        "text": "Então",
+        "start": 4.8,
+        "end": 5.086
+      },
+      {
+        "text": "você",
+        "start": 5.096,
+        "end": 5.363
+      },
+      {
+        "text": "usa",
+        "start": 5.373,
+        "end": 5.622
+      },
+      {
+        "text": "o",
+        "start": 5.632,
+        "end": 5.742
+      },
+      {
+        "text": "trenzinho",
+        "start": 5.752,
+        "end": 6.213
+      },
+      {
+        "text": "de",
+        "start": 6.223,
+        "end": 6.351
+      },
+      {
+        "text": "cremalheira",
+        "start": 6.361,
+        "end": 6.961
+      },
+      {
+        "text": "na",
+        "start": 6.971,
+        "end": 7.099
+      },
+      {
+        "text": "encosta",
+        "start": 7.109,
+        "end": 7.533
+      },
+      {
+        "text": "para",
+        "start": 7.543,
+        "end": 7.81
+      },
+      {
+        "text": "levar",
+        "start": 7.82,
+        "end": 8.106
+      },
+      {
+        "text": "cimento,",
+        "start": 8.116,
+        "end": 8.54
+      },
+      {
+        "text": "aço",
+        "start": 8.66,
+        "end": 9.078
+      },
+      {
+        "text": "e",
+        "start": 9.088,
+        "end": 9.276
+      },
+      {
+        "text": "operários.",
+        "start": 9.286,
+        "end": 10.223
+      }
+    ]
+  },
+  "s3": {
+    "text": "Só que no pico quase não tem terra para cavar fundação. Por isso, você ancora um pedestal de oito metros direto na rocha de granito do morro.",
+    "seconds": 8.284,
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.01,
+        "end": 0.159
+      },
+      {
+        "text": "que",
+        "start": 0.169,
+        "end": 0.339
+      },
+      {
+        "text": "no",
+        "start": 0.349,
+        "end": 0.498
+      },
+      {
+        "text": "pico",
+        "start": 0.508,
+        "end": 0.816
+      },
+      {
+        "text": "quase",
+        "start": 0.826,
+        "end": 1.155
+      },
+      {
+        "text": "não",
+        "start": 1.165,
+        "end": 1.335
+      },
+      {
+        "text": "tem",
+        "start": 1.345,
+        "end": 1.515
+      },
+      {
+        "text": "terra",
+        "start": 1.525,
+        "end": 1.854
+      },
+      {
+        "text": "para",
+        "start": 1.864,
+        "end": 2.172
+      },
+      {
+        "text": "cavar",
+        "start": 2.182,
+        "end": 2.511
+      },
+      {
+        "text": "fundação.",
+        "start": 2.521,
+        "end": 3.03
+      },
+      {
+        "text": "Por",
+        "start": 3.55,
+        "end": 3.711
+      },
+      {
+        "text": "isso,",
+        "start": 3.721,
+        "end": 4.014
+      },
+      {
+        "text": "você",
+        "start": 4.024,
+        "end": 4.317
+      },
+      {
+        "text": "ancora",
+        "start": 4.327,
+        "end": 4.772
+      },
+      {
+        "text": "um",
+        "start": 4.782,
+        "end": 4.923
+      },
+      {
+        "text": "pedestal",
+        "start": 4.933,
+        "end": 5.417
+      },
+      {
+        "text": "de",
+        "start": 5.427,
+        "end": 5.569
+      },
+      {
+        "text": "oito",
+        "start": 5.579,
+        "end": 5.872
+      },
+      {
+        "text": "metros",
+        "start": 5.882,
+        "end": 6.215
+      },
+      {
+        "text": "direto",
+        "start": 6.225,
+        "end": 6.669
+      },
+      {
+        "text": "na",
+        "start": 6.679,
+        "end": 6.821
+      },
+      {
+        "text": "rocha",
+        "start": 6.831,
+        "end": 7.143
+      },
+      {
+        "text": "de",
+        "start": 7.153,
+        "end": 7.295
+      },
+      {
+        "text": "granito",
+        "start": 7.305,
+        "end": 7.769
+      },
+      {
+        "text": "do",
+        "start": 7.779,
+        "end": 7.921
+      },
+      {
+        "text": "morro.",
+        "start": 7.931,
+        "end": 8.244
+      }
+    ]
+  },
+  "s4": {
+    "text": "Agora, como levantar trinta metros de altura sem esmagar a base? Você troca o bloco maciço por um esqueleto oco de concreto armado, com quatro pilares e doze andares internos.",
+    "seconds": 11.906,
+    "words": [
+      {
+        "text": "Agora,",
+        "start": 0.01,
+        "end": 0.5
+      },
+      {
+        "text": "como",
+        "start": 0.82,
+        "end": 1.15
+      },
+      {
+        "text": "levantar",
+        "start": 1.16,
+        "end": 1.706
+      },
+      {
+        "text": "trinta",
+        "start": 1.716,
+        "end": 2.091
+      },
+      {
+        "text": "metros",
+        "start": 2.101,
+        "end": 2.476
+      },
+      {
+        "text": "de",
+        "start": 2.486,
+        "end": 2.646
+      },
+      {
+        "text": "altura",
+        "start": 2.656,
+        "end": 3.157
+      },
+      {
+        "text": "sem",
+        "start": 3.167,
+        "end": 3.349
+      },
+      {
+        "text": "esmagar",
+        "start": 3.359,
+        "end": 3.882
+      },
+      {
+        "text": "a",
+        "start": 3.892,
+        "end": 4.03
+      },
+      {
+        "text": "base?",
+        "start": 4.04,
+        "end": 4.37
+      },
+      {
+        "text": "Você",
+        "start": 5.08,
+        "end": 5.359
+      },
+      {
+        "text": "troca",
+        "start": 5.369,
+        "end": 5.667
+      },
+      {
+        "text": "o",
+        "start": 5.677,
+        "end": 5.793
+      },
+      {
+        "text": "bloco",
+        "start": 5.803,
+        "end": 6.101
+      },
+      {
+        "text": "maciço",
+        "start": 6.111,
+        "end": 6.535
+      },
+      {
+        "text": "por",
+        "start": 6.545,
+        "end": 6.698
+      },
+      {
+        "text": "um",
+        "start": 6.708,
+        "end": 6.843
+      },
+      {
+        "text": "esqueleto",
+        "start": 6.853,
+        "end": 7.44
+      },
+      {
+        "text": "oco",
+        "start": 7.45,
+        "end": 7.71
+      },
+      {
+        "text": "de",
+        "start": 7.72,
+        "end": 7.855
+      },
+      {
+        "text": "concreto",
+        "start": 7.865,
+        "end": 8.326
+      },
+      {
+        "text": "armado,",
+        "start": 8.336,
+        "end": 8.76
+      },
+      {
+        "text": "com",
+        "start": 9.16,
+        "end": 9.345
+      },
+      {
+        "text": "quatro",
+        "start": 9.355,
+        "end": 9.734
+      },
+      {
+        "text": "pilares",
+        "start": 9.744,
+        "end": 10.273
+      },
+      {
+        "text": "e",
+        "start": 10.283,
+        "end": 10.422
+      },
+      {
+        "text": "doze",
+        "start": 10.432,
+        "end": 10.766
+      },
+      {
+        "text": "andares",
+        "start": 10.776,
+        "end": 11.305
+      },
+      {
+        "text": "internos.",
+        "start": 11.315,
+        "end": 11.866
+      }
+    ]
+  },
+  "s5": {
+    "text": "Mas os braços abertos medem vinte e oito metros e funcionam como duas asas puxando tudo no vento! Então uma viga-treliça atravessa de ombro a ombro, equilibrando um braço no outro.",
+    "seconds": 10.991,
+    "words": [
+      {
+        "text": "Mas",
+        "start": 0.01,
+        "end": 0.189
+      },
+      {
+        "text": "os",
+        "start": 0.199,
+        "end": 0.357
+      },
+      {
+        "text": "braços",
+        "start": 0.367,
+        "end": 0.736
+      },
+      {
+        "text": "abertos",
+        "start": 0.746,
+        "end": 1.26
+      },
+      {
+        "text": "medem",
+        "start": 1.27,
+        "end": 1.617
+      },
+      {
+        "text": "vinte",
+        "start": 1.627,
+        "end": 1.974
+      },
+      {
+        "text": "e",
+        "start": 1.984,
+        "end": 2.119
+      },
+      {
+        "text": "oito",
+        "start": 2.129,
+        "end": 2.453
+      },
+      {
+        "text": "metros",
+        "start": 2.463,
+        "end": 2.832
+      },
+      {
+        "text": "e",
+        "start": 2.842,
+        "end": 2.978
+      },
+      {
+        "text": "funcionam",
+        "start": 2.988,
+        "end": 3.546
+      },
+      {
+        "text": "como",
+        "start": 3.556,
+        "end": 3.881
+      },
+      {
+        "text": "duas",
+        "start": 3.891,
+        "end": 4.092
+      },
+      {
+        "text": "asas",
+        "start": 4.102,
+        "end": 4.427
+      },
+      {
+        "text": "puxando",
+        "start": 4.437,
+        "end": 4.951
+      },
+      {
+        "text": "tudo",
+        "start": 4.961,
+        "end": 5.286
+      },
+      {
+        "text": "no",
+        "start": 5.296,
+        "end": 5.453
+      },
+      {
+        "text": "vento!",
+        "start": 5.463,
+        "end": 5.81
+      },
+      {
+        "text": "Então",
+        "start": 5.93,
+        "end": 6.279
+      },
+      {
+        "text": "uma",
+        "start": 6.289,
+        "end": 6.594
+      },
+      {
+        "text": "viga-treliça",
+        "start": 6.604,
+        "end": 7.481
+      },
+      {
+        "text": "atravessa",
+        "start": 7.491,
+        "end": 8.177
+      },
+      {
+        "text": "de",
+        "start": 8.187,
+        "end": 8.345
+      },
+      {
+        "text": "ombro",
+        "start": 8.355,
+        "end": 8.705
+      },
+      {
+        "text": "a",
+        "start": 8.715,
+        "end": 8.851
+      },
+      {
+        "text": "ombro,",
+        "start": 8.861,
+        "end": 9.21
+      },
+      {
+        "text": "equilibrando",
+        "start": 9.43,
+        "end": 10.119
+      },
+      {
+        "text": "um",
+        "start": 10.129,
+        "end": 10.252
+      },
+      {
+        "text": "braço",
+        "start": 10.262,
+        "end": 10.535
+      },
+      {
+        "text": "no",
+        "start": 10.545,
+        "end": 10.668
+      },
+      {
+        "text": "outro.",
+        "start": 10.678,
+        "end": 10.951
+      }
+    ]
+  },
+  "s6": {
+    "text": "Só que o sol forte e a chuva ácida fariam o concreto nu trincar todo por fora. A saída é cobrir o corpo inteiro com milhões de triângulos de pedra-sabão: ela repele a água e não dilata até quebrar.",
+    "seconds": 13.246,
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.01,
+        "end": 0.173
+      },
+      {
+        "text": "que",
+        "start": 0.183,
+        "end": 0.368
+      },
+      {
+        "text": "o",
+        "start": 0.378,
+        "end": 0.518
+      },
+      {
+        "text": "sol",
+        "start": 0.528,
+        "end": 0.713
+      },
+      {
+        "text": "forte",
+        "start": 0.723,
+        "end": 1.081
+      },
+      {
+        "text": "e",
+        "start": 1.091,
+        "end": 1.231
+      },
+      {
+        "text": "a",
+        "start": 1.241,
+        "end": 1.381
+      },
+      {
+        "text": "chuva",
+        "start": 1.391,
+        "end": 1.749
+      },
+      {
+        "text": "ácida",
+        "start": 1.759,
+        "end": 2.244
+      },
+      {
+        "text": "fariam",
+        "start": 2.254,
+        "end": 2.635
+      },
+      {
+        "text": "o",
+        "start": 2.645,
+        "end": 2.784
+      },
+      {
+        "text": "concreto",
+        "start": 2.794,
+        "end": 3.348
+      },
+      {
+        "text": "nu",
+        "start": 3.358,
+        "end": 3.52
+      },
+      {
+        "text": "trincar",
+        "start": 3.53,
+        "end": 3.934
+      },
+      {
+        "text": "todo",
+        "start": 3.944,
+        "end": 4.279
+      },
+      {
+        "text": "por",
+        "start": 4.289,
+        "end": 4.475
+      },
+      {
+        "text": "fora.",
+        "start": 4.485,
+        "end": 4.82
+      },
+      {
+        "text": "A",
+        "start": 5.4,
+        "end": 5.547
+      },
+      {
+        "text": "saída",
+        "start": 5.557,
+        "end": 5.934
+      },
+      {
+        "text": "é",
+        "start": 5.944,
+        "end": 6.091
+      },
+      {
+        "text": "cobrir",
+        "start": 6.101,
+        "end": 6.501
+      },
+      {
+        "text": "o",
+        "start": 6.511,
+        "end": 6.658
+      },
+      {
+        "text": "corpo",
+        "start": 6.668,
+        "end": 7.045
+      },
+      {
+        "text": "inteiro",
+        "start": 7.055,
+        "end": 7.612
+      },
+      {
+        "text": "com",
+        "start": 7.622,
+        "end": 7.817
+      },
+      {
+        "text": "milhões",
+        "start": 7.827,
+        "end": 8.252
+      },
+      {
+        "text": "de",
+        "start": 8.262,
+        "end": 8.433
+      },
+      {
+        "text": "triângulos",
+        "start": 8.443,
+        "end": 9.072
+      },
+      {
+        "text": "de",
+        "start": 9.082,
+        "end": 9.253
+      },
+      {
+        "text": "pedra-sabão:",
+        "start": 9.263,
+        "end": 10.05
+      },
+      {
+        "text": "ela",
+        "start": 10.62,
+        "end": 10.895
+      },
+      {
+        "text": "repele",
+        "start": 10.905,
+        "end": 11.353
+      },
+      {
+        "text": "a",
+        "start": 11.363,
+        "end": 11.486
+      },
+      {
+        "text": "água",
+        "start": 11.496,
+        "end": 11.791
+      },
+      {
+        "text": "e",
+        "start": 11.801,
+        "end": 11.924
+      },
+      {
+        "text": "não",
+        "start": 11.934,
+        "end": 12.097
+      },
+      {
+        "text": "dilata",
+        "start": 12.107,
+        "end": 12.555
+      },
+      {
+        "text": "até",
+        "start": 12.565,
+        "end": 12.84
+      },
+      {
+        "text": "quebrar.",
+        "start": 12.85,
+        "end": 13.206
+      }
+    ]
+  },
+  "s7": {
+    "text": "Mas ser o ponto mais alto do Rio atrai dezenas de raios por ano! Se a descarga bate direto na pedra, danifica as pontas das mãos e o topo da estátua. Então uma coroa de para-raios na cabeça e nos braços desvia a energia por cabos até a terra.",
+    "seconds": 15.754,
+    "words": [
+      {
+        "text": "Mas",
+        "start": 0.01,
+        "end": 0.212
+      },
+      {
+        "text": "ser",
+        "start": 0.222,
+        "end": 0.425
+      },
+      {
+        "text": "o",
+        "start": 0.435,
+        "end": 0.588
+      },
+      {
+        "text": "ponto",
+        "start": 0.598,
+        "end": 0.988
+      },
+      {
+        "text": "mais",
+        "start": 0.998,
+        "end": 1.225
+      },
+      {
+        "text": "alto",
+        "start": 1.235,
+        "end": 1.6
+      },
+      {
+        "text": "do",
+        "start": 1.61,
+        "end": 1.788
+      },
+      {
+        "text": "Rio",
+        "start": 1.798,
+        "end": 2.0
+      },
+      {
+        "text": "atrai",
+        "start": 2.01,
+        "end": 2.4
+      },
+      {
+        "text": "dezenas",
+        "start": 2.41,
+        "end": 2.988
+      },
+      {
+        "text": "de",
+        "start": 2.998,
+        "end": 3.175
+      },
+      {
+        "text": "raios",
+        "start": 3.185,
+        "end": 3.437
+      },
+      {
+        "text": "por",
+        "start": 3.447,
+        "end": 3.65
+      },
+      {
+        "text": "ano!",
+        "start": 3.66,
+        "end": 4.0
+      },
+      {
+        "text": "Se",
+        "start": 4.57,
+        "end": 4.699
+      },
+      {
+        "text": "a",
+        "start": 4.709,
+        "end": 4.82
+      },
+      {
+        "text": "descarga",
+        "start": 4.83,
+        "end": 5.276
+      },
+      {
+        "text": "bate",
+        "start": 5.286,
+        "end": 5.555
+      },
+      {
+        "text": "direto",
+        "start": 5.565,
+        "end": 5.973
+      },
+      {
+        "text": "na",
+        "start": 5.983,
+        "end": 6.113
+      },
+      {
+        "text": "pedra,",
+        "start": 6.123,
+        "end": 6.41
+      },
+      {
+        "text": "danifica",
+        "start": 6.65,
+        "end": 7.233
+      },
+      {
+        "text": "as",
+        "start": 7.243,
+        "end": 7.382
+      },
+      {
+        "text": "pontas",
+        "start": 7.392,
+        "end": 7.718
+      },
+      {
+        "text": "das",
+        "start": 7.728,
+        "end": 7.885
+      },
+      {
+        "text": "mãos",
+        "start": 7.895,
+        "end": 8.073
+      },
+      {
+        "text": "e",
+        "start": 8.083,
+        "end": 8.202
+      },
+      {
+        "text": "o",
+        "start": 8.212,
+        "end": 8.33
+      },
+      {
+        "text": "topo",
+        "start": 8.34,
+        "end": 8.627
+      },
+      {
+        "text": "da",
+        "start": 8.637,
+        "end": 8.775
+      },
+      {
+        "text": "estátua.",
+        "start": 8.785,
+        "end": 9.24
+      },
+      {
+        "text": "Então",
+        "start": 9.77,
+        "end": 10.141
+      },
+      {
+        "text": "uma",
+        "start": 10.151,
+        "end": 10.475
+      },
+      {
+        "text": "coroa",
+        "start": 10.485,
+        "end": 10.856
+      },
+      {
+        "text": "de",
+        "start": 10.866,
+        "end": 11.034
+      },
+      {
+        "text": "para-raios",
+        "start": 11.044,
+        "end": 11.665
+      },
+      {
+        "text": "na",
+        "start": 11.675,
+        "end": 11.844
+      },
+      {
+        "text": "cabeça",
+        "start": 11.854,
+        "end": 12.38
+      },
+      {
+        "text": "e",
+        "start": 12.39,
+        "end": 12.535
+      },
+      {
+        "text": "nos",
+        "start": 12.545,
+        "end": 12.737
+      },
+      {
+        "text": "braços",
+        "start": 12.747,
+        "end": 13.142
+      },
+      {
+        "text": "desvia",
+        "start": 13.152,
+        "end": 13.547
+      },
+      {
+        "text": "a",
+        "start": 13.557,
+        "end": 13.702
+      },
+      {
+        "text": "energia",
+        "start": 13.712,
+        "end": 14.261
+      },
+      {
+        "text": "por",
+        "start": 14.271,
+        "end": 14.464
+      },
+      {
+        "text": "cabos",
+        "start": 14.474,
+        "end": 14.845
+      },
+      {
+        "text": "até",
+        "start": 14.855,
+        "end": 15.178
+      },
+      {
+        "text": "a",
+        "start": 15.188,
+        "end": 15.333
+      },
+      {
+        "text": "terra.",
+        "start": 15.343,
+        "end": 15.714
+      }
+    ]
+  },
+  "s8": {
+    "text": "E quando o tempo castiga alguma pastilha lá no alto? Aquela escadaria por dentro leva os técnicos até escotilhas nos ombros e na cabeça para fazer reparos com segurança.",
+    "seconds": 10.647,
+    "words": [
+      {
+        "text": "E",
+        "start": 0.01,
+        "end": 0.135
+      },
+      {
+        "text": "quando",
+        "start": 0.145,
+        "end": 0.488
+      },
+      {
+        "text": "o",
+        "start": 0.498,
+        "end": 0.623
+      },
+      {
+        "text": "tempo",
+        "start": 0.633,
+        "end": 0.955
+      },
+      {
+        "text": "castiga",
+        "start": 0.965,
+        "end": 1.442
+      },
+      {
+        "text": "alguma",
+        "start": 1.452,
+        "end": 1.909
+      },
+      {
+        "text": "pastilha",
+        "start": 1.919,
+        "end": 2.417
+      },
+      {
+        "text": "lá",
+        "start": 2.427,
+        "end": 2.573
+      },
+      {
+        "text": "no",
+        "start": 2.583,
+        "end": 2.729
+      },
+      {
+        "text": "alto?",
+        "start": 2.739,
+        "end": 3.04
+      },
+      {
+        "text": "Aquela",
+        "start": 3.62,
+        "end": 4.09
+      },
+      {
+        "text": "escadaria",
+        "start": 4.1,
+        "end": 4.751
+      },
+      {
+        "text": "por",
+        "start": 4.761,
+        "end": 4.933
+      },
+      {
+        "text": "dentro",
+        "start": 4.943,
+        "end": 5.295
+      },
+      {
+        "text": "leva",
+        "start": 5.305,
+        "end": 5.615
+      },
+      {
+        "text": "os",
+        "start": 5.625,
+        "end": 5.775
+      },
+      {
+        "text": "técnicos",
+        "start": 5.785,
+        "end": 6.298
+      },
+      {
+        "text": "até",
+        "start": 6.308,
+        "end": 6.597
+      },
+      {
+        "text": "escotilhas",
+        "start": 6.607,
+        "end": 7.279
+      },
+      {
+        "text": "nos",
+        "start": 7.289,
+        "end": 7.46
+      },
+      {
+        "text": "ombros",
+        "start": 7.47,
+        "end": 7.823
+      },
+      {
+        "text": "e",
+        "start": 7.833,
+        "end": 7.962
+      },
+      {
+        "text": "na",
+        "start": 7.972,
+        "end": 8.122
+      },
+      {
+        "text": "cabeça",
+        "start": 8.132,
+        "end": 8.602
+      },
+      {
+        "text": "para",
+        "start": 8.612,
+        "end": 8.922
+      },
+      {
+        "text": "fazer",
+        "start": 8.932,
+        "end": 9.263
+      },
+      {
+        "text": "reparos",
+        "start": 9.273,
+        "end": 9.765
+      },
+      {
+        "text": "com",
+        "start": 9.775,
+        "end": 9.946
+      },
+      {
+        "text": "segurança.",
+        "start": 9.956,
+        "end": 10.607
+      }
+    ]
+  },
+  "s9": {
+    "text": "Fundação na rocha, esqueleto oco de concreto, braços em balanço, pele de pedra-sabão e escudo contra raios. Pronto: é essa engenharia invisível que mantém o Cristo Redentor de braços abertos há quase um século!",
+    "seconds": 15.133,
+    "words": [
+      {
+        "text": "Fundação",
+        "start": 0.01,
+        "end": 0.602
+      },
+      {
+        "text": "na",
+        "start": 0.612,
+        "end": 0.787
+      },
+      {
+        "text": "rocha,",
+        "start": 0.797,
+        "end": 1.18
+      },
+      {
+        "text": "esqueleto",
+        "start": 1.5,
+        "end": 2.122
+      },
+      {
+        "text": "oco",
+        "start": 2.132,
+        "end": 2.408
+      },
+      {
+        "text": "de",
+        "start": 2.418,
+        "end": 2.561
+      },
+      {
+        "text": "concreto,",
+        "start": 2.571,
+        "end": 3.06
+      },
+      {
+        "text": "braços",
+        "start": 3.38,
+        "end": 3.767
+      },
+      {
+        "text": "em",
+        "start": 3.777,
+        "end": 3.942
+      },
+      {
+        "text": "balanço,",
+        "start": 3.952,
+        "end": 4.49
+      },
+      {
+        "text": "pele",
+        "start": 4.92,
+        "end": 5.308
+      },
+      {
+        "text": "de",
+        "start": 5.318,
+        "end": 5.507
+      },
+      {
+        "text": "pedra-sabão",
+        "start": 5.517,
+        "end": 6.382
+      },
+      {
+        "text": "e",
+        "start": 6.392,
+        "end": 6.554
+      },
+      {
+        "text": "escudo",
+        "start": 6.564,
+        "end": 7.151
+      },
+      {
+        "text": "contra",
+        "start": 7.161,
+        "end": 7.602
+      },
+      {
+        "text": "raios.",
+        "start": 7.612,
+        "end": 7.88
+      },
+      {
+        "text": "Pronto:",
+        "start": 8.5,
+        "end": 8.8
+      },
+      {
+        "text": "é",
+        "start": 9.27,
+        "end": 9.406
+      },
+      {
+        "text": "essa",
+        "start": 9.416,
+        "end": 9.744
+      },
+      {
+        "text": "engenharia",
+        "start": 9.754,
+        "end": 10.463
+      },
+      {
+        "text": "invisível",
+        "start": 10.473,
+        "end": 11.16
+      },
+      {
+        "text": "que",
+        "start": 11.17,
+        "end": 11.351
+      },
+      {
+        "text": "mantém",
+        "start": 11.361,
+        "end": 11.733
+      },
+      {
+        "text": "o",
+        "start": 11.743,
+        "end": 11.879
+      },
+      {
+        "text": "Cristo",
+        "start": 11.889,
+        "end": 12.261
+      },
+      {
+        "text": "Redentor",
+        "start": 12.271,
+        "end": 12.812
+      },
+      {
+        "text": "de",
+        "start": 12.822,
+        "end": 12.98
+      },
+      {
+        "text": "braços",
+        "start": 12.99,
+        "end": 13.362
+      },
+      {
+        "text": "abertos",
+        "start": 13.372,
+        "end": 13.89
+      },
+      {
+        "text": "há",
+        "start": 13.9,
+        "end": 14.059
+      },
+      {
+        "text": "quase",
+        "start": 14.069,
+        "end": 14.419
+      },
+      {
+        "text": "um",
+        "start": 14.429,
+        "end": 14.587
+      },
+      {
+        "text": "século!",
+        "start": 14.597,
+        "end": 15.093
+      }
+    ]
+  }
+}
