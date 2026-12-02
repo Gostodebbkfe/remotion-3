@@ -42,7 +42,7 @@ const Scene02Overlay: React.FC<{ scene: ScenePlan }> = ({ scene }) => {
     <>
       <WorldLabel
         pose={pose}
-        point={[-2.15, -1.25, 0.95]}
+        point={[-2.25, -0.78, 0.92]}
         text="TRILHO DENTADO"
         appear={windowAlpha(local, wordLocal("s2", 19) + 12, scene.durationInFrames - 20)}
         offset={[-135, -78]}
@@ -173,7 +173,7 @@ const Scene07Overlay: React.FC<{ scene: ScenePlan }> = ({ scene }) => {
       />
       <WorldLabel
         pose={pose}
-        point={[-0.78, 0.25, 0.35]}
+        point={[-0.92, 0.22, 0.36]}
         text="ATERRAMENTO NA ROCHA"
         appear={windowAlpha(local, wordLocal("s7", 43), scene.durationInFrames - 18)}
         offset={[-145, 76]}
