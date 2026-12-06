@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+.chrome/
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Artefato gerado (entrega local, fora do Git)
+machu-picchu-final.mp4

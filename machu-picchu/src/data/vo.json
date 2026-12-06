@@ -1,0 +1,1104 @@
+{
+  "s1": {
+    "text": "Você vê Machu Picchu no topo da montanha e pensa: como construíram uma cidade ali?",
+    "seconds": 5.008,
+    "words": [
+      {
+        "text": "Você",
+        "start": 0.0,
+        "end": 0.321
+      },
+      {
+        "text": "vê",
+        "start": 0.321,
+        "end": 0.526
+      },
+      {
+        "text": "Machu",
+        "start": 0.526,
+        "end": 0.906
+      },
+      {
+        "text": "Picchu",
+        "start": 0.906,
+        "end": 1.344
+      },
+      {
+        "text": "no",
+        "start": 1.344,
+        "end": 1.549
+      },
+      {
+        "text": "topo",
+        "start": 1.549,
+        "end": 1.87
+      },
+      {
+        "text": "da",
+        "start": 1.87,
+        "end": 2.074
+      },
+      {
+        "text": "montanha",
+        "start": 2.074,
+        "end": 2.63
+      },
+      {
+        "text": "e",
+        "start": 2.63,
+        "end": 2.834
+      },
+      {
+        "text": "pensa:",
+        "start": 2.834,
+        "end": 3.214
+      },
+      {
+        "text": "como",
+        "start": 3.214,
+        "end": 3.535
+      },
+      {
+        "text": "construíram",
+        "start": 3.535,
+        "end": 4.266
+      },
+      {
+        "text": "uma",
+        "start": 4.266,
+        "end": 4.529
+      },
+      {
+        "text": "cidade",
+        "start": 4.529,
+        "end": 4.967
+      },
+      {
+        "text": "ali?",
+        "start": 4.967,
+        "end": 5.23
+      }
+    ]
+  },
+  "s2": {
+    "text": "Só que não há estrada até lá: 2.430 metros de altitude, ar rarefeito e encostas íngremes nos Andes.",
+    "seconds": 7.487,
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.0,
+        "end": 0.254
+      },
+      {
+        "text": "que",
+        "start": 0.254,
+        "end": 0.581
+      },
+      {
+        "text": "não",
+        "start": 0.581,
+        "end": 0.908
+      },
+      {
+        "text": "há",
+        "start": 0.908,
+        "end": 1.162
+      },
+      {
+        "text": "estrada",
+        "start": 1.162,
+        "end": 1.78
+      },
+      {
+        "text": "até",
+        "start": 1.78,
+        "end": 2.107
+      },
+      {
+        "text": "lá:",
+        "start": 2.107,
+        "end": 2.361
+      },
+      {
+        "text": "2.430",
+        "start": 2.361,
+        "end": 2.76
+      },
+      {
+        "text": "metros",
+        "start": 2.76,
+        "end": 3.305
+      },
+      {
+        "text": "de",
+        "start": 3.305,
+        "end": 3.559
+      },
+      {
+        "text": "altitude,",
+        "start": 3.559,
+        "end": 4.25
+      },
+      {
+        "text": "ar",
+        "start": 4.25,
+        "end": 4.504
+      },
+      {
+        "text": "rarefeito",
+        "start": 4.504,
+        "end": 5.267
+      },
+      {
+        "text": "e",
+        "start": 5.267,
+        "end": 5.521
+      },
+      {
+        "text": "encostas",
+        "start": 5.521,
+        "end": 6.211
+      },
+      {
+        "text": "íngremes",
+        "start": 6.211,
+        "end": 6.901
+      },
+      {
+        "text": "nos",
+        "start": 6.901,
+        "end": 7.228
+      },
+      {
+        "text": "Andes.",
+        "start": 7.228,
+        "end": 7.7
+      }
+    ]
+  },
+  "s3": {
+    "text": "Os incas resolveram o acesso: criaram o Caminho Inca, com escadas de pedra subindo a montanha passo a passo.",
+    "seconds": 6.553,
+    "words": [
+      {
+        "text": "Os",
+        "start": 0.0,
+        "end": 0.198
+      },
+      {
+        "text": "incas",
+        "start": 0.198,
+        "end": 0.567
+      },
+      {
+        "text": "resolveram",
+        "start": 0.567,
+        "end": 1.218
+      },
+      {
+        "text": "o",
+        "start": 1.218,
+        "end": 1.416
+      },
+      {
+        "text": "acesso:",
+        "start": 1.416,
+        "end": 1.841
+      },
+      {
+        "text": "criaram",
+        "start": 1.841,
+        "end": 2.323
+      },
+      {
+        "text": "o",
+        "start": 2.323,
+        "end": 2.521
+      },
+      {
+        "text": "Caminho",
+        "start": 2.521,
+        "end": 3.003
+      },
+      {
+        "text": "Inca,",
+        "start": 3.003,
+        "end": 3.314
+      },
+      {
+        "text": "com",
+        "start": 3.314,
+        "end": 3.569
+      },
+      {
+        "text": "escadas",
+        "start": 3.569,
+        "end": 4.051
+      },
+      {
+        "text": "de",
+        "start": 4.051,
+        "end": 4.249
+      },
+      {
+        "text": "pedra",
+        "start": 4.249,
+        "end": 4.617
+      },
+      {
+        "text": "subindo",
+        "start": 4.617,
+        "end": 5.099
+      },
+      {
+        "text": "a",
+        "start": 5.099,
+        "end": 5.297
+      },
+      {
+        "text": "montanha",
+        "start": 5.297,
+        "end": 5.835
+      },
+      {
+        "text": "passo",
+        "start": 5.835,
+        "end": 6.203
+      },
+      {
+        "text": "a",
+        "start": 6.203,
+        "end": 6.402
+      },
+      {
+        "text": "passo.",
+        "start": 6.402,
+        "end": 6.77
+      }
+    ]
+  },
+  "s4": {
+    "text": "Mas como erguer casas e templos de pedra sem ferro, sem roda e sem animais de carga?",
+    "seconds": 5.037,
+    "words": [
+      {
+        "text": "Mas",
+        "start": 0.0,
+        "end": 0.253
+      },
+      {
+        "text": "como",
+        "start": 0.253,
+        "end": 0.563
+      },
+      {
+        "text": "erguer",
+        "start": 0.563,
+        "end": 0.984
+      },
+      {
+        "text": "casas",
+        "start": 0.984,
+        "end": 1.35
+      },
+      {
+        "text": "e",
+        "start": 1.35,
+        "end": 1.547
+      },
+      {
+        "text": "templos",
+        "start": 1.547,
+        "end": 2.025
+      },
+      {
+        "text": "de",
+        "start": 2.025,
+        "end": 2.222
+      },
+      {
+        "text": "pedra",
+        "start": 2.222,
+        "end": 2.588
+      },
+      {
+        "text": "sem",
+        "start": 2.588,
+        "end": 2.841
+      },
+      {
+        "text": "ferro,",
+        "start": 2.841,
+        "end": 3.207
+      },
+      {
+        "text": "sem",
+        "start": 3.207,
+        "end": 3.46
+      },
+      {
+        "text": "roda",
+        "start": 3.46,
+        "end": 3.769
+      },
+      {
+        "text": "e",
+        "start": 3.769,
+        "end": 3.966
+      },
+      {
+        "text": "sem",
+        "start": 3.966,
+        "end": 4.219
+      },
+      {
+        "text": "animais",
+        "start": 4.219,
+        "end": 4.697
+      },
+      {
+        "text": "de",
+        "start": 4.697,
+        "end": 4.894
+      },
+      {
+        "text": "carga?",
+        "start": 4.894,
+        "end": 5.26
+      }
+    ]
+  },
+  "s5": {
+    "text": "Cortavam o granito com martelos de pedra, bronze e areia — e arrastavam os blocos com cordas e alavancas.",
+    "seconds": 6.44,
+    "words": [
+      {
+        "text": "Cortavam",
+        "start": 0,
+        "end": 0.529
+      },
+      {
+        "text": "o",
+        "start": 0.529,
+        "end": 0.732
+      },
+      {
+        "text": "granito",
+        "start": 0.732,
+        "end": 1.226
+      },
+      {
+        "text": "com",
+        "start": 1.226,
+        "end": 1.487
+      },
+      {
+        "text": "martelos",
+        "start": 1.487,
+        "end": 2.039
+      },
+      {
+        "text": "de",
+        "start": 2.039,
+        "end": 2.242
+      },
+      {
+        "text": "pedra,",
+        "start": 2.242,
+        "end": 2.62
+      },
+      {
+        "text": "bronze",
+        "start": 2.62,
+        "end": 3.056
+      },
+      {
+        "text": "e",
+        "start": 3.056,
+        "end": 3.259
+      },
+      {
+        "text": "areia",
+        "start": 3.259,
+        "end": 3.636
+      },
+      {
+        "text": "e",
+        "start": 3.636,
+        "end": 3.84
+      },
+      {
+        "text": "arrastavam",
+        "start": 3.84,
+        "end": 4.508
+      },
+      {
+        "text": "os",
+        "start": 4.508,
+        "end": 4.711
+      },
+      {
+        "text": "blocos",
+        "start": 4.711,
+        "end": 5.147
+      },
+      {
+        "text": "com",
+        "start": 5.147,
+        "end": 5.408
+      },
+      {
+        "text": "cordas",
+        "start": 5.408,
+        "end": 5.844
+      },
+      {
+        "text": "e",
+        "start": 5.844,
+        "end": 6.047
+      },
+      {
+        "text": "alavancas.",
+        "start": 6.047,
+        "end": 6.657
+      }
+    ]
+  },
+  "s6": {
+    "text": "Depois, ajustavam cada bloco até encaixar sem argamassa — um encaixe que cede um pouco nos tremores.",
+    "seconds": 6.274,
+    "words": [
+      {
+        "text": "Depois,",
+        "start": 0.0,
+        "end": 0.464
+      },
+      {
+        "text": "ajustavam",
+        "start": 0.464,
+        "end": 1.113
+      },
+      {
+        "text": "cada",
+        "start": 1.113,
+        "end": 1.453
+      },
+      {
+        "text": "bloco",
+        "start": 1.453,
+        "end": 1.854
+      },
+      {
+        "text": "até",
+        "start": 1.854,
+        "end": 2.132
+      },
+      {
+        "text": "encaixar",
+        "start": 2.132,
+        "end": 2.72
+      },
+      {
+        "text": "sem",
+        "start": 2.72,
+        "end": 2.998
+      },
+      {
+        "text": "argamassa",
+        "start": 2.998,
+        "end": 3.647
+      },
+      {
+        "text": "um",
+        "start": 3.647,
+        "end": 3.863
+      },
+      {
+        "text": "encaixe",
+        "start": 3.863,
+        "end": 4.388
+      },
+      {
+        "text": "que",
+        "start": 4.388,
+        "end": 4.667
+      },
+      {
+        "text": "cede",
+        "start": 4.667,
+        "end": 5.007
+      },
+      {
+        "text": "um",
+        "start": 5.007,
+        "end": 5.223
+      },
+      {
+        "text": "pouco",
+        "start": 5.223,
+        "end": 5.625
+      },
+      {
+        "text": "nos",
+        "start": 5.625,
+        "end": 5.903
+      },
+      {
+        "text": "tremores.",
+        "start": 5.903,
+        "end": 6.49
+      }
+    ]
+  },
+  "s7": {
+    "text": "Mas cidade na encosta tem outro problema: a chuva lava o solo e a montanha pode desmoronar.",
+    "seconds": 5.41,
+    "words": [
+      {
+        "text": "Mas",
+        "start": 0.0,
+        "end": 0.247
+      },
+      {
+        "text": "cidade",
+        "start": 0.247,
+        "end": 0.659
+      },
+      {
+        "text": "na",
+        "start": 0.659,
+        "end": 0.851
+      },
+      {
+        "text": "encosta",
+        "start": 0.851,
+        "end": 1.318
+      },
+      {
+        "text": "tem",
+        "start": 1.318,
+        "end": 1.565
+      },
+      {
+        "text": "outro",
+        "start": 1.565,
+        "end": 1.922
+      },
+      {
+        "text": "problema:",
+        "start": 1.922,
+        "end": 2.444
+      },
+      {
+        "text": "a",
+        "start": 2.444,
+        "end": 2.636
+      },
+      {
+        "text": "chuva",
+        "start": 2.636,
+        "end": 2.994
+      },
+      {
+        "text": "lava",
+        "start": 2.994,
+        "end": 3.296
+      },
+      {
+        "text": "o",
+        "start": 3.296,
+        "end": 3.488
+      },
+      {
+        "text": "solo",
+        "start": 3.488,
+        "end": 3.79
+      },
+      {
+        "text": "e",
+        "start": 3.79,
+        "end": 3.982
+      },
+      {
+        "text": "a",
+        "start": 3.982,
+        "end": 4.174
+      },
+      {
+        "text": "montanha",
+        "start": 4.174,
+        "end": 4.696
+      },
+      {
+        "text": "pode",
+        "start": 4.696,
+        "end": 4.998
+      },
+      {
+        "text": "desmoronar.",
+        "start": 4.998,
+        "end": 5.63
+      }
+    ]
+  },
+  "s8": {
+    "text": "Por isso fizeram terraços com muros de contenção e drenagem, que seguram a encosta e escoam a chuva.",
+    "seconds": 5.713,
+    "words": [
+      {
+        "text": "Por",
+        "start": 0,
+        "end": 0.215
+      },
+      {
+        "text": "isso",
+        "start": 0.215,
+        "end": 0.508
+      },
+      {
+        "text": "fizeram",
+        "start": 0.508,
+        "end": 0.96
+      },
+      {
+        "text": "terraços",
+        "start": 0.96,
+        "end": 1.466
+      },
+      {
+        "text": "com",
+        "start": 1.466,
+        "end": 1.705
+      },
+      {
+        "text": "muros",
+        "start": 1.705,
+        "end": 2.051
+      },
+      {
+        "text": "de",
+        "start": 2.051,
+        "end": 2.238
+      },
+      {
+        "text": "contenção",
+        "start": 2.238,
+        "end": 2.796
+      },
+      {
+        "text": "e",
+        "start": 2.796,
+        "end": 2.983
+      },
+      {
+        "text": "drenagem,",
+        "start": 2.983,
+        "end": 3.488
+      },
+      {
+        "text": "que",
+        "start": 3.488,
+        "end": 3.728
+      },
+      {
+        "text": "seguram",
+        "start": 3.728,
+        "end": 4.18
+      },
+      {
+        "text": "a",
+        "start": 4.18,
+        "end": 4.366
+      },
+      {
+        "text": "encosta",
+        "start": 4.366,
+        "end": 4.819
+      },
+      {
+        "text": "e",
+        "start": 4.819,
+        "end": 5.005
+      },
+      {
+        "text": "escoam",
+        "start": 5.005,
+        "end": 5.404
+      },
+      {
+        "text": "a",
+        "start": 5.404,
+        "end": 5.59
+      },
+      {
+        "text": "chuva.",
+        "start": 5.59,
+        "end": 5.936
+      }
+    ]
+  },
+  "s9": {
+    "text": "Por volta de 1450, Pachacuti, imperador inca, mandou construir tudo como refúgio real — não só fortaleza.",
+    "seconds": 8.515,
+    "words": [
+      {
+        "text": "Por",
+        "start": 0,
+        "end": 0.323
+      },
+      {
+        "text": "volta",
+        "start": 0.323,
+        "end": 0.825
+      },
+      {
+        "text": "de",
+        "start": 0.825,
+        "end": 1.095
+      },
+      {
+        "text": "1450,",
+        "start": 1.095,
+        "end": 1.944
+      },
+      {
+        "text": "Pachacuti,",
+        "start": 1.944,
+        "end": 2.755
+      },
+      {
+        "text": "imperador",
+        "start": 2.755,
+        "end": 3.565
+      },
+      {
+        "text": "inca,",
+        "start": 3.565,
+        "end": 3.989
+      },
+      {
+        "text": "mandou",
+        "start": 3.989,
+        "end": 4.568
+      },
+      {
+        "text": "construir",
+        "start": 4.568,
+        "end": 5.379
+      },
+      {
+        "text": "tudo",
+        "start": 5.379,
+        "end": 5.803
+      },
+      {
+        "text": "como",
+        "start": 5.803,
+        "end": 6.228
+      },
+      {
+        "text": "refúgio",
+        "start": 6.228,
+        "end": 6.884
+      },
+      {
+        "text": "real",
+        "start": 6.884,
+        "end": 7.308
+      },
+      {
+        "text": "não",
+        "start": 7.308,
+        "end": 7.655
+      },
+      {
+        "text": "só",
+        "start": 7.655,
+        "end": 7.926
+      },
+      {
+        "text": "fortaleza.",
+        "start": 7.926,
+        "end": 8.736
+      }
+    ]
+  },
+  "s10": {
+    "text": "Os espanhóis nunca a conquistaram. Em 1911, Hiram Bingham a revelou ao mundo, guiado por moradores locais.",
+    "seconds": 7.455,
+    "words": [
+      {
+        "text": "Os",
+        "start": 0.0,
+        "end": 0.227
+      },
+      {
+        "text": "espanhóis",
+        "start": 0.227,
+        "end": 0.91
+      },
+      {
+        "text": "nunca",
+        "start": 0.91,
+        "end": 1.333
+      },
+      {
+        "text": "a",
+        "start": 1.333,
+        "end": 1.56
+      },
+      {
+        "text": "conquistaram.",
+        "start": 1.56,
+        "end": 2.438
+      },
+      {
+        "text": "Em",
+        "start": 2.438,
+        "end": 2.665
+      },
+      {
+        "text": "1911,",
+        "start": 2.665,
+        "end": 3.315
+      },
+      {
+        "text": "Hiram",
+        "start": 3.315,
+        "end": 3.737
+      },
+      {
+        "text": "Bingham",
+        "start": 3.737,
+        "end": 4.29
+      },
+      {
+        "text": "a",
+        "start": 4.29,
+        "end": 4.518
+      },
+      {
+        "text": "revelou",
+        "start": 4.518,
+        "end": 5.07
+      },
+      {
+        "text": "ao",
+        "start": 5.07,
+        "end": 5.298
+      },
+      {
+        "text": "mundo,",
+        "start": 5.298,
+        "end": 5.72
+      },
+      {
+        "text": "guiado",
+        "start": 5.72,
+        "end": 6.208
+      },
+      {
+        "text": "por",
+        "start": 6.208,
+        "end": 6.5
+      },
+      {
+        "text": "moradores",
+        "start": 6.5,
+        "end": 7.183
+      },
+      {
+        "text": "locais.",
+        "start": 7.183,
+        "end": 7.67
+      }
+    ]
+  },
+  "s11": {
+    "text": "Hoje é Patrimônio Mundial da UNESCO, desde 1983. Por isso visitas são limitadas: proteger a cidade é essencial.",
+    "seconds": 8.873,
+    "words": [
+      {
+        "text": "Hoje",
+        "start": 0.0,
+        "end": 0.392
+      },
+      {
+        "text": "é",
+        "start": 0.392,
+        "end": 0.642
+      },
+      {
+        "text": "Patrimônio",
+        "start": 0.642,
+        "end": 1.462
+      },
+      {
+        "text": "Mundial",
+        "start": 1.462,
+        "end": 2.068
+      },
+      {
+        "text": "da",
+        "start": 2.068,
+        "end": 2.317
+      },
+      {
+        "text": "UNESCO,",
+        "start": 2.317,
+        "end": 2.852
+      },
+      {
+        "text": "desde",
+        "start": 2.852,
+        "end": 3.315
+      },
+      {
+        "text": "1983.",
+        "start": 3.315,
+        "end": 4.242
+      },
+      {
+        "text": "Por",
+        "start": 4.242,
+        "end": 4.563
+      },
+      {
+        "text": "isso",
+        "start": 4.563,
+        "end": 4.955
+      },
+      {
+        "text": "visitas",
+        "start": 4.955,
+        "end": 5.561
+      },
+      {
+        "text": "são",
+        "start": 5.561,
+        "end": 5.882
+      },
+      {
+        "text": "limitadas:",
+        "start": 5.882,
+        "end": 6.63
+      },
+      {
+        "text": "proteger",
+        "start": 6.63,
+        "end": 7.308
+      },
+      {
+        "text": "a",
+        "start": 7.308,
+        "end": 7.557
+      },
+      {
+        "text": "cidade",
+        "start": 7.557,
+        "end": 8.092
+      },
+      {
+        "text": "é",
+        "start": 8.092,
+        "end": 8.341
+      },
+      {
+        "text": "essencial.",
+        "start": 8.341,
+        "end": 9.09
+      }
+    ]
+  },
+  "s12": {
+    "text": "Pronto: agora você entende como Machu Picchu ficou de pé — engenharia inca em equilíbrio com a montanha.",
+    "seconds": 6.551,
+    "words": [
+      {
+        "text": "Pronto:",
+        "start": 0,
+        "end": 0.428
+      },
+      {
+        "text": "agora",
+        "start": 0.428,
+        "end": 0.829
+      },
+      {
+        "text": "você",
+        "start": 0.829,
+        "end": 1.168
+      },
+      {
+        "text": "entende",
+        "start": 1.168,
+        "end": 1.692
+      },
+      {
+        "text": "como",
+        "start": 1.692,
+        "end": 2.031
+      },
+      {
+        "text": "Machu",
+        "start": 2.031,
+        "end": 2.431
+      },
+      {
+        "text": "Picchu",
+        "start": 2.431,
+        "end": 2.893
+      },
+      {
+        "text": "ficou",
+        "start": 2.893,
+        "end": 3.294
+      },
+      {
+        "text": "de",
+        "start": 3.294,
+        "end": 3.51
+      },
+      {
+        "text": "pé",
+        "start": 3.51,
+        "end": 3.725
+      },
+      {
+        "text": "engenharia",
+        "start": 3.725,
+        "end": 4.434
+      },
+      {
+        "text": "inca",
+        "start": 4.434,
+        "end": 4.773
+      },
+      {
+        "text": "em",
+        "start": 4.773,
+        "end": 4.989
+      },
+      {
+        "text": "equilíbrio",
+        "start": 4.989,
+        "end": 5.697
+      },
+      {
+        "text": "com",
+        "start": 5.697,
+        "end": 5.975
+      },
+      {
+        "text": "a",
+        "start": 5.975,
+        "end": 6.191
+      },
+      {
+        "text": "montanha.",
+        "start": 6.191,
+        "end": 6.776
+      }
+    ]
+  }
+}
