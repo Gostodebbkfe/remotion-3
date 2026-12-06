@@ -1,0 +1,23 @@
+# Área de produção dos vídeos — producao/<vídeo>/
+# Versionamos fontes (src/, scripts/, scene-plan.ts, config), docs, a voz gerada por TTS e a folha aprovada do storyboard.
+# Ficam só na árvore de trabalho: dependências, renders e áudio que os scripts regeneram.
+producao/**/node_modules
+producao/**/out/
+producao/**/.cache/
+
+# Áudio regenerável (seed fixa): scripts/sfx.py → public/audio/sfx/ · scripts/music.py → public/audio/music.wav
+# (public/audio/vo/ É versionada: a voz não é reproduzível.)
+producao/**/public/audio/sfx/
+producao/**/public/audio/music.wav
+
+# Storyboard: só a folha aprovada; os painéis-conceito individuais (IA) ficam fora.
+producao/**/storyboard/*
+!producao/**/storyboard/storyboard-sheet.png
+
+# Diversos
+*.log
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

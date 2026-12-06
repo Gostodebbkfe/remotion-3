@@ -1,0 +1,1100 @@
+{
+ "s1": {
+  "text": "Em 1889, Paris ergueu uma torre de 300 metros. Tinha 20 anos para ser desmontada. Como foi construída? E por que ainda está lá?",
+  "seconds": 9.728,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.03,
+    "end": 0.251
+   },
+   {
+    "text": "1889,",
+    "start": 0.251,
+    "end": 1.99
+   },
+   {
+    "text": "Paris",
+    "start": 2.08,
+    "end": 2.207
+   },
+   {
+    "text": "ergueu",
+    "start": 2.207,
+    "end": 2.334
+   },
+   {
+    "text": "uma",
+    "start": 2.334,
+    "end": 2.461
+   },
+   {
+    "text": "torre",
+    "start": 2.461,
+    "end": 2.589
+   },
+   {
+    "text": "de",
+    "start": 2.589,
+    "end": 2.667
+   },
+   {
+    "text": "300",
+    "start": 2.667,
+    "end": 2.843
+   },
+   {
+    "text": "metros.",
+    "start": 2.843,
+    "end": 2.97
+   },
+   {
+    "text": "Tinha",
+    "start": 3.06,
+    "end": 3.301
+   },
+   {
+    "text": "20",
+    "start": 3.301,
+    "end": 3.542
+   },
+   {
+    "text": "anos",
+    "start": 3.542,
+    "end": 3.784
+   },
+   {
+    "text": "para",
+    "start": 3.784,
+    "end": 4.025
+   },
+   {
+    "text": "ser",
+    "start": 4.025,
+    "end": 4.173
+   },
+   {
+    "text": "desmontada.",
+    "start": 4.173,
+    "end": 4.6
+   },
+   {
+    "text": "Como",
+    "start": 4.84,
+    "end": 5.573
+   },
+   {
+    "text": "foi",
+    "start": 5.573,
+    "end": 6.025
+   },
+   {
+    "text": "construída?",
+    "start": 6.025,
+    "end": 7.04
+   },
+   {
+    "text": "E",
+    "start": 7.26,
+    "end": 7.591
+   },
+   {
+    "text": "por",
+    "start": 7.591,
+    "end": 7.922
+   },
+   {
+    "text": "que",
+    "start": 7.922,
+    "end": 8.253
+   },
+   {
+    "text": "ainda",
+    "start": 8.253,
+    "end": 8.791
+   },
+   {
+    "text": "está",
+    "start": 8.791,
+    "end": 9.329
+   },
+   {
+    "text": "lá?",
+    "start": 9.329,
+    "end": 9.66
+   }
+  ]
+ },
+ "s2": {
+  "text": "Foi para a Exposição Universal, cem anos da Revolução Francesa. O concurso escolheu a entrada: um arco de ferro de 300 metros, de Gustave Eiffel.",
+  "seconds": 9.503,
+  "words": [
+   {
+    "text": "Foi",
+    "start": 0.02,
+    "end": 0.078
+   },
+   {
+    "text": "para",
+    "start": 0.078,
+    "end": 0.171
+   },
+   {
+    "text": "a",
+    "start": 0.171,
+    "end": 0.229
+   },
+   {
+    "text": "Exposição",
+    "start": 0.229,
+    "end": 0.394
+   },
+   {
+    "text": "Universal,",
+    "start": 0.394,
+    "end": 0.56
+   },
+   {
+    "text": "cem",
+    "start": 0.62,
+    "end": 0.754
+   },
+   {
+    "text": "anos",
+    "start": 0.754,
+    "end": 0.971
+   },
+   {
+    "text": "da",
+    "start": 0.971,
+    "end": 1.105
+   },
+   {
+    "text": "Revolução",
+    "start": 1.105,
+    "end": 1.489
+   },
+   {
+    "text": "Francesa.",
+    "start": 1.489,
+    "end": 1.79
+   },
+   {
+    "text": "O",
+    "start": 2.01,
+    "end": 2.236
+   },
+   {
+    "text": "concurso",
+    "start": 2.236,
+    "end": 2.745
+   },
+   {
+    "text": "escolheu",
+    "start": 2.745,
+    "end": 3.255
+   },
+   {
+    "text": "a",
+    "start": 3.255,
+    "end": 3.481
+   },
+   {
+    "text": "entrada:",
+    "start": 3.481,
+    "end": 3.99
+   },
+   {
+    "text": "um",
+    "start": 4.22,
+    "end": 4.381
+   },
+   {
+    "text": "arco",
+    "start": 4.381,
+    "end": 4.643
+   },
+   {
+    "text": "de",
+    "start": 4.643,
+    "end": 4.804
+   },
+   {
+    "text": "ferro",
+    "start": 4.804,
+    "end": 5.065
+   },
+   {
+    "text": "de",
+    "start": 5.065,
+    "end": 5.226
+   },
+   {
+    "text": "300",
+    "start": 5.226,
+    "end": 5.588
+   },
+   {
+    "text": "metros,",
+    "start": 5.588,
+    "end": 5.85
+   },
+   {
+    "text": "de",
+    "start": 6.09,
+    "end": 6.777
+   },
+   {
+    "text": "Gustave",
+    "start": 6.777,
+    "end": 8.323
+   },
+   {
+    "text": "Eiffel.",
+    "start": 8.323,
+    "end": 9.44
+   }
+  ]
+ },
+ "s3": {
+  "text": "Artistas de Paris protestaram: inútil e monstruosa. Eiffel respondeu: a torre terá sua própria beleza. E o contrato dizia: vinte anos. Depois, seria desmontada.",
+  "seconds": 11.759,
+  "words": [
+   {
+    "text": "Artistas",
+    "start": 0.06,
+    "end": 0.623
+   },
+   {
+    "text": "de",
+    "start": 0.623,
+    "end": 0.874
+   },
+   {
+    "text": "Paris",
+    "start": 0.874,
+    "end": 1.28
+   },
+   {
+    "text": "protestaram:",
+    "start": 1.28,
+    "end": 2.0
+   },
+   {
+    "text": "inútil",
+    "start": 2.22,
+    "end": 2.854
+   },
+   {
+    "text": "e",
+    "start": 2.854,
+    "end": 3.136
+   },
+   {
+    "text": "monstruosa.",
+    "start": 3.136,
+    "end": 3.77
+   },
+   {
+    "text": "Eiffel",
+    "start": 4.01,
+    "end": 4.421
+   },
+   {
+    "text": "respondeu:",
+    "start": 4.421,
+    "end": 4.99
+   },
+   {
+    "text": "a",
+    "start": 5.23,
+    "end": 5.443
+   },
+   {
+    "text": "torre",
+    "start": 5.443,
+    "end": 5.788
+   },
+   {
+    "text": "terá",
+    "start": 5.788,
+    "end": 6.134
+   },
+   {
+    "text": "sua",
+    "start": 6.134,
+    "end": 6.346
+   },
+   {
+    "text": "própria",
+    "start": 6.346,
+    "end": 6.692
+   },
+   {
+    "text": "beleza.",
+    "start": 6.692,
+    "end": 7.17
+   },
+   {
+    "text": "E",
+    "start": 7.4,
+    "end": 7.614
+   },
+   {
+    "text": "o",
+    "start": 7.614,
+    "end": 7.829
+   },
+   {
+    "text": "contrato",
+    "start": 7.829,
+    "end": 8.311
+   },
+   {
+    "text": "dizia:",
+    "start": 8.311,
+    "end": 8.66
+   },
+   {
+    "text": "vinte",
+    "start": 8.88,
+    "end": 9.335
+   },
+   {
+    "text": "anos.",
+    "start": 9.335,
+    "end": 9.79
+   },
+   {
+    "text": "Depois,",
+    "start": 10.02,
+    "end": 10.16
+   },
+   {
+    "text": "seria",
+    "start": 10.23,
+    "end": 10.761
+   },
+   {
+    "text": "desmontada.",
+    "start": 10.761,
+    "end": 11.7
+   }
+  ]
+ },
+ "s4": {
+  "text": "Primeiro, as bases: quatro pilares de pedra. Os dois perto do Sena desceram abaixo do rio, em cápsulas de ar comprimido. Tudo no mesmo nível.",
+  "seconds": 9.395,
+  "words": [
+   {
+    "text": "Primeiro,",
+    "start": 0.04,
+    "end": 0.61
+   },
+   {
+    "text": "as",
+    "start": 0.7,
+    "end": 1.005
+   },
+   {
+    "text": "bases:",
+    "start": 1.005,
+    "end": 1.5
+   },
+   {
+    "text": "quatro",
+    "start": 1.73,
+    "end": 2.058
+   },
+   {
+    "text": "pilares",
+    "start": 2.058,
+    "end": 2.511
+   },
+   {
+    "text": "de",
+    "start": 2.511,
+    "end": 2.712
+   },
+   {
+    "text": "pedra.",
+    "start": 2.712,
+    "end": 3.04
+   },
+   {
+    "text": "Os",
+    "start": 3.28,
+    "end": 3.499
+   },
+   {
+    "text": "dois",
+    "start": 3.499,
+    "end": 3.718
+   },
+   {
+    "text": "perto",
+    "start": 3.718,
+    "end": 4.073
+   },
+   {
+    "text": "do",
+    "start": 4.073,
+    "end": 4.292
+   },
+   {
+    "text": "Sena",
+    "start": 4.292,
+    "end": 4.648
+   },
+   {
+    "text": "desceram",
+    "start": 4.648,
+    "end": 5.14
+   },
+   {
+    "text": "abaixo",
+    "start": 5.14,
+    "end": 5.632
+   },
+   {
+    "text": "do",
+    "start": 5.632,
+    "end": 5.851
+   },
+   {
+    "text": "rio,",
+    "start": 5.851,
+    "end": 6.07
+   },
+   {
+    "text": "em",
+    "start": 6.28,
+    "end": 6.489
+   },
+   {
+    "text": "cápsulas",
+    "start": 6.489,
+    "end": 6.96
+   },
+   {
+    "text": "de",
+    "start": 6.96,
+    "end": 7.169
+   },
+   {
+    "text": "ar",
+    "start": 7.169,
+    "end": 7.378
+   },
+   {
+    "text": "comprimido.",
+    "start": 7.378,
+    "end": 7.98
+   },
+   {
+    "text": "Tudo",
+    "start": 8.24,
+    "end": 8.544
+   },
+   {
+    "text": "no",
+    "start": 8.544,
+    "end": 8.731
+   },
+   {
+    "text": "mesmo",
+    "start": 8.731,
+    "end": 9.036
+   },
+   {
+    "text": "nível.",
+    "start": 9.036,
+    "end": 9.34
+   }
+  ]
+ },
+ "s5": {
+  "text": "O ferro veio pronto da fábrica: dezoito mil peças, dois milhões e meio de rebites. Cada furo já vinha perfurado, com precisão de décimos de milímetro.",
+  "seconds": 9.426,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.03,
+    "end": 0.245
+   },
+   {
+    "text": "ferro",
+    "start": 0.245,
+    "end": 0.595
+   },
+   {
+    "text": "veio",
+    "start": 0.595,
+    "end": 0.81
+   },
+   {
+    "text": "pronto",
+    "start": 0.81,
+    "end": 1.16
+   },
+   {
+    "text": "da",
+    "start": 1.16,
+    "end": 1.376
+   },
+   {
+    "text": "fábrica:",
+    "start": 1.376,
+    "end": 1.86
+   },
+   {
+    "text": "dezoito",
+    "start": 2.01,
+    "end": 2.31
+   },
+   {
+    "text": "mil",
+    "start": 2.31,
+    "end": 2.443
+   },
+   {
+    "text": "peças,",
+    "start": 2.443,
+    "end": 2.66
+   },
+   {
+    "text": "dois",
+    "start": 2.73,
+    "end": 3.037
+   },
+   {
+    "text": "milhões",
+    "start": 3.037,
+    "end": 3.537
+   },
+   {
+    "text": "e",
+    "start": 3.537,
+    "end": 3.844
+   },
+   {
+    "text": "meio",
+    "start": 3.844,
+    "end": 4.151
+   },
+   {
+    "text": "de",
+    "start": 4.151,
+    "end": 4.459
+   },
+   {
+    "text": "rebites.",
+    "start": 4.459,
+    "end": 5.15
+   },
+   {
+    "text": "Cada",
+    "start": 5.38,
+    "end": 5.699
+   },
+   {
+    "text": "furo",
+    "start": 5.699,
+    "end": 6.019
+   },
+   {
+    "text": "já",
+    "start": 6.019,
+    "end": 6.215
+   },
+   {
+    "text": "vinha",
+    "start": 6.215,
+    "end": 6.535
+   },
+   {
+    "text": "perfurado,",
+    "start": 6.535,
+    "end": 7.1
+   },
+   {
+    "text": "com",
+    "start": 7.35,
+    "end": 7.545
+   },
+   {
+    "text": "precisão",
+    "start": 7.545,
+    "end": 7.983
+   },
+   {
+    "text": "de",
+    "start": 7.983,
+    "end": 8.177
+   },
+   {
+    "text": "décimos",
+    "start": 8.177,
+    "end": 8.616
+   },
+   {
+    "text": "de",
+    "start": 8.616,
+    "end": 8.81
+   },
+   {
+    "text": "milímetro.",
+    "start": 8.81,
+    "end": 9.37
+   }
+  ]
+ },
+ "s6": {
+  "text": "A montagem levou dois anos, dois meses e cinco dias, com 300 operários. Guindastes pequenos subiam junto com a torre. Cada rebite pedia quatro homens: um aquecia, um segurava, dois martelavam.",
+  "seconds": 13.059,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.04,
+    "end": 0.079
+   },
+   {
+    "text": "montagem",
+    "start": 0.079,
+    "end": 0.166
+   },
+   {
+    "text": "levou",
+    "start": 0.166,
+    "end": 0.229
+   },
+   {
+    "text": "dois",
+    "start": 0.229,
+    "end": 0.267
+   },
+   {
+    "text": "anos,",
+    "start": 0.267,
+    "end": 0.33
+   },
+   {
+    "text": "dois",
+    "start": 0.36,
+    "end": 1.011
+   },
+   {
+    "text": "meses",
+    "start": 1.011,
+    "end": 2.069
+   },
+   {
+    "text": "e",
+    "start": 2.069,
+    "end": 2.721
+   },
+   {
+    "text": "cinco",
+    "start": 2.721,
+    "end": 3.779
+   },
+   {
+    "text": "dias,",
+    "start": 3.779,
+    "end": 4.43
+   },
+   {
+    "text": "com",
+    "start": 4.47,
+    "end": 4.568
+   },
+   {
+    "text": "300",
+    "start": 4.568,
+    "end": 4.788
+   },
+   {
+    "text": "operários.",
+    "start": 4.788,
+    "end": 5.07
+   },
+   {
+    "text": "Guindastes",
+    "start": 5.31,
+    "end": 5.801
+   },
+   {
+    "text": "pequenos",
+    "start": 5.801,
+    "end": 6.291
+   },
+   {
+    "text": "subiam",
+    "start": 6.291,
+    "end": 6.645
+   },
+   {
+    "text": "junto",
+    "start": 6.645,
+    "end": 7.0
+   },
+   {
+    "text": "com",
+    "start": 7.0,
+    "end": 7.218
+   },
+   {
+    "text": "a",
+    "start": 7.218,
+    "end": 7.436
+   },
+   {
+    "text": "torre.",
+    "start": 7.436,
+    "end": 7.79
+   },
+   {
+    "text": "Cada",
+    "start": 8.02,
+    "end": 8.221
+   },
+   {
+    "text": "rebite",
+    "start": 8.221,
+    "end": 8.498
+   },
+   {
+    "text": "pedia",
+    "start": 8.498,
+    "end": 8.699
+   },
+   {
+    "text": "quatro",
+    "start": 8.699,
+    "end": 8.899
+   },
+   {
+    "text": "homens:",
+    "start": 8.899,
+    "end": 9.1
+   },
+   {
+    "text": "um",
+    "start": 9.16,
+    "end": 9.428
+   },
+   {
+    "text": "aquecia,",
+    "start": 9.428,
+    "end": 10.03
+   },
+   {
+    "text": "um",
+    "start": 10.25,
+    "end": 10.927
+   },
+   {
+    "text": "segurava,",
+    "start": 10.927,
+    "end": 12.45
+   },
+   {
+    "text": "dois",
+    "start": 12.5,
+    "end": 12.629
+   },
+   {
+    "text": "martelavam.",
+    "start": 12.629,
+    "end": 13.0
+   }
+  ]
+ },
+ "s7": {
+  "text": "Em março de 1889, o topo: 300 metros, a estrutura mais alta do mundo. E o vento? As curvas das pernas são cálculo: o topo balança poucos centímetros.",
+  "seconds": 12.464,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.02,
+    "end": 0.247
+   },
+   {
+    "text": "março",
+    "start": 0.247,
+    "end": 0.616
+   },
+   {
+    "text": "de",
+    "start": 0.616,
+    "end": 0.843
+   },
+   {
+    "text": "1889,",
+    "start": 0.843,
+    "end": 2.63
+   },
+   {
+    "text": "o",
+    "start": 2.85,
+    "end": 3.067
+   },
+   {
+    "text": "topo:",
+    "start": 3.067,
+    "end": 3.42
+   },
+   {
+    "text": "300",
+    "start": 3.66,
+    "end": 4.316
+   },
+   {
+    "text": "metros,",
+    "start": 4.316,
+    "end": 4.79
+   },
+   {
+    "text": "a",
+    "start": 5.03,
+    "end": 5.221
+   },
+   {
+    "text": "estrutura",
+    "start": 5.221,
+    "end": 5.769
+   },
+   {
+    "text": "mais",
+    "start": 5.769,
+    "end": 5.96
+   },
+   {
+    "text": "alta",
+    "start": 5.96,
+    "end": 6.269
+   },
+   {
+    "text": "do",
+    "start": 6.269,
+    "end": 6.46
+   },
+   {
+    "text": "mundo.",
+    "start": 6.46,
+    "end": 6.77
+   },
+   {
+    "text": "E",
+    "start": 7.0,
+    "end": 7.19
+   },
+   {
+    "text": "o",
+    "start": 7.19,
+    "end": 7.381
+   },
+   {
+    "text": "vento?",
+    "start": 7.381,
+    "end": 7.69
+   },
+   {
+    "text": "As",
+    "start": 7.93,
+    "end": 8.166
+   },
+   {
+    "text": "curvas",
+    "start": 8.166,
+    "end": 8.551
+   },
+   {
+    "text": "das",
+    "start": 8.551,
+    "end": 8.787
+   },
+   {
+    "text": "pernas",
+    "start": 8.787,
+    "end": 9.171
+   },
+   {
+    "text": "são",
+    "start": 9.171,
+    "end": 9.408
+   },
+   {
+    "text": "cálculo:",
+    "start": 9.408,
+    "end": 9.94
+   },
+   {
+    "text": "o",
+    "start": 10.18,
+    "end": 10.418
+   },
+   {
+    "text": "topo",
+    "start": 10.418,
+    "end": 10.804
+   },
+   {
+    "text": "balança",
+    "start": 10.804,
+    "end": 11.34
+   },
+   {
+    "text": "poucos",
+    "start": 11.34,
+    "end": 11.726
+   },
+   {
+    "text": "centímetros.",
+    "start": 11.726,
+    "end": 12.41
+   }
+  ]
+ },
+ "s8": {
+  "text": "Em 1909, o prazo venceu. Só não foi desmontada porque virou antena para o telégrafo sem fio. Hoje, seis milhões de visitas por ano. Agora você sabe.",
+  "seconds": 10.443,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.03,
+    "end": 0.276
+   },
+   {
+    "text": "1909,",
+    "start": 0.276,
+    "end": 1.6
+   },
+   {
+    "text": "o",
+    "start": 1.66,
+    "end": 1.898
+   },
+   {
+    "text": "prazo",
+    "start": 1.898,
+    "end": 2.284
+   },
+   {
+    "text": "venceu.",
+    "start": 2.284,
+    "end": 2.67
+   },
+   {
+    "text": "Só",
+    "start": 2.91,
+    "end": 3.105
+   },
+   {
+    "text": "não",
+    "start": 3.105,
+    "end": 3.301
+   },
+   {
+    "text": "foi",
+    "start": 3.301,
+    "end": 3.496
+   },
+   {
+    "text": "desmontada",
+    "start": 3.496,
+    "end": 4.059
+   },
+   {
+    "text": "porque",
+    "start": 4.059,
+    "end": 4.376
+   },
+   {
+    "text": "virou",
+    "start": 4.376,
+    "end": 4.694
+   },
+   {
+    "text": "antena",
+    "start": 4.694,
+    "end": 5.134
+   },
+   {
+    "text": "para",
+    "start": 5.134,
+    "end": 5.451
+   },
+   {
+    "text": "o",
+    "start": 5.451,
+    "end": 5.647
+   },
+   {
+    "text": "telégrafo",
+    "start": 5.647,
+    "end": 6.209
+   },
+   {
+    "text": "sem",
+    "start": 6.209,
+    "end": 6.405
+   },
+   {
+    "text": "fio.",
+    "start": 6.405,
+    "end": 6.6
+   },
+   {
+    "text": "Hoje,",
+    "start": 6.84,
+    "end": 8.63
+   },
+   {
+    "text": "seis",
+    "start": 8.7,
+    "end": 8.751
+   },
+   {
+    "text": "milhões",
+    "start": 8.751,
+    "end": 8.833
+   },
+   {
+    "text": "de",
+    "start": 8.833,
+    "end": 8.883
+   },
+   {
+    "text": "visitas",
+    "start": 8.883,
+    "end": 8.997
+   },
+   {
+    "text": "por",
+    "start": 8.997,
+    "end": 9.048
+   },
+   {
+    "text": "ano.",
+    "start": 9.048,
+    "end": 9.13
+   },
+   {
+    "text": "Agora",
+    "start": 9.37,
+    "end": 9.787
+   },
+   {
+    "text": "você",
+    "start": 9.787,
+    "end": 10.089
+   },
+   {
+    "text": "sabe.",
+    "start": 10.089,
+    "end": 10.39
+   }
+  ]
+ }
+}

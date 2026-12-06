@@ -1,0 +1,1095 @@
+{
+ "s1": {
+  "text": "Você tem que fazer uma estátua de 30 metros. Mas o escultor está em Paris, e nunca vai pisar no Rio. Como ele esculpe algo que não vai ver pronto?",
+  "seconds": 9.961,
+  "words": [
+   {
+    "text": "Você",
+    "start": 0.05,
+    "end": 0.419
+   },
+   {
+    "text": "tem",
+    "start": 0.419,
+    "end": 0.647
+   },
+   {
+    "text": "que",
+    "start": 0.647,
+    "end": 0.874
+   },
+   {
+    "text": "fazer",
+    "start": 0.874,
+    "end": 1.243
+   },
+   {
+    "text": "uma",
+    "start": 1.243,
+    "end": 1.613
+   },
+   {
+    "text": "estátua",
+    "start": 1.613,
+    "end": 2.124
+   },
+   {
+    "text": "de",
+    "start": 2.124,
+    "end": 2.351
+   },
+   {
+    "text": "30",
+    "start": 2.351,
+    "end": 2.721
+   },
+   {
+    "text": "metros.",
+    "start": 2.721,
+    "end": 3.09
+   },
+   {
+    "text": "Mas",
+    "start": 3.46,
+    "end": 3.682
+   },
+   {
+    "text": "o",
+    "start": 3.682,
+    "end": 3.905
+   },
+   {
+    "text": "escultor",
+    "start": 3.905,
+    "end": 4.405
+   },
+   {
+    "text": "está",
+    "start": 4.405,
+    "end": 4.766
+   },
+   {
+    "text": "em",
+    "start": 4.766,
+    "end": 4.989
+   },
+   {
+    "text": "Paris,",
+    "start": 4.989,
+    "end": 5.35
+   },
+   {
+    "text": "e",
+    "start": 5.57,
+    "end": 5.748
+   },
+   {
+    "text": "nunca",
+    "start": 5.748,
+    "end": 6.037
+   },
+   {
+    "text": "vai",
+    "start": 6.037,
+    "end": 6.215
+   },
+   {
+    "text": "pisar",
+    "start": 6.215,
+    "end": 6.504
+   },
+   {
+    "text": "no",
+    "start": 6.504,
+    "end": 6.682
+   },
+   {
+    "text": "Rio.",
+    "start": 6.682,
+    "end": 6.86
+   },
+   {
+    "text": "Como",
+    "start": 7.22,
+    "end": 7.562
+   },
+   {
+    "text": "ele",
+    "start": 7.562,
+    "end": 7.903
+   },
+   {
+    "text": "esculpe",
+    "start": 7.903,
+    "end": 8.376
+   },
+   {
+    "text": "algo",
+    "start": 8.376,
+    "end": 8.718
+   },
+   {
+    "text": "que",
+    "start": 8.718,
+    "end": 8.928
+   },
+   {
+    "text": "não",
+    "start": 8.928,
+    "end": 9.138
+   },
+   {
+    "text": "vai",
+    "start": 9.138,
+    "end": 9.348
+   },
+   {
+    "text": "ver",
+    "start": 9.348,
+    "end": 9.558
+   },
+   {
+    "text": "pronto?",
+    "start": 9.558,
+    "end": 9.9
+   }
+  ]
+ },
+ "s2": {
+  "text": "A resposta: um modelo de gesso de 4 metros, coberto de arames. Cada arame virou um desenho quadriculado, ampliado quase oito vezes.",
+  "seconds": 9.673,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.06,
+    "end": 0.297
+   },
+   {
+    "text": "resposta:",
+    "start": 0.297,
+    "end": 0.83
+   },
+   {
+    "text": "um",
+    "start": 1.2,
+    "end": 1.443
+   },
+   {
+    "text": "modelo",
+    "start": 1.443,
+    "end": 1.99
+   },
+   {
+    "text": "de",
+    "start": 1.99,
+    "end": 2.233
+   },
+   {
+    "text": "gesso",
+    "start": 2.233,
+    "end": 2.629
+   },
+   {
+    "text": "de",
+    "start": 2.629,
+    "end": 2.872
+   },
+   {
+    "text": "4",
+    "start": 2.872,
+    "end": 3.115
+   },
+   {
+    "text": "metros,",
+    "start": 3.115,
+    "end": 3.51
+   },
+   {
+    "text": "coberto",
+    "start": 3.75,
+    "end": 4.204
+   },
+   {
+    "text": "de",
+    "start": 4.204,
+    "end": 4.406
+   },
+   {
+    "text": "arames.",
+    "start": 4.406,
+    "end": 4.86
+   },
+   {
+    "text": "Cada",
+    "start": 5.24,
+    "end": 5.564
+   },
+   {
+    "text": "arame",
+    "start": 5.564,
+    "end": 6.012
+   },
+   {
+    "text": "virou",
+    "start": 6.012,
+    "end": 6.336
+   },
+   {
+    "text": "um",
+    "start": 6.336,
+    "end": 6.535
+   },
+   {
+    "text": "desenho",
+    "start": 6.535,
+    "end": 6.983
+   },
+   {
+    "text": "quadriculado,",
+    "start": 6.983,
+    "end": 7.68
+   },
+   {
+    "text": "ampliado",
+    "start": 7.77,
+    "end": 8.351
+   },
+   {
+    "text": "quase",
+    "start": 8.351,
+    "end": 8.771
+   },
+   {
+    "text": "oito",
+    "start": 8.771,
+    "end": 9.19
+   },
+   {
+    "text": "vezes.",
+    "start": 9.19,
+    "end": 9.61
+   }
+  ]
+ },
+ "s3": {
+  "text": "Só que a cabeça tinha 3 metros e meio e pesava 30 toneladas. Não subia inteira. Então veio em 50 peças numeradas, remontada lá em cima.",
+  "seconds": 11.462,
+  "words": [
+   {
+    "text": "Só",
+    "start": 0.06,
+    "end": 0.221
+   },
+   {
+    "text": "que",
+    "start": 0.221,
+    "end": 0.381
+   },
+   {
+    "text": "a",
+    "start": 0.381,
+    "end": 0.542
+   },
+   {
+    "text": "cabeça",
+    "start": 0.542,
+    "end": 0.903
+   },
+   {
+    "text": "tinha",
+    "start": 0.903,
+    "end": 1.164
+   },
+   {
+    "text": "3",
+    "start": 1.164,
+    "end": 1.324
+   },
+   {
+    "text": "metros",
+    "start": 1.324,
+    "end": 1.585
+   },
+   {
+    "text": "e",
+    "start": 1.585,
+    "end": 1.745
+   },
+   {
+    "text": "meio",
+    "start": 1.745,
+    "end": 1.906
+   },
+   {
+    "text": "e",
+    "start": 1.906,
+    "end": 2.066
+   },
+   {
+    "text": "pesava",
+    "start": 2.066,
+    "end": 2.428
+   },
+   {
+    "text": "30",
+    "start": 2.428,
+    "end": 2.689
+   },
+   {
+    "text": "toneladas.",
+    "start": 2.689,
+    "end": 3.15
+   },
+   {
+    "text": "Não",
+    "start": 3.39,
+    "end": 4.046
+   },
+   {
+    "text": "subia",
+    "start": 4.046,
+    "end": 5.113
+   },
+   {
+    "text": "inteira.",
+    "start": 5.113,
+    "end": 6.59
+   },
+   {
+    "text": "Então",
+    "start": 6.96,
+    "end": 7.446
+   },
+   {
+    "text": "veio",
+    "start": 7.446,
+    "end": 7.745
+   },
+   {
+    "text": "em",
+    "start": 7.745,
+    "end": 8.045
+   },
+   {
+    "text": "50",
+    "start": 8.045,
+    "end": 8.344
+   },
+   {
+    "text": "peças",
+    "start": 8.344,
+    "end": 8.83
+   },
+   {
+    "text": "numeradas,",
+    "start": 8.83,
+    "end": 9.69
+   },
+   {
+    "text": "remontada",
+    "start": 9.87,
+    "end": 10.551
+   },
+   {
+    "text": "lá",
+    "start": 10.551,
+    "end": 10.788
+   },
+   {
+    "text": "em",
+    "start": 10.788,
+    "end": 11.025
+   },
+   {
+    "text": "cima.",
+    "start": 11.025,
+    "end": 11.41
+   }
+  ]
+ },
+ "s4": {
+  "text": "E como transformar gesso em concreto no topo de um morro? Cada peça entrou numa piscina de argamassa. Secou, quebrou-se o gesso, e o molde ficou pronto.",
+  "seconds": 10.976,
+  "words": [
+   {
+    "text": "E",
+    "start": 0.06,
+    "end": 0.303
+   },
+   {
+    "text": "como",
+    "start": 0.303,
+    "end": 0.698
+   },
+   {
+    "text": "transformar",
+    "start": 0.698,
+    "end": 1.245
+   },
+   {
+    "text": "gesso",
+    "start": 1.245,
+    "end": 1.64
+   },
+   {
+    "text": "em",
+    "start": 1.64,
+    "end": 1.883
+   },
+   {
+    "text": "concreto",
+    "start": 1.883,
+    "end": 2.43
+   },
+   {
+    "text": "no",
+    "start": 2.43,
+    "end": 2.674
+   },
+   {
+    "text": "topo",
+    "start": 2.674,
+    "end": 3.069
+   },
+   {
+    "text": "de",
+    "start": 3.069,
+    "end": 3.312
+   },
+   {
+    "text": "um",
+    "start": 3.312,
+    "end": 3.555
+   },
+   {
+    "text": "morro?",
+    "start": 3.555,
+    "end": 3.95
+   },
+   {
+    "text": "Cada",
+    "start": 4.3,
+    "end": 4.651
+   },
+   {
+    "text": "peça",
+    "start": 4.651,
+    "end": 5.003
+   },
+   {
+    "text": "entrou",
+    "start": 5.003,
+    "end": 5.354
+   },
+   {
+    "text": "numa",
+    "start": 5.354,
+    "end": 5.706
+   },
+   {
+    "text": "piscina",
+    "start": 5.706,
+    "end": 6.192
+   },
+   {
+    "text": "de",
+    "start": 6.192,
+    "end": 6.408
+   },
+   {
+    "text": "argamassa.",
+    "start": 6.408,
+    "end": 7.03
+   },
+   {
+    "text": "Secou,",
+    "start": 7.41,
+    "end": 8.0
+   },
+   {
+    "text": "quebrou-se",
+    "start": 8.23,
+    "end": 8.747
+   },
+   {
+    "text": "o",
+    "start": 8.747,
+    "end": 8.977
+   },
+   {
+    "text": "gesso,",
+    "start": 8.977,
+    "end": 9.35
+   },
+   {
+    "text": "e",
+    "start": 9.57,
+    "end": 9.765
+   },
+   {
+    "text": "o",
+    "start": 9.765,
+    "end": 9.96
+   },
+   {
+    "text": "molde",
+    "start": 9.96,
+    "end": 10.277
+   },
+   {
+    "text": "ficou",
+    "start": 10.277,
+    "end": 10.593
+   },
+   {
+    "text": "pronto.",
+    "start": 10.593,
+    "end": 10.91
+   }
+  ]
+ },
+ "s5": {
+  "text": "Faltavam os braços: 28 metros, sem apoio nenhum embaixo. Um prédio de 13 andares por dentro, com lajes, sustenta os dois braços em balanço.",
+  "seconds": 10.893,
+  "words": [
+   {
+    "text": "Faltavam",
+    "start": 0.06,
+    "end": 0.711
+   },
+   {
+    "text": "os",
+    "start": 0.711,
+    "end": 1.0
+   },
+   {
+    "text": "braços:",
+    "start": 1.0,
+    "end": 1.47
+   },
+   {
+    "text": "28",
+    "start": 1.7,
+    "end": 2.533
+   },
+   {
+    "text": "metros,",
+    "start": 2.533,
+    "end": 2.92
+   },
+   {
+    "text": "sem",
+    "start": 3.11,
+    "end": 3.367
+   },
+   {
+    "text": "apoio",
+    "start": 3.367,
+    "end": 3.784
+   },
+   {
+    "text": "nenhum",
+    "start": 3.784,
+    "end": 4.202
+   },
+   {
+    "text": "embaixo.",
+    "start": 4.202,
+    "end": 4.78
+   },
+   {
+    "text": "Um",
+    "start": 5.15,
+    "end": 5.413
+   },
+   {
+    "text": "prédio",
+    "start": 5.413,
+    "end": 5.841
+   },
+   {
+    "text": "de",
+    "start": 5.841,
+    "end": 6.104
+   },
+   {
+    "text": "13",
+    "start": 6.104,
+    "end": 6.367
+   },
+   {
+    "text": "andares",
+    "start": 6.367,
+    "end": 6.959
+   },
+   {
+    "text": "por",
+    "start": 6.959,
+    "end": 7.222
+   },
+   {
+    "text": "dentro,",
+    "start": 7.222,
+    "end": 7.65
+   },
+   {
+    "text": "com",
+    "start": 7.8,
+    "end": 8.093
+   },
+   {
+    "text": "lajes,",
+    "start": 8.093,
+    "end": 8.57
+   },
+   {
+    "text": "sustenta",
+    "start": 8.75,
+    "end": 9.265
+   },
+   {
+    "text": "os",
+    "start": 9.265,
+    "end": 9.494
+   },
+   {
+    "text": "dois",
+    "start": 9.494,
+    "end": 9.723
+   },
+   {
+    "text": "braços",
+    "start": 9.723,
+    "end": 10.096
+   },
+   {
+    "text": "em",
+    "start": 10.096,
+    "end": 10.325
+   },
+   {
+    "text": "balanço.",
+    "start": 10.325,
+    "end": 10.84
+   }
+  ]
+ },
+ "s6": {
+  "text": "Tudo isso em andaimes, sobre um abismo de 700 metros. O mestre de obras morou cinco anos no topo. A estátua nasceu de cima para baixo.",
+  "seconds": 10.328,
+  "words": [
+   {
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.442
+   },
+   {
+    "text": "isso",
+    "start": 0.442,
+    "end": 0.825
+   },
+   {
+    "text": "em",
+    "start": 0.825,
+    "end": 1.06
+   },
+   {
+    "text": "andaimes,",
+    "start": 1.06,
+    "end": 1.59
+   },
+   {
+    "text": "sobre",
+    "start": 1.8,
+    "end": 2.203
+   },
+   {
+    "text": "um",
+    "start": 2.203,
+    "end": 2.45
+   },
+   {
+    "text": "abismo",
+    "start": 2.45,
+    "end": 3.008
+   },
+   {
+    "text": "de",
+    "start": 3.008,
+    "end": 3.255
+   },
+   {
+    "text": "700",
+    "start": 3.255,
+    "end": 3.967
+   },
+   {
+    "text": "metros.",
+    "start": 3.967,
+    "end": 4.37
+   },
+   {
+    "text": "O",
+    "start": 4.74,
+    "end": 4.965
+   },
+   {
+    "text": "mestre",
+    "start": 4.965,
+    "end": 5.331
+   },
+   {
+    "text": "de",
+    "start": 5.331,
+    "end": 5.556
+   },
+   {
+    "text": "obras",
+    "start": 5.556,
+    "end": 5.922
+   },
+   {
+    "text": "morou",
+    "start": 5.922,
+    "end": 6.288
+   },
+   {
+    "text": "cinco",
+    "start": 6.288,
+    "end": 6.653
+   },
+   {
+    "text": "anos",
+    "start": 6.653,
+    "end": 7.019
+   },
+   {
+    "text": "no",
+    "start": 7.019,
+    "end": 7.244
+   },
+   {
+    "text": "topo.",
+    "start": 7.244,
+    "end": 7.61
+   },
+   {
+    "text": "A",
+    "start": 8.0,
+    "end": 8.211
+   },
+   {
+    "text": "estátua",
+    "start": 8.211,
+    "end": 8.686
+   },
+   {
+    "text": "nasceu",
+    "start": 8.686,
+    "end": 9.029
+   },
+   {
+    "text": "de",
+    "start": 9.029,
+    "end": 9.241
+   },
+   {
+    "text": "cima",
+    "start": 9.241,
+    "end": 9.584
+   },
+   {
+    "text": "para",
+    "start": 9.584,
+    "end": 9.927
+   },
+   {
+    "text": "baixo.",
+    "start": 9.927,
+    "end": 10.27
+   }
+  ]
+ },
+ "s7": {
+  "text": "Na inauguração, 12 de outubro de 1931, as luzes teriam sido acesas por um sinal de rádio vindo de Roma. Outros dizem: mau tempo, e foi aceso no Rio.",
+  "seconds": 11.187,
+  "words": [
+   {
+    "text": "Na",
+    "start": 0.06,
+    "end": 0.331
+   },
+   {
+    "text": "inauguração,",
+    "start": 0.331,
+    "end": 1.11
+   },
+   {
+    "text": "12",
+    "start": 1.23,
+    "end": 1.556
+   },
+   {
+    "text": "de",
+    "start": 1.556,
+    "end": 1.757
+   },
+   {
+    "text": "outubro",
+    "start": 1.757,
+    "end": 2.209
+   },
+   {
+    "text": "de",
+    "start": 2.209,
+    "end": 2.41
+   },
+   {
+    "text": "1931,",
+    "start": 2.41,
+    "end": 3.74
+   },
+   {
+    "text": "as",
+    "start": 4.12,
+    "end": 4.321
+   },
+   {
+    "text": "luzes",
+    "start": 4.321,
+    "end": 4.649
+   },
+   {
+    "text": "teriam",
+    "start": 4.649,
+    "end": 4.976
+   },
+   {
+    "text": "sido",
+    "start": 4.976,
+    "end": 5.303
+   },
+   {
+    "text": "acesas",
+    "start": 5.303,
+    "end": 5.756
+   },
+   {
+    "text": "por",
+    "start": 5.756,
+    "end": 5.957
+   },
+   {
+    "text": "um",
+    "start": 5.957,
+    "end": 6.159
+   },
+   {
+    "text": "sinal",
+    "start": 6.159,
+    "end": 6.486
+   },
+   {
+    "text": "de",
+    "start": 6.486,
+    "end": 6.687
+   },
+   {
+    "text": "rádio",
+    "start": 6.687,
+    "end": 7.014
+   },
+   {
+    "text": "vindo",
+    "start": 7.014,
+    "end": 7.341
+   },
+   {
+    "text": "de",
+    "start": 7.341,
+    "end": 7.543
+   },
+   {
+    "text": "Roma.",
+    "start": 7.543,
+    "end": 7.87
+   },
+   {
+    "text": "Outros",
+    "start": 8.26,
+    "end": 8.625
+   },
+   {
+    "text": "dizem:",
+    "start": 8.625,
+    "end": 8.99
+   },
+   {
+    "text": "mau",
+    "start": 9.23,
+    "end": 9.481
+   },
+   {
+    "text": "tempo,",
+    "start": 9.481,
+    "end": 9.89
+   },
+   {
+    "text": "e",
+    "start": 10.12,
+    "end": 10.28
+   },
+   {
+    "text": "foi",
+    "start": 10.28,
+    "end": 10.44
+   },
+   {
+    "text": "aceso",
+    "start": 10.44,
+    "end": 10.8
+   },
+   {
+    "text": "no",
+    "start": 10.8,
+    "end": 10.96
+   },
+   {
+    "text": "Rio.",
+    "start": 10.96,
+    "end": 11.12
+   }
+  ]
+ },
+ "s8": {
+  "text": "Hoje são 142 refletores de LED, controlados até por celular. Quase cem anos depois, o Cristo continua aceso. Agora você sabe como ele foi feito.",
+  "seconds": 11.346,
+  "words": [
+   {
+    "text": "Hoje",
+    "start": 0.05,
+    "end": 0.62
+   },
+   {
+    "text": "são",
+    "start": 0.62,
+    "end": 0.97
+   },
+   {
+    "text": "142",
+    "start": 0.97,
+    "end": 1.321
+   },
+   {
+    "text": "refletores",
+    "start": 1.321,
+    "end": 2.329
+   },
+   {
+    "text": "de",
+    "start": 2.329,
+    "end": 2.679
+   },
+   {
+    "text": "LED,",
+    "start": 2.679,
+    "end": 3.03
+   },
+   {
+    "text": "controlados",
+    "start": 3.28,
+    "end": 3.896
+   },
+   {
+    "text": "até",
+    "start": 3.896,
+    "end": 4.244
+   },
+   {
+    "text": "por",
+    "start": 4.244,
+    "end": 4.458
+   },
+   {
+    "text": "celular.",
+    "start": 4.458,
+    "end": 4.94
+   },
+   {
+    "text": "Quase",
+    "start": 5.3,
+    "end": 5.748
+   },
+   {
+    "text": "cem",
+    "start": 5.748,
+    "end": 6.024
+   },
+   {
+    "text": "anos",
+    "start": 6.024,
+    "end": 6.472
+   },
+   {
+    "text": "depois,",
+    "start": 6.472,
+    "end": 6.92
+   },
+   {
+    "text": "o",
+    "start": 7.09,
+    "end": 7.345
+   },
+   {
+    "text": "Cristo",
+    "start": 7.345,
+    "end": 7.761
+   },
+   {
+    "text": "continua",
+    "start": 7.761,
+    "end": 8.335
+   },
+   {
+    "text": "aceso.",
+    "start": 8.335,
+    "end": 8.91
+   },
+   {
+    "text": "Agora",
+    "start": 9.29,
+    "end": 9.686
+   },
+   {
+    "text": "você",
+    "start": 9.686,
+    "end": 9.971
+   },
+   {
+    "text": "sabe",
+    "start": 9.971,
+    "end": 10.257
+   },
+   {
+    "text": "como",
+    "start": 10.257,
+    "end": 10.543
+   },
+   {
+    "text": "ele",
+    "start": 10.543,
+    "end": 10.828
+   },
+   {
+    "text": "foi",
+    "start": 10.828,
+    "end": 11.004
+   },
+   {
+    "text": "feito.",
+    "start": 11.004,
+    "end": 11.29
+   }
+  ]
+ }
+}

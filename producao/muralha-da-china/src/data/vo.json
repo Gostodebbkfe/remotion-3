@@ -1,0 +1,1130 @@
+{
+ "s1": {
+  "text": "Você é um sentinela na Muralha da China, à noite. No horizonte, dez mil cavaleiros. Como avisar a capital, a centenas de quilômetros, sem telefone?",
+  "seconds": 9.776,
+  "words": [
+   {
+    "text": "Você",
+    "start": 0.05,
+    "end": 0.368
+   },
+   {
+    "text": "é",
+    "start": 0.368,
+    "end": 0.563
+   },
+   {
+    "text": "um",
+    "start": 0.563,
+    "end": 0.759
+   },
+   {
+    "text": "sentinela",
+    "start": 0.759,
+    "end": 1.321
+   },
+   {
+    "text": "na",
+    "start": 1.321,
+    "end": 1.517
+   },
+   {
+    "text": "Muralha",
+    "start": 1.517,
+    "end": 1.957
+   },
+   {
+    "text": "da",
+    "start": 1.957,
+    "end": 2.152
+   },
+   {
+    "text": "China,",
+    "start": 2.152,
+    "end": 2.47
+   },
+   {
+    "text": "à",
+    "start": 2.65,
+    "end": 2.856
+   },
+   {
+    "text": "noite.",
+    "start": 2.856,
+    "end": 3.19
+   },
+   {
+    "text": "No",
+    "start": 3.46,
+    "end": 3.659
+   },
+   {
+    "text": "horizonte,",
+    "start": 3.659,
+    "end": 4.23
+   },
+   {
+    "text": "dez",
+    "start": 4.42,
+    "end": 4.697
+   },
+   {
+    "text": "mil",
+    "start": 4.697,
+    "end": 4.974
+   },
+   {
+    "text": "cavaleiros.",
+    "start": 4.974,
+    "end": 5.77
+   },
+   {
+    "text": "Como",
+    "start": 6.03,
+    "end": 6.292
+   },
+   {
+    "text": "avisar",
+    "start": 6.292,
+    "end": 6.655
+   },
+   {
+    "text": "a",
+    "start": 6.655,
+    "end": 6.817
+   },
+   {
+    "text": "capital,",
+    "start": 6.817,
+    "end": 7.18
+   },
+   {
+    "text": "a",
+    "start": 7.34,
+    "end": 7.548
+   },
+   {
+    "text": "centenas",
+    "start": 7.548,
+    "end": 8.015
+   },
+   {
+    "text": "de",
+    "start": 8.015,
+    "end": 8.223
+   },
+   {
+    "text": "quilômetros,",
+    "start": 8.223,
+    "end": 8.82
+   },
+   {
+    "text": "sem",
+    "start": 8.98,
+    "end": 9.171
+   },
+   {
+    "text": "telefone?",
+    "start": 9.171,
+    "end": 9.72
+   }
+  ]
+ },
+ "s2": {
+  "text": "Com fogo. De dia, fumaça; de noite, chama. Na regra Ming, do século quinze, uma fogueira e um tiro avisavam: cem inimigos. Cinco fogueiras: dez mil.",
+  "seconds": 11.318,
+  "words": [
+   {
+    "text": "Com",
+    "start": 0.06,
+    "end": 0.311
+   },
+   {
+    "text": "fogo.",
+    "start": 0.311,
+    "end": 0.72
+   },
+   {
+    "text": "De",
+    "start": 0.97,
+    "end": 1.23
+   },
+   {
+    "text": "dia,",
+    "start": 1.23,
+    "end": 1.49
+   },
+   {
+    "text": "fumaça;",
+    "start": 1.69,
+    "end": 2.24
+   },
+   {
+    "text": "de",
+    "start": 2.41,
+    "end": 2.642
+   },
+   {
+    "text": "noite,",
+    "start": 2.642,
+    "end": 3.02
+   },
+   {
+    "text": "chama.",
+    "start": 3.2,
+    "end": 3.61
+   },
+   {
+    "text": "Na",
+    "start": 3.87,
+    "end": 4.322
+   },
+   {
+    "text": "regra",
+    "start": 4.322,
+    "end": 5.058
+   },
+   {
+    "text": "Ming,",
+    "start": 5.058,
+    "end": 5.51
+   },
+   {
+    "text": "do",
+    "start": 5.65,
+    "end": 5.685
+   },
+   {
+    "text": "século",
+    "start": 5.685,
+    "end": 5.763
+   },
+   {
+    "text": "quinze,",
+    "start": 5.763,
+    "end": 5.82
+   },
+   {
+    "text": "uma",
+    "start": 5.89,
+    "end": 6.217
+   },
+   {
+    "text": "fogueira",
+    "start": 6.217,
+    "end": 6.671
+   },
+   {
+    "text": "e",
+    "start": 6.671,
+    "end": 6.872
+   },
+   {
+    "text": "um",
+    "start": 6.872,
+    "end": 7.073
+   },
+   {
+    "text": "tiro",
+    "start": 7.073,
+    "end": 7.401
+   },
+   {
+    "text": "avisavam:",
+    "start": 7.401,
+    "end": 7.98
+   },
+   {
+    "text": "cem",
+    "start": 8.17,
+    "end": 8.438
+   },
+   {
+    "text": "inimigos.",
+    "start": 8.438,
+    "end": 9.21
+   },
+   {
+    "text": "Cinco",
+    "start": 9.48,
+    "end": 9.874
+   },
+   {
+    "text": "fogueiras:",
+    "start": 9.874,
+    "end": 10.42
+   },
+   {
+    "text": "dez",
+    "start": 10.59,
+    "end": 10.92
+   },
+   {
+    "text": "mil.",
+    "start": 10.92,
+    "end": 11.25
+   }
+  ]
+ },
+ "s3": {
+  "text": "De torre em torre, o aviso corria pelas montanhas, mais rápido que qualquer mensageiro. Centenas de quilômetros em poucas horas.",
+  "seconds": 8.527,
+  "words": [
+   {
+    "text": "De",
+    "start": 0.05,
+    "end": 0.269
+   },
+   {
+    "text": "torre",
+    "start": 0.269,
+    "end": 0.625
+   },
+   {
+    "text": "em",
+    "start": 0.625,
+    "end": 0.844
+   },
+   {
+    "text": "torre,",
+    "start": 0.844,
+    "end": 1.2
+   },
+   {
+    "text": "o",
+    "start": 1.37,
+    "end": 1.578
+   },
+   {
+    "text": "aviso",
+    "start": 1.578,
+    "end": 2.046
+   },
+   {
+    "text": "corria",
+    "start": 2.046,
+    "end": 2.384
+   },
+   {
+    "text": "pelas",
+    "start": 2.384,
+    "end": 2.722
+   },
+   {
+    "text": "montanhas,",
+    "start": 2.722,
+    "end": 3.19
+   },
+   {
+    "text": "mais",
+    "start": 3.37,
+    "end": 3.608
+   },
+   {
+    "text": "rápido",
+    "start": 3.608,
+    "end": 4.143
+   },
+   {
+    "text": "que",
+    "start": 4.143,
+    "end": 4.38
+   },
+   {
+    "text": "qualquer",
+    "start": 4.38,
+    "end": 4.767
+   },
+   {
+    "text": "mensageiro.",
+    "start": 4.767,
+    "end": 5.45
+   },
+   {
+    "text": "Centenas",
+    "start": 5.64,
+    "end": 6.254
+   },
+   {
+    "text": "de",
+    "start": 6.254,
+    "end": 6.527
+   },
+   {
+    "text": "quilômetros",
+    "start": 6.527,
+    "end": 7.311
+   },
+   {
+    "text": "em",
+    "start": 7.311,
+    "end": 7.583
+   },
+   {
+    "text": "poucas",
+    "start": 7.583,
+    "end": 8.027
+   },
+   {
+    "text": "horas.",
+    "start": 8.027,
+    "end": 8.47
+   }
+  ]
+ },
+ "s4": {
+  "text": "Ela não é uma muralha só: são várias, de dois mil anos. Em 221 antes de Cristo, Qin Shi Huang ligou os muros do norte com 300 mil homens, em terra socada.",
+  "seconds": 11.306,
+  "words": [
+   {
+    "text": "Ela",
+    "start": 0.06,
+    "end": 0.349
+   },
+   {
+    "text": "não",
+    "start": 0.349,
+    "end": 0.526
+   },
+   {
+    "text": "é",
+    "start": 0.526,
+    "end": 0.704
+   },
+   {
+    "text": "uma",
+    "start": 0.704,
+    "end": 0.993
+   },
+   {
+    "text": "muralha",
+    "start": 0.993,
+    "end": 1.392
+   },
+   {
+    "text": "só:",
+    "start": 1.392,
+    "end": 1.57
+   },
+   {
+    "text": "são",
+    "start": 1.74,
+    "end": 2.01
+   },
+   {
+    "text": "várias,",
+    "start": 2.01,
+    "end": 2.45
+   },
+   {
+    "text": "de",
+    "start": 2.61,
+    "end": 2.859
+   },
+   {
+    "text": "dois",
+    "start": 2.859,
+    "end": 3.107
+   },
+   {
+    "text": "mil",
+    "start": 3.107,
+    "end": 3.356
+   },
+   {
+    "text": "anos.",
+    "start": 3.356,
+    "end": 3.76
+   },
+   {
+    "text": "Em",
+    "start": 4.04,
+    "end": 4.226
+   },
+   {
+    "text": "221",
+    "start": 4.226,
+    "end": 5.228
+   },
+   {
+    "text": "antes",
+    "start": 5.228,
+    "end": 5.531
+   },
+   {
+    "text": "de",
+    "start": 5.531,
+    "end": 5.717
+   },
+   {
+    "text": "Cristo,",
+    "start": 5.717,
+    "end": 6.02
+   },
+   {
+    "text": "Qin",
+    "start": 6.18,
+    "end": 6.246
+   },
+   {
+    "text": "Shi",
+    "start": 6.246,
+    "end": 6.312
+   },
+   {
+    "text": "Huang",
+    "start": 6.312,
+    "end": 6.378
+   },
+   {
+    "text": "ligou",
+    "start": 6.378,
+    "end": 6.485
+   },
+   {
+    "text": "os",
+    "start": 6.485,
+    "end": 6.551
+   },
+   {
+    "text": "muros",
+    "start": 6.551,
+    "end": 6.659
+   },
+   {
+    "text": "do",
+    "start": 6.659,
+    "end": 6.725
+   },
+   {
+    "text": "norte",
+    "start": 6.725,
+    "end": 6.832
+   },
+   {
+    "text": "com",
+    "start": 6.832,
+    "end": 6.898
+   },
+   {
+    "text": "300",
+    "start": 6.898,
+    "end": 7.047
+   },
+   {
+    "text": "mil",
+    "start": 7.047,
+    "end": 7.113
+   },
+   {
+    "text": "homens,",
+    "start": 7.113,
+    "end": 7.22
+   },
+   {
+    "text": "em",
+    "start": 7.35,
+    "end": 8.148
+   },
+   {
+    "text": "terra",
+    "start": 8.148,
+    "end": 9.445
+   },
+   {
+    "text": "socada.",
+    "start": 9.445,
+    "end": 11.24
+   }
+  ]
+ },
+ "s5": {
+  "text": "Foi a dinastia Ming que a refez em pedra e tijolo, ao longo de quase 300 anos: 8.850 quilômetros, de Hushan a Jiayuguan. É essa que você reconhece.",
+  "seconds": 11.945,
+  "words": [
+   {
+    "text": "Foi",
+    "start": 0.06,
+    "end": 0.282
+   },
+   {
+    "text": "a",
+    "start": 0.282,
+    "end": 0.503
+   },
+   {
+    "text": "dinastia",
+    "start": 0.503,
+    "end": 1.002
+   },
+   {
+    "text": "Ming",
+    "start": 1.002,
+    "end": 1.224
+   },
+   {
+    "text": "que",
+    "start": 1.224,
+    "end": 1.446
+   },
+   {
+    "text": "a",
+    "start": 1.446,
+    "end": 1.667
+   },
+   {
+    "text": "refez",
+    "start": 1.667,
+    "end": 2.028
+   },
+   {
+    "text": "em",
+    "start": 2.028,
+    "end": 2.249
+   },
+   {
+    "text": "pedra",
+    "start": 2.249,
+    "end": 2.609
+   },
+   {
+    "text": "e",
+    "start": 2.609,
+    "end": 2.831
+   },
+   {
+    "text": "tijolo,",
+    "start": 2.831,
+    "end": 3.33
+   },
+   {
+    "text": "ao",
+    "start": 3.51,
+    "end": 4.04
+   },
+   {
+    "text": "longo",
+    "start": 4.04,
+    "end": 4.902
+   },
+   {
+    "text": "de",
+    "start": 4.902,
+    "end": 5.433
+   },
+   {
+    "text": "quase",
+    "start": 5.433,
+    "end": 6.295
+   },
+   {
+    "text": "300",
+    "start": 6.295,
+    "end": 7.488
+   },
+   {
+    "text": "anos:",
+    "start": 7.488,
+    "end": 8.35
+   },
+   {
+    "text": "8.850",
+    "start": 8.52,
+    "end": 9.014
+   },
+   {
+    "text": "quilômetros,",
+    "start": 9.014,
+    "end": 9.21
+   },
+   {
+    "text": "de",
+    "start": 9.41,
+    "end": 9.555
+   },
+   {
+    "text": "Hushan",
+    "start": 9.555,
+    "end": 9.79
+   },
+   {
+    "text": "a",
+    "start": 9.79,
+    "end": 9.934
+   },
+   {
+    "text": "Jiayuguan.",
+    "start": 9.934,
+    "end": 10.26
+   },
+   {
+    "text": "É",
+    "start": 10.53,
+    "end": 10.696
+   },
+   {
+    "text": "essa",
+    "start": 10.696,
+    "end": 10.966
+   },
+   {
+    "text": "que",
+    "start": 10.966,
+    "end": 11.132
+   },
+   {
+    "text": "você",
+    "start": 11.132,
+    "end": 11.402
+   },
+   {
+    "text": "reconhece.",
+    "start": 11.402,
+    "end": 11.88
+   }
+  ]
+ },
+ "s6": {
+  "text": "E um segredo na argamassa Ming: cal misturada com sopa de arroz glutinoso. O arroz forma cristais menores: o muro resiste à água e quase não racha.",
+  "seconds": 10.194,
+  "words": [
+   {
+    "text": "E",
+    "start": 0.05,
+    "end": 0.277
+   },
+   {
+    "text": "um",
+    "start": 0.277,
+    "end": 0.504
+   },
+   {
+    "text": "segredo",
+    "start": 0.504,
+    "end": 1.014
+   },
+   {
+    "text": "na",
+    "start": 1.014,
+    "end": 1.241
+   },
+   {
+    "text": "argamassa",
+    "start": 1.241,
+    "end": 1.893
+   },
+   {
+    "text": "Ming:",
+    "start": 1.893,
+    "end": 2.12
+   },
+   {
+    "text": "cal",
+    "start": 2.38,
+    "end": 2.612
+   },
+   {
+    "text": "misturada",
+    "start": 2.612,
+    "end": 3.278
+   },
+   {
+    "text": "com",
+    "start": 3.278,
+    "end": 3.509
+   },
+   {
+    "text": "sopa",
+    "start": 3.509,
+    "end": 3.886
+   },
+   {
+    "text": "de",
+    "start": 3.886,
+    "end": 4.118
+   },
+   {
+    "text": "arroz",
+    "start": 4.118,
+    "end": 4.494
+   },
+   {
+    "text": "glutinoso.",
+    "start": 4.494,
+    "end": 5.16
+   },
+   {
+    "text": "O",
+    "start": 5.34,
+    "end": 5.6
+   },
+   {
+    "text": "arroz",
+    "start": 5.6,
+    "end": 6.022
+   },
+   {
+    "text": "forma",
+    "start": 6.022,
+    "end": 6.444
+   },
+   {
+    "text": "cristais",
+    "start": 6.444,
+    "end": 6.866
+   },
+   {
+    "text": "menores:",
+    "start": 6.866,
+    "end": 7.45
+   },
+   {
+    "text": "o",
+    "start": 7.61,
+    "end": 7.808
+   },
+   {
+    "text": "muro",
+    "start": 7.808,
+    "end": 8.131
+   },
+   {
+    "text": "resiste",
+    "start": 8.131,
+    "end": 8.577
+   },
+   {
+    "text": "à",
+    "start": 8.577,
+    "end": 8.776
+   },
+   {
+    "text": "água",
+    "start": 8.776,
+    "end": 9.098
+   },
+   {
+    "text": "e",
+    "start": 9.098,
+    "end": 9.297
+   },
+   {
+    "text": "quase",
+    "start": 9.297,
+    "end": 9.619
+   },
+   {
+    "text": "não",
+    "start": 9.619,
+    "end": 9.818
+   },
+   {
+    "text": "racha.",
+    "start": 9.818,
+    "end": 10.14
+   }
+  ]
+ },
+ "s7": {
+  "text": "E dá para ver do espaço? Não. Em 2003, o astronauta Yang Liwei voltou e disse: não vi a Muralha. Poucos metros de largura somem de lá.",
+  "seconds": 9.1,
+  "words": [
+   {
+    "text": "E",
+    "start": 0.06,
+    "end": 0.231
+   },
+   {
+    "text": "dá",
+    "start": 0.231,
+    "end": 0.403
+   },
+   {
+    "text": "para",
+    "start": 0.403,
+    "end": 0.681
+   },
+   {
+    "text": "ver",
+    "start": 0.681,
+    "end": 0.853
+   },
+   {
+    "text": "do",
+    "start": 0.853,
+    "end": 1.024
+   },
+   {
+    "text": "espaço?",
+    "start": 1.024,
+    "end": 1.41
+   },
+   {
+    "text": "Não.",
+    "start": 1.67,
+    "end": 2.27
+   },
+   {
+    "text": "Em",
+    "start": 2.46,
+    "end": 2.687
+   },
+   {
+    "text": "2003,",
+    "start": 2.687,
+    "end": 3.34
+   },
+   {
+    "text": "o",
+    "start": 3.49,
+    "end": 3.707
+   },
+   {
+    "text": "astronauta",
+    "start": 3.707,
+    "end": 4.33
+   },
+   {
+    "text": "Yang",
+    "start": 4.33,
+    "end": 4.547
+   },
+   {
+    "text": "Liwei",
+    "start": 4.547,
+    "end": 4.899
+   },
+   {
+    "text": "voltou",
+    "start": 4.899,
+    "end": 5.251
+   },
+   {
+    "text": "e",
+    "start": 5.251,
+    "end": 5.468
+   },
+   {
+    "text": "disse:",
+    "start": 5.468,
+    "end": 5.82
+   },
+   {
+    "text": "não",
+    "start": 5.99,
+    "end": 6.165
+   },
+   {
+    "text": "vi",
+    "start": 6.165,
+    "end": 6.34
+   },
+   {
+    "text": "a",
+    "start": 6.34,
+    "end": 6.516
+   },
+   {
+    "text": "Muralha.",
+    "start": 6.516,
+    "end": 6.91
+   },
+   {
+    "text": "Poucos",
+    "start": 7.22,
+    "end": 7.535
+   },
+   {
+    "text": "metros",
+    "start": 7.535,
+    "end": 7.849
+   },
+   {
+    "text": "de",
+    "start": 7.849,
+    "end": 8.043
+   },
+   {
+    "text": "largura",
+    "start": 8.043,
+    "end": 8.358
+   },
+   {
+    "text": "somem",
+    "start": 8.358,
+    "end": 8.673
+   },
+   {
+    "text": "de",
+    "start": 8.673,
+    "end": 8.866
+   },
+   {
+    "text": "lá.",
+    "start": 8.866,
+    "end": 9.06
+   }
+  ]
+ },
+ "s8": {
+  "text": "Em 1644, o general Wu Sangui abriu os portões de Shanhaiguan aos manchus. A muralha nunca caiu: foi aberta. Hoje, Badaling recebe dez milhões de visitantes por ano. Agora você sabe.",
+  "seconds": 13.712,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.05,
+    "end": 0.258
+   },
+   {
+    "text": "1644,",
+    "start": 0.258,
+    "end": 1.77
+   },
+   {
+    "text": "o",
+    "start": 1.95,
+    "end": 2.226
+   },
+   {
+    "text": "general",
+    "start": 2.226,
+    "end": 2.846
+   },
+   {
+    "text": "Wu",
+    "start": 2.846,
+    "end": 3.121
+   },
+   {
+    "text": "Sangui",
+    "start": 3.121,
+    "end": 3.569
+   },
+   {
+    "text": "abriu",
+    "start": 3.569,
+    "end": 4.017
+   },
+   {
+    "text": "os",
+    "start": 4.017,
+    "end": 4.293
+   },
+   {
+    "text": "portões",
+    "start": 4.293,
+    "end": 4.741
+   },
+   {
+    "text": "de",
+    "start": 4.741,
+    "end": 5.016
+   },
+   {
+    "text": "Shanhaiguan",
+    "start": 5.016,
+    "end": 5.636
+   },
+   {
+    "text": "aos",
+    "start": 5.636,
+    "end": 5.912
+   },
+   {
+    "text": "manchus.",
+    "start": 5.912,
+    "end": 6.36
+   },
+   {
+    "text": "A",
+    "start": 6.63,
+    "end": 6.853
+   },
+   {
+    "text": "muralha",
+    "start": 6.853,
+    "end": 7.355
+   },
+   {
+    "text": "nunca",
+    "start": 7.355,
+    "end": 7.717
+   },
+   {
+    "text": "caiu:",
+    "start": 7.717,
+    "end": 7.94
+   },
+   {
+    "text": "foi",
+    "start": 8.12,
+    "end": 8.329
+   },
+   {
+    "text": "aberta.",
+    "start": 8.329,
+    "end": 8.8
+   },
+   {
+    "text": "Hoje,",
+    "start": 9.05,
+    "end": 9.44
+   },
+   {
+    "text": "Badaling",
+    "start": 9.61,
+    "end": 10.099
+   },
+   {
+    "text": "recebe",
+    "start": 10.099,
+    "end": 10.588
+   },
+   {
+    "text": "dez",
+    "start": 10.588,
+    "end": 10.805
+   },
+   {
+    "text": "milhões",
+    "start": 10.805,
+    "end": 11.158
+   },
+   {
+    "text": "de",
+    "start": 11.158,
+    "end": 11.375
+   },
+   {
+    "text": "visitantes",
+    "start": 11.375,
+    "end": 12.0
+   },
+   {
+    "text": "por",
+    "start": 12.0,
+    "end": 12.217
+   },
+   {
+    "text": "ano.",
+    "start": 12.217,
+    "end": 12.57
+   },
+   {
+    "text": "Agora",
+    "start": 12.84,
+    "end": 13.175
+   },
+   {
+    "text": "você",
+    "start": 13.175,
+    "end": 13.418
+   },
+   {
+    "text": "sabe.",
+    "start": 13.418,
+    "end": 13.66
+   }
+  ]
+ }
+}

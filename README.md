@@ -1,1 +1,28 @@
 # remotion-3
+
+Série de shorts verticais (1080×1920 · 30 fps · ~90 s · pt-BR) feitos em **Remotion + React Three Fiber**: dioramas low-poly que
+explicam como monumentos foram construídos — e por que continuam de pé. Cada vídeo é um projeto Remotion independente em
+`producao/<vídeo>/`, sempre com o mesmo processo em duas fases: **Fase 1** (pesquisa com fontes → `roteiro.md` → narração → plano
+de cena → storyboard, aprovada antes de produzir) e **Fase 2** (mundo 3D, cenas 2D, SFX/trilha, render, loudness −14 LUFS, QC,
+folha de entrega). `remotion-problem-resolve-video.zip` é o pacote de referência do processo.
+
+## Vídeos
+
+| Vídeo | Projeto (fontes) | Entrega final (em `out/`, fora do git) |
+|---|---|---|
+| Torre Eiffel | `producao/torre-eiffel/` | `torre-eiffel.mp4` (v4) |
+| Cristo Redentor, de noite | `producao/cristo-redentor-2/` | `cristo-redentor-noite.mp4` (v2) |
+| Muralha da China | `producao/muralha-da-china-2/` | `muralha-da-obra.mp4` (v3) |
+| Chichén Itzá | `producao/chichen-itza/` | `chichen-itza.mp4` (v3) |
+
+`producao/cristo-redentor/` e `producao/muralha-da-china/` guardam as primeiras versões dos vídeos 2 e 3 (mantidas por histórico).
+Em cada projeto: `roteiro.md` (briefing, cenas, fontes, declarações), `README.md` (mapa do projeto + comandos),
+`production-status.md` (checklist), `scene-plan.ts` (plano de cena gerado por `scripts/gen-plan-*.py`), `src/` (cenas e
+componentes 3D/2D), `scripts/` (geradores, sondas, render, QC), `public/audio/vo/` (voz TTS).
+
+## O que está no git
+
+Versionamos fontes, docs, planos, a voz gerada (não é reproduzível) e a folha aprovada de cada storyboard. Ficam só na árvore de
+trabalho (ver `.gitignore`): `node_modules`, os renders em `out/` e o áudio regenerável — `scripts/sfx.py` → `public/audio/sfx/`,
+`scripts/music.py` → `public/audio/music.wav` (seed fixa). Para reconstruir um vídeo num clone fresco: instale as dependências,
+regenere sfx/música e siga os comandos do `README.md` do projeto (stills → render → loudnorm → QC → folha de entrega).

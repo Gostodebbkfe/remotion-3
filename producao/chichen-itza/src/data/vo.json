@@ -1,0 +1,1110 @@
+{
+ "s1": {
+  "text": "Há mil anos, os maias ergueram no Yucatán uma pirâmide de 30 metros. Sem metal, sem roda, sem rio. Como? E por que ainda está lá?",
+  "seconds": 9.06,
+  "words": [
+   {
+    "text": "Há",
+    "start": 0.06,
+    "end": 1.039
+   },
+   {
+    "text": "mil",
+    "start": 1.039,
+    "end": 2.019
+   },
+   {
+    "text": "anos,",
+    "start": 2.019,
+    "end": 3.61
+   },
+   {
+    "text": "os",
+    "start": 3.69,
+    "end": 3.744
+   },
+   {
+    "text": "maias",
+    "start": 3.744,
+    "end": 3.797
+   },
+   {
+    "text": "ergueram",
+    "start": 3.797,
+    "end": 3.918
+   },
+   {
+    "text": "no",
+    "start": 3.918,
+    "end": 3.971
+   },
+   {
+    "text": "Yucatán",
+    "start": 3.971,
+    "end": 4.092
+   },
+   {
+    "text": "uma",
+    "start": 4.092,
+    "end": 4.179
+   },
+   {
+    "text": "pirâmide",
+    "start": 4.179,
+    "end": 4.332
+   },
+   {
+    "text": "de",
+    "start": 4.332,
+    "end": 4.386
+   },
+   {
+    "text": "30",
+    "start": 4.386,
+    "end": 4.473
+   },
+   {
+    "text": "metros.",
+    "start": 4.473,
+    "end": 4.56
+   },
+   {
+    "text": "Sem",
+    "start": 4.8,
+    "end": 4.937
+   },
+   {
+    "text": "metal,",
+    "start": 4.937,
+    "end": 5.16
+   },
+   {
+    "text": "sem",
+    "start": 5.25,
+    "end": 5.395
+   },
+   {
+    "text": "roda,",
+    "start": 5.395,
+    "end": 5.63
+   },
+   {
+    "text": "sem",
+    "start": 5.64,
+    "end": 6.31
+   },
+   {
+    "text": "rio.",
+    "start": 6.31,
+    "end": 6.98
+   },
+   {
+    "text": "Como?",
+    "start": 7.21,
+    "end": 7.6
+   },
+   {
+    "text": "E",
+    "start": 7.83,
+    "end": 7.991
+   },
+   {
+    "text": "por",
+    "start": 7.991,
+    "end": 8.153
+   },
+   {
+    "text": "que",
+    "start": 8.153,
+    "end": 8.314
+   },
+   {
+    "text": "ainda",
+    "start": 8.314,
+    "end": 8.576
+   },
+   {
+    "text": "está",
+    "start": 8.576,
+    "end": 8.839
+   },
+   {
+    "text": "lá?",
+    "start": 8.839,
+    "end": 9.0
+   }
+  ]
+ },
+ "s2": {
+  "text": "Sem rios, a água vinha dos cenotes, buracos naturais no calcário. Chichén Itzá: na boca do poço dos Itzá. Ao redor do poço sagrado, a cidade nasceu.",
+  "seconds": 10.121,
+  "words": [
+   {
+    "text": "Sem",
+    "start": 0.01,
+    "end": 1.175
+   },
+   {
+    "text": "rios,",
+    "start": 1.175,
+    "end": 2.34
+   },
+   {
+    "text": "a",
+    "start": 2.57,
+    "end": 2.793
+   },
+   {
+    "text": "água",
+    "start": 2.793,
+    "end": 3.154
+   },
+   {
+    "text": "vinha",
+    "start": 3.154,
+    "end": 3.516
+   },
+   {
+    "text": "dos",
+    "start": 3.516,
+    "end": 3.739
+   },
+   {
+    "text": "cenotes,",
+    "start": 3.739,
+    "end": 4.24
+   },
+   {
+    "text": "buracos",
+    "start": 4.49,
+    "end": 4.731
+   },
+   {
+    "text": "naturais",
+    "start": 4.731,
+    "end": 4.972
+   },
+   {
+    "text": "no",
+    "start": 4.972,
+    "end": 5.079
+   },
+   {
+    "text": "calcário.",
+    "start": 5.079,
+    "end": 5.32
+   },
+   {
+    "text": "Chichén",
+    "start": 5.56,
+    "end": 5.855
+   },
+   {
+    "text": "Itzá:",
+    "start": 5.855,
+    "end": 6.15
+   },
+   {
+    "text": "na",
+    "start": 6.22,
+    "end": 6.332
+   },
+   {
+    "text": "boca",
+    "start": 6.332,
+    "end": 6.513
+   },
+   {
+    "text": "do",
+    "start": 6.513,
+    "end": 6.625
+   },
+   {
+    "text": "poço",
+    "start": 6.625,
+    "end": 6.807
+   },
+   {
+    "text": "dos",
+    "start": 6.807,
+    "end": 6.918
+   },
+   {
+    "text": "Itzá.",
+    "start": 6.918,
+    "end": 7.1
+   },
+   {
+    "text": "Ao",
+    "start": 7.34,
+    "end": 7.417
+   },
+   {
+    "text": "redor",
+    "start": 7.417,
+    "end": 7.543
+   },
+   {
+    "text": "do",
+    "start": 7.543,
+    "end": 7.62
+   },
+   {
+    "text": "poço",
+    "start": 7.62,
+    "end": 7.746
+   },
+   {
+    "text": "sagrado,",
+    "start": 7.746,
+    "end": 7.92
+   },
+   {
+    "text": "a",
+    "start": 8.0,
+    "end": 8.423
+   },
+   {
+    "text": "cidade",
+    "start": 8.423,
+    "end": 9.373
+   },
+   {
+    "text": "nasceu.",
+    "start": 9.373,
+    "end": 10.06
+   }
+  ]
+ },
+ "s3": {
+  "text": "Tudo é calcário local, cortado com pedra mais dura. Sem roda, sem animais: rampas, cordas e gente. Por dentro, entulho; por fora, blocos; por cima, cal branca.",
+  "seconds": 11.56,
+  "words": [
+   {
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.31
+   },
+   {
+    "text": "é",
+    "start": 0.31,
+    "end": 0.464
+   },
+   {
+    "text": "calcário",
+    "start": 0.464,
+    "end": 0.81
+   },
+   {
+    "text": "local,",
+    "start": 0.81,
+    "end": 1.06
+   },
+   {
+    "text": "cortado",
+    "start": 1.13,
+    "end": 1.73
+   },
+   {
+    "text": "com",
+    "start": 1.73,
+    "end": 1.997
+   },
+   {
+    "text": "pedra",
+    "start": 1.997,
+    "end": 2.43
+   },
+   {
+    "text": "mais",
+    "start": 2.43,
+    "end": 2.697
+   },
+   {
+    "text": "dura.",
+    "start": 2.697,
+    "end": 3.13
+   },
+   {
+    "text": "Sem",
+    "start": 3.36,
+    "end": 4.004
+   },
+   {
+    "text": "roda,",
+    "start": 4.004,
+    "end": 5.05
+   },
+   {
+    "text": "sem",
+    "start": 5.29,
+    "end": 5.367
+   },
+   {
+    "text": "animais:",
+    "start": 5.367,
+    "end": 5.54
+   },
+   {
+    "text": "rampas,",
+    "start": 5.59,
+    "end": 5.83
+   },
+   {
+    "text": "cordas",
+    "start": 5.89,
+    "end": 6.295
+   },
+   {
+    "text": "e",
+    "start": 6.295,
+    "end": 6.545
+   },
+   {
+    "text": "gente.",
+    "start": 6.545,
+    "end": 6.95
+   },
+   {
+    "text": "Por",
+    "start": 7.19,
+    "end": 7.502
+   },
+   {
+    "text": "dentro,",
+    "start": 7.502,
+    "end": 8.01
+   },
+   {
+    "text": "entulho;",
+    "start": 8.05,
+    "end": 8.42
+   },
+   {
+    "text": "por",
+    "start": 8.66,
+    "end": 8.999
+   },
+   {
+    "text": "fora,",
+    "start": 8.999,
+    "end": 9.55
+   },
+   {
+    "text": "blocos;",
+    "start": 9.62,
+    "end": 9.9
+   },
+   {
+    "text": "por",
+    "start": 10.14,
+    "end": 10.361
+   },
+   {
+    "text": "cima,",
+    "start": 10.361,
+    "end": 10.72
+   },
+   {
+    "text": "cal",
+    "start": 10.81,
+    "end": 11.073
+   },
+   {
+    "text": "branca.",
+    "start": 11.073,
+    "end": 11.5
+   }
+  ]
+ },
+ "s4": {
+  "text": "El Castillo é um calendário: nove terraços, quatro escadas de 91 degraus. Com a plataforma do topo, 365: os dias do ano. Dezoito seções, cinquenta e dois painéis.",
+  "seconds": 12.825,
+  "words": [
+   {
+    "text": "El",
+    "start": 0.04,
+    "end": 0.26
+   },
+   {
+    "text": "Castillo",
+    "start": 0.26,
+    "end": 0.756
+   },
+   {
+    "text": "é",
+    "start": 0.756,
+    "end": 0.976
+   },
+   {
+    "text": "um",
+    "start": 0.976,
+    "end": 1.197
+   },
+   {
+    "text": "calendário:",
+    "start": 1.197,
+    "end": 1.83
+   },
+   {
+    "text": "nove",
+    "start": 2.05,
+    "end": 2.499
+   },
+   {
+    "text": "terraços,",
+    "start": 2.499,
+    "end": 3.12
+   },
+   {
+    "text": "quatro",
+    "start": 3.19,
+    "end": 3.533
+   },
+   {
+    "text": "escadas",
+    "start": 3.533,
+    "end": 4.008
+   },
+   {
+    "text": "de",
+    "start": 4.008,
+    "end": 4.219
+   },
+   {
+    "text": "91",
+    "start": 4.219,
+    "end": 4.957
+   },
+   {
+    "text": "degraus.",
+    "start": 4.957,
+    "end": 5.3
+   },
+   {
+    "text": "Com",
+    "start": 5.54,
+    "end": 5.663
+   },
+   {
+    "text": "a",
+    "start": 5.663,
+    "end": 5.785
+   },
+   {
+    "text": "plataforma",
+    "start": 5.785,
+    "end": 6.138
+   },
+   {
+    "text": "do",
+    "start": 6.138,
+    "end": 6.261
+   },
+   {
+    "text": "topo,",
+    "start": 6.261,
+    "end": 6.46
+   },
+   {
+    "text": "365:",
+    "start": 6.54,
+    "end": 8.57
+   },
+   {
+    "text": "os",
+    "start": 8.79,
+    "end": 8.989
+   },
+   {
+    "text": "dias",
+    "start": 8.989,
+    "end": 9.188
+   },
+   {
+    "text": "do",
+    "start": 9.188,
+    "end": 9.387
+   },
+   {
+    "text": "ano.",
+    "start": 9.387,
+    "end": 9.71
+   },
+   {
+    "text": "Dezoito",
+    "start": 9.95,
+    "end": 10.618
+   },
+   {
+    "text": "seções,",
+    "start": 10.618,
+    "end": 11.1
+   },
+   {
+    "text": "cinquenta",
+    "start": 11.29,
+    "end": 11.857
+   },
+   {
+    "text": "e",
+    "start": 11.857,
+    "end": 12.109
+   },
+   {
+    "text": "dois",
+    "start": 12.109,
+    "end": 12.361
+   },
+   {
+    "text": "painéis.",
+    "start": 12.361,
+    "end": 12.77
+   }
+  ]
+ },
+ "s5": {
+  "text": "No equinócio, o sol da tarde desenha na escada norte uma serpente de luz, que desce até as cabeças de pedra de Kukulcán.",
+  "seconds": 7.656,
+  "words": [
+   {
+    "text": "No",
+    "start": 0.03,
+    "end": 0.409
+   },
+   {
+    "text": "equinócio,",
+    "start": 0.409,
+    "end": 1.5
+   },
+   {
+    "text": "o",
+    "start": 1.59,
+    "end": 1.77
+   },
+   {
+    "text": "sol",
+    "start": 1.77,
+    "end": 1.951
+   },
+   {
+    "text": "da",
+    "start": 1.951,
+    "end": 2.131
+   },
+   {
+    "text": "tarde",
+    "start": 2.131,
+    "end": 2.424
+   },
+   {
+    "text": "desenha",
+    "start": 2.424,
+    "end": 2.83
+   },
+   {
+    "text": "na",
+    "start": 2.83,
+    "end": 3.011
+   },
+   {
+    "text": "escada",
+    "start": 3.011,
+    "end": 3.417
+   },
+   {
+    "text": "norte",
+    "start": 3.417,
+    "end": 3.71
+   },
+   {
+    "text": "uma",
+    "start": 3.71,
+    "end": 4.003
+   },
+   {
+    "text": "serpente",
+    "start": 4.003,
+    "end": 4.409
+   },
+   {
+    "text": "de",
+    "start": 4.409,
+    "end": 4.59
+   },
+   {
+    "text": "luz,",
+    "start": 4.59,
+    "end": 4.77
+   },
+   {
+    "text": "que",
+    "start": 5.01,
+    "end": 5.204
+   },
+   {
+    "text": "desce",
+    "start": 5.204,
+    "end": 5.518
+   },
+   {
+    "text": "até",
+    "start": 5.518,
+    "end": 5.833
+   },
+   {
+    "text": "as",
+    "start": 5.833,
+    "end": 6.027
+   },
+   {
+    "text": "cabeças",
+    "start": 6.027,
+    "end": 6.462
+   },
+   {
+    "text": "de",
+    "start": 6.462,
+    "end": 6.656
+   },
+   {
+    "text": "pedra",
+    "start": 6.656,
+    "end": 6.971
+   },
+   {
+    "text": "de",
+    "start": 6.971,
+    "end": 7.164
+   },
+   {
+    "text": "Kukulcán.",
+    "start": 7.164,
+    "end": 7.6
+   }
+  ]
+ },
+ "s6": {
+  "text": "Ela esconde outra pirâmide: cada geração ergueu um templo maior por cima do anterior. Lá dentro, um trono de jaguar vermelho. Embaixo, um cenote.",
+  "seconds": 9.56,
+  "words": [
+   {
+    "text": "Ela",
+    "start": 0.01,
+    "end": 0.183
+   },
+   {
+    "text": "esconde",
+    "start": 0.183,
+    "end": 0.422
+   },
+   {
+    "text": "outra",
+    "start": 0.422,
+    "end": 0.594
+   },
+   {
+    "text": "pirâmide:",
+    "start": 0.594,
+    "end": 0.9
+   },
+   {
+    "text": "cada",
+    "start": 0.96,
+    "end": 1.025
+   },
+   {
+    "text": "geração",
+    "start": 1.025,
+    "end": 1.115
+   },
+   {
+    "text": "ergueu",
+    "start": 1.115,
+    "end": 1.18
+   },
+   {
+    "text": "um",
+    "start": 1.18,
+    "end": 1.22
+   },
+   {
+    "text": "templo",
+    "start": 1.22,
+    "end": 1.285
+   },
+   {
+    "text": "maior",
+    "start": 1.285,
+    "end": 1.325
+   },
+   {
+    "text": "por",
+    "start": 1.325,
+    "end": 1.365
+   },
+   {
+    "text": "cima",
+    "start": 1.365,
+    "end": 1.43
+   },
+   {
+    "text": "do",
+    "start": 1.43,
+    "end": 1.47
+   },
+   {
+    "text": "anterior.",
+    "start": 1.47,
+    "end": 1.56
+   },
+   {
+    "text": "Lá",
+    "start": 1.8,
+    "end": 2.303
+   },
+   {
+    "text": "dentro,",
+    "start": 2.303,
+    "end": 3.12
+   },
+   {
+    "text": "um",
+    "start": 3.19,
+    "end": 3.451
+   },
+   {
+    "text": "trono",
+    "start": 3.451,
+    "end": 3.876
+   },
+   {
+    "text": "de",
+    "start": 3.876,
+    "end": 4.137
+   },
+   {
+    "text": "jaguar",
+    "start": 4.137,
+    "end": 4.562
+   },
+   {
+    "text": "vermelho.",
+    "start": 4.562,
+    "end": 5.15
+   },
+   {
+    "text": "Embaixo,",
+    "start": 5.37,
+    "end": 7.74
+   },
+   {
+    "text": "um",
+    "start": 7.97,
+    "end": 8.441
+   },
+   {
+    "text": "cenote.",
+    "start": 8.441,
+    "end": 9.5
+   }
+  ]
+ },
+ "s7": {
+  "text": "Por volta de 1200, a cidade foi abandonada. A selva cobriu tudo; o morro maciço aguentou. Em 1843, desenhos a mostraram ao mundo; nos anos 1920, começou a restauração.",
+  "seconds": 14.461,
+  "words": [
+   {
+    "text": "Por",
+    "start": 0.04,
+    "end": 0.479
+   },
+   {
+    "text": "volta",
+    "start": 0.479,
+    "end": 1.193
+   },
+   {
+    "text": "de",
+    "start": 1.193,
+    "end": 1.632
+   },
+   {
+    "text": "1200,",
+    "start": 1.632,
+    "end": 3.17
+   },
+   {
+    "text": "a",
+    "start": 3.4,
+    "end": 3.578
+   },
+   {
+    "text": "cidade",
+    "start": 3.578,
+    "end": 3.979
+   },
+   {
+    "text": "foi",
+    "start": 3.979,
+    "end": 4.157
+   },
+   {
+    "text": "abandonada.",
+    "start": 4.157,
+    "end": 4.78
+   },
+   {
+    "text": "A",
+    "start": 5.01,
+    "end": 5.238
+   },
+   {
+    "text": "selva",
+    "start": 5.238,
+    "end": 5.609
+   },
+   {
+    "text": "cobriu",
+    "start": 5.609,
+    "end": 5.979
+   },
+   {
+    "text": "tudo;",
+    "start": 5.979,
+    "end": 6.35
+   },
+   {
+    "text": "o",
+    "start": 6.4,
+    "end": 6.435
+   },
+   {
+    "text": "morro",
+    "start": 6.435,
+    "end": 6.492
+   },
+   {
+    "text": "maciço",
+    "start": 6.492,
+    "end": 6.571
+   },
+   {
+    "text": "aguentou.",
+    "start": 6.571,
+    "end": 6.65
+   },
+   {
+    "text": "Em",
+    "start": 6.89,
+    "end": 7.124
+   },
+   {
+    "text": "1843,",
+    "start": 7.124,
+    "end": 8.82
+   },
+   {
+    "text": "desenhos",
+    "start": 9.04,
+    "end": 9.53
+   },
+   {
+    "text": "a",
+    "start": 9.53,
+    "end": 9.748
+   },
+   {
+    "text": "mostraram",
+    "start": 9.748,
+    "end": 10.238
+   },
+   {
+    "text": "ao",
+    "start": 10.238,
+    "end": 10.456
+   },
+   {
+    "text": "mundo;",
+    "start": 10.456,
+    "end": 10.81
+   },
+   {
+    "text": "nos",
+    "start": 11.04,
+    "end": 11.275
+   },
+   {
+    "text": "anos",
+    "start": 11.275,
+    "end": 11.657
+   },
+   {
+    "text": "1920,",
+    "start": 11.657,
+    "end": 12.92
+   },
+   {
+    "text": "começou",
+    "start": 13.17,
+    "end": 13.622
+   },
+   {
+    "text": "a",
+    "start": 13.622,
+    "end": 13.823
+   },
+   {
+    "text": "restauração.",
+    "start": 13.823,
+    "end": 14.4
+   }
+  ]
+ },
+ "s8": {
+  "text": "Hoje é Patrimônio da Humanidade e Maravilha do Mundo: 2 milhões de visitas por ano. E ninguém mais sobe, desde 2006. Ela aguentou mil anos. Agora você sabe.",
+  "seconds": 10.523,
+  "words": [
+   {
+    "text": "Hoje",
+    "start": 0.03,
+    "end": 0.079
+   },
+   {
+    "text": "é",
+    "start": 0.079,
+    "end": 0.11
+   },
+   {
+    "text": "Patrimônio",
+    "start": 0.11,
+    "end": 0.197
+   },
+   {
+    "text": "da",
+    "start": 0.197,
+    "end": 0.227
+   },
+   {
+    "text": "Humanidade",
+    "start": 0.227,
+    "end": 0.333
+   },
+   {
+    "text": "e",
+    "start": 0.333,
+    "end": 0.363
+   },
+   {
+    "text": "Maravilha",
+    "start": 0.363,
+    "end": 0.45
+   },
+   {
+    "text": "do",
+    "start": 0.45,
+    "end": 0.481
+   },
+   {
+    "text": "Mundo:",
+    "start": 0.481,
+    "end": 0.53
+   },
+   {
+    "text": "2",
+    "start": 0.57,
+    "end": 0.865
+   },
+   {
+    "text": "milhões",
+    "start": 0.865,
+    "end": 1.345
+   },
+   {
+    "text": "de",
+    "start": 1.345,
+    "end": 1.64
+   },
+   {
+    "text": "visitas",
+    "start": 1.64,
+    "end": 2.305
+   },
+   {
+    "text": "por",
+    "start": 2.305,
+    "end": 2.6
+   },
+   {
+    "text": "ano.",
+    "start": 2.6,
+    "end": 3.08
+   },
+   {
+    "text": "E",
+    "start": 3.31,
+    "end": 3.546
+   },
+   {
+    "text": "ninguém",
+    "start": 3.546,
+    "end": 3.93
+   },
+   {
+    "text": "mais",
+    "start": 3.93,
+    "end": 4.166
+   },
+   {
+    "text": "sobe,",
+    "start": 4.166,
+    "end": 4.55
+   },
+   {
+    "text": "desde",
+    "start": 4.63,
+    "end": 4.785
+   },
+   {
+    "text": "2006.",
+    "start": 4.785,
+    "end": 5.06
+   },
+   {
+    "text": "Ela",
+    "start": 5.29,
+    "end": 5.905
+   },
+   {
+    "text": "aguentou",
+    "start": 5.905,
+    "end": 6.757
+   },
+   {
+    "text": "mil",
+    "start": 6.757,
+    "end": 7.135
+   },
+   {
+    "text": "anos.",
+    "start": 7.135,
+    "end": 7.75
+   },
+   {
+    "text": "Agora",
+    "start": 7.98,
+    "end": 8.995
+   },
+   {
+    "text": "você",
+    "start": 8.995,
+    "end": 9.727
+   },
+   {
+    "text": "sabe.",
+    "start": 9.727,
+    "end": 10.46
+   }
+  ]
+ }
+}
