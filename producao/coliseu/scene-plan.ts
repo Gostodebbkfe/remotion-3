@@ -1,0 +1,823 @@
+// scene-plan.ts — Fase 1 (roteiro, 2026-12-06). Contrato de dados; src/data/scenes.ts é a cópia em sincronia
+// (gere com `python3 scripts/sync-plan.py`). Vídeo 6 ("Coliseu de Roma: como foi construído — e por que ainda está de pé").
+// Os imports apontam para utils/ do projeto e utils/timing.ts deve ser configurado com TIMING_PLAN abaixo. Frames de animações/badges/
+// câmera/áudio são LOCAIS à cena; startFrame é global.
+import { evaluateTrack, orbit, type EaseName, type TrackAnimation, type Vec3 } from "./src/utils/animation";
+import { FPS, HEIGHT, WIDTH, SCENE_FRAMES, voLocal, wordLocal, type VoKey } from "./src/utils/timing";
+import { PALACES, QUARRY } from "./src/components/siteConstants";
+
+export type VideoConfig = { width: number; height: number; fps: number; durationInFrames: number; theme: string; language: string };
+export const VIDEO: VideoConfig = { width: WIDTH, height: HEIGHT, fps: FPS, durationInFrames: 90 * FPS, theme: "low-poly-3d", language: "pt-BR" };
+
+/** Valores a levar para utils/timing.ts: SECONDS, VO_KEYS, PLANNED_SECONDS, FIRST_VO, LEAD, GAPS. */
+export const TIMING_PLAN = {
+  seconds: 90,
+  voKeys: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"] as const,
+  plannedSeconds: [11.5, 10.5, 11.5, 11, 9.5, 10.5, 14, 11.5], // soma 90 s → 345·315·345·330·285·315·420·345 = 2700 frames
+  firstVo: 0.45,
+  lead: 0.25,
+  gaps: [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],
+};
+
+/** negative = problema (✖ vermelho), positive = solução (✔ verde), info = termo/neutro, warning = pergunta/atenção. */
+export type BadgeVariant = "positive" | "negative" | "info" | "warning";
+export type CameraKey = { at: number; position: Vec3; target: Vec3; zoom?: number; easing?: EaseName };
+export type CameraPlan = { projection: "perspective" | "orthographic"; movement: "dolly-in" | "dolly-out" | "vertical" | "orbit" | "tracking" | "split" | "hold"; keys: CameraKey[] };
+export type SceneObject = { id: string; type: string; visible: boolean; state?: { start: string; end: string } };
+export type SceneBadge = { text: string; variant: BadgeVariant; appearAt: number; disappearAt?: number; subtitle?: string; slot?: "center" | "left" | "right"; icon?: "?"; size?: "normal" | "large" };
+export type CaptionBlock = { text: string; from: number; to: number };
+export type AudioCue = { kind: "narration" | "sfx"; src: string; at: number; volume: number; status: "planned" | "ready" };
+export type ScenePlan = {
+  id: string; startFrame: number; durationInFrames: number; voKey: VoKey; narration: string;
+  camera: CameraPlan; objects: SceneObject[]; animations: TrackAnimation[]; badges: SceneBadge[];
+  highlights: string[]; captions: CaptionBlock[]; audioCues: AudioCue[];
+};
+
+const sc = (i: number) => SCENE_FRAMES[i];
+const end = (i: number) => SCENE_FRAMES[i].durationInFrames;
+const W = wordLocal;
+const key = (at: number, pose: { position: Vec3; target: Vec3 }, easing?: EaseName): CameraKey => ({ at, ...pose, easing });
+const narration = (k: VoKey, status: AudioCue["status"]): AudioCue => ({ kind: "narration", src: `audio/vo/${k}.wav`, at: voLocal(k), volume: 1, status });
+const sfx = (name: string, at: number, volume: number): AudioCue => ({ kind: "sfx", src: `audio/sfx/${name}.wav`, at, volume, status: "planned" });
+const lin = (target: string, startFrame: number, endFrame: number, from: number, to: number, easing: EaseName = "linear", unit: TrackAnimation["unit"] = "0-1"): TrackAnimation =>
+  ({ type: "interpolate", target, startFrame, endFrame, from, to, easing, unit });
+
+/** Poses de câmera em comum entre cenas (a última chave de uma cena = primeira da seguinte). Tudo de DIA.
+ *  Mundo: centro da arena na origem; 1 u3d = 1 m (elipse 189 × 156 m, muro externo de 48 m; arena 87 × 55 m).
+ *  SUL = +z (é o lado onde o anel externo desabou); NORTE = −z (o anel externo que segue de pé). Leste = +x (jazida de
+ *  Tívoli e Via Tiburtina); oeste = −x (contraforte de Stern, 1820); palácios de Roma a sudeste (cena 7). Convenção orbit:
+ *  az 0 = câmera no SUL olhando para o norte, az 90 = LESTE, az 180 = NORTE, az 270 = OESTE. Câmera longe: o prédio é
+ *  grande para um quadro 9:16 (largura visível ≈ 0,24 × dist, altura ≈ 0,43 × dist) — planos gerais a 620–760 m,
+ *  closes a 60–340 m. */
+const P = {
+  // s1 — gancho: o Coliseu como está hoje (anel norte de pé, sul sem o anel externo), do sul-sudeste; dolly-in lento
+  todayFar: Object.assign(orbit([6, 20, 0], 790, 34, 10), { zoom: 0.95 }), // sudeste: o anel sul (baixo) à direita, o norte (48 m) atrás
+  todayMid: Object.assign(orbit([6, 20, 0], 660, 45, 11), { zoom: 0.92 }), // a régua 48 m fica na ponta LESTE do anel norte (contraforte de Valadier)
+  // s2 — por quê: o lago de Nero visto do sul (Domus Aurea na margem norte); depois a seção sudeste do anel de concreto (solo translúcido)
+  lagoFar: orbit([0, -2, -70], 330, 0, 30), // do sul, alto: a água embaixo, a Domus Aurea na margem norte
+  lagoRing: orbit([30, -4, 25], 170, 40, 26), // dentro do quadrante cortado pelo raio-x, olhando a face externa do anel e as paredes de terra
+  // s3 — como (1): a obra — fachada oeste com os guindastes de roda; a jazida de Tívoli; a fachada subindo
+  obraWide: orbit([-20, 16, 0], 340, 292, 14),
+  quarryView: orbit([QUARRY[0] - 30, 4, QUARRY[2] + 36], 190, 315, 18), // do sudoeste: a jazida e a Via Tiburtina chegando
+  obraWide2: orbit([-10, 20, 0], 300, 300, 12),
+  // s4 — como (2): as arcadas — frontal da face norte (10 vãos, altura toda); tracking; plano geral alto (plateia)
+  arcadeFront: orbit([0, 24, -78], 310, 180, 4),
+  arcadeTrack: orbit([40, 24, -78], 300, 165, 8),
+  arcadeWide: orbit([0, 14, -30], 420, 200, 30), // el 30°: sem isso o muro externo esconde a cavea
+  // s5 — como (3): o velário — close de um mastro no ático nordeste (t = 325°); plano geral alto da lona; os marinheiros puxando as cordas
+  mastClose: orbit([76, 49, -44], 110, 125, 10),
+  velarioWide: orbit([0, 30, 0], 560, 40, 28),
+  sailorClose: orbit([75, 15, -42], 210, 110, 16), // de fora: marinheiros embaixo, ático, mastros e lona em cima
+  // s6 — como (4): o hipogeu — alto sobre a arena (o quarto sudeste do piso abre); depois descendo para o alçapão do elevador
+  arenaHigh: orbit([10, 0, 10], 160, 160, 48),
+  hypoClose: orbit([6, -2, 6.5], 70, 330, 55), // de cima, dentro da tigela, no alçapão do elevador (quadrante SE)
+  // s7 — por que está assim (1): a pedreira e o terremoto — o lado sul de perto (o anel externo cai); depois os palácios ao sudeste
+  ruinSouth: orbit([0, 20, 20], 700, 22, 12),
+  ruinWide: orbit([0, 20, 10], 690, 40, 13),
+  palacesView: orbit([PALACES[0] * 0.25, 20, PALACES[2] * 0.25], 700, 50, 15), // os palácios a sudeste entram pelo lado direito
+  // s8 — hoje: a ponta oeste (contraforte de Stern), o anel norte de pé e o sul aberto; recuo final
+  todayWest: Object.assign(orbit([0, 20, 0], 640, 262, 10), { zoom: 0.86 }),
+  todayEnd: Object.assign(orbit([0, 18, 0], 620, 240, 9), { zoom: 0.86 }),
+};
+
+const OBJ = {
+  valley: { id: "valley", type: "vale-de-roma-entre-o-palatino-o-esquilino-e-o-célio-cidade-ao-redor", visible: true },
+  lake: { id: "lake", type: "lago-artificial-de-nero-bacia-drenada-leito-de-argila", visible: true },
+  domus: { id: "domus", type: "domus-aurea-pórtico-e-pavilhões-na-margem-norte-do-lago", visible: true },
+  foundation: { id: "foundation", type: "anel-de-concreto-de-12-m-sob-o-muro-externo", visible: true },
+  colosseum: { id: "colosseum", type: "coliseu-80-vaos-3-arcadas-ático-anel-interno-cavea-arena", visible: true },
+  hypogeum: { id: "hypogeum", type: "hipogeu-2-andares-túneis-jaulas-guinchos-elevador-do-leão", visible: true },
+  velarium: { id: "velarium", type: "velário-240-mastros-lona-em-24-setores", visible: true },
+  crowd: { id: "crowd", type: "plateia-na-cavea", visible: true },
+  site: { id: "site", type: "canteiro-de-obras-guindastes-de-roda-andaimes-operários-carroças", visible: true },
+  quarry: { id: "quarry", type: "jazida-de-travertino-de-tívoli-a-leste-com-a-via-tiburtina", visible: true },
+  rubble: { id: "rubble", type: "entulho-do-anel-externo-sul", visible: true },
+  buttresses: { id: "buttresses", type: "contrafortes-de-tijolo-stern-1820-oeste-e-valadier-1826-leste", visible: true },
+  palaces: { id: "palaces", type: "palácios-de-roma-que-recebem-a-pedra-do-anel-sul", visible: true },
+  today: { id: "today", type: "turistas-de-hoje-piso-térreo-passagem-do-hipogeu-e-plataforma-moderna", visible: true },
+};
+
+const scenes: ScenePlan[] = [
+  // ---------------------------------------------------------------- 1 · gancho: o maior anfiteatro do mundo, 50 mil lugares, 48 m — o anel sul desabou, o resto aguenta há 2 mil anos
+  {
+    id: "scene-01-gancho",
+    startFrame: sc(0).from,
+    durationInFrames: sc(0).durationInFrames,
+    voKey: "s1",
+    narration: "Roma, ano 80: o maior anfiteatro do mundo, cinquenta mil lugares, quarenta e oito metros. O anel sul desabou; o resto aguenta há quase dois mil anos. Como?",
+    camera: {
+      projection: "perspective", movement: "dolly-in",
+      keys: [
+        key(0, P.todayFar), key(end(0), P.todayMid, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      OBJ.rubble,
+      OBJ.buttresses,
+      { ...OBJ.today, state: { start: "sem turistas", end: "turistas no piso térreo e na plataforma moderna" } },
+      { id: "ruler", type: "régua-vertical-48-m-2D", visible: true, state: { start: "oculta", end: "48 m desenhados na ponta leste do anel norte" } },
+      { id: "southLabel", type: "rótulo-2D-ANEL-SUL-DESABOU", visible: true, state: { start: "oculto", end: "em vermelho sobre o lado sul" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 1, 1, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 0, 0, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 1, 1, "linear"),
+      lin("modernFloor.on", 0, 2, 1, 1, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0.6, 0.6, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("ruler.reveal", W("s1", 11), W("s1", 14), 0, 1, "inOut"),
+    ],
+    badges: [
+      { text: "COLOSEU · 48 M", variant: "info", subtitle: "Anfiteatro Flávio · inaugurado em 80 d.C.", appearAt: W("s1", 3) + 2, disappearAt: end(0) - 4 },
+    ],
+    highlights: ["ROMA", "80", "ANFITEATRO", "MUNDO", "CINQUENTA", "MIL", "LUGARES", "QUARENTA", "OITO", "METROS", "ANEL", "SUL", "DESABOU", "RESTO", "AGUENTA", "DOIS", "ANOS", "COMO"],
+    captions: [
+      { text: "Roma, ano 80:", from: W("s1", 0), to: W("s1", 3) },
+      { text: "o maior", from: W("s1", 3), to: W("s1", 5) },
+      { text: "anfiteatro", from: W("s1", 5), to: W("s1", 6) },
+      { text: "do mundo,", from: W("s1", 6), to: W("s1", 8) },
+      { text: "cinquenta mil", from: W("s1", 8), to: W("s1", 10) },
+      { text: "lugares,", from: W("s1", 10), to: W("s1", 11) },
+      { text: "quarenta e oito", from: W("s1", 11), to: W("s1", 14) },
+      { text: "metros.", from: W("s1", 14), to: W("s1", 15) },
+      { text: "O anel sul", from: W("s1", 15), to: W("s1", 18) },
+      { text: "desabou; o resto", from: W("s1", 18), to: W("s1", 21) },
+      { text: "aguenta há quase", from: W("s1", 21), to: W("s1", 24) },
+      { text: "dois mil anos.", from: W("s1", 24), to: W("s1", 27) },
+      { text: "Como?", from: W("s1", 27), to: end(0) },
+    ],
+    audioCues: [
+      narration("s1", "planned"),
+      sfx("whoosh", 0, 0.3),
+      sfx("crowd-today", W("s1", 0), 0.16),
+      sfx("badge", W("s1", 5), 0.28),
+      sfx("ruler-rise", W("s1", 11), 0.26),
+      sfx("question", W("s1", 27), 0.3),
+    ],
+  },
+  // ---------------------------------------------------------------- 2 · por quê (ali): o lago de Nero é drenado e um anel de concreto de 12 m vira a base de tudo
+  {
+    id: "scene-02-lago",
+    startFrame: sc(1).from,
+    durationInFrames: sc(1).durationInFrames,
+    voKey: "s2",
+    narration: "Tudo começa num lago: o lago do palácio de Nero. Vespasiano manda drenar e despejar um anel de concreto de doze metros. A base de tudo.",
+    camera: {
+      projection: "perspective", movement: "dolly-in",
+      keys: [
+        key(0, P.todayMid), key(6, P.lagoFar, "soft"), key(W("s2", 14), P.lagoFar, "linear"), key(W("s2", 18), P.lagoRing, "soft"), key(end(1), P.lagoRing, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      { ...OBJ.colosseum, state: { start: "sem Coliseu (antes da obra)", end: "sem Coliseu" } },
+      { ...OBJ.lake, state: { start: "cheio, com a Domus Aurea na margem", end: "drenado: leito de argila e emissários" } },
+      { ...OBJ.domus, state: { start: "Domus Aurea de Nero", end: "Domus Aurea de Nero" } },
+      { ...OBJ.foundation, state: { start: "sem anel", end: "anel de concreto de 12 m despejado de baixo para cima" } },
+      { id: "xray", type: "solo-translúcido-para-ver-o-anel", visible: true, state: { start: "opaco", end: "translúcido" } },
+      { id: "dim12", type: "cota-2D-12-m-na-seção-sudeste", visible: true, state: { start: "oculta", end: "12 m de profundidade" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 0, 0, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 0, 0, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 1, 1, "linear"),
+      lin("lake.level", 0, 2, 1, 1, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 0, 0, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 1, 1, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("lake.level", W("s2", 4), W("s2", 11), 1, 0, "inOut"),
+      lin("drains.on", W("s2", 12), W("s2", 14), 0, 1, "inOut"),
+      lin("ground.xray", W("s2", 14), W("s2", 16), 0, 1, "inOut"),
+      lin("foundation.on", W("s2", 15), W("s2", 22), 0, 1, "linear"),
+    ],
+    badges: [
+      { text: "UM LAGO NO MEIO DE ROMA", variant: "warning", subtitle: "Lago artificial da Domus Aurea de Nero", appearAt: W("s2", 3) + 2, disappearAt: W("s2", 10) },
+      { text: "ANEL DE CONCRETO · 12 M", variant: "info", subtitle: "Vala de 31 m de largura no leito de argila", appearAt: W("s2", 18) + 2, disappearAt: end(1) - 4 },
+    ],
+    highlights: ["LAGO", "PALÁCIO", "NERO", "VESPASIANO", "DRENAR", "ANEL", "CONCRETO", "DOZE", "METROS", "BASE"],
+    captions: [
+      { text: "Tudo começa num", from: W("s2", 0), to: W("s2", 3) },
+      { text: "lago: o lago do", from: W("s2", 3), to: W("s2", 7) },
+      { text: "palácio de Nero.", from: W("s2", 7), to: W("s2", 10) },
+      { text: "Vespasiano manda", from: W("s2", 10), to: W("s2", 12) },
+      { text: "drenar e despejar", from: W("s2", 12), to: W("s2", 15) },
+      { text: "um anel de", from: W("s2", 15), to: W("s2", 18) },
+      { text: "concreto de doze", from: W("s2", 18), to: W("s2", 21) },
+      { text: "metros.", from: W("s2", 21), to: W("s2", 22) },
+      { text: "A base de tudo.", from: W("s2", 22), to: end(1) },
+    ],
+    audioCues: [
+      narration("s2", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("water-lap", W("s2", 0), 0.22),
+      sfx("badge", W("s2", 5), 0.28),
+      sfx("drain", W("s2", 11), 0.3),
+      sfx("shimmer", W("s2", 14), 0.2),
+      sfx("concrete-pour", W("s2", 15), 0.3),
+      sfx("badge", W("s2", 20), 0.28),
+    ],
+  },
+  // ---------------------------------------------------------------- 3 · como (1): dez anos de obra — travertino de Tívoli, tufa, concreto e 300 t de ferro nas juntas
+  {
+    id: "scene-03-obra",
+    startFrame: sc(2).from,
+    durationInFrames: sc(2).durationInFrames,
+    voKey: "s3",
+    narration: "Depois, dez anos de obra: cem mil metros cúbicos de travertino, de Tívoli. Tufa por dentro, concreto nas abóbadas e trezentas toneladas de ferro prendendo pedra em pedra.",
+    camera: {
+      projection: "perspective", movement: "orbit",
+      keys: [
+        key(0, P.lagoRing), key(6, P.obraWide, "soft"), key(W("s3", 10), P.obraWide, "linear"), key(W("s3", 11), P.quarryView, "soft"), key(W("s3", 13), P.quarryView, "linear"), key(W("s3", 15), P.obraWide2, "soft"), key(end(2), P.obraWide2, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      { ...OBJ.colosseum, state: { start: "só a fundação (build 0)", end: "fachada completa (build 1)" } },
+      OBJ.foundation,
+      { ...OBJ.site, state: { start: "sem canteiro", end: "guindastes de roda, andaimes, operários e carroças" } },
+      OBJ.quarry,
+      { id: "materials", type: "painel-2D-MATERIAIS", visible: true, state: { start: "oculto", end: "4 linhas acendendo com a voz" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 0, 0, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 0, 0, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 1, 1, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("carts.on", 2, end(2), 0, 1.4, "linear"),
+      lin("colosseum.build", W("s3", 4), W("s3", 24), 0, 1, "linear"),
+    ],
+    badges: [
+      { text: "DEZ ANOS DE OBRA", variant: "info", subtitle: "70–72 → 80 d.C. · Vespasiano e Tito", appearAt: W("s3", 1) + 1, disappearAt: W("s3", 5) },
+      { text: "TRAVERTINO DE TÍVOLI", variant: "positive", subtitle: "100 mil m³ · blocos a seco, presos por grapas de ferro", appearAt: W("s3", 10) + 1, disappearAt: end(2) - 4 },
+    ],
+    highlights: ["DEZ", "ANOS", "OBRA", "CEM", "MIL", "METROS", "CÚBICOS", "TRAVERTINO", "TÍVOLI", "TUFA", "DENTRO", "CONCRETO", "ABÓBADAS", "TREZENTAS", "TONELADAS", "FERRO", "PEDRA"],
+    captions: [
+      { text: "Depois, dez anos", from: W("s3", 0), to: W("s3", 3) },
+      { text: "de obra:", from: W("s3", 3), to: W("s3", 5) },
+      { text: "cem mil metros", from: W("s3", 5), to: W("s3", 8) },
+      { text: "cúbicos de", from: W("s3", 8), to: W("s3", 10) },
+      { text: "travertino,", from: W("s3", 10), to: W("s3", 11) },
+      { text: "de Tívoli. Tufa", from: W("s3", 11), to: W("s3", 14) },
+      { text: "por dentro,", from: W("s3", 14), to: W("s3", 16) },
+      { text: "concreto nas", from: W("s3", 16), to: W("s3", 18) },
+      { text: "abóbadas e", from: W("s3", 18), to: W("s3", 20) },
+      { text: "trezentas", from: W("s3", 20), to: W("s3", 21) },
+      { text: "toneladas de", from: W("s3", 21), to: W("s3", 23) },
+      { text: "ferro prendendo", from: W("s3", 23), to: W("s3", 25) },
+      { text: "pedra em pedra.", from: W("s3", 25), to: end(2) },
+    ],
+    audioCues: [
+      narration("s3", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("cart-rattle", W("s3", 0), 0.2),
+      sfx("build-rumble", W("s3", 4), 0.26),
+      sfx("badge", W("s3", 2), 0.28),
+      sfx("rope-creak", W("s3", 6), 0.24),
+      sfx("chisel", W("s3", 13), 0.26),
+      sfx("stone-drop", W("s3", 19), 0.3),
+      sfx("badge", W("s3", 11), 0.28),
+      sfx("tick", W("s3", 13), 0.22),
+      sfx("tick", W("s3", 16), 0.22),
+      sfx("tick", W("s3", 20), 0.22),
+      sfx("clank", W("s3", 23), 0.24),
+    ],
+  },
+  // ---------------------------------------------------------------- 4 · como (2): 80 arcos por andar — o peso desce pelos pilares; abóbadas de concreto com cinza vulcânica
+  {
+    id: "scene-04-arcos",
+    startFrame: sc(3).from,
+    durationInFrames: sc(3).durationInFrames,
+    voKey: "s4",
+    narration: "O segredo está no vazio: oitenta arcos por andar; o peso desce pelos pilares e o prédio não racha. Abóbadas de concreto com cinza vulcânica: só endurece.",
+    camera: {
+      projection: "perspective", movement: "tracking",
+      keys: [
+        key(0, P.obraWide2), key(6, P.arcadeFront, "soft"), key(W("s4", 8), P.arcadeFront, "linear"), key(W("s4", 18), P.arcadeTrack, "soft"), key(W("s4", 20), P.arcadeWide, "soft"), key(end(3), P.arcadeWide, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      { ...OBJ.site, state: { start: "canteiro de obra", end: "sem canteiro" } },
+      { ...OBJ.crowd, state: { start: "sem plateia", end: "plateia enche a cavea" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 0, 0, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 1, 1, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("site.on", W("s4", 2) - 10, W("s4", 2) + 3, 1, 0, "linear"),
+      lin("crowd.on", W("s4", 20), end(3) - 2, 0, 1, "linear"),
+    ],
+    badges: [
+      { text: "80 ARCOS POR ANDAR", variant: "info", subtitle: "3 arcadas + ático · 76 entradas numeradas", appearAt: W("s4", 5) + 1, disappearAt: W("s4", 14) },
+      { text: "PESO NOS PILARES", variant: "positive", subtitle: "Abóbadas de concreto com pozolana · cinza vulcânica", appearAt: W("s4", 16) + 1, disappearAt: end(3) - 4 },
+    ],
+    highlights: ["SEGREDO", "VAZIO", "OITENTA", "ARCOS", "ANDAR", "PESO", "DESCE", "PILARES", "PRÉDIO", "RACHA", "ABÓBADAS", "CONCRETO", "CINZA", "VULCÂNICA", "ENDURECE"],
+    captions: [
+      { text: "O segredo está", from: W("s4", 0), to: W("s4", 3) },
+      { text: "no vazio:", from: W("s4", 3), to: W("s4", 5) },
+      { text: "oitenta arcos", from: W("s4", 5), to: W("s4", 7) },
+      { text: "por andar; o peso", from: W("s4", 7), to: W("s4", 11) },
+      { text: "desce pelos", from: W("s4", 11), to: W("s4", 13) },
+      { text: "pilares e o", from: W("s4", 13), to: W("s4", 16) },
+      { text: "prédio não racha.", from: W("s4", 16), to: W("s4", 19) },
+      { text: "Abóbadas de", from: W("s4", 19), to: W("s4", 21) },
+      { text: "concreto com", from: W("s4", 21), to: W("s4", 23) },
+      { text: "cinza vulcânica:", from: W("s4", 23), to: W("s4", 25) },
+      { text: "só endurece.", from: W("s4", 25), to: end(3) },
+    ],
+    audioCues: [
+      narration("s4", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("tick", W("s4", 5), 0.2),
+      sfx("tick", W("s4", 7), 0.2),
+      sfx("tick", W("s4", 9), 0.2),
+      sfx("badge", W("s4", 6), 0.28),
+      sfx("deep-rumble", W("s4", 11), 0.28),
+      sfx("badge", W("s4", 17), 0.28),
+      sfx("crowd-murmur", W("s4", 20), 0.18),
+    ],
+  },
+  // ---------------------------------------------------------------- 5 · como (3): o velário — 240 mastros, lona armada por mil marinheiros
+  {
+    id: "scene-05-velario",
+    startFrame: sc(4).from,
+    durationInFrames: sc(4).durationInFrames,
+    voKey: "s5",
+    narration: "Lá em cima, duzentos e quarenta mastros erguem o velário: lona armada por mil marinheiros. Sombra para cinquenta mil, sem colunas no meio.",
+    camera: {
+      projection: "perspective", movement: "dolly-out",
+      keys: [
+        key(0, P.arcadeWide), key(6, P.mastClose, "soft"), key(W("s5", 8), P.mastClose, "linear"), key(W("s5", 9), P.velarioWide, "soft"), key(W("s5", 14), P.sailorClose, "soft"), key(end(4), P.sailorClose, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      { ...OBJ.velarium, state: { start: "sem mastros nem lona", end: "240 mastros, lona em 24 setores, marinheiros nas cordas" } },
+      OBJ.crowd,
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 1, 1, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("masts.on", W("s5", 3), W("s5", 7), 0, 1, "linear"),
+      lin("velarium.on", W("s5", 8), W("s5", 14), 0, 1, "inOut"),
+      lin("sailors.on", W("s5", 11), W("s5", 13), 0, 1, "linear"),
+    ],
+    badges: [
+      { text: "VELÁRIO · 240 MASTROS", variant: "info", subtitle: "Lona em 24 setores · consoles de bronze no ático", appearAt: W("s5", 6) + 1, disappearAt: W("s5", 12) },
+      { text: "1 000 MARINHEIROS", variant: "warning", subtitle: "Da frota de Miseno · sombra para ~50 mil", appearAt: W("s5", 13) + 1, disappearAt: end(4) - 4 },
+    ],
+    highlights: ["CIMA", "DUZENTOS", "QUARENTA", "MASTROS", "ERGUEM", "VELÁRIO", "LONA", "ARMADA", "MIL", "MARINHEIROS", "SOMBRA", "CINQUENTA", "MIL", "COLUNAS", "MEIO"],
+    captions: [
+      { text: "Lá em cima,", from: W("s5", 0), to: W("s5", 3) },
+      { text: "duzentos e", from: W("s5", 3), to: W("s5", 5) },
+      { text: "quarenta mastros", from: W("s5", 5), to: W("s5", 7) },
+      { text: "erguem o velário:", from: W("s5", 7), to: W("s5", 10) },
+      { text: "lona armada por", from: W("s5", 10), to: W("s5", 13) },
+      { text: "mil marinheiros.", from: W("s5", 13), to: W("s5", 15) },
+      { text: "Sombra para", from: W("s5", 15), to: W("s5", 17) },
+      { text: "cinquenta mil,", from: W("s5", 17), to: W("s5", 19) },
+      { text: "sem colunas", from: W("s5", 19), to: W("s5", 21) },
+      { text: "no meio.", from: W("s5", 21), to: end(4) },
+    ],
+    audioCues: [
+      narration("s5", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("rope-creak", W("s5", 3), 0.26),
+      sfx("hammer", W("s5", 4), 0.22),
+      sfx("hammer", W("s5", 5), 0.22),
+      sfx("hammer", W("s5", 6), 0.22),
+      sfx("badge", W("s5", 7), 0.28),
+      sfx("cloth-flap", W("s5", 8), 0.3),
+      sfx("wind", W("s5", 9), 0.2),
+      sfx("crowd-cheer", W("s5", 12), 0.22),
+      sfx("badge", W("s5", 14), 0.28),
+    ],
+  },
+  // ---------------------------------------------------------------- 6 · como (4): o hipogeu — dois andares de túneis e jaulas, guinchos e alçapões
+  {
+    id: "scene-06-hipogeu",
+    startFrame: sc(5).from,
+    durationInFrames: sc(5).durationInFrames,
+    voKey: "s6",
+    narration: "Embaixo da arena, outro mundo: dois andares de túneis e jaulas. Guinchos fazem subir leões e cenário por alçapões. A arena é um palco com armadilha.",
+    camera: {
+      projection: "perspective", movement: "dolly-in",
+      keys: [
+        key(0, P.sailorClose), key(6, P.arenaHigh, "soft"), key(W("s6", 5), P.arenaHigh, "linear"), key(W("s6", 11), P.hypoClose, "soft"), key(end(5), P.hypoClose, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      { ...OBJ.hypogeum, state: { start: "coberto pelo piso da arena", end: "quarto sudeste do piso aberto: túneis, jaulas, guinchos; jaula do leão sobe pelo alçapão" } },
+      OBJ.crowd,
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 1, 1, "linear"),
+      lin("weed.on", 0, 2, 0, 0, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("floor.cut", W("s6", 2), W("s6", 6), 0, 1, "inOut"),
+      lin("lift.on", W("s6", 12), W("s6", 18), 0, 1, "inOut"),
+      lin("show.on", W("s6", 19), W("s6", 22), 0, 1, "inOut"),
+    ],
+    badges: [
+      { text: "HIPOGEU · 2 ANDARES", variant: "info", subtitle: "Túneis, jaulas e ~60 cabrestantes (Domiciano)", appearAt: W("s6", 5) + 1, disappearAt: W("s6", 11) },
+      { text: "A ARENA É UM PALCO", variant: "warning", subtitle: "Leões e cenários sobem por ~60 alçapões", appearAt: W("s6", 19) + 1, disappearAt: end(5) - 4 },
+    ],
+    highlights: ["EMBAIXO", "ARENA", "MUNDO", "DOIS", "ANDARES", "TÚNEIS", "JAULAS", "GUINCHOS", "SUBIR", "LEÕES", "CENÁRIO", "ALÇAPÕES", "ARENA", "PALCO", "ARMADILHA"],
+    captions: [
+      { text: "Embaixo da", from: W("s6", 0), to: W("s6", 2) },
+      { text: "arena, outro", from: W("s6", 2), to: W("s6", 4) },
+      { text: "mundo: dois", from: W("s6", 4), to: W("s6", 6) },
+      { text: "andares de", from: W("s6", 6), to: W("s6", 8) },
+      { text: "túneis e jaulas.", from: W("s6", 8), to: W("s6", 11) },
+      { text: "Guinchos fazem", from: W("s6", 11), to: W("s6", 13) },
+      { text: "subir leões e", from: W("s6", 13), to: W("s6", 16) },
+      { text: "cenário por", from: W("s6", 16), to: W("s6", 18) },
+      { text: "alçapões. A", from: W("s6", 18), to: W("s6", 20) },
+      { text: "arena é um palco", from: W("s6", 20), to: W("s6", 24) },
+      { text: "com armadilha.", from: W("s6", 24), to: end(5) },
+    ],
+    audioCues: [
+      narration("s6", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("deep-rumble", W("s6", 0), 0.3),
+      sfx("trapdoor", W("s6", 2), 0.3),
+      sfx("badge", W("s6", 6), 0.28),
+      sfx("chain-clank", W("s6", 12), 0.26),
+      sfx("winch", W("s6", 13), 0.3),
+      sfx("lion-roar", W("s6", 14), 0.3),
+      sfx("crowd-cheer", W("s6", 15), 0.22),
+      sfx("thud", W("s6", 19), 0.3),
+      sfx("badge", W("s6", 20), 0.28),
+    ],
+  },
+  // ---------------------------------------------------------------- 7 · por que está assim (1): pedreira, o terremoto de 1349 derruba o anel sul, a pedra vira palácio, o norte aguenta
+  {
+    id: "scene-07-ruina",
+    startFrame: sc(6).from,
+    durationInFrames: sc(6).durationInFrames,
+    voKey: "s7",
+    narration: "Os jogos acabam; o prédio vira pedreira: arrancam o ferro das juntas. Em 1349, um terremoto derruba o anel sul, em terreno mais mole. A pedra vai para os palácios de Roma. O norte aguenta.",
+    camera: {
+      projection: "perspective", movement: "orbit",
+      keys: [
+        key(0, P.hypoClose), key(W("s7", 2), P.hypoClose, "linear"), key(W("s7", 7), P.ruinSouth, "soft"), key(W("s7", 12), P.ruinSouth, "linear"), key(W("s7", 16), P.ruinWide, "soft"), key(W("s7", 24), P.palacesView, "soft"), key(end(6), P.palacesView, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      { ...OBJ.hypogeum, state: { start: "quarto SE do piso aberto, jaula do leão no alçapão", end: "piso fecha, a jaula desce, plateia vai embora" } },
+      { ...OBJ.rubble, state: { start: "sem entulho", end: "anel externo sul caído, entulho na base" } },
+      { ...OBJ.palaces, state: { start: "sem palácios", end: "3 palácios se erguem a sudeste com a pedra do anel sul" } },
+      { id: "quake", type: "terremoto-de-1349-mundo-treme", visible: true, state: { start: "parado", end: "tremendo" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 1, 1, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 1, 1, "linear"),
+      lin("weed.on", 0, 2, 0.6, 0.6, "linear"),
+      lin("lift.on", 0, 2, 1, 1, "linear"),
+      lin("show.on", 0, 2, 1, 1, "linear"),
+      lin("buttress.on", 0, 2, 0, 0, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("lift.on", 2, W("s7", 2), 1, 0, "linear"),
+      lin("show.on", 2, W("s7", 2), 1, 0, "linear"),
+      lin("floor.cut", W("s7", 1), W("s7", 3), 1, 0, "inOut"),
+      lin("crowd.on", 2, W("s7", 3), 1, 0, "linear"),
+      lin("night.amount", W("s7", 13), W("s7", 16), 0, 0.45, "inOut"),
+      lin("quake.on", W("s7", 14), W("s7", 15), 0, 1, "linear"),
+      lin("quake.on", W("s7", 15), W("s7", 19), 1, 0, "linear"),
+      lin("ruin.on", W("s7", 16), W("s7", 24), 0, 1, "linear"),
+      lin("night.amount", W("s7", 19), W("s7", 26), 0.45, 0, "inOut"),
+      lin("palaces.on", W("s7", 26), W("s7", 32), 0, 1, "inOut"),
+      lin("buttress.on", W("s7", 34), end(6) - 4, 0, 1, "inOut"),
+    ],
+    badges: [
+      { text: "PEDREIRA", variant: "negative", subtitle: "Séculos de saque: grapas de ferro arrancadas das juntas", appearAt: W("s7", 5) + 1, disappearAt: W("s7", 12) },
+      { text: "TERREMOTO DE 1349", variant: "negative", subtitle: "O anel externo sul cai — solo aluvial mais mole", appearAt: W("s7", 14) + 1, disappearAt: W("s7", 23) },
+      { text: "A PEDRA VIROU PALÁCIO", variant: "warning", subtitle: "Venezia · Cancelleria · Farnese · Barberini", appearAt: W("s7", 26) + 1, disappearAt: W("s7", 32) },
+      { text: "O NORTE AGUENTA", variant: "positive", subtitle: "Contrafortes de Stern (1820) e Valadier (1826)", appearAt: W("s7", 33) + 1, disappearAt: end(6) - 2 },
+    ],
+    highlights: ["JOGOS", "ACABAM", "PRÉDIO", "VIRA", "PEDREIRA", "ARRANCAM", "FERRO", "JUNTAS", "1349", "TERREMOTO", "DERRUBA", "ANEL", "SUL", "TERRENO", "MOLE", "PEDRA", "PALÁCIOS", "ROMA", "NORTE", "AGUENTA"],
+    captions: [
+      { text: "Os jogos acabam;", from: W("s7", 0), to: W("s7", 3) },
+      { text: "o prédio vira", from: W("s7", 3), to: W("s7", 6) },
+      { text: "pedreira:", from: W("s7", 6), to: W("s7", 7) },
+      { text: "arrancam o ferro", from: W("s7", 7), to: W("s7", 10) },
+      { text: "das juntas.", from: W("s7", 10), to: W("s7", 12) },
+      { text: "Em 1349, um", from: W("s7", 12), to: W("s7", 15) },
+      { text: "terremoto", from: W("s7", 15), to: W("s7", 16) },
+      { text: "derruba o anel", from: W("s7", 16), to: W("s7", 19) },
+      { text: "sul, em terreno", from: W("s7", 19), to: W("s7", 22) },
+      { text: "mais mole.", from: W("s7", 22), to: W("s7", 24) },
+      { text: "A pedra vai para", from: W("s7", 24), to: W("s7", 28) },
+      { text: "os palácios", from: W("s7", 28), to: W("s7", 30) },
+      { text: "de Roma. O norte", from: W("s7", 30), to: W("s7", 34) },
+      { text: "aguenta.", from: W("s7", 34), to: end(6) },
+    ],
+    audioCues: [
+      narration("s7", "planned"),
+      sfx("whoosh-soft", W("s7", 2), 0.25),
+      sfx("wind-dry", W("s7", 0), 0.22),
+      sfx("badge", W("s7", 6), 0.28),
+      sfx("chisel-2", W("s7", 8), 0.26),
+      sfx("clank", W("s7", 10), 0.24),
+      sfx("badge", W("s7", 15), 0.28),
+      sfx("quake", W("s7", 14), 0.36),
+      sfx("stone-crash", W("s7", 17), 0.36),
+      sfx("crumble", W("s7", 19), 0.3),
+      sfx("badge", W("s7", 27), 0.28),
+      sfx("rumble-soft", W("s7", 27), 0.24),
+      sfx("badge", W("s7", 34), 0.28),
+    ],
+  },
+  // ---------------------------------------------------------------- 8 · hoje: patrimônio 1980, maravilha 2007, 15 milhões de visitas — ninguém mais luta aqui
+  {
+    id: "scene-08-hoje",
+    startFrame: sc(7).from,
+    durationInFrames: sc(7).durationInFrames,
+    voKey: "s8",
+    narration: "Patrimônio da humanidade em 1980, maravilha do mundo em 2007, quinze milhões de visitas por ano. Ninguém mais luta aqui. Agora você sabe.",
+    camera: {
+      projection: "perspective", movement: "dolly-out",
+      keys: [
+        key(0, P.palacesView), key(6, P.todayWest, "soft"), key(W("s8", 10), P.todayWest, "linear"), key(end(7), P.todayEnd, "linear"),
+      ],
+    },
+    objects: [
+      OBJ.valley,
+      OBJ.colosseum,
+      OBJ.rubble,
+      { ...OBJ.buttresses, state: { start: "sem contrafortes", end: "contrafortes de Stern (1820) e Valadier (1826)" } },
+      { ...OBJ.today, state: { start: "sem turistas", end: "turistas" } },
+      { id: "fade", type: "fade-para-preto", visible: true, state: { start: "0", end: "1 no fim" } },
+    ],
+    animations: [
+      lin("colosseum.build", 0, 2, 1, 1, "linear"),
+      lin("ruin.on", 0, 2, 1, 1, "linear"),
+      lin("floor.on", 0, 2, 1, 1, "linear"),
+      lin("floor.cut", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 0, 0, "linear"),
+      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("crowd.on", 0, 2, 0, 0, "linear"),
+      lin("weed.on", 0, 2, 0.6, 0.6, "linear"),
+      lin("lift.on", 0, 2, 0, 0, "linear"),
+      lin("show.on", 0, 2, 0, 0, "linear"),
+      lin("buttress.on", 0, 2, 1, 1, "linear"),
+      lin("modernFloor.on", 0, 2, 0, 0, "linear"),
+      lin("lakebed.on", 0, 2, 0, 0, "linear"),
+      lin("lake.level", 0, 2, 0, 0, "linear"),
+      lin("ground.xray", 0, 2, 0, 0, "linear"),
+      lin("foundation.on", 0, 2, 1, 1, "linear"),
+      lin("drains.on", 0, 2, 0, 0, "linear"),
+      lin("domus.on", 0, 2, 0, 0, "linear"),
+      lin("city.on", 0, 2, 1, 1, "linear"),
+      lin("road.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("site.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("walkers.on", 0, 2, 0, 0, "linear"),
+      lin("today.on", 0, 2, 0, 0, "linear"),
+      lin("quake.on", 0, 2, 0, 0, "linear"),
+      lin("night.amount", 0, 2, 0, 0, "linear"),
+      lin("weed.on", W("s8", 0), W("s8", 6), 0.6, 0, "linear"),
+      lin("modernFloor.on", W("s8", 0), W("s8", 4), 0, 1, "inOut"),
+      lin("today.on", W("s8", 10), W("s8", 16), 0, 0.8, "linear"),
+      lin("fade", end(7) - 14, end(7) - 2, 0, 1, "inOut"),
+    ],
+    badges: [
+      { text: "PATRIMÔNIO · 1980", variant: "positive", subtitle: "UNESCO · com o Fórum Romano e o Palatino", appearAt: W("s8", 0) + 1, disappearAt: W("s8", 5) },
+      { text: "MARAVILHA MUNDIAL · 2007", variant: "positive", subtitle: "New7Wonders · voto global", appearAt: W("s8", 5) + 1, disappearAt: W("s8", 9) },
+      { text: "14,7 MILHÕES DE VISITAS", variant: "info", subtitle: "Em 2024 · monumento estatal mais visitado da Itália", appearAt: W("s8", 10) + 1, disappearAt: W("s8", 16) },
+      { text: "NINGUÉM MAIS LUTA AQUI", variant: "info", subtitle: "Os jogos acabaram; ficou a pedra", appearAt: W("s8", 16) + 1, disappearAt: end(7) - 12 },
+    ],
+    highlights: ["PATRIMÔNIO", "HUMANIDADE", "1980", "MARAVILHA", "MUNDO", "2007", "QUINZE", "MILHÕES", "VISITAS", "ANO", "NINGUÉM", "MAIS", "LUTA", "AQUI", "AGORA", "SABE"],
+    captions: [
+      { text: "Patrimônio da", from: W("s8", 0), to: W("s8", 2) },
+      { text: "humanidade", from: W("s8", 2), to: W("s8", 3) },
+      { text: "em 1980,", from: W("s8", 3), to: W("s8", 5) },
+      { text: "maravilha do", from: W("s8", 5), to: W("s8", 7) },
+      { text: "mundo em 2007,", from: W("s8", 7), to: W("s8", 10) },
+      { text: "quinze milhões", from: W("s8", 10), to: W("s8", 12) },
+      { text: "de visitas", from: W("s8", 12), to: W("s8", 14) },
+      { text: "por ano. Ninguém", from: W("s8", 14), to: W("s8", 17) },
+      { text: "mais luta aqui.", from: W("s8", 17), to: W("s8", 20) },
+      { text: "Agora você sabe.", from: W("s8", 20), to: end(7) },
+    ],
+    audioCues: [
+      narration("s8", "planned"),
+      sfx("whoosh-soft", 0, 0.25),
+      sfx("crowd-today", W("s8", 0), 0.18),
+      sfx("badge", W("s8", 1), 0.28),
+      sfx("badge", W("s8", 6), 0.28),
+      sfx("badge", W("s8", 11), 0.28),
+      sfx("camera-click", W("s8", 14), 0.26),
+      sfx("shimmer", W("s8", 20), 0.24),
+      sfx("final", W("s8", 21), 0.32),
+    ],
+  },
+];
+
+// Verificação de integridade da timeline (executada ao importar): contígua, começa em 0, soma DURATION.
+scenes.forEach((cur, i) => {
+  const prev = scenes[i - 1];
+  if (prev && prev.startFrame + prev.durationInFrames !== cur.startFrame) throw new Error(`Buraco/sobreposição entre ${prev.id} e ${cur.id}`);
+});
+const total = scenes.reduce((acc, cur) => acc + cur.durationInFrames, 0);
+if (total !== VIDEO.durationInFrames || scenes[0].startFrame !== 0) throw new Error(`As cenas somam ${total} frames (esperado ${VIDEO.durationInFrames})`);
+
+export const SCENES = scenes;
+export const ALL_AUDIO_CUES = scenes.flatMap((sc) => sc.audioCues.map((c) => ({ ...c, at: c.at + sc.startFrame })));
+
+/** Valor de uma trilha de animação (ex., "wall.era") no frame global. */
+export const track = (target: string, frame: number, fallback = 0) => evaluateTrack(scenes, target, frame, FPS, fallback);
+
+/** Cena ativa no frame global. */
+export const sceneAt = (frame: number) => {
+  for (let i = scenes.length - 1; i >= 0; i--) if (frame >= scenes[i].startFrame) return scenes[i];
+  return scenes[0];
+};
+export const isVisible = (id: string, frame: number) => sceneAt(frame).objects.some((o) => o.id === id && o.visible);

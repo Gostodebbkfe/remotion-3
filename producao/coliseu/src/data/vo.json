@@ -1,0 +1,1130 @@
+{
+ "s1": {
+  "text": "Roma, ano 80: o maior anfiteatro do mundo, cinquenta mil lugares, quarenta e oito metros. O anel sul desabou; o resto aguenta há quase dois mil anos. Como?",
+  "seconds": 11.474,
+  "words": [
+   {
+    "text": "Roma,",
+    "start": 0.05,
+    "end": 0.65
+   },
+   {
+    "text": "ano",
+    "start": 0.85,
+    "end": 1.177
+   },
+   {
+    "text": "80:",
+    "start": 1.177,
+    "end": 1.63
+   },
+   {
+    "text": "o",
+    "start": 1.97,
+    "end": 2.186
+   },
+   {
+    "text": "maior",
+    "start": 2.186,
+    "end": 2.402
+   },
+   {
+    "text": "anfiteatro",
+    "start": 2.402,
+    "end": 3.023
+   },
+   {
+    "text": "do",
+    "start": 3.023,
+    "end": 3.239
+   },
+   {
+    "text": "mundo,",
+    "start": 3.239,
+    "end": 3.59
+   },
+   {
+    "text": "cinquenta",
+    "start": 3.8,
+    "end": 4.352
+   },
+   {
+    "text": "mil",
+    "start": 4.352,
+    "end": 4.598
+   },
+   {
+    "text": "lugares,",
+    "start": 4.598,
+    "end": 5.15
+   },
+   {
+    "text": "quarenta",
+    "start": 5.34,
+    "end": 5.769
+   },
+   {
+    "text": "e",
+    "start": 5.769,
+    "end": 5.96
+   },
+   {
+    "text": "oito",
+    "start": 5.96,
+    "end": 6.27
+   },
+   {
+    "text": "metros.",
+    "start": 6.27,
+    "end": 6.58
+   },
+   {
+    "text": "O",
+    "start": 6.9,
+    "end": 7.125
+   },
+   {
+    "text": "anel",
+    "start": 7.125,
+    "end": 7.49
+   },
+   {
+    "text": "sul",
+    "start": 7.49,
+    "end": 7.714
+   },
+   {
+    "text": "desabou;",
+    "start": 7.714,
+    "end": 8.22
+   },
+   {
+    "text": "o",
+    "start": 8.56,
+    "end": 8.762
+   },
+   {
+    "text": "resto",
+    "start": 8.762,
+    "end": 9.091
+   },
+   {
+    "text": "aguenta",
+    "start": 9.091,
+    "end": 9.546
+   },
+   {
+    "text": "há",
+    "start": 9.546,
+    "end": 9.748
+   },
+   {
+    "text": "quase",
+    "start": 9.748,
+    "end": 10.077
+   },
+   {
+    "text": "dois",
+    "start": 10.077,
+    "end": 10.279
+   },
+   {
+    "text": "mil",
+    "start": 10.279,
+    "end": 10.481
+   },
+   {
+    "text": "anos.",
+    "start": 10.481,
+    "end": 10.81
+   },
+   {
+    "text": "Como?",
+    "start": 11.13,
+    "end": 11.43
+   }
+  ]
+ },
+ "s2": {
+  "text": "Tudo começa num lago: o lago do palácio de Nero. Vespasiano manda drenar e despejar um anel de concreto de doze metros. A base de tudo.",
+  "seconds": 9.495,
+  "words": [
+   {
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.39
+   },
+   {
+    "text": "começa",
+    "start": 0.39,
+    "end": 0.847
+   },
+   {
+    "text": "num",
+    "start": 0.847,
+    "end": 1.05
+   },
+   {
+    "text": "lago:",
+    "start": 1.05,
+    "end": 1.38
+   },
+   {
+    "text": "o",
+    "start": 1.69,
+    "end": 1.884
+   },
+   {
+    "text": "lago",
+    "start": 1.884,
+    "end": 2.2
+   },
+   {
+    "text": "do",
+    "start": 2.2,
+    "end": 2.394
+   },
+   {
+    "text": "palácio",
+    "start": 2.394,
+    "end": 2.83
+   },
+   {
+    "text": "de",
+    "start": 2.83,
+    "end": 3.025
+   },
+   {
+    "text": "Nero.",
+    "start": 3.025,
+    "end": 3.34
+   },
+   {
+    "text": "Vespasiano",
+    "start": 3.66,
+    "end": 4.329
+   },
+   {
+    "text": "manda",
+    "start": 4.329,
+    "end": 4.708
+   },
+   {
+    "text": "drenar",
+    "start": 4.708,
+    "end": 5.086
+   },
+   {
+    "text": "e",
+    "start": 5.086,
+    "end": 5.319
+   },
+   {
+    "text": "despejar",
+    "start": 5.319,
+    "end": 5.843
+   },
+   {
+    "text": "um",
+    "start": 5.843,
+    "end": 6.076
+   },
+   {
+    "text": "anel",
+    "start": 6.076,
+    "end": 6.454
+   },
+   {
+    "text": "de",
+    "start": 6.454,
+    "end": 6.687
+   },
+   {
+    "text": "concreto",
+    "start": 6.687,
+    "end": 7.211
+   },
+   {
+    "text": "de",
+    "start": 7.211,
+    "end": 7.443
+   },
+   {
+    "text": "doze",
+    "start": 7.443,
+    "end": 7.822
+   },
+   {
+    "text": "metros.",
+    "start": 7.822,
+    "end": 8.2
+   },
+   {
+    "text": "A",
+    "start": 8.52,
+    "end": 8.693
+   },
+   {
+    "text": "base",
+    "start": 8.693,
+    "end": 8.975
+   },
+   {
+    "text": "de",
+    "start": 8.975,
+    "end": 9.148
+   },
+   {
+    "text": "tudo.",
+    "start": 9.148,
+    "end": 9.43
+   }
+  ]
+ },
+ "s3": {
+  "text": "Depois, dez anos de obra: cem mil metros cúbicos de travertino, de Tívoli. Tufa por dentro, concreto nas abóbadas e trezentas toneladas de ferro prendendo pedra em pedra.",
+  "seconds": 11.611,
+  "words": [
+   {
+    "text": "Depois,",
+    "start": 0.05,
+    "end": 0.62
+   },
+   {
+    "text": "dez",
+    "start": 0.82,
+    "end": 1.047
+   },
+   {
+    "text": "anos",
+    "start": 1.047,
+    "end": 1.415
+   },
+   {
+    "text": "de",
+    "start": 1.415,
+    "end": 1.642
+   },
+   {
+    "text": "obra:",
+    "start": 1.642,
+    "end": 2.01
+   },
+   {
+    "text": "cem",
+    "start": 2.34,
+    "end": 2.561
+   },
+   {
+    "text": "mil",
+    "start": 2.561,
+    "end": 2.782
+   },
+   {
+    "text": "metros",
+    "start": 2.782,
+    "end": 3.14
+   },
+   {
+    "text": "cúbicos",
+    "start": 3.14,
+    "end": 3.637
+   },
+   {
+    "text": "de",
+    "start": 3.637,
+    "end": 3.858
+   },
+   {
+    "text": "travertino,",
+    "start": 3.858,
+    "end": 4.492
+   },
+   {
+    "text": "de",
+    "start": 4.492,
+    "end": 4.713
+   },
+   {
+    "text": "Tívoli.",
+    "start": 4.713,
+    "end": 5.21
+   },
+   {
+    "text": "Tufa",
+    "start": 5.53,
+    "end": 6.421
+   },
+   {
+    "text": "por",
+    "start": 6.421,
+    "end": 6.969
+   },
+   {
+    "text": "dentro,",
+    "start": 6.969,
+    "end": 7.86
+   },
+   {
+    "text": "concreto",
+    "start": 8.13,
+    "end": 8.491
+   },
+   {
+    "text": "nas",
+    "start": 8.491,
+    "end": 8.652
+   },
+   {
+    "text": "abóbadas",
+    "start": 8.652,
+    "end": 9.113
+   },
+   {
+    "text": "e",
+    "start": 9.113,
+    "end": 9.273
+   },
+   {
+    "text": "trezentas",
+    "start": 9.273,
+    "end": 9.634
+   },
+   {
+    "text": "toneladas",
+    "start": 9.634,
+    "end": 10.096
+   },
+   {
+    "text": "de",
+    "start": 10.096,
+    "end": 10.256
+   },
+   {
+    "text": "ferro",
+    "start": 10.256,
+    "end": 10.517
+   },
+   {
+    "text": "prendendo",
+    "start": 10.517,
+    "end": 10.878
+   },
+   {
+    "text": "pedra",
+    "start": 10.878,
+    "end": 11.139
+   },
+   {
+    "text": "em",
+    "start": 11.139,
+    "end": 11.299
+   },
+   {
+    "text": "pedra.",
+    "start": 11.299,
+    "end": 11.56
+   }
+  ]
+ },
+ "s4": {
+  "text": "O segredo está no vazio: oitenta arcos por andar; o peso desce pelos pilares e o prédio não racha. Abóbadas de concreto com cinza vulcânica: só endurece.",
+  "seconds": 10.573,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.323
+   },
+   {
+    "text": "segredo",
+    "start": 0.323,
+    "end": 0.938
+   },
+   {
+    "text": "está",
+    "start": 0.938,
+    "end": 1.383
+   },
+   {
+    "text": "no",
+    "start": 1.383,
+    "end": 1.656
+   },
+   {
+    "text": "vazio:",
+    "start": 1.656,
+    "end": 2.1
+   },
+   {
+    "text": "oitenta",
+    "start": 2.21,
+    "end": 2.622
+   },
+   {
+    "text": "arcos",
+    "start": 2.622,
+    "end": 2.919
+   },
+   {
+    "text": "por",
+    "start": 2.919,
+    "end": 3.102
+   },
+   {
+    "text": "andar;",
+    "start": 3.102,
+    "end": 3.4
+   },
+   {
+    "text": "o",
+    "start": 3.73,
+    "end": 3.924
+   },
+   {
+    "text": "peso",
+    "start": 3.924,
+    "end": 4.239
+   },
+   {
+    "text": "desce",
+    "start": 4.239,
+    "end": 4.555
+   },
+   {
+    "text": "pelos",
+    "start": 4.555,
+    "end": 4.87
+   },
+   {
+    "text": "pilares",
+    "start": 4.87,
+    "end": 5.307
+   },
+   {
+    "text": "e",
+    "start": 5.307,
+    "end": 5.501
+   },
+   {
+    "text": "o",
+    "start": 5.501,
+    "end": 5.695
+   },
+   {
+    "text": "prédio",
+    "start": 5.695,
+    "end": 6.011
+   },
+   {
+    "text": "não",
+    "start": 6.011,
+    "end": 6.205
+   },
+   {
+    "text": "racha.",
+    "start": 6.205,
+    "end": 6.52
+   },
+   {
+    "text": "Abóbadas",
+    "start": 6.85,
+    "end": 7.491
+   },
+   {
+    "text": "de",
+    "start": 7.491,
+    "end": 7.713
+   },
+   {
+    "text": "concreto",
+    "start": 7.713,
+    "end": 8.215
+   },
+   {
+    "text": "com",
+    "start": 8.215,
+    "end": 8.437
+   },
+   {
+    "text": "cinza",
+    "start": 8.437,
+    "end": 8.799
+   },
+   {
+    "text": "vulcânica:",
+    "start": 8.799,
+    "end": 9.44
+   },
+   {
+    "text": "só",
+    "start": 9.65,
+    "end": 9.875
+   },
+   {
+    "text": "endurece.",
+    "start": 9.875,
+    "end": 10.52
+   }
+  ]
+ },
+ "s5": {
+  "text": "Lá em cima, duzentos e quarenta mastros erguem o velário: lona armada por mil marinheiros. Sombra para cinquenta mil, sem colunas no meio.",
+  "seconds": 9.132,
+  "words": [
+   {
+    "text": "Lá",
+    "start": 0.05,
+    "end": 0.243
+   },
+   {
+    "text": "em",
+    "start": 0.243,
+    "end": 0.436
+   },
+   {
+    "text": "cima,",
+    "start": 0.436,
+    "end": 0.75
+   },
+   {
+    "text": "duzentos",
+    "start": 0.91,
+    "end": 1.452
+   },
+   {
+    "text": "e",
+    "start": 1.452,
+    "end": 1.693
+   },
+   {
+    "text": "quarenta",
+    "start": 1.693,
+    "end": 2.235
+   },
+   {
+    "text": "mastros",
+    "start": 2.235,
+    "end": 2.626
+   },
+   {
+    "text": "erguem",
+    "start": 2.626,
+    "end": 3.017
+   },
+   {
+    "text": "o",
+    "start": 3.017,
+    "end": 3.258
+   },
+   {
+    "text": "velário:",
+    "start": 3.258,
+    "end": 3.8
+   },
+   {
+    "text": "lona",
+    "start": 4.05,
+    "end": 4.403
+   },
+   {
+    "text": "armada",
+    "start": 4.403,
+    "end": 4.891
+   },
+   {
+    "text": "por",
+    "start": 4.891,
+    "end": 5.109
+   },
+   {
+    "text": "mil",
+    "start": 5.109,
+    "end": 5.326
+   },
+   {
+    "text": "marinheiros.",
+    "start": 5.326,
+    "end": 5.95
+   },
+   {
+    "text": "Sombra",
+    "start": 6.28,
+    "end": 6.658
+   },
+   {
+    "text": "para",
+    "start": 6.658,
+    "end": 7.035
+   },
+   {
+    "text": "cinquenta",
+    "start": 7.035,
+    "end": 7.558
+   },
+   {
+    "text": "mil,",
+    "start": 7.558,
+    "end": 7.79
+   },
+   {
+    "text": "sem",
+    "start": 8.0,
+    "end": 8.211
+   },
+   {
+    "text": "colunas",
+    "start": 8.211,
+    "end": 8.687
+   },
+   {
+    "text": "no",
+    "start": 8.687,
+    "end": 8.899
+   },
+   {
+    "text": "meio.",
+    "start": 8.899,
+    "end": 9.11
+   }
+  ]
+ },
+ "s6": {
+  "text": "Embaixo da arena, outro mundo: dois andares de túneis e jaulas. Guinchos fazem subir leões e cenário por alçapões. A arena é um palco com armadilha.",
+  "seconds": 10.25,
+  "words": [
+   {
+    "text": "Embaixo",
+    "start": 0.05,
+    "end": 0.471
+   },
+   {
+    "text": "da",
+    "start": 0.471,
+    "end": 0.659
+   },
+   {
+    "text": "arena,",
+    "start": 0.659,
+    "end": 1.08
+   },
+   {
+    "text": "outro",
+    "start": 1.28,
+    "end": 1.64
+   },
+   {
+    "text": "mundo:",
+    "start": 1.64,
+    "end": 2.0
+   },
+   {
+    "text": "dois",
+    "start": 2.31,
+    "end": 2.568
+   },
+   {
+    "text": "andares",
+    "start": 2.568,
+    "end": 3.147
+   },
+   {
+    "text": "de",
+    "start": 3.147,
+    "end": 3.405
+   },
+   {
+    "text": "túneis",
+    "start": 3.405,
+    "end": 3.824
+   },
+   {
+    "text": "e",
+    "start": 3.824,
+    "end": 4.081
+   },
+   {
+    "text": "jaulas.",
+    "start": 4.081,
+    "end": 4.5
+   },
+   {
+    "text": "Guinchos",
+    "start": 4.83,
+    "end": 5.231
+   },
+   {
+    "text": "fazem",
+    "start": 5.231,
+    "end": 5.631
+   },
+   {
+    "text": "subir",
+    "start": 5.631,
+    "end": 6.032
+   },
+   {
+    "text": "leões",
+    "start": 6.032,
+    "end": 6.278
+   },
+   {
+    "text": "e",
+    "start": 6.278,
+    "end": 6.524
+   },
+   {
+    "text": "cenário",
+    "start": 6.524,
+    "end": 7.079
+   },
+   {
+    "text": "por",
+    "start": 7.079,
+    "end": 7.325
+   },
+   {
+    "text": "alçapões.",
+    "start": 7.325,
+    "end": 7.88
+   },
+   {
+    "text": "A",
+    "start": 8.26,
+    "end": 8.44
+   },
+   {
+    "text": "arena",
+    "start": 8.44,
+    "end": 8.843
+   },
+   {
+    "text": "é",
+    "start": 8.843,
+    "end": 9.023
+   },
+   {
+    "text": "um",
+    "start": 9.023,
+    "end": 9.203
+   },
+   {
+    "text": "palco",
+    "start": 9.203,
+    "end": 9.494
+   },
+   {
+    "text": "com",
+    "start": 9.494,
+    "end": 9.674
+   },
+   {
+    "text": "armadilha.",
+    "start": 9.674,
+    "end": 10.19
+   }
+  ]
+ },
+ "s7": {
+  "text": "Os jogos acabam; o prédio vira pedreira: arrancam o ferro das juntas. Em 1349, um terremoto derruba o anel sul, em terreno mais mole. A pedra vai para os palácios de Roma. O norte aguenta.",
+  "seconds": 13.353,
+  "words": [
+   {
+    "text": "Os",
+    "start": 0.05,
+    "end": 0.272
+   },
+   {
+    "text": "jogos",
+    "start": 0.272,
+    "end": 0.632
+   },
+   {
+    "text": "acabam;",
+    "start": 0.632,
+    "end": 1.13
+   },
+   {
+    "text": "o",
+    "start": 1.33,
+    "end": 1.524
+   },
+   {
+    "text": "prédio",
+    "start": 1.524,
+    "end": 1.839
+   },
+   {
+    "text": "vira",
+    "start": 1.839,
+    "end": 2.154
+   },
+   {
+    "text": "pedreira:",
+    "start": 2.154,
+    "end": 2.59
+   },
+   {
+    "text": "arrancam",
+    "start": 2.79,
+    "end": 3.276
+   },
+   {
+    "text": "o",
+    "start": 3.276,
+    "end": 3.492
+   },
+   {
+    "text": "ferro",
+    "start": 3.492,
+    "end": 3.843
+   },
+   {
+    "text": "das",
+    "start": 3.843,
+    "end": 4.059
+   },
+   {
+    "text": "juntas.",
+    "start": 4.059,
+    "end": 4.41
+   },
+   {
+    "text": "Em",
+    "start": 4.73,
+    "end": 4.935
+   },
+   {
+    "text": "1349,",
+    "start": 4.935,
+    "end": 6.42
+   },
+   {
+    "text": "um",
+    "start": 6.58,
+    "end": 6.781
+   },
+   {
+    "text": "terremoto",
+    "start": 6.781,
+    "end": 7.359
+   },
+   {
+    "text": "derruba",
+    "start": 7.359,
+    "end": 7.811
+   },
+   {
+    "text": "o",
+    "start": 7.811,
+    "end": 8.012
+   },
+   {
+    "text": "anel",
+    "start": 8.012,
+    "end": 8.339
+   },
+   {
+    "text": "sul,",
+    "start": 8.339,
+    "end": 8.54
+   },
+   {
+    "text": "em",
+    "start": 8.79,
+    "end": 8.957
+   },
+   {
+    "text": "terreno",
+    "start": 8.957,
+    "end": 9.332
+   },
+   {
+    "text": "mais",
+    "start": 9.332,
+    "end": 9.499
+   },
+   {
+    "text": "mole.",
+    "start": 9.499,
+    "end": 9.77
+   },
+   {
+    "text": "A",
+    "start": 10.09,
+    "end": 10.262
+   },
+   {
+    "text": "pedra",
+    "start": 10.262,
+    "end": 10.541
+   },
+   {
+    "text": "vai",
+    "start": 10.541,
+    "end": 10.712
+   },
+   {
+    "text": "para",
+    "start": 10.712,
+    "end": 10.991
+   },
+   {
+    "text": "os",
+    "start": 10.991,
+    "end": 11.163
+   },
+   {
+    "text": "palácios",
+    "start": 11.163,
+    "end": 11.549
+   },
+   {
+    "text": "de",
+    "start": 11.549,
+    "end": 11.721
+   },
+   {
+    "text": "Roma.",
+    "start": 11.721,
+    "end": 12.0
+   },
+   {
+    "text": "O",
+    "start": 12.44,
+    "end": 12.614
+   },
+   {
+    "text": "norte",
+    "start": 12.614,
+    "end": 12.898
+   },
+   {
+    "text": "aguenta.",
+    "start": 12.898,
+    "end": 13.29
+   }
+  ]
+ },
+ "s8": {
+  "text": "Patrimônio da humanidade em 1980, maravilha do mundo em 2007, quinze milhões de visitas por ano. Ninguém mais luta aqui. Agora você sabe.",
+  "seconds": 9.578,
+  "words": [
+   {
+    "text": "Patrimônio",
+    "start": 0.06,
+    "end": 0.61
+   },
+   {
+    "text": "da",
+    "start": 0.61,
+    "end": 0.801
+   },
+   {
+    "text": "humanidade",
+    "start": 0.801,
+    "end": 1.471
+   },
+   {
+    "text": "em",
+    "start": 1.471,
+    "end": 1.662
+   },
+   {
+    "text": "1980,",
+    "start": 1.662,
+    "end": 2.81
+   },
+   {
+    "text": "maravilha",
+    "start": 3.02,
+    "end": 3.566
+   },
+   {
+    "text": "do",
+    "start": 3.566,
+    "end": 3.756
+   },
+   {
+    "text": "mundo",
+    "start": 3.756,
+    "end": 4.065
+   },
+   {
+    "text": "em",
+    "start": 4.065,
+    "end": 4.255
+   },
+   {
+    "text": "2007,",
+    "start": 4.255,
+    "end": 4.92
+   },
+   {
+    "text": "quinze",
+    "start": 5.21,
+    "end": 5.527
+   },
+   {
+    "text": "milhões",
+    "start": 5.527,
+    "end": 5.844
+   },
+   {
+    "text": "de",
+    "start": 5.844,
+    "end": 6.039
+   },
+   {
+    "text": "visitas",
+    "start": 6.039,
+    "end": 6.478
+   },
+   {
+    "text": "por",
+    "start": 6.478,
+    "end": 6.673
+   },
+   {
+    "text": "ano.",
+    "start": 6.673,
+    "end": 6.99
+   },
+   {
+    "text": "Ninguém",
+    "start": 7.3,
+    "end": 7.599
+   },
+   {
+    "text": "mais",
+    "start": 7.599,
+    "end": 7.783
+   },
+   {
+    "text": "luta",
+    "start": 7.783,
+    "end": 8.081
+   },
+   {
+    "text": "aqui.",
+    "start": 8.081,
+    "end": 8.38
+   },
+   {
+    "text": "Agora",
+    "start": 8.72,
+    "end": 9.047
+   },
+   {
+    "text": "você",
+    "start": 9.047,
+    "end": 9.284
+   },
+   {
+    "text": "sabe.",
+    "start": 9.284,
+    "end": 9.52
+   }
+  ]
+ }
+}

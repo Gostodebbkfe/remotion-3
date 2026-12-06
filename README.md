@@ -14,6 +14,7 @@ folha de entrega). `remotion-problem-resolve-video.zip` é o pacote de referênc
 | Cristo Redentor, de noite | `producao/cristo-redentor-2/` | `cristo-redentor-noite.mp4` (v2) |
 | Muralha da China | `producao/muralha-da-china-2/` | `muralha-da-obra.mp4` (v3) |
 | Chichén Itzá | `producao/chichen-itza/` | `chichen-itza.mp4` (v3) |
+| Coliseu de Roma | `producao/coliseu/` | `coliseu.mp4` (v1) |
 
 `producao/cristo-redentor/` e `producao/muralha-da-china/` guardam as primeiras versões dos vídeos 2 e 3 (mantidas por histórico).
 Em cada projeto: `roteiro.md` (briefing, cenas, fontes, declarações), `README.md` (mapa do projeto + comandos),
