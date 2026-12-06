@@ -19,7 +19,7 @@ export const ObraScene = {
     return (
       <>
         <InfoPanel x={1080 - SAFE.side - 520} y={1010} width={520} title="MATERIAIS" rows={rows} opacity={panel} />
-        <WorldLabel pose={pose} point={[QUARRY[0], 9, QUARRY[2]]} text="TÍVOLI · 30 KM" appear={vis(at(10), at(14))} offset={[0, -60]} accent={PALETTE.warning} />
+        <WorldLabel pose={pose} point={[QUARRY[0] - 24, 12, QUARRY[2] - 6]} text="TÍVOLI · 30 KM" appear={vis(at(10), at(14))} offset={[0, -60]} accent={PALETTE.warning} />
       </>
     );
   },

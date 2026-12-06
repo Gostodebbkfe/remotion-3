@@ -1,6 +1,6 @@
 # Status — Vídeo 6 (Coliseu de Roma)
 
-**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-06)**
+**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-06)** · **v2 (rodada de AJUSTES) ENTREGUE (2026-12-06)**
 
 ## Fase 1
 - [x] Pesquisa (16 fontes; ≥ 2 por número) → `roteiro.md` §5.1
@@ -42,12 +42,34 @@
 - [x] Storyboard regenerado com os cortes reais (`storyboard/s1..s8.png` nos frames 352 · 439 · 762 · 1115 · 1470 · 1870 · 2170 · 2600)
 - [x] Preview `scripts/preview-mp4.mjs 3006 out/coliseu.mp4` (HTTP 200/206) · preview 3005 do vídeo 5 encerrado (só o 3006 no ar)
 
+## v2 — rodada de ajustes (4 pedidos do usuário)
+- [x] **Casas em volta do Coliseu**: `Terrain.tsx` reescrito — cidade em malha de ruas com casas de 1–3 pavimentos (telhados de 4 águas,
+      beirais, chaminés, janelas por face, portais), árvores, templo no Palatino, teatro de Marcelo; corredores de câmera no `clearOf`;
+      `city.on` vira aparição estável por casa e cresce 35% → 100% durante a S3 (sem pulo nos cortes)
+- [x] **Travertino de Tívoli**: jazida fora do Esquilino (colina recuada) — morro em 3 terraços com frentes de corte segmentadas,
+      trincheiras, poço, blocos, cascalho, escada, andaime, grua, guincho, rampa, 13 operários + 3 carregadores; `quarryView` 240 m
+- [x] **Saída das jaulas (S6)**: poço do elevador com paredes de tufa, polia, 4 cordas, guincho com tambor/corda/manivela, jaula de
+      barras com piso de tábuas, `Lion.tsx` na jaula e em 3 das 11 jaulas do hipogeu; `hypoClose` 62 m
+- [x] **Museu/hoje (S8)**: `Today.tsx` (praça pavimentada, cerca, totems, bilheteiras, pinheiros) + turistas parados/circulando;
+      push-in final `todayEnd` (360 m, az 345, el 12) mostra praça e carcaça sul de perto
+- [x] **Queda do anel sul (S7)**: tombamento → despenco em cascata com fragmentos; lajes dos ambulatórios sul caem; anel interno perde
+      3º andar e ático no sul (carcaça radial exposta); poeira em 2 camadas (96 partículas); entulho em montão (340 blocos)
+- [x] Continuidade nos cortes: S5→S6 (mastros/velário/marinheiros persistem; baixam fora de quadro na S7), S3→S4 (carroças), S4→S5 e
+      S7→S8 (cidade 100%, palácios/jazida) — `cuts-v2a/b.png` com os 7 cortes conferidos
+- [x] Bug: buraco do solo sob a arena mostrava o céu com `build = 0` (S3, ~1 s) → tampa de grama `arenaOpen` com crossfade para a areia
+- [x] Cadeia gen → sync → validate → probe → tsc → eslint verde; stills `sheet-r1..r10.png`
+- [x] Render v2 (2700 q, concurrency 2, 5575 s + 2º render final) → `loudnorm` → **−14,0 LUFS · LRA 2,9 LU · pico −1,46 dBFS · 0 amostras
+      ≥ −0,1 dBFS** · 90,00 s · 1080×1920 · 65 MB · `check-audio.py` 45 ready / 0 faltando
+- [x] Folha de entrega `out/coliseu-sheet.png` (25 quadros) · storyboard regenerado · docs atualizados · preview 3006 reiniciado
+
 ## Entregas
-`out/coliseu.mp4` (60 MB, v1) · `out/coliseu-sheet.png` · `out/coliseu-thumbnail.png` · `out/coliseu-raw.mp4`
+`out/coliseu.mp4` (65 MB, v2) · `out/coliseu-sheet.png` · `out/coliseu-thumbnail.png` · `out/coliseu-raw.mp4`
 
 ## Pendências / observações
 - Tempos por palavra da VO estimados (alinhamento local, não forçado) — declarado no README e em `roteiro.md` §5.2.
 - Itens visuais conhecidos (não bloqueiam): a cavea de mármore aparece inteira também na ruína/hoje (declarado em §5.2); a régua
   "189 m" tem pouco contraste na fachada clara (S4); o rótulo "1 000 MARINHEIROS" fica sobre a parede clara em parte do plano (S5);
   o alçapão do guincho é um quadrado escuro (ferro) no piso da arena — intencional (`Colosseum.tsx`), visível em close (S6/S7);
-  o mato já aparece na cavea quando a câmera recua na abertura da S7 (salto de estado no corte, escondido pelo close do hipogeu).
+  o mato já aparece na cavea quando a câmera recua na abertura da S7 (salto de estado no corte, escondido pelo close do hipogeu);
+  na S2 → S3 a chicotada de 6 quadros passa por dentro do solo translúcido do raio-x (2 quadros, transição desenhada); no push-in
+  final da S8 a encosta sul do Palatino ocupa o terço inferior por ~1 s no meio do movimento.

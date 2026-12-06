@@ -3,7 +3,8 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Vec3 } from "../utils/animation";
 
-export type Instance = { p: Vec3; r?: Vec3; s?: Vec3 | number; c?: string };
+/** `q` = quaternion [x, y, z, w] opcional (substitui `r`; útil para "giro primeiro, inclinação depois"). */
+export type Instance = { p: Vec3; r?: Vec3; q?: [number, number, number, number]; s?: Vec3 | number; c?: string };
 
 /** Malha instanciada: `items` são recompostos a cada mudança (matrizes + cores). count = items.length (>= 1). */
 export const Instanced: React.FC<{
@@ -24,8 +25,8 @@ export const Instanced: React.FC<{
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       d.position.set(it.p[0], it.p[1], it.p[2]);
-      const r = it.r ?? [0, 0, 0];
-      d.rotation.set(r[0], r[1], r[2]);
+      if (it.q) d.quaternion.set(it.q[0], it.q[1], it.q[2], it.q[3]);
+      else d.rotation.set(...(it.r ?? [0, 0, 0]));
       if (typeof it.s === "number") d.scale.setScalar(it.s);
       else if (it.s) d.scale.set(it.s[0], it.s[1], it.s[2]);
       else d.scale.set(1, 1, 1);
@@ -54,6 +55,18 @@ export const segment = (a: Vec3, b: Vec3, r = 0.1): Instance => {
 export const UNIT_CYLINDER = new THREE.CylinderGeometry(1, 1, 1, 6, 1);
 export const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
 export const UNIT_CONE = new THREE.ConeGeometry(1, 1, 6);
+export const UNIT_SPHERE = new THREE.SphereGeometry(1, 8, 6);
+/** Pirâmide de base quadrada alinhada aos eixos (meia-lado = 0,707), base em y = 0, ápice em y = 1: telhados de 4 águas, frontões. */
+export const PYRAMID = new THREE.ConeGeometry(1, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0);
+export const PYRAMID_HALF = Math.SQRT1_2; // multiplica a meia-largura desejada para dar o scale do PYRAMID
+
+/** Quaternion [x, y, z, w] de "yaw primeiro, depois inclinação `tilt` sobre o X local (negativo = topo para -z local), depois roll". */
+export const yawTilt = (yaw: number, tilt: number, roll = 0): [number, number, number, number] => {
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0));
+  q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, 0, 0)));
+  if (roll) q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, roll)));
+  return [q.x, q.y, q.z, q.w];
+};
 
 /** Forma de elipse (em XY) com furo elíptico opcional, para extrudar anéis (degraus, lajes, muros). */
 export const ringGeometry = (aOut: number, bOut: number, aIn: number, bIn: number, h: number, segments = 96): THREE.BufferGeometry => {

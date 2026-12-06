@@ -1,7 +1,7 @@
 # Roteiro — Coliseu de Roma: como foi construído (e por que ainda está lá) — Short 90 s
 
 > Vídeo 6 — Fase 1 (planejamento, 2026-12-06). Convenção de timestamps MM:SS a 30 fps; quadros em intervalo
-> semiaberto [início, fim); 90 s = 2700 frames (0–2699). Status: **FASE 1 APROVADA (2026-12-06) · FASE 2 ENTREGUE** — os
+> semiaberto [início, fim); 90 s = 2700 frames (0–2699). Status: **FASE 1 APROVADA (2026-12-06) · FASE 2 ENTREGUE (v1) · v2 = rodada de ajustes ENTREGUE (2026-12-06)** — os
 > tempos de §2 são os planejados; os cortes reais estão em §3 ("Real"). O projeto em `producao/coliseu/` já tem o motor copiado do vídeo 5 (`tsc`/`eslint` limpos,
 > `scene-plan.ts`/`scenes.ts` validados e sondados com o timing planejado), uma **prévia** do mundo 3D só para
 > conferir escala, estado e enquadramento das câmeras (stills em meia resolução de 20 quadros-chave conferidos,
@@ -313,8 +313,11 @@ contraforte, turistas) na s8; a cidade e as colinas não cobrem o monumento em n
    de 5 m, fundação de 31 m de largura e 12 m) e a distância Tívoli → Roma (~30 km, mostrada só como rótulo) estão em
    **escala real** no modelo; as cotas em tela (48 m, 34 m, 12 m, 189 m, 30 km) são medidas no diorama ou ditas pelo
    rótulo. Simplificações declaradas: o lago de Nero (110 × 85 m no modelo) é menor que o real (~4 ha); a cidade ao
-   redor tem menos edifícios que a Roma de 80 d.C.; a pedreira é "esquemática" (fica a 30 km, aparece a ~300 m para
-   caber no quadro); as colinas são baixas para não fechar as câmeras; os palácios de Roma são blocos genéricos.
+   redor tem menos edifícios que a Roma de 80 d.C.; a jazida de Tívoli é "esquemática" (fica a 30 km, aparece a ~300 m para
+   caber no quadro; os três terraços, o poço e a equipe são genéricos); as colinas são baixas para não fechar as câmeras; os
+   palácios de Roma são blocos genéricos; na ruína, o anel externo sul cai inteiro e o anel interno perde o 3º andar e o ático
+   no sul (a altura do que restou varia na realidade), com a cavea de mármore inteira; a praça moderna, a cerca, os totems e as
+   bilheteiras são esquemáticos (v2).
 2. **"Ano 80":** ano da inauguração por Tito (100 dias de jogos); as obras começaram sob Vespasiano entre 70 e 72
    d.C. (fontes variam) — "dez anos de obra" é a forma arredondada de 70/72 → 80. O hipogeu é de Domiciano (81–96),
    ou seja, depois dos "dez anos"; a cena 6 não data o hipogeu na voz, só no badge.

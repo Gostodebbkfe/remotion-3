@@ -117,7 +117,7 @@ const P = {
   lagoRing: orbit([30, -4, 25], 170, 40, 26), // dentro do quadrante cortado pelo raio-x, olhando a face externa do anel e as paredes de terra
   // s3 — como (1): a obra — fachada oeste com os guindastes de roda; a jazida de Tívoli; a fachada subindo
   obraWide: orbit([-20, 16, 0], 340, 292, 14),
-  quarryView: orbit([QUARRY[0] - 30, 4, QUARRY[2] + 36], 190, 315, 18), // do sudoeste: a jazida e a Via Tiburtina chegando
+  quarryView: orbit([QUARRY[0] - 8, 5, QUARRY[2] + 4], 240, 318, 21), // do sudoeste: o morro de travertino em terraços, a rampa e a Via Tiburtina chegando
   obraWide2: orbit([-10, 20, 0], 300, 300, 12),
   // s4 — como (2): as arcadas — frontal da face norte (10 vãos, altura toda); tracking; plano geral alto (plateia)
   arcadeFront: orbit([0, 24, -78], 310, 180, 4),
@@ -129,14 +129,14 @@ const P = {
   sailorClose: orbit([75, 15, -42], 210, 110, 16), // de fora: marinheiros embaixo, ático, mastros e lona em cima
   // s6 — como (4): o hipogeu — alto sobre a arena (o quarto sudeste do piso abre); depois descendo para o alçapão do elevador
   arenaHigh: orbit([10, 0, 10], 160, 160, 48),
-  hypoClose: orbit([6, -2, 6.5], 70, 330, 55), // de cima, dentro da tigela, no alçapão do elevador (quadrante SE)
+  hypoClose: orbit([6, -2.5, 6.5], 62, 330, 52), // de cima, dentro da tigela, no poço do elevador e na jaula do leão (quadrante SE)
   // s7 — por que está assim (1): a pedreira e o terremoto — o lado sul de perto (o anel externo cai); depois os palácios ao sudeste
   ruinSouth: orbit([0, 20, 20], 700, 22, 12),
   ruinWide: orbit([0, 20, 10], 690, 40, 13),
   palacesView: orbit([PALACES[0] * 0.25, 20, PALACES[2] * 0.25], 700, 50, 15), // os palácios a sudeste entram pelo lado direito
   // s8 — hoje: a ponta oeste (contraforte de Stern), o anel norte de pé e o sul aberto; recuo final
   todayWest: Object.assign(orbit([0, 20, 0], 640, 262, 10), { zoom: 0.86 }),
-  todayEnd: Object.assign(orbit([0, 18, 0], 620, 240, 9), { zoom: 0.86 }),
+  todayEnd: Object.assign(orbit([6, 12, 14], 360, 345, 12), { zoom: 0.86 }), // push-in final (sul, el 12° para passar por cima do Palatino): a praça, a cerca, os turistas e a carcaça sul de perto
 };
 
 const OBJ = {
@@ -206,7 +206,7 @@ objects = [
 ]
 
 # trilhas: (alvo, início, fim, de, para[, easing])
-Z = [("colosseum.build", "1", "1"), ("ruin.on", "0", "0"), ("floor.on", "1", "1"), ("floor.cut", "0", "0"), ("masts.on", "0", "0"), ("velarium.on", "0", "0"), ("crowd.on", "0", "0"),
+Z = [("plaza.on", "0", "0"), ("colosseum.build", "1", "1"), ("ruin.on", "0", "0"), ("floor.on", "1", "1"), ("floor.cut", "0", "0"), ("masts.on", "0", "0"), ("velarium.on", "0", "0"), ("crowd.on", "0", "0"),
      ("weed.on", "0", "0"), ("lift.on", "0", "0"), ("show.on", "0", "0"), ("buttress.on", "0", "0"), ("modernFloor.on", "0", "0"), ("lakebed.on", "0", "0"), ("lake.level", "0", "0"),
      ("ground.xray", "0", "0"), ("foundation.on", "1", "1"), ("drains.on", "0", "0"), ("domus.on", "0", "0"), ("city.on", "1", "1"), ("road.on", "0", "0"), ("quarry.on", "0", "0"),
      ("palaces.on", "0", "0"), ("site.on", "0", "0"), ("carts.on", "0", "0"), ("sailors.on", "0", "0"), ("walkers.on", "0", "0"), ("today.on", "0", "0"), ("quake.on", "0", "0"), ("night.amount", "0", "0")]
@@ -221,27 +221,31 @@ def state(**kw):
 
 
 anims = [
-    state(ruin_on=1, buttress_on=1, modernFloor_on=1, weed_on=0, today_on=0.6) +
+    state(ruin_on=1, buttress_on=1, modernFloor_on=1, weed_on=0, today_on=0.6, plaza_on=1) +
     [("ruler.reveal", W("s1", 11), W("s1", 14), "0", "1", "inOut")],
     state(colosseum_build=0, foundation_on=0, lakebed_on=1, lake_level=1, domus_on=1, city=0.35) +
     [("lake.level", W("s2", 4), W("s2", 11), "1", "0", "inOut"), ("drains.on", W("s2", 12), W("s2", 14), "0", "1", "inOut"),
      ("ground.xray", W("s2", 14), W("s2", 16), "0", "1", "inOut"), ("foundation.on", W("s2", 15), W("s2", 22), "0", "1", "linear")],
     state(colosseum_build=0, foundation_on=1, city=0.35, road_on=1, quarry_on=1, site_on=1) +
-    [("carts.on", "2", "end(2)", "0", "1.4", "linear"), ("colosseum.build", W("s3", 4), W("s3", 24), "0", "1", "linear")],
-    state(road_on=1, quarry_on=1, site_on=1) +
-    [("site.on", W("s4", 2) + " - 10", W("s4", 2) + " + 3", "1", "0", "linear"), ("crowd.on", W("s4", 20), "end(3) - 2", "0", "1", "linear")],
-    state(crowd_on=1, city=0.35) +
+    [("carts.on", "2", "end(2)", "0", "1.4", "linear"), ("colosseum.build", W("s3", 4), W("s3", 24), "0", "1", "linear"),
+     ("city.on", W("s3", 20), "end(2) - 4", "0.35", "1", "linear")], # a cidade cresce junto com a obra (sem pulo no corte)
+    state(road_on=1, quarry_on=1, site_on=1, carts_on=1.4) +
+    [("site.on", W("s4", 2) + " - 10", W("s4", 2) + " + 3", "1", "0", "linear"), ("carts.on", W("s4", 2) + " - 10", W("s4", 2) + " + 3", "1.4", "0", "linear"),
+     ("crowd.on", W("s4", 20), "end(3) - 2", "0", "1", "linear")],
+    state(crowd_on=1, road_on=1, quarry_on=1) +
     [("masts.on", W("s5", 3), W("s5", 7), "0", "1", "linear"), ("velarium.on", W("s5", 8), W("s5", 14), "0", "1", "inOut"), ("sailors.on", W("s5", 11), W("s5", 13), "0", "1", "linear")],
-    state(crowd_on=1, city=0.35) +
+    state(crowd_on=1, road_on=1, quarry_on=1, masts_on=1, velarium_on=1, sailors_on=1) + # S6 abre ainda nos marinheiros da lona: nada pode sumir no corte
     [("floor.cut", W("s6", 2), W("s6", 6), "0", "1", "inOut"), ("lift.on", W("s6", 12), W("s6", 18), "0", "1", "inOut"), ("show.on", W("s6", 19), W("s6", 22), "0", "1", "inOut")],
-    state(city=0.35, weed_on=0.6, floor_cut=1, lift_on=1, show_on=1, crowd_on=1) +
-    [("lift.on", "2", W("s7", 2), "1", "0", "linear"), ("show.on", "2", W("s7", 2), "1", "0", "linear"), ("floor.cut", W("s7", 1), W("s7", 3), "1", "0", "inOut"),
+    state(weed_on=0.6, floor_cut=1, lift_on=1, show_on=1, crowd_on=1, road_on=1, quarry_on=1, masts_on=1, velarium_on=1, sailors_on=1) +
+    [("masts.on", "2", "24", "1", "0", "linear"), ("velarium.on", "2", "24", "1", "0", "linear"), ("sailors.on", "2", "24", "1", "0", "linear"), # lona baixa fora de quadro (câmera ainda dentro da tigela)
+     ("lift.on", "2", W("s7", 2), "1", "0", "linear"), ("show.on", "2", W("s7", 2), "1", "0", "linear"), ("floor.cut", W("s7", 1), W("s7", 3), "1", "0", "inOut"),
      ("crowd.on", "2", W("s7", 3), "1", "0", "linear"), ("night.amount", W("s7", 13), W("s7", 16), "0", "0.45", "inOut"),
      ("quake.on", W("s7", 14), W("s7", 15), "0", "1", "linear"), ("quake.on", W("s7", 15), W("s7", 19), "1", "0", "linear"),
      ("ruin.on", W("s7", 16), W("s7", 24), "0", "1", "linear"), ("night.amount", W("s7", 19), W("s7", 26), "0.45", "0", "inOut"),
      ("palaces.on", W("s7", 26), W("s7", 32), "0", "1", "inOut"), ("buttress.on", W("s7", 34), "end(6) - 4", "0", "1", "inOut")],
-    state(ruin_on=1, weed_on=0.6, buttress_on=1) +
+    state(ruin_on=1, weed_on=0.6, buttress_on=1, palaces_on=1, road_on=1, quarry_on=1) + # S8 abre na mesma pose de S7: palácios e pedreira continuam lá
     [("weed.on", W("s8", 0), W("s8", 6), "0.6", "0", "linear"), ("modernFloor.on", W("s8", 0), W("s8", 4), "0", "1", "inOut"),
+     ("plaza.on", W("s8", 0), W("s8", 5), "0", "1", "inOut"),
      ("today.on", W("s8", 10), W("s8", 16), "0", "0.8", "linear"),
      ("fade", "end(7) - 14", "end(7) - 2", "0", "1", "inOut")],
 ]

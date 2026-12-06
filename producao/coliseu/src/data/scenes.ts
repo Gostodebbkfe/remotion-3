@@ -56,7 +56,7 @@ const P = {
   lagoRing: orbit([30, -4, 25], 170, 40, 26), // dentro do quadrante cortado pelo raio-x, olhando a face externa do anel e as paredes de terra
   // s3 — como (1): a obra — fachada oeste com os guindastes de roda; a jazida de Tívoli; a fachada subindo
   obraWide: orbit([-20, 16, 0], 340, 292, 14),
-  quarryView: orbit([QUARRY[0] - 30, 4, QUARRY[2] + 36], 190, 315, 18), // do sudoeste: a jazida e a Via Tiburtina chegando
+  quarryView: orbit([QUARRY[0] - 8, 5, QUARRY[2] + 4], 240, 318, 21), // do sudoeste: o morro de travertino em terraços, a rampa e a Via Tiburtina chegando
   obraWide2: orbit([-10, 20, 0], 300, 300, 12),
   // s4 — como (2): as arcadas — frontal da face norte (10 vãos, altura toda); tracking; plano geral alto (plateia)
   arcadeFront: orbit([0, 24, -78], 310, 180, 4),
@@ -68,14 +68,14 @@ const P = {
   sailorClose: orbit([75, 15, -42], 210, 110, 16), // de fora: marinheiros embaixo, ático, mastros e lona em cima
   // s6 — como (4): o hipogeu — alto sobre a arena (o quarto sudeste do piso abre); depois descendo para o alçapão do elevador
   arenaHigh: orbit([10, 0, 10], 160, 160, 48),
-  hypoClose: orbit([6, -2, 6.5], 70, 330, 55), // de cima, dentro da tigela, no alçapão do elevador (quadrante SE)
+  hypoClose: orbit([6, -2.5, 6.5], 62, 330, 52), // de cima, dentro da tigela, no poço do elevador e na jaula do leão (quadrante SE)
   // s7 — por que está assim (1): a pedreira e o terremoto — o lado sul de perto (o anel externo cai); depois os palácios ao sudeste
   ruinSouth: orbit([0, 20, 20], 700, 22, 12),
   ruinWide: orbit([0, 20, 10], 690, 40, 13),
   palacesView: orbit([PALACES[0] * 0.25, 20, PALACES[2] * 0.25], 700, 50, 15), // os palácios a sudeste entram pelo lado direito
   // s8 — hoje: a ponta oeste (contraforte de Stern), o anel norte de pé e o sul aberto; recuo final
   todayWest: Object.assign(orbit([0, 20, 0], 640, 262, 10), { zoom: 0.86 }),
-  todayEnd: Object.assign(orbit([0, 18, 0], 620, 240, 9), { zoom: 0.86 }),
+  todayEnd: Object.assign(orbit([6, 12, 14], 360, 345, 12), { zoom: 0.86 }), // push-in final (sul, el 12° para passar por cima do Palatino): a praça, a cerca, os turistas e a carcaça sul de perto
 };
 
 const OBJ = {
@@ -119,6 +119,7 @@ export const scenes: ScenePlan[] = [
       { id: "southLabel", type: "rótulo-2D-ANEL-SUL-DESABOU", visible: true, state: { start: "oculto", end: "em vermelho sobre o lado sul" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 1, 1, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 1, 1, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -201,6 +202,7 @@ export const scenes: ScenePlan[] = [
       { id: "dim12", type: "cota-2D-12-m-na-seção-sudeste", visible: true, state: { start: "oculta", end: "12 m de profundidade" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 0, 0, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -285,6 +287,7 @@ export const scenes: ScenePlan[] = [
       { id: "materials", type: "painel-2D-MATERIAIS", visible: true, state: { start: "oculto", end: "4 linhas acendendo com a voz" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 0, 0, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -317,6 +320,7 @@ export const scenes: ScenePlan[] = [
       lin("city", 0, 2, 0.35, 0.35, "linear"),
       lin("carts.on", 2, end(2), 0, 1.4, "linear"),
       lin("colosseum.build", W("s3", 4), W("s3", 24), 0, 1, "linear"),
+      lin("city.on", W("s3", 20), end(2) - 4, 0.35, 1, "linear"),
     ],
     badges: [
       { text: "DEZ ANOS DE OBRA", variant: "info", subtitle: "70–72 → 80 d.C. · Vespasiano e Tito", appearAt: W("s3", 1) + 1, disappearAt: W("s3", 5) },
@@ -374,6 +378,7 @@ export const scenes: ScenePlan[] = [
       { ...OBJ.crowd, state: { start: "sem plateia", end: "plateia enche a cavea" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -397,13 +402,14 @@ export const scenes: ScenePlan[] = [
       lin("quarry.on", 0, 2, 1, 1, "linear"),
       lin("palaces.on", 0, 2, 0, 0, "linear"),
       lin("site.on", 0, 2, 1, 1, "linear"),
-      lin("carts.on", 0, 2, 0, 0, "linear"),
+      lin("carts.on", 0, 2, 1.4, 1.4, "linear"),
       lin("sailors.on", 0, 2, 0, 0, "linear"),
       lin("walkers.on", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("quake.on", 0, 2, 0, 0, "linear"),
       lin("night.amount", 0, 2, 0, 0, "linear"),
       lin("site.on", W("s4", 2) - 10, W("s4", 2) + 3, 1, 0, "linear"),
+      lin("carts.on", W("s4", 2) - 10, W("s4", 2) + 3, 1.4, 0, "linear"),
       lin("crowd.on", W("s4", 20), end(3) - 2, 0, 1, "linear"),
     ],
     badges: [
@@ -456,6 +462,7 @@ export const scenes: ScenePlan[] = [
       OBJ.crowd,
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -475,8 +482,8 @@ export const scenes: ScenePlan[] = [
       lin("drains.on", 0, 2, 0, 0, "linear"),
       lin("domus.on", 0, 2, 0, 0, "linear"),
       lin("city.on", 0, 2, 1, 1, "linear"),
-      lin("road.on", 0, 2, 0, 0, "linear"),
-      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
       lin("palaces.on", 0, 2, 0, 0, "linear"),
       lin("site.on", 0, 2, 0, 0, "linear"),
       lin("carts.on", 0, 2, 0, 0, "linear"),
@@ -485,7 +492,6 @@ export const scenes: ScenePlan[] = [
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("quake.on", 0, 2, 0, 0, "linear"),
       lin("night.amount", 0, 2, 0, 0, "linear"),
-      lin("city", 0, 2, 0.35, 0.35, "linear"),
       lin("masts.on", W("s5", 3), W("s5", 7), 0, 1, "linear"),
       lin("velarium.on", W("s5", 8), W("s5", 14), 0, 1, "inOut"),
       lin("sailors.on", W("s5", 11), W("s5", 13), 0, 1, "linear"),
@@ -541,12 +547,13 @@ export const scenes: ScenePlan[] = [
       OBJ.crowd,
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
       lin("floor.cut", 0, 2, 0, 0, "linear"),
-      lin("masts.on", 0, 2, 0, 0, "linear"),
-      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 1, 1, "linear"),
+      lin("velarium.on", 0, 2, 1, 1, "linear"),
       lin("crowd.on", 0, 2, 1, 1, "linear"),
       lin("weed.on", 0, 2, 0, 0, "linear"),
       lin("lift.on", 0, 2, 0, 0, "linear"),
@@ -560,17 +567,16 @@ export const scenes: ScenePlan[] = [
       lin("drains.on", 0, 2, 0, 0, "linear"),
       lin("domus.on", 0, 2, 0, 0, "linear"),
       lin("city.on", 0, 2, 1, 1, "linear"),
-      lin("road.on", 0, 2, 0, 0, "linear"),
-      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
       lin("palaces.on", 0, 2, 0, 0, "linear"),
       lin("site.on", 0, 2, 0, 0, "linear"),
       lin("carts.on", 0, 2, 0, 0, "linear"),
-      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 1, 1, "linear"),
       lin("walkers.on", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("quake.on", 0, 2, 0, 0, "linear"),
       lin("night.amount", 0, 2, 0, 0, "linear"),
-      lin("city", 0, 2, 0.35, 0.35, "linear"),
       lin("floor.cut", W("s6", 2), W("s6", 6), 0, 1, "inOut"),
       lin("lift.on", W("s6", 12), W("s6", 18), 0, 1, "inOut"),
       lin("show.on", W("s6", 19), W("s6", 22), 0, 1, "inOut"),
@@ -629,12 +635,13 @@ export const scenes: ScenePlan[] = [
       { id: "quake", type: "terremoto-de-1349-mundo-treme", visible: true, state: { start: "parado", end: "tremendo" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
       lin("floor.cut", 0, 2, 1, 1, "linear"),
-      lin("masts.on", 0, 2, 0, 0, "linear"),
-      lin("velarium.on", 0, 2, 0, 0, "linear"),
+      lin("masts.on", 0, 2, 1, 1, "linear"),
+      lin("velarium.on", 0, 2, 1, 1, "linear"),
       lin("crowd.on", 0, 2, 1, 1, "linear"),
       lin("weed.on", 0, 2, 0.6, 0.6, "linear"),
       lin("lift.on", 0, 2, 1, 1, "linear"),
@@ -648,17 +655,19 @@ export const scenes: ScenePlan[] = [
       lin("drains.on", 0, 2, 0, 0, "linear"),
       lin("domus.on", 0, 2, 0, 0, "linear"),
       lin("city.on", 0, 2, 1, 1, "linear"),
-      lin("road.on", 0, 2, 0, 0, "linear"),
-      lin("quarry.on", 0, 2, 0, 0, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
       lin("palaces.on", 0, 2, 0, 0, "linear"),
       lin("site.on", 0, 2, 0, 0, "linear"),
       lin("carts.on", 0, 2, 0, 0, "linear"),
-      lin("sailors.on", 0, 2, 0, 0, "linear"),
+      lin("sailors.on", 0, 2, 1, 1, "linear"),
       lin("walkers.on", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("quake.on", 0, 2, 0, 0, "linear"),
       lin("night.amount", 0, 2, 0, 0, "linear"),
-      lin("city", 0, 2, 0.35, 0.35, "linear"),
+      lin("masts.on", 2, 24, 1, 0, "linear"),
+      lin("velarium.on", 2, 24, 1, 0, "linear"),
+      lin("sailors.on", 2, 24, 1, 0, "linear"),
       lin("lift.on", 2, W("s7", 2), 1, 0, "linear"),
       lin("show.on", 2, W("s7", 2), 1, 0, "linear"),
       lin("floor.cut", W("s7", 1), W("s7", 3), 1, 0, "inOut"),
@@ -732,6 +741,7 @@ export const scenes: ScenePlan[] = [
       { id: "fade", type: "fade-para-preto", visible: true, state: { start: "0", end: "1 no fim" } },
     ],
     animations: [
+      lin("plaza.on", 0, 2, 0, 0, "linear"),
       lin("colosseum.build", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 1, 1, "linear"),
       lin("floor.on", 0, 2, 1, 1, "linear"),
@@ -751,9 +761,9 @@ export const scenes: ScenePlan[] = [
       lin("drains.on", 0, 2, 0, 0, "linear"),
       lin("domus.on", 0, 2, 0, 0, "linear"),
       lin("city.on", 0, 2, 1, 1, "linear"),
-      lin("road.on", 0, 2, 0, 0, "linear"),
-      lin("quarry.on", 0, 2, 0, 0, "linear"),
-      lin("palaces.on", 0, 2, 0, 0, "linear"),
+      lin("road.on", 0, 2, 1, 1, "linear"),
+      lin("quarry.on", 0, 2, 1, 1, "linear"),
+      lin("palaces.on", 0, 2, 1, 1, "linear"),
       lin("site.on", 0, 2, 0, 0, "linear"),
       lin("carts.on", 0, 2, 0, 0, "linear"),
       lin("sailors.on", 0, 2, 0, 0, "linear"),
@@ -763,6 +773,7 @@ export const scenes: ScenePlan[] = [
       lin("night.amount", 0, 2, 0, 0, "linear"),
       lin("weed.on", W("s8", 0), W("s8", 6), 0.6, 0, "linear"),
       lin("modernFloor.on", W("s8", 0), W("s8", 4), 0, 1, "inOut"),
+      lin("plaza.on", W("s8", 0), W("s8", 5), 0, 1, "inOut"),
       lin("today.on", W("s8", 10), W("s8", 16), 0, 0.8, "linear"),
       lin("fade", end(7) - 14, end(7) - 2, 0, 1, "inOut"),
     ],

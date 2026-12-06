@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import type { FigurePose } from "./Figure";
 import { FigureSet } from "./Figure";
 import { rand } from "../utils/animation";
-import { ARENA_A, ARENA_B, COLOSSEUM_A, COLOSSEUM_B, ell, ellNormal } from "./siteConstants";
+import { COLOSSEUM_A, COLOSSEUM_B, ell, ellNormal } from "./siteConstants";
 
 export type CrowdProps = { sailors: number; walkers: number; today: number; frame: number };
 
@@ -52,7 +52,7 @@ export const Crowd: React.FC<CrowdProps> = ({ sailors, walkers, today, frame }) 
     return out;
   }, [walkers, frame]);
 
-  /** Turistas de hoje: no piso térreo do anel norte, na passagem do hipogeu (lado sul) e na plataforma moderna (leste). */
+  /** Turistas de hoje: no piso térreo do anel norte, na praça do lado sul (junto à cerca), circulando pela praça e na plataforma moderna. */
   const touristPoses: FigurePose[] = useMemo(() => {
     if (today <= 0.02) return [];
     const out: FigurePose[] = [];
@@ -62,11 +62,24 @@ export const Crowd: React.FC<CrowdProps> = ({ sailors, walkers, today, frame }) 
       const p = ell(COLOSSEUM_A - 4.5, COLOSSEUM_B - 4.5, t);
       out.push({ x: p[0] + Math.sin(frame * 0.05 + k) * 0.6, y: 0.05, z: p[2], yaw: t + Math.PI / 2 + rand(`tw-${k}`) * 0.8, scale: 2.5, robe: 10 + (k % 10), hat: k % 3 === 0 ? 2 : 0, bend: 0.04, stride: 0.3, walk: frame * 0.1 + k });
     }
-    const n2 = Math.floor(today * 10);
+    const n2 = Math.floor(today * 14);
     for (let k = 0; k < n2; k++) {
-      const x = -22 + k * 5;
-      const z = (ARENA_B - 4) * Math.sqrt(Math.max(0.05, 1 - (x * x) / (ARENA_A * ARENA_A)));
-      out.push({ x, y: 0.05, z, yaw: rand(`th-${k}`) * 6.28, scale: 2.5, robe: 10 + (k % 10), hat: (k % 2) as 0 | 1, bend: 0.05, stride: 0.2, walk: frame * 0.08 + k });
+      // grupos parados na praça, do lado sul (olhando a ruína), entre a cerca e o meio-fio
+      const t = 0.35 + ((k + 0.5) / 14) * (Math.PI - 0.7) + 0.08 * Math.sin(frame * 0.03 + k);
+      const r = 34 + 4 * rand(`th-${k}`);
+      const p = ell(COLOSSEUM_A + r, COLOSSEUM_B + r, t);
+      out.push({ x: p[0], y: 0.05, z: p[2], yaw: Math.atan2(-p[0], -p[2]) + (rand(`thy-${k}`) - 0.5) * 1.2, scale: 2.5, robe: 10 + (k % 8), hat: (k % 3 === 0 ? 2 : 0) as 0 | 2, bend: 0.03, rArm: k % 5 === 0 ? 1.5 : 0.1, walk: frame * 0.05 + k });
+    }
+    const n4 = Math.floor(today * 22);
+    for (let k = 0; k < n4; k++) {
+      // circulando pela praça em ambos os sentidos, entre a cerca (30 m) e o meio-fio (36 m)
+      const dir = k % 2 ? 1 : -1;
+      const t = ((k + 0.5) / 22) * Math.PI * 2 + dir * frame * 0.0011;
+      const r = 32.5 + 1.5 * rand(`tw-${k}`);
+      const p = ell(COLOSSEUM_A + r, COLOSSEUM_B + r, t);
+      const n = ellNormal(COLOSSEUM_A, COLOSSEUM_B, t);
+      const tg: [number, number, number] = [-n[2], 0, n[0]];
+      out.push({ x: p[0], y: 0.05, z: p[2], yaw: Math.atan2(tg[0] * dir, tg[2] * dir), scale: 2.5, robe: 10 + (k % 10), hat: (k % 4 === 0 ? 1 : 0) as 0 | 1, bend: 0.05, stride: 0.4, walk: frame * 0.2 + k });
     }
     const n3 = Math.floor(today * 6);
     for (let k = 0; k < n3; k++) {
