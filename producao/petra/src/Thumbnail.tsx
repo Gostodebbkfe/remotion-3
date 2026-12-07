@@ -1,9 +1,9 @@
-import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence } from "remotion";
 import { Atmosphere } from "./components/Atmosphere";
 import { Background } from "./components/Background";
 import { usePose } from "./components/CameraController";
 import { Lighting } from "./components/Lighting";
+import { SsaaCanvas } from "./components/SsaaCanvas";
 import { World } from "./components/World";
 import { CAMERA, PALETTE } from "./theme";
 
@@ -22,16 +22,15 @@ const FONT = "Montserrat";
 const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${PALETTE.outline}`, paintOrder: "stroke fill" as const });
 
 export const ThumbnailStill: React.FC<{ frame: number }> = ({ frame }) => {
-  const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "#9cc0e2" }}>
       <Sequence from={-frame} durationInFrames={frame + 1} name="mundo">
         <Background />
-        <ThreeCanvas width={width} height={height} gl={{ antialias: true }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
+        <SsaaCanvas>
           <ThumbCamera />
           <Lighting />
           <World />
-        </ThreeCanvas>
+        </SsaaCanvas>
         <Atmosphere />
       </Sequence>
 

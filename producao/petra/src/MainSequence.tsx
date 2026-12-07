@@ -1,11 +1,11 @@
-import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Soundtrack } from "./audio/Soundtrack";
 import { AnimatedCaptions } from "./components/AnimatedCaptions";
 import { Atmosphere } from "./components/Atmosphere";
 import { Background } from "./components/Background";
 import { CameraController } from "./components/CameraController";
 import { Lighting } from "./components/Lighting";
+import { SsaaCanvas } from "./components/SsaaCanvas";
 import { BadgeLayer } from "./components/TechnicalBadge";
 import { World } from "./components/World";
 import { scenes, track } from "./data/scenes";
@@ -18,7 +18,6 @@ import { CidadeScene } from "./scenes/Scene05";
 import { EscalaScene } from "./scenes/Scene06";
 import { TerremotoScene } from "./scenes/Scene07";
 import { HojeScene } from "./scenes/Scene08";
-import { CAMERA } from "./theme";
 
 // Orquestra o vídeo a partir do array tipado de cenas (src/data/scenes.ts): um único canvas 3D — o World.tsx monta
 // o vale de arenito, o Siq, o Tesouro, a cidade construída e os túmulos de uma vez; cada componente lê as trilhas GLOBAIS
@@ -43,15 +42,14 @@ const FadeOut: React.FC = () => {
 };
 
 export const MainSequence: React.FC = () => {
-  const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "#9fc3e3" }}>
       <Background />
-      <ThreeCanvas width={width} height={height} gl={{ antialias: true }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
+      <SsaaCanvas>
         <CameraController />
         <Lighting />
         <World />
-      </ThreeCanvas>
+      </SsaaCanvas>
       <Atmosphere />
       {scenes.map((sc) => {
         const Overlay = MODULES[sc.id]?.Overlay;

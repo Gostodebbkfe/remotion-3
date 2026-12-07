@@ -3,12 +3,12 @@
 Short vertical 1080×1920 · 90 s (2700 quadros) · 30 fps · pt-BR · Remotion + React Three Fiber (diorama low-poly).
 Mesmo motor e processo dos vídeos 2–6 (`producao/torre-eiffel`, `chichen-itza`, `cristo-redentor-2`, `muralha-da-china-2`, `coliseu`).
 
-**Status: FASE 2 ENTREGUE — v1 (2026-12-07)**. Entregas em `out/`:
-- `petra.mp4` — vídeo final (90,00 s · 2700 q · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,1 LU · pico −1,29 dBFS · 49,7 MB)
+**Status: FASE 2 ENTREGUE — v2 (2026-12-07, ajustes: trabalhadores detalhados + fim do piscar)**. Entregas em `out/`:
+- `petra.mp4` — vídeo final (90,01 s · 2700 q · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,1 LU · pico −1,36 dBFS · 50,6 MB)
 - `petra-sheet.png` — folha de entrega (quadros-chave + 7 cortes, com timecodes e cena; `scripts/delivery-sheet.py`)
 - `petra-thumbnail.png` — capa (composição `Thumbnail`: o Tesouro de frente, 157 m, fachada inteira com a urna, abaixo do selo
   e acima do título)
-- `petra-raw.mp4` — render antes da normalização de loudness
+- `petra-raw-v2.mp4` — render v2 antes da normalização de loudness (`petra-raw.mp4` = render v1 cru, com a caravana na S8)
 
 Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5.1, declarações §5.2). Fase 1 aprovada em
 2026-12-06 (roteiro). Storyboard (8 quadros do diorama com os tempos reais) em `storyboard/storyboard-sheet.png`.
@@ -48,6 +48,39 @@ Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5
 - **Continuidade**: a represa só existe a partir da S3; o êxodo da S7 (24 moradores) dura a segunda metade da cena e a coluna chega
   à boca do Siq em "A cidade esvazia"; a noite (0,7) vira manhã no fim da S7; Wadi Musa cresce na S8 ("Agora"); fade final.
 
+## Ajustes v2 (2026-12-07) — trabalhadores detalhados e fim do "piscar"
+Pedido: *"dê mais detalhes aos trabalhadores"* e *"artefatos visuais que ficam piscando a textura do vídeo"*.
+- **Trabalhadores** — `src/components/Worker.tsx` (novo; o `Figure.tsx` do motor fica intocado e o `People.tsx` passou a
+  montar as cenas com `WorkerPose`, que estende a mesma pose). Mesma escala (0,7 u = 1,75 m) e convenções do Figure; peças
+  novas: túnica até o joelho com cinto e nó, faixa a tiracolo (cor 2 do esquema), mangas curtas com antebraço e mão em pele,
+  cabelo e barba (4 tons), **lenço de cabeça com ponta solta atrás e cordão** (ou turbante, ou chapéu de aba/cartola), sandálias,
+  **maço de madeira** e **cesto na cabeça** além das ferramentas/cargas do Figure (martelo de pedra, ponteira, vara, tábua,
+  embrulho de pano na mão, bloco com alça, cesto nas costas). Cenas: operários da represa em duplas de maço e ponteira (+ vara
+  e cesto), entalhadores da banqueta com a ponteira na direita e o maço batendo na esquerda, carregadores do pátio despidos com
+  tanga e lenço/cabelo, 10 operários ao redor do Qasr (maço + ponteira, marteladores, tábua de nivelar, cesto) e 4 carregadores
+  na rua (bloco, cesto nas costas, **cesto na cabeça com o braço levantado**), moradores saindo com blocos/cestos/embrulhos,
+  turistas com chapéu de aba em 1/4, barba em metade e bolsa em 1/4 (sem faixa), **6 arqueólogos** na trincheira (3 agachados
+  com ponteira e maço, 2 com tábua/maço, 1 em pé anotando), condutores da caravana de lenço e vara.
+  Dois defeitos do Figure que o Worker elimina: as cores por instância eram fixadas no 1º quadro (quando o número de figuras
+  mudava, com grupos ligando/desligando, as novas saíam **brancas** — era o que se via ao redor do Qasr na v1); e a malha
+  instanciada era cortada por frustum com uma esfera de contenção calculada uma vez (figuras longe do centro podiam sumir e
+  reaparecer) → `frustumCulled={false}`.
+- **Piscar — diagnóstico** (`scripts/flicker-probe.py`, novo: quadros exatos por índice, diferenças A→B e A→B→A, folha em
+  `out/stills/flicker-<f>.png`; mais `out/stills/ssaa/mask-*.png`): (a) a **poeira da erosão** do Tesouro (S7/S8) eram 36
+  quadrados de 0,5 u (~20 px) que caíam 2,5–5 u (~100–200 px) por quadro e recomeçavam no topo — lia-se como dezenas de pontos
+  brancos piscando sobre a fachada (f2552→2553: 15 872 px trocando); (b) **arestas finas** (fileiras do teatro, colunas,
+  estratos, gradis, gente) com menos de 1 px mudavam de cor a cada quadro com a câmera em movimento (MSAA 4× a 1× resolve só
+  4 níveis de cobertura); (c) figuras brancas/cortadas (acima); (d) os riscos de chuva da S3 reapareciam no topo já dentro do
+  quadro. Sombras e z-fighting foram descartados (câmera de sombra estática; faces limpas nos quadros examinados).
+- **Correções**: `Today.tsx` — 64 grãos de 0,16 u descendo 36 u a 0,12–0,30 u por quadro (5–12 px: o olho acompanha),
+  encolhendo nas pontas do percurso e balançando; `Atmosphere.tsx` — percurso da chuva de −170 a 1930 px (nunca aparece no
+  quadro ao reiniciar); `SsaaCanvas.tsx` (novo) — o canvas 3D é desenhado em **2× (2160×3840, sem MSAA)** e reduzido 2:1 pela
+  composição do navegador (filtro 2×2 = 4 subamostras por pixel em grade fina): arestas de 0,5 px passam a ter cobertura
+  estável; custo de render igual ao da v1 (2× + MSAA 4× = 16 amostras ficou ~4× mais lento no SwiftShader). `MainSequence` e
+  `Thumbnail` usam o `SsaaCanvas`.
+- Medições antes/depois, loudness e tamanho: ver `production-status.md` (secção "Ajustes v2"): render 187 min (4,16 s/q), final
+  −14,0 LUFS · pico −1,36 dBFS · 50,6 MB; poeira do Tesouro f2553 A→B→A 15 872 → 1 021 px.
+
 ## Mapa
 - `roteiro.md` — briefing, 8 cenas, plano de áudio, critérios de aceite, fontes (tabela por fato) e declarações.
 - `scripts/narration.json` — as 8 falas (218 palavras). `src/data/vo.json` + `public/audio/vo/s1..s8.wav` — voz real (voice-04)
@@ -63,9 +96,9 @@ Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5
   `Cliffs` (maciços extrudados em camadas, fachadas pequenas por segmento, raio-x por camada, onda de destaque, entalhe de cima
   para baixo), `Siq` (canal coberto, tubos, represa em 48 blocos, túnel, portão, enchente, poços, água), `City` (Qasr bloco a bloco,
   Leões, Grande Templo, teatro em 720 segmentos, rua com 82 colunas e 46 lojas, casas, cisternas rebocadas, ruína por `ruin`),
-  `Caravan`, `People` (represa, bancada, rua, moradores, êxodo, turistas, arqueólogos), `Today` (Wadi Musa, centro de visitantes,
-  trincheira, erosão), `World` (liga trilhas → props), `WorldLabel` (rótulo 2D ancorado em 3D), `Lighting` (dia/dourado/
-  tempestade/noite/manhã), `Atmosphere`, `Background`, `Instanced`, `CameraController`/`utils/camera.ts` (`orbit`, `cameraPoseAt`,
+  `Caravan`, `People` (represa, bancada, rua, moradores, êxodo, turistas, arqueólogos) com `Worker` (trabalhadores detalhados;
+  `Figure` do motor sem uso), `Today` (Wadi Musa, centro de visitantes, trincheira, erosão), `World` (liga trilhas → props), `WorldLabel` (rótulo 2D ancorado em 3D), `Lighting` (dia/dourado/
+  tempestade/noite/manhã), `Atmosphere`, `Background`, `Instanced`, `SsaaCanvas` (canvas 3D 2×), `CameraController`/`utils/camera.ts` (`orbit`, `cameraPoseAt`,
   `projectPoint`).
 - `src/scenes/` — `Scene01..08.tsx` (camadas 2D por cena), `petra2d.tsx` (`Pin`, `Counter`, `Stamp`, `SectionPanel`, `RouteLine`,
   `NoScaffoldTag`), `MainSequence.tsx`, `Root.tsx` (`THUMB_FRAME = 1330`); `src/Thumbnail.tsx` (capa).
@@ -81,7 +114,10 @@ Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5
 - Stills (meia resolução): `source scripts/chromium-env.sh && SCALE=0.5 node scripts/stills.mjs <frames>` → `out/stills/fNNNN.png`
   (apague `/tmp/remotion-webpack-bundle-*` depois — **nunca com um render em curso**: o render serve o bundle dessa pasta e cai com 404); grade: `HOME=/home/user python3 scripts/stills-grid.py <cols> fNNNN.png …`
 - Thumbnail: `source scripts/chromium-env.sh && node scripts/thumbnail.mjs` → `out/petra-thumbnail.png`
-- Render: `source scripts/chromium-env.sh && node scripts/render.mjs out/petra-raw.mp4 --concurrency=1` (processo em segundo plano; ~83 min; durante o render não rode stills/thumbnail)
+- Render: `source scripts/chromium-env.sh && node scripts/render.mjs out/petra-raw-v2.mp4 --concurrency=1` (processo em segundo
+  plano; ~187 min com o canvas 2×, 4,16 s/q; durante o render não rode stills/thumbnail)
+- Piscar: `HOME=/home/user python3 scripts/flicker-probe.py out/petra.mp4 <f0> <f1> [x0 y0 x1 y1]` → diferenças quadro a quadro
+  (A→B e A→B→A) e folha `out/stills/flicker-<f0>.png` (quadros exatos por índice; `-ss` antes de `-i` não serve)
 - Loudness + QC: `HOME=/home/user python3 scripts/loudnorm.py out/petra-raw.mp4 out/petra.mp4` → `HOME=/home/user python3 scripts/audiocheck.py out/petra.mp4`
 - Folha de entrega: `HOME=/home/user python3 scripts/delivery-sheet.py out/petra.mp4 out/petra-sheet.png` · storyboard: `scripts/storyboard-sheet.py`
 - Studio: `npm run studio` (porta 3012) · Preview do MP4: `node scripts/preview-mp4.mjs 3013 out/petra.mp4` (no ar; o preview 3007 do

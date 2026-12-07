@@ -47,14 +47,22 @@ export const Today: React.FC<{ town: number; trench: number; erosion: number; fr
     for (let i = 0; i < 12; i++) out.push({ p: [TRENCH[0] - 10 + (i % 6) * 4, 1.0 * clamp(trench * 12 - i, 0, 1), TRENCH[2] + (i < 6 ? -3 : 3)], s: [0.12, 2 * clamp(trench * 12 - i, 0, 1), 0.12] });
     return out;
   }, [trench]);
+  // Grãos de poeira da erosão: pequenos, numerosos e CONTÍNUOS — descem a fachada a ~0,2 u por quadro (5–12 px na
+  // câmera da cena 8, o olho acompanha o movimento) e encolhem nas pontas do percurso, de modo que o reinício no topo
+  // não aparece. A versão anterior usava quadrados de 0,5 u que saltavam 2,5–5 u por quadro: lia-se como dezenas de
+  // pontos brancos piscando sobre o Tesouro.
   const motes = useMemo(() => {
     const out: Instance[] = [];
     if (erosion <= 0.01) return out;
-    for (let k = 0; k < 36; k++) {
-      const z = TREASURY.z - 12 + rand(`mz${k}`) * 24;
-      const speed = 2.5 + rand(`mv${k}`) * 2.5;
-      const y = 36 - ((frame * speed + rand(`my${k}`) * 36) % 36);
-      out.push({ p: [TREASURY.x + 2.4 + rand(`mx${k}`) * 1.2, y, z], s: [0.5 * erosion, 0.5 * erosion, 0.5 * erosion] });
+    const SPAN = 36;
+    for (let k = 0; k < 64; k++) {
+      const z0 = TREASURY.z - 12 + rand(`mz${k}`) * 24;
+      const speed = 0.12 + rand(`mv${k}`) * 0.18;
+      const phase = (frame * speed + rand(`my${k}`) * SPAN) % SPAN; // 0 na cornija → SPAN no chão
+      const edge = Math.min(1, phase / 3, (SPAN - phase) / 3); // entra e sai encolhendo
+      const sway = Math.sin(frame * 0.11 + rand(`ms${k}`) * 6.283) * 0.18;
+      const s = Math.max(0.0001, 0.16 * erosion * edge);
+      out.push({ p: [TREASURY.x + 2.4 + rand(`mx${k}`) * 1.2 + sway, 36 - phase, z0], s });
     }
     return out;
   }, [erosion, frame]);

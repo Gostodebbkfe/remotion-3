@@ -1,6 +1,6 @@
 # Status — Vídeo 7 (Petra, Jordânia)
 
-**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-07)**
+**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-07)** · **AJUSTES v2 ENTREGUES (2026-12-07)**
 
 ## Fase 1
 - [x] Pesquisa (tabela por fato em `roteiro.md` §5.1; ≥ 2 fontes por número da narração)
@@ -64,13 +64,38 @@
 - [x] Preview `scripts/preview-mp4.mjs 3013 out/petra.mp4` (HTTP 200/206) · preview 3007 do Coliseu encerrado (só o 3013 no ar)
 - [ ] Preview `scripts/preview-mp4.mjs 3013 out/petra.mp4` (HTTP 200/206)
 
+## Ajustes v2 (2026-12-07) — trabalhadores detalhados + fim do piscar
+- [x] Pedido: *"dê mais detalhes aos trabalhadores"* · *"artefatos visuais que ficam piscando a textura do vídeo, corrija"*
+- [x] Diagnóstico do piscar sobre a v1 (`scripts/flicker-probe.py`, quadros exatos por `select`; máscaras A→B→A em
+      `out/stills/flicker-*.png` e `out/stills/ssaa/mask-*.png`): **poeira da erosão** = 36 quadrados de 0,5 u saltando
+      2,5–5 u por quadro (f2552→2553: 15 872 px); **arestas finas** < 1 px trocando de cor com a câmera em movimento (MSAA 4×
+      a 1×); **figuras brancas** ao redor do Qasr (cores por instância fixadas no 1º quadro do `Figure`) e malha instanciada
+      cortada por frustum com esfera velha; riscos de chuva reaparecendo dentro do quadro. Sombras (câmera de sombra estática)
+      e z-fighting descartados nos quadros examinados (f858–861, f1488–1491, f2248–2251, f2552): faces limpas; os saltos grandes
+      de 1482–1490 são a transição rápida de câmera Qasr → teatro (por plano), não artefato
+- [x] `Worker.tsx` (novo) + `People.tsx` reescrito com as cenas detalhadas (duplas de maço e ponteira, lenços de cabeça,
+      cestos na cabeça, 6 arqueólogos…) · `tsc`/`eslint` verdes · stills `out/stills/workers/` conferidos (f1150 entalhadores,
+      f1483 Qasr, f2600 turista)
+- [x] Motes contínuos (`Today.tsx`), chuva sem pop (`Atmosphere.tsx`), `SsaaCanvas` 2× sem MSAA (`MainSequence`, `Thumbnail`)
+      · teste: 20 q em 71 s incl. bundle (≈1,6 s/q) · `out/stills/ssaa/compare-aa.png` (arestas 1× MSAA vs 2× SSAA)
+- [x] Render v2 completo 2700 q (concurrency 1, **11 245 s = 187 min, 4,16 s/q** com o canvas 2×) → `out/petra-raw-v2.mp4` (50,67 MB)
+      → `loudnorm.py` → `out/petra.mp4` **90,01 s · 2700 q · 1080×1920 · −14,0 LUFS · LRA 3,1 LU · pico −1,36 dBFS · 0 amostras
+      ≥ −0,1 dBFS · 50 596 655 B** (a v1 ficou em `out/petra-v1.mp4`)
+- [x] QC v2: `check-audio.py` 44 ready / 0 faltando · `flicker-probe` antes/depois nos mesmos quadros: poeira do Tesouro
+      f2553 A→B→A **15 872 → 1 021 px** (mediana da S8 a 540×960: 823 → 123; grãos agora movem 5–12 px por quadro);
+      nas outras cenas a métrica é dominada pelo movimento de câmera e ficou igual (S1 25/24 · S2 264/300 · S3 464/547 ·
+      S4 451/432 · S5 147/151 · S6 451/443 · S7 664/772 px de mediana) · arestas: `out/stills/ssaa/theater-v1-vs-v2.png`
+      (3 quadros consecutivos, v1 em cima, v2 embaixo) · folha `petra-sheet.png` (33 q) regenerada e conferida · capa
+      `petra-thumbnail.png` (507 089 B) regenerada · storyboard `s1..s8.png` + `storyboard-sheet.png` regenerados (quadros
+      300 · 530 · 800 · 1230 · 1545 · 1830 · 2270 · 2440) · poster do preview regenerado (quadro 2440)
+- [x] Docs (README, status, roteiro, README raiz) · commit local (sem push) · preview 3013 serve a v2 (HTTP 200/206)
+
 ## Entregas
-`out/petra.mp4` (49,7 MB) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw.mp4` (2º render completo, com a caravana na S8) · `storyboard/storyboard-sheet.png`
+`out/petra.mp4` (v2, 50,6 MB) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw-v2.mp4` (render v2 cru) · `storyboard/storyboard-sheet.png` ·
+`out/petra-v1.mp4` (final da v1, arquivado) · `out/petra-raw.mp4` (render v1 cru, com a caravana na S8)
 
 ## Pendências / observações
-- `out/petra-raw.mp4` é o 2º render completo (quadros 2341–2699 ainda com a caravana); o final `petra.mp4` veio de um MKV intermediário
-  (vídeo do 2º render até o quadro 2340 + re-render da S8 + áudio emendado), apagado após o loudnorm. Um render completo com o
-  plano atual (já com `caravan_on=0`) reproduz o final desde o zero.
+- A v2 é um render completo do zero (sem emendas): `out/petra-raw-v2.mp4` reproduz o final antes do loudnorm.
 - Tempos por palavra da VO estimados (alinhamento local, não forçado) — declarado no README e em `roteiro.md` §5.2.
 - Itens visuais conhecidos (não bloqueiam): o painel de corte "FACHADA = ROCHA" (S7) cobre a base do paredão por ~2 s (as
   fachadas ficam na metade de cima); o rótulo "INTACTAS HÁ 2 MIL ANOS" fica colado sob o badge; a trincheira (S8) é um retângulo

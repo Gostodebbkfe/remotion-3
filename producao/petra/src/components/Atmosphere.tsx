@@ -13,7 +13,8 @@ export const Atmosphere: React.FC = () => {
     const x = rand(`rx${i}`) * 1140 - 30;
     const speed = 34 + rand(`rv${i}`) * 26;
     const len = 70 + rand(`rl${i}`) * 90;
-    const y = ((rand(`ry${i}`) * 2100 + frame * speed) % 2100) - 120;
+    // o percurso vai de -170 (risco todo acima do quadro: len <= 160) até 1930 (todo abaixo): o reinício nunca aparece
+    const y = ((rand(`ry${i}`) * 2100 + frame * speed) % 2100) - 170;
     return { x, y, len, o: 0.35 + rand(`ro${i}`) * 0.5 };
   }) : [];
   return (

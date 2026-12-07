@@ -1,6 +1,7 @@
 # Roteiro — Petra: como foi construída (e por que ainda está de pé) — Short 90 s
 
-> Vídeo 7 — **FASE 1 APROVADA · FASE 2 ENTREGUE (2026-12-07).** Convenção de timestamps MM:SS a 30 fps; quadros em
+> Vídeo 7 — **FASE 1 APROVADA · FASE 2 ENTREGUE (2026-12-07) · AJUSTES v2 ENTREGUES (2026-12-07: trabalhadores detalhados, fim do
+> piscar — narração, cortes e plano da cena inalterados; ver README "Ajustes v2").** Convenção de timestamps MM:SS a 30 fps; quadros em
 > intervalo semiaberto [início, fim); 90 s = 2700 frames (0–2699). Os tempos de §2 são os planejados (estimativa pré-TTS a
 > 155 palavras/min); **os cortes reais, medidos sobre a voz escolhida (voice-04), são 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 ·
 > 2337 · 2700 (12,73 · 21,97 · 34,20 · 44,33 · 54,43 · 64,93 · 77,90 · 90,00 s)** — todas as âncoras do `scene-plan.ts` (câmera,
