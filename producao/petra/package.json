@@ -4,7 +4,7 @@
   "private": true,
   "description": "Short 90 s (1080x1920) — Petra: como foi construída (e por que ainda está de pé). Remotion + React Three Fiber",
   "scripts": {
-    "studio": "remotion studio --no-open --port 3002 --host 0.0.0.0",
+    "studio": "remotion studio --no-open --port 3012 --host 0.0.0.0",
     "render": "remotion render PetraShort out/petra-raw.mp4 --gl=swangle --crf=17",
     "still": "remotion still PetraShort",
     "typecheck": "tsc --noEmit",

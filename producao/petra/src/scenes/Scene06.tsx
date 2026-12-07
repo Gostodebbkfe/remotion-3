@@ -1,24 +1,24 @@
-import { PALETTE, SAFE } from "../theme";
-import { InfoPanel, useSceneClock, type SceneProps } from "./common";
-import { WorldLabel } from "../components/WorldLabel";
+import { PALETTE } from "../theme";
+import { DimLine, useSceneClock, type SceneProps } from "./common";
+import { MONASTERY, ROYAL, ROYAL_Z } from "../components/siteConstants";
+import { Counter, Pin } from "./petra2d";
+import { track } from "../data/scenes";
 
-// Cena 6 · embaixo da arena: o quarto sudeste do piso some, o hipogeu de 2 andares aparece e a jaula do leão sobe pelo
-// alçapão. Painel "HIPOGEU" à esquerda (a arena fica à direita no plano do corte).
+// Cena 6 · como (4) — a escala: as fachadas acendem em onda pelas paredes (contador até 800), pins nos Túmulos Reais e o
+// voo até o Mosteiro (47 m em régua, 800 degraus, o vale lá embaixo).
 
-export const HipogeuScene = {
+export const EscalaScene = {
   Overlay: ({ scene }: SceneProps) => {
-    const { pose, at, vis, end } = useSceneClock(scene);
-    const panel = vis(at(5), end - 6);
-    const rows = [
-      { label: "Andares", value: "2", on: true, accent: PALETTE.warning },
-      { label: "Túneis e jaulas", on: at(6) > 0 },
-      { label: "Guinchos (cabrestantes)", value: "~60", on: at(11) > 0, accent: PALETTE.warning },
-      { label: "Alçapões", value: "~60", on: at(17) > 0, accent: PALETTE.warning },
-    ];
+    const { pose, frame, at, vis } = useSceneClock(scene);
+    const n = 800 * Math.min(1, Math.max(0, track("facades.highlight", frame, 0)));
     return (
       <>
-        <InfoPanel x={SAFE.side} y={1010} width={520} title="HIPOGEU" rows={rows} opacity={panel} />
-        <WorldLabel pose={pose} point={[6, 0.6, 6.5]} text="ALÇAPÃO" appear={vis(at(12), at(19))} offset={[0, -70]} accent={PALETTE.warning} />
+        <Counter x={540} y={430} value={n} appear={vis(at(4), at(12))} label="FACHADAS RUPESTRES" sub="túmulos, biclínios e casas na rocha" color={PALETTE.gold} size={112} />
+        {ROYAL.map((r, i) => (
+          <Pin key={r.name} pose={pose} point={[r.x, r.h - 1, ROYAL_Z + 1.5]} text={`TÚMULO ${r.name === "Urna" ? "DA URNA" : r.name === "Seda" ? "DA SEDA" : r.name === "Coríntio" ? "CORÍNTIO" : "DO PALÁCIO"}`} appear={vis(at(7 + i), at(12))} dx={i % 2 ? -90 : 90} dy={-50 - (i % 2) * 50} accent="#f2b7a2" size={24} />
+        ))}
+        <DimLine pose={pose} a={[MONASTERY.x + 1, MONASTERY.y, MONASTERY.z - 27]} b={[MONASTERY.x + 1, MONASTERY.y + MONASTERY.h, MONASTERY.z - 27]} text="47 m" appear={vis(at(14), at(19))} offset={[70, 0]} />
+        <Pin pose={pose} point={[-518, 36, -40]} text="800 DEGRAUS" appear={vis(at(19))} dx={90} dy={-60} accent="#f2b7a2" />
       </>
     );
   },

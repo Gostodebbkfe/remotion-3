@@ -1,1 +1,1140 @@
-{}
+{
+ "s1": {
+  "text": "Petra, Jordânia: uma cidade entalhada na rocha, quase quarenta metros de fachada no Tesouro. Terremotos derrubaram a cidade; as fachadas seguem de pé há dois mil anos. Como?",
+  "seconds": 12.071,
+  "words": [
+   {
+    "text": "Petra,",
+    "start": 0.05,
+    "end": 0.49
+   },
+   {
+    "text": "Jordânia:",
+    "start": 0.67,
+    "end": 1.27
+   },
+   {
+    "text": "uma",
+    "start": 1.48,
+    "end": 1.821
+   },
+   {
+    "text": "cidade",
+    "start": 1.821,
+    "end": 2.294
+   },
+   {
+    "text": "entalhada",
+    "start": 2.294,
+    "end": 2.898
+   },
+   {
+    "text": "na",
+    "start": 2.898,
+    "end": 3.109
+   },
+   {
+    "text": "rocha,",
+    "start": 3.109,
+    "end": 3.45
+   },
+   {
+    "text": "quase",
+    "start": 3.64,
+    "end": 3.987
+   },
+   {
+    "text": "quarenta",
+    "start": 3.987,
+    "end": 4.467
+   },
+   {
+    "text": "metros",
+    "start": 4.467,
+    "end": 4.813
+   },
+   {
+    "text": "de",
+    "start": 4.813,
+    "end": 5.027
+   },
+   {
+    "text": "fachada",
+    "start": 5.027,
+    "end": 5.507
+   },
+   {
+    "text": "no",
+    "start": 5.507,
+    "end": 5.72
+   },
+   {
+    "text": "Tesouro.",
+    "start": 5.72,
+    "end": 6.2
+   },
+   {
+    "text": "Terremotos",
+    "start": 6.6,
+    "end": 7.178
+   },
+   {
+    "text": "derrubaram",
+    "start": 7.178,
+    "end": 7.756
+   },
+   {
+    "text": "a",
+    "start": 7.756,
+    "end": 7.958
+   },
+   {
+    "text": "cidade;",
+    "start": 7.958,
+    "end": 8.41
+   },
+   {
+    "text": "as",
+    "start": 8.61,
+    "end": 8.851
+   },
+   {
+    "text": "fachadas",
+    "start": 8.851,
+    "end": 9.393
+   },
+   {
+    "text": "seguem",
+    "start": 9.393,
+    "end": 9.784
+   },
+   {
+    "text": "de",
+    "start": 9.784,
+    "end": 10.025
+   },
+   {
+    "text": "pé",
+    "start": 10.025,
+    "end": 10.266
+   },
+   {
+    "text": "há",
+    "start": 10.266,
+    "end": 10.507
+   },
+   {
+    "text": "dois",
+    "start": 10.507,
+    "end": 10.748
+   },
+   {
+    "text": "mil",
+    "start": 10.748,
+    "end": 10.989
+   },
+   {
+    "text": "anos.",
+    "start": 10.989,
+    "end": 11.38
+   },
+   {
+    "text": "Como?",
+    "start": 11.7,
+    "end": 12.02
+   }
+  ]
+ },
+ "s2": {
+  "text": "Tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale escondido atrás de um desfiladeiro.",
+  "seconds": 8.807,
+  "words": [
+   {
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.388
+   },
+   {
+    "text": "começa",
+    "start": 0.388,
+    "end": 0.843
+   },
+   {
+    "text": "com",
+    "start": 0.843,
+    "end": 1.045
+   },
+   {
+    "text": "incenso:",
+    "start": 1.045,
+    "end": 1.5
+   },
+   {
+    "text": "a",
+    "start": 1.7,
+    "end": 1.875
+   },
+   {
+    "text": "rota",
+    "start": 1.875,
+    "end": 2.158
+   },
+   {
+    "text": "passa",
+    "start": 2.158,
+    "end": 2.442
+   },
+   {
+    "text": "por",
+    "start": 2.442,
+    "end": 2.616
+   },
+   {
+    "text": "aqui.",
+    "start": 2.616,
+    "end": 2.9
+   },
+   {
+    "text": "Os",
+    "start": 3.16,
+    "end": 3.403
+   },
+   {
+    "text": "nabateus",
+    "start": 3.403,
+    "end": 3.95
+   },
+   {
+    "text": "cobram",
+    "start": 3.95,
+    "end": 4.345
+   },
+   {
+    "text": "pedágio",
+    "start": 4.345,
+    "end": 4.892
+   },
+   {
+    "text": "e",
+    "start": 4.892,
+    "end": 5.135
+   },
+   {
+    "text": "controlam",
+    "start": 5.135,
+    "end": 5.682
+   },
+   {
+    "text": "os",
+    "start": 5.682,
+    "end": 5.925
+   },
+   {
+    "text": "poços,",
+    "start": 5.925,
+    "end": 6.32
+   },
+   {
+    "text": "num",
+    "start": 6.53,
+    "end": 6.707
+   },
+   {
+    "text": "vale",
+    "start": 6.707,
+    "end": 6.994
+   },
+   {
+    "text": "escondido",
+    "start": 6.994,
+    "end": 7.501
+   },
+   {
+    "text": "atrás",
+    "start": 7.501,
+    "end": 7.789
+   },
+   {
+    "text": "de",
+    "start": 7.789,
+    "end": 7.965
+   },
+   {
+    "text": "um",
+    "start": 7.965,
+    "end": 8.142
+   },
+   {
+    "text": "desfiladeiro.",
+    "start": 8.142,
+    "end": 8.76
+   }
+  ]
+ },
+ "s3": {
+  "text": "Chuva no deserto é enchente. Na entrada do desfiladeiro, represa de treze metros e um túnel de desvio de quase noventa. Lá dentro, canal e tubos de cerâmica; na cidade, duzentas cisternas.",
+  "seconds": 11.788,
+  "words": [
+   {
+    "text": "Chuva",
+    "start": 0.06,
+    "end": 0.412
+   },
+   {
+    "text": "no",
+    "start": 0.412,
+    "end": 0.629
+   },
+   {
+    "text": "deserto",
+    "start": 0.629,
+    "end": 1.116
+   },
+   {
+    "text": "é",
+    "start": 1.116,
+    "end": 1.333
+   },
+   {
+    "text": "enchente.",
+    "start": 1.333,
+    "end": 1.82
+   },
+   {
+    "text": "Na",
+    "start": 2.14,
+    "end": 2.301
+   },
+   {
+    "text": "entrada",
+    "start": 2.301,
+    "end": 2.664
+   },
+   {
+    "text": "do",
+    "start": 2.664,
+    "end": 2.825
+   },
+   {
+    "text": "desfiladeiro,",
+    "start": 2.825,
+    "end": 3.39
+   },
+   {
+    "text": "represa",
+    "start": 3.6,
+    "end": 4.06
+   },
+   {
+    "text": "de",
+    "start": 4.06,
+    "end": 4.264
+   },
+   {
+    "text": "treze",
+    "start": 4.264,
+    "end": 4.596
+   },
+   {
+    "text": "metros",
+    "start": 4.596,
+    "end": 4.928
+   },
+   {
+    "text": "e",
+    "start": 4.928,
+    "end": 5.132
+   },
+   {
+    "text": "um",
+    "start": 5.132,
+    "end": 5.336
+   },
+   {
+    "text": "túnel",
+    "start": 5.336,
+    "end": 5.668
+   },
+   {
+    "text": "de",
+    "start": 5.668,
+    "end": 5.872
+   },
+   {
+    "text": "desvio",
+    "start": 5.872,
+    "end": 6.204
+   },
+   {
+    "text": "de",
+    "start": 6.204,
+    "end": 6.409
+   },
+   {
+    "text": "quase",
+    "start": 6.409,
+    "end": 6.74
+   },
+   {
+    "text": "noventa.",
+    "start": 6.74,
+    "end": 7.2
+   },
+   {
+    "text": "Lá",
+    "start": 7.51,
+    "end": 7.678
+   },
+   {
+    "text": "dentro,",
+    "start": 7.678,
+    "end": 7.95
+   },
+   {
+    "text": "canal",
+    "start": 8.16,
+    "end": 8.454
+   },
+   {
+    "text": "e",
+    "start": 8.454,
+    "end": 8.635
+   },
+   {
+    "text": "tubos",
+    "start": 8.635,
+    "end": 8.929
+   },
+   {
+    "text": "de",
+    "start": 8.929,
+    "end": 9.11
+   },
+   {
+    "text": "cerâmica;",
+    "start": 9.11,
+    "end": 9.63
+   },
+   {
+    "text": "na",
+    "start": 9.95,
+    "end": 10.107
+   },
+   {
+    "text": "cidade,",
+    "start": 10.107,
+    "end": 10.46
+   },
+   {
+    "text": "duzentas",
+    "start": 10.66,
+    "end": 11.2
+   },
+   {
+    "text": "cisternas.",
+    "start": 11.2,
+    "end": 11.74
+   }
+  ]
+ },
+ "s4": {
+  "text": "O Tesouro: fachada entalhada de cima para baixo, sem andaimes. Seis colunas coríntias, um templo circular no segundo andar, uma urna no topo. Três anos de obra.",
+  "seconds": 9.681,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.225
+   },
+   {
+    "text": "Tesouro:",
+    "start": 0.225,
+    "end": 0.62
+   },
+   {
+    "text": "fachada",
+    "start": 0.82,
+    "end": 1.213
+   },
+   {
+    "text": "entalhada",
+    "start": 1.213,
+    "end": 1.715
+   },
+   {
+    "text": "de",
+    "start": 1.715,
+    "end": 1.889
+   },
+   {
+    "text": "cima",
+    "start": 1.889,
+    "end": 2.173
+   },
+   {
+    "text": "para",
+    "start": 2.173,
+    "end": 2.456
+   },
+   {
+    "text": "baixo,",
+    "start": 2.456,
+    "end": 2.74
+   },
+   {
+    "text": "sem",
+    "start": 2.93,
+    "end": 3.167
+   },
+   {
+    "text": "andaimes.",
+    "start": 3.167,
+    "end": 3.7
+   },
+   {
+    "text": "Seis",
+    "start": 4.01,
+    "end": 4.245
+   },
+   {
+    "text": "colunas",
+    "start": 4.245,
+    "end": 4.772
+   },
+   {
+    "text": "coríntias,",
+    "start": 4.772,
+    "end": 5.3
+   },
+   {
+    "text": "um",
+    "start": 5.49,
+    "end": 5.677
+   },
+   {
+    "text": "templo",
+    "start": 5.677,
+    "end": 5.982
+   },
+   {
+    "text": "circular",
+    "start": 5.982,
+    "end": 6.404
+   },
+   {
+    "text": "no",
+    "start": 6.404,
+    "end": 6.591
+   },
+   {
+    "text": "segundo",
+    "start": 6.591,
+    "end": 6.895
+   },
+   {
+    "text": "andar,",
+    "start": 6.895,
+    "end": 7.2
+   },
+   {
+    "text": "uma",
+    "start": 7.38,
+    "end": 7.648
+   },
+   {
+    "text": "urna",
+    "start": 7.648,
+    "end": 7.917
+   },
+   {
+    "text": "no",
+    "start": 7.917,
+    "end": 8.082
+   },
+   {
+    "text": "topo.",
+    "start": 8.082,
+    "end": 8.35
+   },
+   {
+    "text": "Três",
+    "start": 8.65,
+    "end": 8.837
+   },
+   {
+    "text": "anos",
+    "start": 8.837,
+    "end": 9.14
+   },
+   {
+    "text": "de",
+    "start": 9.14,
+    "end": 9.327
+   },
+   {
+    "text": "obra.",
+    "start": 9.327,
+    "end": 9.63
+   }
+  ]
+ },
+ "s5": {
+  "text": "A cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos. Um teatro de quarenta e cinco fileiras na rocha. E uma longa rua de colunas.",
+  "seconds": 9.632,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.04,
+    "end": 0.253
+   },
+   {
+    "text": "cidade",
+    "start": 0.253,
+    "end": 0.731
+   },
+   {
+    "text": "construída:",
+    "start": 0.731,
+    "end": 1.21
+   },
+   {
+    "text": "Qasr",
+    "start": 1.53,
+    "end": 1.869
+   },
+   {
+    "text": "al-Bint,",
+    "start": 1.869,
+    "end": 2.42
+   },
+   {
+    "text": "com",
+    "start": 2.72,
+    "end": 2.916
+   },
+   {
+    "text": "vigas",
+    "start": 2.916,
+    "end": 3.235
+   },
+   {
+    "text": "de",
+    "start": 3.235,
+    "end": 3.431
+   },
+   {
+    "text": "junípero",
+    "start": 3.431,
+    "end": 3.994
+   },
+   {
+    "text": "contra",
+    "start": 3.994,
+    "end": 4.313
+   },
+   {
+    "text": "os",
+    "start": 4.313,
+    "end": 4.509
+   },
+   {
+    "text": "abalos.",
+    "start": 4.509,
+    "end": 4.95
+   },
+   {
+    "text": "Um",
+    "start": 5.26,
+    "end": 5.44
+   },
+   {
+    "text": "teatro",
+    "start": 5.44,
+    "end": 5.733
+   },
+   {
+    "text": "de",
+    "start": 5.733,
+    "end": 5.913
+   },
+   {
+    "text": "quarenta",
+    "start": 5.913,
+    "end": 6.319
+   },
+   {
+    "text": "e",
+    "start": 6.319,
+    "end": 6.499
+   },
+   {
+    "text": "cinco",
+    "start": 6.499,
+    "end": 6.792
+   },
+   {
+    "text": "fileiras",
+    "start": 6.792,
+    "end": 7.197
+   },
+   {
+    "text": "na",
+    "start": 7.197,
+    "end": 7.377
+   },
+   {
+    "text": "rocha.",
+    "start": 7.377,
+    "end": 7.67
+   },
+   {
+    "text": "E",
+    "start": 7.97,
+    "end": 8.161
+   },
+   {
+    "text": "uma",
+    "start": 8.161,
+    "end": 8.47
+   },
+   {
+    "text": "longa",
+    "start": 8.47,
+    "end": 8.78
+   },
+   {
+    "text": "rua",
+    "start": 8.78,
+    "end": 8.971
+   },
+   {
+    "text": "de",
+    "start": 8.971,
+    "end": 9.161
+   },
+   {
+    "text": "colunas.",
+    "start": 9.161,
+    "end": 9.59
+   }
+  ]
+ },
+ "s6": {
+  "text": "E paredes viram arquitetura: oitocentas fachadas. Os Túmulos Reais, na parede leste. O Mosteiro, quarenta e sete metros, no alto de oitocentos degraus.",
+  "seconds": 10.039,
+  "words": [
+   {
+    "text": "E",
+    "start": 0.05,
+    "end": 0.249
+   },
+   {
+    "text": "paredes",
+    "start": 0.249,
+    "end": 0.698
+   },
+   {
+    "text": "viram",
+    "start": 0.698,
+    "end": 1.022
+   },
+   {
+    "text": "arquitetura:",
+    "start": 1.022,
+    "end": 1.72
+   },
+   {
+    "text": "oitocentas",
+    "start": 2.04,
+    "end": 2.78
+   },
+   {
+    "text": "fachadas.",
+    "start": 2.78,
+    "end": 3.36
+   },
+   {
+    "text": "Os",
+    "start": 3.68,
+    "end": 3.925
+   },
+   {
+    "text": "Túmulos",
+    "start": 3.925,
+    "end": 4.475
+   },
+   {
+    "text": "Reais,",
+    "start": 4.475,
+    "end": 4.72
+   },
+   {
+    "text": "na",
+    "start": 4.85,
+    "end": 5.026
+   },
+   {
+    "text": "parede",
+    "start": 5.026,
+    "end": 5.423
+   },
+   {
+    "text": "leste.",
+    "start": 5.423,
+    "end": 5.71
+   },
+   {
+    "text": "O",
+    "start": 6.01,
+    "end": 6.21
+   },
+   {
+    "text": "Mosteiro,",
+    "start": 6.21,
+    "end": 6.66
+   },
+   {
+    "text": "quarenta",
+    "start": 6.85,
+    "end": 7.276
+   },
+   {
+    "text": "e",
+    "start": 7.276,
+    "end": 7.465
+   },
+   {
+    "text": "sete",
+    "start": 7.465,
+    "end": 7.772
+   },
+   {
+    "text": "metros,",
+    "start": 7.772,
+    "end": 8.08
+   },
+   {
+    "text": "no",
+    "start": 8.23,
+    "end": 8.448
+   },
+   {
+    "text": "alto",
+    "start": 8.448,
+    "end": 8.802
+   },
+   {
+    "text": "de",
+    "start": 8.802,
+    "end": 9.02
+   },
+   {
+    "text": "oitocentos",
+    "start": 9.02,
+    "end": 9.646
+   },
+   {
+    "text": "degraus.",
+    "start": 9.646,
+    "end": 10.0
+   }
+  ]
+ },
+ "s7": {
+  "text": "Em 363, um terremoto atinge Petra: quase metade rui. Templo, teatro, rua: o que foi construído vai ao chão. As fachadas ficam: elas são o penhasco. A cidade esvazia.",
+  "seconds": 12.542,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.05,
+    "end": 0.26
+   },
+   {
+    "text": "363,",
+    "start": 0.26,
+    "end": 1.52
+   },
+   {
+    "text": "um",
+    "start": 1.71,
+    "end": 1.986
+   },
+   {
+    "text": "terremoto",
+    "start": 1.986,
+    "end": 2.78
+   },
+   {
+    "text": "atinge",
+    "start": 2.78,
+    "end": 3.401
+   },
+   {
+    "text": "Petra:",
+    "start": 3.401,
+    "end": 3.85
+   },
+   {
+    "text": "quase",
+    "start": 3.98,
+    "end": 4.17
+   },
+   {
+    "text": "metade",
+    "start": 4.17,
+    "end": 4.433
+   },
+   {
+    "text": "rui.",
+    "start": 4.433,
+    "end": 4.55
+   },
+   {
+    "text": "Templo,",
+    "start": 4.87,
+    "end": 5.25
+   },
+   {
+    "text": "teatro,",
+    "start": 5.58,
+    "end": 6.08
+   },
+   {
+    "text": "rua:",
+    "start": 6.39,
+    "end": 6.76
+   },
+   {
+    "text": "o",
+    "start": 7.07,
+    "end": 7.263
+   },
+   {
+    "text": "que",
+    "start": 7.263,
+    "end": 7.455
+   },
+   {
+    "text": "foi",
+    "start": 7.455,
+    "end": 7.648
+   },
+   {
+    "text": "construído",
+    "start": 7.648,
+    "end": 8.082
+   },
+   {
+    "text": "vai",
+    "start": 8.082,
+    "end": 8.275
+   },
+   {
+    "text": "ao",
+    "start": 8.275,
+    "end": 8.467
+   },
+   {
+    "text": "chão.",
+    "start": 8.467,
+    "end": 8.66
+   },
+   {
+    "text": "As",
+    "start": 8.97,
+    "end": 9.163
+   },
+   {
+    "text": "fachadas",
+    "start": 9.163,
+    "end": 9.597
+   },
+   {
+    "text": "ficam:",
+    "start": 9.597,
+    "end": 9.91
+   },
+   {
+    "text": "elas",
+    "start": 10.22,
+    "end": 10.483
+   },
+   {
+    "text": "são",
+    "start": 10.483,
+    "end": 10.644
+   },
+   {
+    "text": "o",
+    "start": 10.644,
+    "end": 10.806
+   },
+   {
+    "text": "penhasco.",
+    "start": 10.806,
+    "end": 11.17
+   },
+   {
+    "text": "A",
+    "start": 11.48,
+    "end": 11.664
+   },
+   {
+    "text": "cidade",
+    "start": 11.664,
+    "end": 12.077
+   },
+   {
+    "text": "esvazia.",
+    "start": 12.077,
+    "end": 12.49
+   }
+  ]
+ },
+ "s8": {
+  "text": "Hoje, o vento e o sal roem cerca de um centímetro por milênio. Patrimônio em 1985, maravilha em 2007, quase seiscentas mil visitas por ano. Agora você sabe.",
+  "seconds": 11.297,
+  "words": [
+   {
+    "text": "Hoje,",
+    "start": 0.05,
+    "end": 0.45
+   },
+   {
+    "text": "o",
+    "start": 0.56,
+    "end": 0.762
+   },
+   {
+    "text": "vento",
+    "start": 0.762,
+    "end": 1.089
+   },
+   {
+    "text": "e",
+    "start": 1.089,
+    "end": 1.291
+   },
+   {
+    "text": "o",
+    "start": 1.291,
+    "end": 1.492
+   },
+   {
+    "text": "sal",
+    "start": 1.492,
+    "end": 1.694
+   },
+   {
+    "text": "roem",
+    "start": 1.694,
+    "end": 1.895
+   },
+   {
+    "text": "cerca",
+    "start": 1.895,
+    "end": 2.223
+   },
+   {
+    "text": "de",
+    "start": 2.223,
+    "end": 2.424
+   },
+   {
+    "text": "um",
+    "start": 2.424,
+    "end": 2.626
+   },
+   {
+    "text": "centímetro",
+    "start": 2.626,
+    "end": 3.205
+   },
+   {
+    "text": "por",
+    "start": 3.205,
+    "end": 3.407
+   },
+   {
+    "text": "milênio.",
+    "start": 3.407,
+    "end": 3.86
+   },
+   {
+    "text": "Patrimônio",
+    "start": 4.18,
+    "end": 4.684
+   },
+   {
+    "text": "em",
+    "start": 4.684,
+    "end": 4.859
+   },
+   {
+    "text": "1985,",
+    "start": 4.859,
+    "end": 6.24
+   },
+   {
+    "text": "maravilha",
+    "start": 6.44,
+    "end": 6.997
+   },
+   {
+    "text": "em",
+    "start": 6.997,
+    "end": 7.191
+   },
+   {
+    "text": "2007,",
+    "start": 7.191,
+    "end": 7.87
+   },
+   {
+    "text": "quase",
+    "start": 8.14,
+    "end": 8.47
+   },
+   {
+    "text": "seiscentas",
+    "start": 8.47,
+    "end": 8.927
+   },
+   {
+    "text": "mil",
+    "start": 8.927,
+    "end": 9.13
+   },
+   {
+    "text": "visitas",
+    "start": 9.13,
+    "end": 9.587
+   },
+   {
+    "text": "por",
+    "start": 9.587,
+    "end": 9.79
+   },
+   {
+    "text": "ano.",
+    "start": 9.79,
+    "end": 10.12
+   },
+   {
+    "text": "Agora",
+    "start": 10.44,
+    "end": 10.767
+   },
+   {
+    "text": "você",
+    "start": 10.767,
+    "end": 11.004
+   },
+   {
+    "text": "sabe.",
+    "start": 11.004,
+    "end": 11.24
+   }
+  ]
+ }
+}

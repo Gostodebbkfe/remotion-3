@@ -1,8 +1,8 @@
 """Folha do storyboard (Fase 1): 8 imagens-conceito + legendas, a partir de storyboard/s1..s8.png.
 
 As imagens são quadros do diorama 3D (prévias em 540x960, sem narração), NÃO frames do vídeo final. Os tempos vêm
-de scripts/narration.json (contagem de palavras) e dos cortes reais da narração (0 · 364 · 662 · 1024 · 1355 · 1642 ·
-1963 · 2377 · 2700 quadros).
+de scripts/narration.json (contagem de palavras) e dos cortes reais da narração (0 · 382 · 659 · 1026 · 1330 · 1633 ·
+1948 · 2337 · 2700 quadros).
 Uso: HOME=/home/user python3 scripts/storyboard-sheet.py
 """
 from __future__ import annotations
@@ -13,8 +13,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-# cortes REAIS com a narração (voice-02): 0 · 364 · 662 · 1024 · 1355 · 1642 · 1963 · 2377 · 2700 quadros (/30)
-_CUTS = [0, 364, 662, 1024, 1355, 1642, 1963, 2377, 2700]
+# cortes REAIS com a narração (voice-04): 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 · 2337 · 2700 quadros (/30)
+_CUTS = [0, 382, 659, 1026, 1330, 1633, 1948, 2337, 2700]
 PLANNED = [(_CUTS[i + 1] - _CUTS[i]) / 30 for i in range(8)]
 NARR = json.loads((ROOT / "scripts" / "narration.json").read_text(encoding="utf-8"))
 
@@ -22,30 +22,31 @@ TITLE = "STORYBOARD - \"Petra: como foi construída — e por que ainda está de
 SUB = ("Short 90 s · 1080x1920 · 30 fps · pt-BR · narração: {words} palavras · quadros do diorama 3D gerado por código "
        "(prévia em 540x960, sem narração; não é o render final)")
 SUB2 = [
-    "Mundo único 3D de dia (vale entre as colinas de Roma, lago da Domus Aurea drenado, anel de concreto, o Coliseu que se constrói; "
-    "pedreira de Tívoli a nordeste, palácios de Roma a sudeste):",
-    "o anel sul desaba em 1349 e o norte aguenta até hoje · ameaça = vermelho (X) · pergunta = amarelo (?) · solução = verde (OK) · fato = azul (i)",
+    "Mundo único 3D (x leste · z sul · 1 u = 1 m): a rota do incenso no platô leste, a boca do Siq com a represa e o túnel, o desfiladeiro de paredes de 80 m,",
+    "o Tesouro na praça, o vale da cidade (Qasr al-Bint, teatro, rua de colunas), os Túmulos Reais na parede leste, o Mosteiro no alto e Wadi Musa hoje.",
 ]
-SUB3 = ["Espinha única: por que ali (cena 2: o lago de Nero) → como foi construído (3–6: pedra → arcos → velário → hipogeu) → por que ainda está lá (7–8: terremoto de 1349, saque, contrafortes, hoje).",
-        "Cada cena responde à pergunta do gancho; nada de curiosidades soltas (gladiadores, Nero e a lenda dos mártires ficam de fora, declarados no roteiro)."]
+SUB3 = [
+    "ameaça = vermelho (X) · solução = verde (OK) · fato = azul (i). Espinha: por que ali (2) → como (3–6: água → entalhe → cidade → escala) → por que está de pé (7–8: terremoto de 363, erosão, hoje).",
+    "Cada cena responde à pergunta do gancho; nada de curiosidades soltas (reis, Arco de 1896, Indiana Jones e a câmara de 2024 ficam de fora, declarados no roteiro).",
+]
 
 SCENES = [
-    ("48 metros e cinquenta mil lugares", "Gancho: Roma, ano 80. O maior anfiteatro do mundo: cinquenta mil lugares, quarenta e oito metros. O anel sul desabou; o resto aguenta há quase dois mil anos. Como?",
-     "O Coliseu completo visto do sudeste; dolly-in; régua 48 m (muro externo) e 34 m (ático); selo 'COLOSEU · 48 M'; título COMO? na pergunta final."),
-    ("Um lago no meio de Roma", "Por quê: tudo começa no lago do palácio de Nero. Vespasiano manda drenar e despeja um anel de concreto de doze metros. A base de tudo.",
-     "O lago com a Domus Aurea na margem; a água baixa; o raio-x corta o quadrante sudeste e mostra a vala de 31 m e o anel de concreto de 12 m; fichas 'UM LAGO NO MEIO DE ROMA' e 'ANEL DE CONCRETO · 12 M'."),
-    ("Dez anos de obra", "Como (1): dez anos de obra: cem mil metros cúbicos de travertino de Tívoli. Tufo por dentro, concreto nas abóbadas e trezentas toneladas de ferro prendendo pedra em pedra.",
-     "O anel de arcos sobe em timelapse com carroças e operários; a pedreira a nordeste entrega blocos; ficha 'MATERIAIS' (travertino 100 mil m³ · tufo · concreto · ferro 300 t); selo 'TRAVERTINO DE TÍVOLI'."),
-    ("Oitenta arcos por andar", "Como (2): o segredo está no vazio: oitenta arcos por andar; o peso desce pelos pilares e o prédio não racha. Abóbadas de concreto com cinza vulcânica: só endurece.",
-     "Frontal da arcada externa com cota 189 m e selo '80 ARCOS POR ANDAR' (3 arcadas + ático, 76 entradas); de perto, as abóbadas de concreto; selo 'PESO NOS PILARES'."),
-    ("O velário de mil marinheiros", "Como (3): lá em cima, duzentos e quarenta mastros erguem o velário: lona armada por mil marinheiros. Sombra para cinquenta mil, sem colunas no meio.",
-     "Vista alta do anel com a lona abrindo em setores e a multidão nas arquibancadas; selos 'VELÁRIO · 240 MASTROS' e '1 000 MARINHEIROS'; marinheiros puxando as cordas junto à fachada."),
-    ("A arena é um palco", "Como (4): embaixo da arena, outro mundo: dois andares de túneis e jaulas. Guinchos fazem subir leões e cenário por alçapões. A arena é um palco com armadilha.",
-     "O piso da arena some no raio-x e o hipogeu aparece: túneis, jaulas, cabrestantes; ficha 'HIPOGEU' (2 andares · ~60 guinchos · ~60 alçapões); o elevador sobe com a jaula do leão pelo alçapão."),
-    ("Pedreira e terremoto", "Por que ainda está lá (1): os jogos acabam; o prédio vira pedreira: arrancam o ferro. Em 1349, um terremoto derruba o anel sul, em terreno mais mole. A pedra vai para os palácios de Roma. O norte aguenta.",
-     "Séculos em timelapse: a multidão sai, as grapas são arrancadas; noite do terremoto de 1349 com o anel sul caindo; os palácios de Roma crescem com a pedra; de dia, o contraforte de Stern (1820) no anel norte."),
-    ("Hoje: ninguém mais luta aqui", "Por que ainda está lá (2): patrimônio da humanidade em 1980, maravilha do mundo em 2007, quinze milhões de visitas por ano. Ninguém mais luta aqui. Agora você sabe.",
-     "O Coliseu de hoje (anel norte de pé, piso moderno, turistas) visto de oeste; selos 'PATRIMÔNIO · 1980', 'MARAVILHA MUNDIAL · 2007', '14,7 MILHÕES DE VISITAS' e 'NINGUÉM MAIS LUTA AQUI'; brilho dourado em 'Agora você sabe'; fade."),
+    ("Quase 40 m de fachada na rocha", "Gancho: Petra, Jordânia: uma cidade entalhada na rocha, quase quarenta metros de fachada no Tesouro. Terremotos derrubaram a cidade; as fachadas seguem de pé há dois mil anos. Como?",
+     "Câmera dentro do Siq, baixa, avançando entre paredes de 80 m; o Tesouro surge na saída (39 m × 25 m); régua 39 m; selo 'TESOURO · SÉC. I'; título COMO? na pergunta final."),
+    ("A rota do incenso", "Por quê: tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale escondido atrás de um desfiladeiro.",
+     "Visto de alto do platô leste: a caravana de camelos desce a rota até o portão do pedágio na boca do Siq (represa e túnel ao lado); selos 'ROTA DO INCENSO' e 'VALE ESCONDIDO'; Wadi Musa ao longe."),
+    ("Domar a enchente: represa e túnel", "Como (1): chuva no deserto é enchente. Na entrada do desfiladeiro, represa de treze metros e um túnel de desvio de quase noventa. Lá dentro, canal e tubos de cerâmica; na cidade, duzentas cisternas.",
+     "Temporal na boca do Siq e a enxurrada no leito; a represa de 13 m e o túnel de 88 m aparecem; dentro do Siq, o canal coberto e os tubos de cerâmica; na cidade, as cisternas rebocadas com água (raio-x); selos 'ENCHENTES RELÂMPAGO', 'REPRESA · 13 M', 'TÚNEL · 88 M', 'CANAL + TUBOS', '200 CISTERNAS'."),
+    ("O Tesouro: de cima para baixo", "Como (2): o Tesouro: fachada entalhada de cima para baixo, sem andaimes. Seis colunas coríntias, um templo circular no segundo andar, uma urna no topo. Três anos de obra.",
+     "A parede do Tesouro ainda lisa, com a plataforma de trabalho no topo; a fachada (6 colunas coríntias, entablamento, frontões partidos, tholos, urna) surge de cima para baixo em timelapse, de frente para a praça; pins numerados; selos 'DE CIMA PARA BAIXO', '6 COLUNAS CORÍNTIAS', '3 ANOS'; o carregamento da rocha (corte 'FACHADA = ROCHA')."),
+    ("A cidade construída", "Como (3): a cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos. Um teatro de quarenta e cinco fileiras na rocha. E uma longa rua de colunas.",
+     "Centro do vale: o Qasr al-Bint (23 m) sobe bloco a bloco com as vigas de madeira nas paredes; o teatro de 45 fileiras é entalhado na rocha; a rua de colunas (82 colunas, 46 lojas) com moradores; selos 'QASR AL-BINT · 23 M', 'TEATRO · 45 FILEIRAS', 'RUA DE COLUNAS'."),
+    ("800 fachadas e o Mosteiro", "Como (4): e paredes viram arquitetura: oitocentas fachadas. Os Túmulos Reais, na parede leste. O Mosteiro, quarenta e sete metros, no alto de oitocentos degraus.",
+     "A câmera sobe e orbita para a parede leste: pins acendem nas centenas de fachadas dos paredões; os Túmulos Reais (Urna, Seda, Coríntio, Palácio); voo até o Mosteiro (47 × 48 m) no alto, com a escadaria; selos '800 FACHADAS', 'TÚMULOS REAIS', 'MOSTEIRO · 47 M'."),
+    ("363: a cidade cai, o penhasco fica", "Por que ainda está de pé (1): em 363, um terremoto atinge Petra: quase metade rui. Templo, teatro, rua: o que foi construído vai ao chão. As fachadas ficam: elas são o penhasco. A cidade esvazia.",
+     "O centro do vale ao entardecer; em 'terremoto' a terra treme, o Qasr al-Bint, o teatro e as colunas da rua ruem em etapas (ruin), o canal transborda; corte para os Túmulos Reais intactos ('INTACTAS HÁ 2 MIL ANOS') e ao painel de corte FACHADA = ROCHA; os moradores saem pelo Siq ('A CIDADE ESVAZIA.'; 419 · 551 · 747); selos 'TERREMOTO · 363' e 'O QUE FOI CONSTRUÍDO VAI AO CHÃO'."),
+    ("Hoje: 1 cm por milênio", "Por que ainda está de pé (2): hoje, o vento e o sal roem cerca de um centímetro por milênio. Patrimônio em 1985, maravilha em 2007, quase seiscentas mil visitas por ano. Agora você sabe.",
+     "Dia claro: o Tesouro de frente com turistas na praça; a trincheira arqueológica e a erosão na base; recuo para Wadi Musa no platô leste; contador '582 MIL VISITAS · 2025'; selos 'EROSÃO · 1 CM/MILÊNIO', 'PATRIMÔNIO · 1985', 'MARAVILHA MUNDIAL · 2007'; fecho 'AGORA VOCÊ SABE'; fade."),
 ]
 
 
@@ -65,7 +66,7 @@ def main() -> None:
 
     cols, cw, gap = 4, 310, 14
     img_h = int(cw * 1376 / 768)
-    cell_h = img_h + 150
+    cell_h = img_h + 166
     W = gap + cols * (cw + gap)
     H = 156 + 2 * (cell_h + gap) + 40
     sheet = Image.new("RGB", (W, H), (16, 20, 28))
@@ -95,17 +96,17 @@ def main() -> None:
         words_d = desc.split()
         lines, cur = [], ""
         for w in words_d:
-            if len(cur) + len(w) + 1 > 44:
+            if len(cur) + len(w) + 1 > 40:
                 lines.append(cur)
                 cur = w
             else:
                 cur = (cur + " " + w).strip()
         lines.append(cur)
-        for k, line in enumerate(lines[:6]):
+        for k, line in enumerate(lines[:7]):
             d.text((x + 4, y + img_h + 54 + k * 16), line, font=F(11), fill=(205, 212, 222))
         t0 = t1
 
-    d.text((gap, H - 30), "Folha regenerada na Fase 2 com os cortes reais da narração (voice-02). Arquivos: roteiro.md · scene-plan.ts · scripts/narration.json · storyboard/s1..s8.png (quadros do diorama, frames 352 · 439 · 762 · 1115 · 1470 · 1870 · 2170 · 2600)",
+    d.text((gap, H - 30), "Folha da Fase 2 com os cortes reais da narração (voice-04). Arquivos: roteiro.md · scene-plan.ts · scripts/narration.json · storyboard/s1..s8.png (quadros do diorama em prévia).",
            font=F(12), fill=(150, 160, 175))
     out = ROOT / "storyboard" / "storyboard-sheet.png"
     sheet.save(out)

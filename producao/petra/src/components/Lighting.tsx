@@ -20,11 +20,11 @@ const DAY = {
   rim: LIGHTING.rim.intensity,
 };
 const NIGHT = {
-  ambient: 0.26,
+  ambient: 0.18,
   hemiSky: new THREE.Color("#4a66aa"),
   hemiGround: new THREE.Color("#141826"),
-  hemiIntensity: 0.65,
-  key: 0.7,
+  hemiIntensity: 0.35,
+  key: 0.55,
   keyColor: new THREE.Color("#a9c1ff"),
   fill: 0.18,
   rim: 0.3,

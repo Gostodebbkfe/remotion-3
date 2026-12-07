@@ -1,28 +1,29 @@
 import { PALETTE } from "../theme";
-import { project, useSceneClock, type SceneProps } from "./common";
+import { project, ScreenTitle, useSceneClock, type SceneProps } from "./common";
 import { track } from "../data/scenes";
 import { clamp } from "../utils/animation";
 import type { CameraPose } from "../components/CameraController";
-import { COLOSSEUM_H, LEVEL_Y } from "../components/siteConstants";
+import { WorldLabel } from "../components/WorldLabel";
+import { TREASURY } from "../components/siteConstants";
 
-// Cena 1 · gancho: o Coliseu como está hoje — o anel norte de pé (48 m), o sul sem o anel externo. Em "quarenta e oito
-// metros" a régua vertical desenha a altura do muro externo ao lado do toco leste. Sem título: a narração faz "Como?".
+// Cena 1 · gancho: dentro do Siq, o Tesouro surge na saída da fenda; régua 39 M sobe pela fachada em "quase quarenta
+// metros"; a câmera sobe e mostra o paredão coberto de fachadas; "COMO?" na pergunta final.
 
 const stroke = { WebkitTextStroke: `6px ${PALETTE.outline}`, paintOrder: "stroke fill" as const };
 
-/** Régua vertical projetada ao lado do anel norte: 48 m no total, com a marca do ático. */
-export const HeightRuler: React.FC<{ pose: CameraPose; reveal: number; side: [number, number]; title: string; sub?: string }> = ({ pose, reveal, side, title, sub }) => {
+/** Régua vertical projetada ao lado da fachada do Tesouro: 39 m no total, com a marca do 2º pavimento (tholos). */
+export const FacadeRuler: React.FC<{ pose: CameraPose; reveal: number; title: string; sub?: string; height?: number; markY?: number; markLabel?: string }> = ({ pose, reveal, title, sub, height = TREASURY.h, markY = TREASURY.lowerH, markLabel = "2º andar · tholos" }) => {
   if (reveal <= 0.002) return null;
   const k = clamp(reveal, 0, 1);
-  const P = (y: number): [number, number, number] => [side[0], y, side[1]];
+  const P = (y: number): [number, number, number] => [TREASURY.x + 1.8, y, TREASURY.z - TREASURY.w / 2 - 2.2];
   const base = project(P(0), pose);
-  const top = project(P(COLOSSEUM_H * k), pose);
+  const top = project(P(height * k), pose);
   if (!base.visible || !top.visible) return null;
-  const full = project(P(COLOSSEUM_H), pose);
+  const full = project(P(height), pose);
   const right = full.x > 540;
   const color = PALETTE.warning;
   const mark = (y: number, label: string) => {
-    if (y > COLOSSEUM_H * k + 0.5) return null;
+    if (y > height * k + 0.5) return null;
     const p = project(P(y), pose);
     return (
       <div key={label} style={{ position: "absolute", left: p.x - 16, top: p.y - 2, fontFamily: "Montserrat", fontWeight: 800, fontSize: 26, color, whiteSpace: "nowrap", ...stroke }}>
@@ -37,7 +38,7 @@ export const HeightRuler: React.FC<{ pose: CameraPose; reveal: number; side: [nu
       {[base, top].map((p, i) => (
         <div key={i} style={{ position: "absolute", left: p.x - 9, top: p.y - 9, width: 18, height: 18, borderRadius: 9, background: color, border: `3px solid ${PALETTE.outline}` }} />
       ))}
-      {mark(LEVEL_Y[3], "34 m · ático")}
+      {mark(markY, markLabel)}
       {k > 0.97 ? (
         <div style={{ position: "absolute", left: right ? undefined : full.x + 56, right: right ? 1080 - full.x + 56 : undefined, top: Math.max(380, full.y - 36), textAlign: right ? "right" : "left" }}>
           <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 58, lineHeight: 1, color, ...stroke }}>{title}</div>
@@ -50,13 +51,13 @@ export const HeightRuler: React.FC<{ pose: CameraPose; reveal: number; side: [nu
 
 export const GanchoScene = {
   Overlay: ({ scene }: SceneProps) => {
-    const { pose, frame } = useSceneClock(scene);
+    const { pose, frame, at, vis } = useSceneClock(scene);
     const ruler = clamp(track("ruler.reveal", frame, 0), 0, 1);
-    // pé da régua: logo atrás do toco LESTE do anel norte (onde hoje está o contraforte de Valadier)
-    const side: [number, number] = [97.5, -4];
     return (
       <>
-        <HeightRuler pose={pose} reveal={ruler} side={side} title="48 m" sub="muro externo · ano 80 d.C." />
+        <FacadeRuler pose={pose} reveal={ruler} title="39 m" sub="Al-Khazneh · séc. I d.C." />
+        <WorldLabel pose={pose} point={[520, 40, 0]} text="SIQ · 1,2 KM" appear={vis(at(4), at(7))} offset={[0, -60]} accent={PALETTE.warning} size={30} />
+        <ScreenTitle appear={vis(at(27))} text="COMO?" y={470} color={PALETTE.warning} />
       </>
     );
   },

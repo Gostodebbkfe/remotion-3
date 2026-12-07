@@ -2,13 +2,19 @@ import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
 import { Atmosphere } from "./components/Atmosphere";
 import { Background } from "./components/Background";
-import { CameraController } from "./components/CameraController";
+import { usePose } from "./components/CameraController";
 import { Lighting } from "./components/Lighting";
 import { World } from "./components/World";
 import { CAMERA, PALETTE } from "./theme";
 
-// Capa (thumbnail) do Short: o diorama 3D num quadro escolhido (mesmo mundo, mesma câmera do plano — sem legendas,
-// sem badges) + título na tipografia do vídeo (Montserrat 900, contorno escuro) e o selo de assinatura da série.
+// Capa (thumbnail) do Short: o diorama 3D num quadro escolhido (mesmo mundo e mesmas trilhas do plano no quadro F, mas
+// com uma câmera fixa própria — o Tesouro de frente, de baixo, ocupando a metade de cima; sem legendas, sem badges) +
+// título na tipografia do vídeo (Montserrat 900, contorno escuro) e o selo de assinatura da série.
+const THUMB_POSE = { position: [216, 6, 2], target: [60, 21, -20], fov: CAMERA.fov } as const; // 157 m: a fachada inteira (0–47 m, com a urna) cabe na altura do quadro
+const ThumbCamera: React.FC = () => {
+  usePose({ position: [...THUMB_POSE.position], target: [...THUMB_POSE.target], fov: THUMB_POSE.fov });
+  return null;
+};
 // O quadro F é visto pelos componentes através de <Sequence from={-F} durationInFrames={F+1}>: no quadro 0 da composição
 // o frame local dentro dela vale F (a sequência precisa cobrir o quadro 0, senão nada é desenhado).
 
@@ -22,7 +28,7 @@ export const ThumbnailStill: React.FC<{ frame: number }> = ({ frame }) => {
       <Sequence from={-frame} durationInFrames={frame + 1} name="mundo">
         <Background />
         <ThreeCanvas width={width} height={height} gl={{ antialias: true }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
-          <CameraController />
+          <ThumbCamera />
           <Lighting />
           <World />
         </ThreeCanvas>

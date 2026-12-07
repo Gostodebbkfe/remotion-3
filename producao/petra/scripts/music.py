@@ -1,22 +1,27 @@
-"""Trilha do vídeo 7 — Petra (Jordânia) (90 s, gerada por código; ~92 bpm, ré menor).
+"""Trilha do vídeo 7 — Petra (Jordânia) (90 s, gerada por código; 94 bpm, hijaz em ré).
 
-Motivo de "tambor militar + bronze" (tom grave em colcheias, acento no tempo 2; no acento entra um bronze curto com a
-nota do motivo ré3 → lá3) sobre um bordão grave em ré com quinta aberta (o vale entre as colinas) — gancho; volta nas
-cenas 3, 4 e 7.
-  s2 lago: gotas sintéticas em arpejo lento (pentatônica de ré menor), pad aberto, vento; em "drenar" entra o ré0 e em
-     "despejar" baques regulares (o concreto);
-  s3 obra: o tambor é a trilha (ostinato que acelera com o anel subindo) + martelos em contratempo; bronze em
-     "travertino" e "ferro";
-  s4 arcos: o bronze conta os três andares (3 golpes), bloco grave de cordas em "o peso desce", tambor em "cinza
-     vulcânica", bronze longo em "só endurece";
-  s5 velário: acorde longo e aberto em sol maior, cama de vento, sinos em "mil marinheiros", cama de multidão em
-     "sombra para cinquenta mil";
-  s6 hipogeu: acordes menores em blocos descendentes (dórico: ré → si♭ → sol → ré grave), ré0 no baixo, bronze grave em
-     "leões", 3 bronzes curtos em "a arena é um palco";
-  s7 ruína: o tambor desacelera até parar (pedreira), cluster + trancos no terremoto de 1349, tema de "descoberta" (si♭ →
-     fá → dó) nos palácios, o tambor volta firme em "o norte aguenta";
-  s8 hoje: o motivo do tambor vira bronze/sino em sol maior, baque em "ninguém mais luta", silêncio em "Agora você sabe" e
-     um último acorde.
+Hijaz em ré (ré · mi♭ · fá♯ · sol · lá · si♭ · dó): o semitom + segunda aumentada (ré→mi♭→fá♯) é a cor do deserto.
+Bordão em ré com quinta aberta (o vale fechado) atravessa o vídeo; o ritmo de caravana é o daf (pandeiro: dum grave +
+tak seco) num padrão de 4 (dum – tak – tak – dum), com sininhos de camelo nos taks; o ud (palhetada seca) faz o
+ostinato ré3 · mi♭3 · fá♯3 · ré3 · lá3; a ney (flauta de bambu, sopro + vibrato lento) leva as melodias.
+  s1 gancho: vento no Siq, bordão, ney lenta (ré4 → mi♭4 → fá♯4); o daf entra em "quase quarenta metros", para no
+     "Tesouro" com um bronze; em "Terremotos" baque grave; "as fachadas seguem de pé" — a ney sobe; "Como?" — bronze e pausa.
+  s2 rota: groove de caravana (daf + ud + sininhos); "pedágio" — pausa do ud (as moedas são efeito); "num vale escondido
+     atrás de um desfiladeiro" — a ney desce (ré4 → dó4 → si♭3 → lá3) sobre o bordão, com eco.
+  s3 água: vento forte + tensão (ud em colcheias, daf que acelera até a represa); "túnel" — rolo do daf; "canal e tubos" —
+     arpejo lento em ré maior (água correndo); "duzentas cisternas" — gotas em pentatônica de ré + sinos.
+  s4 Tesouro: bloco de cordas em ré maior (a fachada); "Seis colunas" — 6 sinos subindo a escala hijaz; "templo circular" —
+     arpejo de sinos; "urna" — bronze agudo; "Três anos de obra" — daf em semínimas (os martelos são efeitos).
+  s5 cidade: groove de obra (daf + ud + bordão grave); "Qasr al-Bint" — cordas em sol menor (vigas de junípero);
+     "abalos" — bronze grave; "teatro" — glissando de sinos subindo (as 45 fileiras); "longa rua de colunas" — daf em
+     semínimas e ney.
+  s6 escala: pad + ney; "oitocentas fachadas" — marimba em corridas rápidas (as fachadas acendem); "Túmulos Reais" —
+     cordas (si♭ → sol menor); "Mosteiro" — ré maior com sinos; "oitocentos degraus" — daf subindo em afinação + riser.
+  s7 terremoto: o daf desacelera até parar; "terremoto" — cluster + trancos; "Templo, teatro e rua" — 3 bronzes
+     descendentes; "As fachadas ficam" — a ney toca o tema (intactas) sobre o bordão; "A cidade esvazia" — vento e um
+     sino só; a noite: pad grave.
+  s8 hoje: manhã em ré maior (pad + ney com o tema resolvido); "Patrimônio em 1985 / maravilha em 2007" — 2 bronzes +
+     sinos; silêncio em "Agora você sabe" e um último acorde de ré com 9ª.
 Música a 0,5 e ducking para 0,17 sob a voz (Soundtrack.tsx), como nas versões anteriores.
 
 Uso: HOME=/home/user python3 scripts/music.py  -> public/audio/music.wav
@@ -37,9 +42,9 @@ OUT = ROOT / "public" / "audio" / "music.wav"
 SR = 48000
 DUR = 90.0
 N = int(SR * DUR)
-BPM = 92
-BEAT = 60 / BPM          # 0,652 s
-BAR = BEAT * 4           # 4/4 = 2,609 s
+BPM = 94
+BEAT = 60 / BPM          # 0,638 s
+BAR = BEAT * 4           # 4/4 = 2,553 s
 EIGHTH = BEAT / 2
 
 rng = np.random.default_rng(5)
@@ -64,14 +69,14 @@ def word(key, idx, offset=0.0):
 
 
 ANCHORS = [
-    ("ANEL", "s1", 16), ("DESABOU", "s1", 18), ("COMO", "s1", 27),
-    ("LAGO", "s2", 3), ("DRENAR", "s2", 12), ("CONCRETO", "s2", 18),
-    ("OBRA", "s3", 4), ("TIVOLI", "s3", 12), ("FERRO", "s3", 23),
-    ("ARCOS", "s4", 6), ("PILARES", "s4", 13), ("ENDURECE", "s4", 26),
-    ("VELARIO", "s5", 9), ("MARINHEIROS", "s5", 14), ("SOMBRA", "s5", 15),
-    ("MUNDO", "s6", 4), ("LEOES", "s6", 14), ("PALCO", "s6", 23),
-    ("PEDREIRA", "s7", 6), ("1349", "s7", 13), ("PALACIOS", "s7", 29), ("NORTE", "s7", 33),
-    ("HOJE", "s8", 0), ("NINGUEM", "s8", 16), ("AGORA", "s8", 20), ("SABE", "s8", 22),
+    ("TESOURO", "s1", 13), ("TERREMOTOS", "s1", 14), ("COMO", "s1", 27),
+    ("INCESO", "s2", 3), ("PEDAGIO", "s2", 12), ("VALE", "s2", 18), ("DESFILEIRO", "s2", 23),
+    ("ENCHENTE", "s3", 4), ("REPRESA", "s3", 9), ("TUNEL", "s3", 15), ("CANAL", "s3", 23), ("CISTERNAS", "s3", 31),
+    ("FACHADA", "s4", 2), ("COLUNAS", "s4", 11), ("TEMPLO", "s4", 14), ("URNA", "s4", 20), ("OBRA", "s4", 26),
+    ("QASR", "s5", 3), ("ABALOS", "s5", 11), ("TEATRO", "s5", 13), ("RUA", "s5", 24),
+    ("OITOCENTAS", "s6", 4), ("TUMULOS", "s6", 7), ("MOSTEIRO", "s6", 13), ("DEGRAUS", "s6", 22),
+    ("TERREMOTO", "s7", 3), ("TEMPLO", "s7", 9), ("FACHADAS", "s7", 20), ("ESVAZIA", "s7", 28),
+    ("HOJE", "s8", 0), ("PATRIMONIO", "s8", 13), ("MARAVILHA", "s8", 16), ("AGORA", "s8", 25), ("SABE", "s8", 27),
 ]
 for name, k, i in ANCHORS:
     print(f"  {name:12s} = {word(k, i):6.2f}s  ({vo[k]['words'][min(i, len(vo[k]['words']) - 1)]['text']})")
@@ -113,6 +118,11 @@ def lp(x, fc, order=2):
 
 def hp(x, fc, order=2):
     return sosfilt(butter(order, fc, "high", fs=SR, output="sos"), x, axis=0)
+
+
+def bp(x, lo, hi, order=2):
+    return lp(hp(x, lo, order), hi, order)
+
 
 
 def env(d, a, r):
@@ -263,26 +273,21 @@ def drop(m, d=0.9):
 
 # ---------------------------------------------------------------- harmonia (MIDI)
 CH = {
-    "Am": [57, 60, 64, 69],        # lá menor
-    "Am9": [57, 60, 64, 67, 71],   # aberto
-    "C": [48, 55, 60, 64],
-    "D": [50, 57, 62, 66],         # ré maior — equinócio
+    "D": [50, 57, 62, 66],          # ré maior — a fachada, a manhã
     "Dadd9": [50, 57, 62, 64, 66],
-    "Em": [52, 55, 59, 64],
-    "Dm": [50, 53, 57, 62],
-    "Alow": [45, 48, 52, 57],      # lá menor uma oitava abaixo — camada mais profunda
-    "F": [53, 57, 60, 65],
-    "G": [43, 55, 59, 62],         # sol maior — velário / fecho
-    "Gadd9": [43, 55, 59, 62, 69],
-    "Dm9": [50, 53, 57, 60, 64],   # ré menor com 6ª e 9ª (lago)
-    "Dlow": [38, 45, 50, 57],      # ré menor uma oitava abaixo — o peso
-    "Bb": [46, 53, 58, 62],        # si♭ maior — hipogeu / palácios
-    "Gm": [43, 50, 58, 62],        # sol menor — hipogeu
+    "Dhij": [50, 53, 57, 62],       # ré · mi♭ · lá · ré — a cor hijaz (suspensa, tensa)
+    "D5": [38, 45, 50],             # ré2 · lá2 · ré3 — bordão com quinta aberta
+    "Dlow": [38, 45, 50, 57],       # ré uma oitava abaixo — o peso
+    "Gm": [43, 50, 55, 58],         # sol menor (IV) — Qasr, Túmulos Reais
+    "Bb": [46, 53, 58, 62],         # si♭ maior (VI) — Túmulos Reais
+    "Asus": [45, 52, 57, 62],       # lá sus (V sem a sétima maior: o modo não tem dó♯)
+    "Dm": [50, 53, 57, 62],         # = Dhij (alias)
 }
-SCALE_AM_PENT = [69, 72, 74, 76, 79, 81, 84, 86]   # A4 C5 D5 E5 G5 A5 C6 D6 (gotas, contagem)
-SCALE_G = [67, 71, 74, 76, 79, 83, 86, 88]         # sol maior (bronzes/sinos do velário e do fecho)
-SCALE_D_PENT = [62, 65, 67, 69, 72, 74, 77, 79]    # ré4 fá4 sol4 lá4 dó5 ré5 fá5 sol5 (gotas do lago)
-MOTIF = (50, 57)                                   # ré3 → lá3: a "quina" do tambor
+SCALE_HIJAZ = [62, 63, 66, 67, 69, 70, 72, 74, 75, 78, 79, 81]   # ré4 mi♭4 fá♯4 sol4 lá4 si♭4 dó5 ré5 mi♭5 fá♯5 sol5 lá5
+SCALE_HIJAZ_LO = [50, 51, 54, 55, 57, 58, 60, 62]                  # ré3 ... ré4
+SCALE_D_PENT = [62, 66, 69, 72, 74, 78, 81, 86]                     # ré4 fá♯4 lá4 ré5 fá♯5 lá5 dó6 (gotas das cisternas)
+SCALE_G = [67, 71, 74, 76, 79, 83, 86, 88]                          # sol maior
+MOTIF = (50, 57)                                                    # ré3 → lá3: a quinta do bordão
 
 # ---------------------------------------------------------------- barramentos
 drums = np.zeros((N, 2))   # cinzéis, martelos, coração
@@ -347,7 +352,7 @@ def runs(start, n_runs, per_run, step, gain, scale, octave=-12):
         place(leads, stereo(marimba(base + 24, 1.4, 1.2), 0.0), start + r * BAR + per_run * step, gain * 1.1)
 
 
-def drops(start, end, step, gain, scale=SCALE_AM_PENT, pattern=(0, 2, 4, 3, 1, 5, 4, 2, 6, 3)):
+def drops(start, end, step, gain, scale=SCALE_D_PENT, pattern=(0, 2, 4, 3, 1, 5, 4, 2, 6, 3)):
     k = 0
     for t0 in np.arange(start, end - 0.2, step):
         m = scale[pattern[k % len(pattern)] % len(scale)]
@@ -375,6 +380,49 @@ def bronze(m, d=1.4, gain=1.0):
     y += 0.25 * (saw(f * 1.003, d) + saw(f * 0.997, d)) * np.exp(-t / 0.18)
     y = hp(lp(y, 5000), 180)
     return y * env(d, 0.002, 0.4) * gain * 0.6
+
+
+def ney(m, d=1.6, gain=1.0, vib=5.2):
+    """Ney (flauta de bambu): seno + 2ª harmônica fraca + sopro, ataque de 60 ms, vibrato lento que entra depois."""
+    t = tt(d)
+    f = hz(m)
+    v = 1 + 0.006 * np.sin(2 * np.pi * vib * t) * np.clip((t - 0.25) / 0.4, 0, 1)
+    y = np.sin(2 * np.pi * np.cumsum(f * v) / SR) + 0.22 * np.sin(2 * np.pi * np.cumsum(2 * f * v) / SR)
+    y += 0.08 * np.sin(2 * np.pi * np.cumsum(3 * f * v) / SR)
+    breath = bp(rng.standard_normal(len(t)), f * 0.8, f * 3.2) * 0.12
+    return (y + breath) * env(d, 0.06, 0.25) * gain
+
+
+def oud(m, d=0.5, gain=1.0):
+    """Ud (palhetada seca): serra + quadrada detunadas, ataque instantâneo, decaimento curto e filtro que fecha."""
+    t = tt(d)
+    f = hz(m)
+    y = saw(f, d) * 0.6 + square(f * 1.003, d, 0.45) * 0.35 + saw(f * 0.5, d) * 0.25
+    y = lp(y, 1500) * (0.55 + 0.45 * np.exp(-t / 0.07))   # o filtro 'fecha' pelo envelope do ataque
+    pick = hp(rng.standard_normal(len(t)), 2500) * np.exp(-t / 0.006) * 0.5
+    return (y * np.exp(-t / (0.22 + 0.25 * d)) + pick) * env(d, 0.002, 0.05) * gain
+
+
+def daf(kind="dum", pitch=1.0):
+    """Daf (pandero de moldura): dum = tom grave curto (90 → 70 Hz) com corpo; tak = estalo seco de 2–5 kHz com pouco grave."""
+    if kind == "dum":
+        d = 0.28
+        t = tt(d)
+        y = np.sin(2 * np.pi * np.cumsum((70 + 50 * np.exp(-t / 0.03)) * pitch) / SR) * np.exp(-t / 0.07)
+        y += 0.25 * lp(rng.standard_normal(len(t)), 500) * np.exp(-t / 0.02)
+        return np.tanh(y * 1.3) * env(d, 0.001, 0.06)
+    d = 0.12
+    t = tt(d)
+    y = bp(rng.standard_normal(len(t)), 1800, 5500) * np.exp(-t / 0.018)
+    y += 0.4 * np.sin(2 * np.pi * 1300 * pitch * t) * np.exp(-t / 0.012)
+    return y * env(d, 0.0005, 0.03)
+
+
+def camel_bell(m=1760, d=0.5, gain=1.0):
+    """Sino pequeno de camelo (na trilha, nos taks do daf): partials 1 / 2,4 / 4,1, curtíssimo."""
+    t = tt(d)
+    y = sum(np.sin(2 * np.pi * hz(m) * r * t) * np.exp(-t * (9 + 8 * j)) / r for j, r in enumerate((1.0, 2.41, 4.05)))
+    return y * env(d, 0.001, 0.08) * gain * 0.5
 
 
 def wind_bed(d, gain=1.0):
@@ -440,108 +488,186 @@ def drops(start, end, step, gain, scale=SCALE_D_PENT, pattern=(0, 2, 4, 3, 1, 5,
         k += 1
 
 
-# ================================================================ 1) gancho — o vale, o tambor, o bronze
-place(low, stereo(drone(38, S[1] + 0.4, 0.9)), 0.0)                         # ré1 + lá (quinta aberta: o vale entre as colinas)
-place(pads, stereo(pad([38, 45], S[1], 700, 0.8)), 0.0)
-drum_motif(word("s1", 4), S[1] - 0.25, 0.55)                                  # "o maior anfiteatro do mundo"
-place(fx, stereo(riser(1.6)), S[1] - 1.7, 0.5)
-place(drums, stereo(soft_hit(1.2)), word("s1", 18), 0.7)                      # "desabou" — baque
-place(leads, stereo(bronze(69, 1.6, 0.7)), word("s1", 21), 0.6)               # "aguenta" — bronze
-place(drums, stereo(soft_hit(1.0)), word("s1", 27), 0.6)                      # "Como?"
+# ================================================================ 1) gancho — o Siq: vento, bordão, ney; o daf entra e para no Tesouro
+place(low, stereo(drone(38, S[1] + 0.4, 0.9)), 0.0)                           # ré1 + lá (quinta aberta: o vale fechado)
+place(pads, stereo(pad([38, 45], S[1], 650, 0.7)), 0.0)
+place(fx, stereo(wind_bed(S[1], 0.22)), 0.0)
+for m, w, d in [(62, 0, 1.5), (63, 3, 0.9), (66, 4, 1.3), (62, 6, 1.8)]:       # "Petra... uma cidade entalhada na rocha"
+    place(leads, stereo(ney(m, d, 0.8), 0.1), word("s1", w), 0.7)
+for k, t0 in enumerate(np.arange(word("s1", 7), word("s1", 13) - 0.2, BEAT)):   # "quase quarenta metros de fachada" — daf lento
+    place(drums, stereo(daf("dum", 1.0 if k % 2 == 0 else 0.9), -0.1), t0, 0.55)
+    place(drums, stereo(daf("tak"), 0.3), t0 + EIGHTH, 0.3)
+place(leads, stereo(bronze(62, 2.2, 1.0)), word("s1", 13), 0.8)                # "Tesouro" — bronze em ré
+place(leads, stereo(bronze(69, 2.2, 0.8), 0.2), word("s1", 13) + 0.08, 0.6)
+place(drums, stereo(soft_hit(1.2)), word("s1", 14), 0.7)                       # "Terremotos" — baque
+place(pads, stereo(strings_block([38, 39, 45, 46], 2.2, 700, 0.9)), word("s1", 14), 0.7)   # cluster curto
+for k, t0 in enumerate(np.arange(word("s1", 18), word("s1", 27) - 0.2, BEAT)):# "as fachadas seguem de pé há dois mil anos" — daf firme
+    place(drums, stereo(daf("dum"), -0.1), t0, 0.6)
+    if k % 2 == 1:
+        place(drums, stereo(daf("tak"), 0.3), t0 + EIGHTH, 0.35)
+for m, w, d in [(62, 18, 1.2), (67, 20, 0.9), (69, 22, 1.6)]:                 # a ney sobe: sol4 → lá4
+    place(leads, stereo(ney(m, d, 0.85), -0.1), word("s1", w), 0.75)
+place(leads, stereo(bronze(50, 1.8, 1.0)), word("s1", 27), 0.85)               # "Como?" — bronze grave e pausa
 
-# ================================================================ 2) lago — gotas em pentatônica de ré, pad aberto; o concreto entra com o bojo
-place(low, stereo(drone(38, S[2] - S[1] + 0.3, 0.6)), S[1])
-place(pads, stereo(pad(CH["Dm9"], S[2] - S[1], 1100, 0.9)), S[1])
-place(fx, stereo(wind_bed(word("s2", 12) - S[1], 0.3)), S[1])                 # brisa no lago
-drops(word("s2", 2), word("s2", 12), BEAT * 1.5, 0.5)                          # "Tudo começa num lago... de Nero"
-place(low, stereo(drone(26, word("s2", 25) - word("s2", 12) + 0.8, 0.9)), word("s2", 12))   # "drenar" — ré0 muito grave
-k = 0
-for t0 in np.arange(word("s2", 14), S[2] - 0.4, BEAT):                        # "despejar... concreto" — baques regulares
-    place(drums, stereo(soft_hit(0.8)), t0, 0.5 if k % 2 == 0 else 0.35)
-    k += 1
-place(pads, stereo(pad([38, 45, 50], S[2] - word("s2", 18), 900, 0.7)), word("s2", 18))
-place(fx, stereo(riser(1.4)), S[2] - 1.5, 0.4)
+# ================================================================ 2) rota — groove de caravana: daf (dum–tak–tak–dum), ud, sininhos
+place(low, stereo(drone(38, S[2] - S[1] + 0.3, 0.7)), S[1])
+place(pads, stereo(pad(CH["Dhij"], S[2] - S[1], 900, 0.7)), S[1])
+t_car = word("s2", 0)
+while t_car < word("s2", 17) - 0.1:
+    place(drums, stereo(daf("dum"), -0.15), t_car, 0.7)
+    place(drums, stereo(daf("tak"), 0.3), t_car + BEAT, 0.45)
+    place(drums, stereo(daf("tak"), 0.3), t_car + BEAT + EIGHTH, 0.3)
+    place(drums, stereo(daf("dum", 0.9), -0.15), t_car + 2 * BEAT, 0.6)
+    place(drums, stereo(daf("tak"), 0.3), t_car + 3 * BEAT, 0.4)
+    place(leads, stereo(camel_bell(1760, 0.5, 0.7), 0.35), t_car + BEAT, 0.35)
+    place(leads, stereo(camel_bell(2093, 0.5, 0.5), 0.35), t_car + 3 * BEAT, 0.25)
+    t_car += 4 * BEAT
+cell = [50, 51, 54, 50, 57, 50, 54, 51]
+for k, t0 in enumerate(np.arange(S[1] + 0.3, word("s2", 12) - 0.1, EIGHTH)):   # ostinato ré3 · mi♭3 · fá♯3 · ré3 · lá3 · ré3
+    place(leads, stereo(oud(cell[k % 8], 0.45), -0.2 if k % 2 == 0 else 0.2), t0, 0.55)
+for k, t0 in enumerate(np.arange(word("s2", 14), word("s2", 17) - 0.1, EIGHTH)):  # "e controlavam os poços" — o ud volta
+    place(leads, stereo(oud(cell[k % 8], 0.45), -0.2 if k % 2 == 0 else 0.2), t0, 0.5)
+place(pads, stereo(pad([38, 45, 50], word("s2", 23) - word("s2", 17) + 0.8, 800, 0.8)), word("s2", 17))
+for m, w, d in [(62, 18, 1.0), (60, 19, 0.9), (58, 20, 1.0), (57, 21, 1.6)]:   # "num vale escondido atrás de um desfiladeiro" — desce
+    place(leads, stereo(ney(m, d, 0.8)), word("s2", w), 0.7)
+place(fx, stereo(riser(1.3)), S[2] - 1.4, 0.35)
 
-# ================================================================ 3) obra — o tambor é a trilha (acelera com o anel subindo); martelos em contratempo
+# ================================================================ 3) água — tempestade: vento forte, ud em colcheias, daf que acelera até a represa
 place(low, stereo(drone(38, S[3] - S[2] + 0.3, 0.8)), S[2])
-place(pads, stereo(pad([38, 45, 50], S[3] - S[2], 900, 0.7)), S[2])
-drum_motif(S[2] + 0.1, word("s3", 12), 0.5, EIGHTH, EIGHTH * 1.2)            # "dez anos de obra... travertino" — ritmo de trabalho
-drum_motif(word("s3", 12), S[3] - 0.25, 0.6, EIGHTH * 1.2, EIGHTH * 0.72)   # "de Tívoli... pedra em pedra" — acelera
-offbeat_hammers(word("s3", 13), S[3] - 0.3, 0.4)
-place(leads, stereo(bronze(62, 1.4, 0.8)), word("s3", 10), 0.6)                # "travertino" — bronze
-place(leads, stereo(bronze(57, 1.4, 0.8)), word("s3", 23), 0.6)                # "ferro" — bronze
-place(drums, stereo(soft_hit(1.0)), word("s3", 27), 0.6)                       # "pedra em pedra" — assentamento
-
-# ================================================================ 4) arcos — o bronze conta os três andares; o peso desce; "só endurece"
-place(low, stereo(drone(38, S[4] - S[3] + 0.3, 0.7)), S[3])
-place(pads, stereo(pad(CH["Dm"], S[4] - S[3], 1000, 0.6)), S[3])
-for j, m in enumerate([50, 57, 62]):                                            # "oitenta arcos por andar" — 3 andares
-    place(leads, stereo(bronze(m, 1.2, 0.8), -0.3 + 0.3 * j), word("s4", 6) + j * 0.3, 0.7)
-place(pads, stereo(strings_block(CH["Dlow"], 3.0, 900, 1.0)), word("s4", 11))   # "o peso desce pelos pilares" — bloco grave
-place(pads, stereo(strings_block(CH["F"], 3.0, 1300, 0.9)), word("s4", 19))     # "abóbadas de concreto"
-for j in range(3):                                                               # "cinza vulcânica" — tambor grave repetido
-    place(drums, stereo(war_drum(0.9, pitch=0.7)), word("s4", 23) + j * BEAT, 0.6)
-place(leads, stereo(bronze(62, 2.0, 0.9)), word("s4", 25), 0.7)                 # "só endurece"
-place(fx, stereo(riser(1.2)), S[4] - 1.3, 0.35)
-
-# ================================================================ 5) velário — acorde longo e aberto em sol; vento; sinos; multidão
-place(low, stereo(drone(31, S[5] - S[4] + 0.5, 0.7)), S[4])                    # sol1
-place(pads, stereo(pad(CH["Gadd9"], S[5] - S[4], 1300, 1.0)), S[4])
-place(fx, stereo(wind_bed(S[5] - S[4], 0.5)), S[4])
-place(pads, stereo(strings_block(CH["G"], 5.0, 1500, 0.9)), word("s5", 6))     # "mastros erguem o velário"
-for j, m in enumerate([67, 71, 74, 79]):                                         # "mil marinheiros" — arpejo de sinos
-    place(leads, stereo(bell(m, 2.0, 0.7), -0.3 + 0.2 * j), word("s5", 13) + j * 0.16, 0.55)
-place(fx, stereo(crowd_bed(word("s5", 22) - word("s5", 15) + 0.5, 0.35)), word("s5", 15))   # "sombra para cinquenta mil"
-place(drums, stereo(soft_hit(1.1)), word("s5", 15), 0.55)
-
-# ================================================================ 6) hipogeu — blocos menores descendentes, ré0 no baixo, bronze grave no leão
-for i, name in enumerate(["Dm", "Bb", "Gm", "Dlow"]):
-    place(pads, stereo(strings_block(CH[name], BAR + 0.8, 950, 1.0)), S[5] + i * BAR, 0.9)
-place(low, stereo(drone(26, S[6] - S[5] + 0.3, 0.7)), S[5])                     # ré0 — o subsolo
-for j in range(6):                                                               # "dois andares de túneis" — tambor abafado lento
-    place(drums, stereo(war_drum(0.4, pitch=0.8)), word("s6", 5) + j * BEAT * 1.5, 0.5)
-place(fx, stereo(riser(2.0)), word("s6", 11), 0.4)                              # "guinchos fazem subir"
-place(leads, stereo(bronze(45, 2.0, 1.0)), word("s6", 14), 0.8)                 # "leões" — bronze grave
-place(low, stereo(drone(24, 3.2, 1.1)), word("s6", 14))                          # dó0 — o rugido no baixo
-for j, m in enumerate([62, 65, 69]):                                             # "A arena é um palco com armadilha" — 3 bronzes curtos
-    place(leads, stereo(bronze(m, 0.9, 0.7)), word("s6", 19) + j * 0.42, 0.6)
-
-# ================================================================ 7) ruína — o tambor para; terremoto; palácios; o norte aguenta
-drum_motif(S[6] + 0.1, word("s7", 7) + 0.3, 0.55, EIGHTH, EIGHTH * 2.6)        # "Os jogos acabam... pedreira" — desacelera até parar
-place(drums, stereo(soft_hit(1.4)), word("s7", 7) + 0.4, 0.6)
-place(low, stereo(drone(38, word("s7", 12) - S[6], 0.6)), S[6])
-place(pads, stereo(pad(CH["Dm"], word("s7", 12) - S[6], 800, 0.6)), S[6])
-for j in range(4):                                                               # "arrancam o ferro" — bronzes agudos curtos
-    place(leads, stereo(bronze(81, 0.4, 0.5), -0.3 + 0.2 * j), word("s7", 7) + j * 0.33, 0.45)
-t_quake = word("s7", 13)                                                        # "1349"
-place(low, stereo(drone(26, word("s7", 23) - t_quake + 0.6, 1.2)), t_quake)     # ré0 — terremoto
-place(pads, stereo(strings_block([38, 39, 45, 46], word("s7", 23) - t_quake + 0.4, 700, 1.0)), t_quake, 0.8)   # cluster
-for j in range(5):                                                               # trancos do solo
-    place(drums, stereo(war_drum(1.0, pitch=0.7)), t_quake + j * 0.55, 0.7)
-for i, (name, w) in enumerate([("Bb", 24), ("F", 27), ("C", 30)]):              # "A pedra vai para os palácios" — tema de descoberta
-    place(pads, stereo(strings_block(CH[name], BAR + 0.9, 1500, 1.0)), word("s7", w), 0.95)
-drum_motif(word("s7", 32), S[7] - 0.25, 0.6)                                    # "O norte aguenta" — o tambor volta firme
-place(leads, stereo(bronze(62, 1.6, 0.9)), word("s7", 34), 0.7)                 # "aguenta"
-place(fx, stereo(riser(1.5)), S[7] - 1.6, 0.45)
-
-# ================================================================ 8) hoje — o tambor vira bronze/sino em sol; silêncio; último acorde
-t_agora = word("s8", 20)                                                        # "Agora você sabe" → silêncio
-place(low, stereo(drone(31, t_agora - S[7] + 0.2, 0.8)), S[7])                  # sol1
-place(pads, stereo(pad(CH["Gadd9"], t_agora - S[7], 1200, 0.9)), S[7])
+place(pads, stereo(pad(CH["Dhij"], word("s3", 9) - S[2], 800, 0.7)), S[2])
+place(fx, stereo(wind_bed(word("s3", 9) - S[2], 0.6)), S[2])
+t_st = S[2] + 0.1
 k = 0
-for t0 in np.arange(S[7] + 0.4, t_agora - 0.3, BEAT):                          # o motivo do tambor, em bronze/sino, em sol maior
-    beat_in_bar = k % 4
-    if beat_in_bar == 1:
-        place(leads, stereo(bronze(SCALE_G[[1, 3][(k // 4) % 2]], 1.6, 0.8)), t0, 0.7)
-    else:
-        place(leads, stereo(bell(SCALE_G[0] + (12 if beat_in_bar == 3 else 0), 1.2, 0.5), 0.3), t0, 0.4)
+while t_st < word("s3", 9) - 0.05:                                              # tensão: colcheias que aceleram
+    place(drums, stereo(daf("dum" if k % 4 == 0 else "tak"), -0.15 if k % 4 == 0 else 0.3), t_st, 0.6 if k % 4 == 0 else 0.4)
+    place(leads, stereo(oud([50, 51, 54, 50][k % 4], 0.35), 0.0), t_st, 0.5)
+    frac = (t_st - S[2]) / max(word("s3", 9) - S[2], 1e-6)
+    t_st += EIGHTH * (1.0 - 0.45 * frac)
     k += 1
-place(drums, stereo(soft_hit(1.3)), word("s8", 16), 0.7)                        # "Ninguém mais luta aqui"
-t_end = max(word("s8", 22), DUR - 1.3)   # o último acorde entra em "sabe" (a fala deste vídeo termina a 89,1 s)
-place(pads, stereo(pad(CH["Gadd9"], DUR - t_end + 0.3, 1400, 1.0)), t_end)
-for j, m in enumerate([79, 83, 86]):
+for j in range(4):                                                               # "represa de treze metros" — 4 baques (blocos)
+    place(drums, stereo(soft_hit(1.0)), word("s3", 9) + j * BEAT, 0.6)
+place(pads, stereo(strings_block(CH["D5"], word("s3", 15) - word("s3", 9) + 0.3, 800, 0.9)), word("s3", 9))
+for j in range(6):                                                               # "um túnel de quase noventa" — rolo do daf
+    place(drums, stereo(daf("tak", 1.0 + 0.1 * j), 0.3 - 0.1 * j), word("s3", 15) + j * 0.11, 0.45)
+place(leads, stereo(bronze(57, 1.6, 0.9)), word("s3", 18), 0.7)                  # "noventa" — bronze em lá
+place(pads, stereo(pad(CH["D"], word("s3", 27) - word("s3", 20) + 0.5, 1200, 0.8)), word("s3", 20))   # "Lá dentro" — ré maior (água)
+for k, t0 in enumerate(np.arange(word("s3", 21), word("s3", 27) - 0.1, EIGHTH * 1.5)):   # "canal e tubos de cerâmica" — arpejo lento
+    place(leads, stereo(marimba([62, 66, 69, 74][k % 4], 0.8), -0.2 + 0.13 * (k % 4)), t0, 0.5)
+drops(word("s3", 27), S[3] - 0.3, EIGHTH * 1.2, 0.5, scale=SCALE_D_PENT)      # "na cidade, duzentas cisternas" — gotas
+for j, m in enumerate([74, 78, 81]):                                             # sinos: as cisternas enchendo
+    place(leads, stereo(bell(m, 1.6, 0.6), -0.3 + 0.3 * j), word("s3", 28) + j * 0.18, 0.5)
+
+# ================================================================ 4) Tesouro — a fachada: cordas em ré maior; 6 sinos nas colunas; urna; obra
+place(low, stereo(drone(38, S[4] - S[3] + 0.3, 0.7)), S[3])
+place(pads, stereo(strings_block(CH["D"], S[4] - S[3] + 0.5, 1200, 1.0)), S[3])
+place(pads, stereo(pad(CH["Dadd9"], S[4] - S[3], 1400, 0.7)), S[3])
+for j, m in enumerate(SCALE_HIJAZ[:6]):                                          # "Seis colunas coríntias" — 6 sinos, a escala hijaz
+    place(leads, stereo(bell(m, 1.8, 0.7), -0.3 + 0.12 * j), word("s4", 10) + j * 0.22, 0.55)
+for j, m in enumerate([62, 66, 69, 74, 78]):                                     # "um templo circular no segundo andar" — arpejo
+    place(leads, stereo(bell(m, 1.4, 0.6), 0.3 - 0.15 * j), word("s4", 14) + j * 0.14, 0.5)
+place(leads, stereo(bronze(81, 2.0, 0.9)), word("s4", 20), 0.75)                # "uma urna no topo" — bronze agudo
+place(fx, stereo(riser(1.2)), word("s4", 23) - 0.3, 0.3)
+for k, t0 in enumerate(np.arange(word("s4", 23), S[4] - 0.3, BEAT)):            # "Três anos de obra" — daf em semínimas
+    place(drums, stereo(daf("dum"), -0.1), t0, 0.6)
+    place(drums, stereo(daf("tak"), 0.3), t0 + EIGHTH, 0.3)
+
+# ================================================================ 5) cidade — groove de obra; Qasr em sol menor; teatro glissando; rua
+place(low, stereo(drone(38, S[5] - S[4] + 0.3, 0.8)), S[4])
+t_q = S[4] + 0.1
+k = 0
+while t_q < S[5] - 0.3:
+    place(drums, stereo(daf("dum"), -0.15), t_q, 0.65)
+    place(drums, stereo(daf("tak"), 0.3), t_q + BEAT, 0.4)
+    place(drums, stereo(daf("tak"), 0.3), t_q + BEAT + EIGHTH, 0.28)
+    place(drums, stereo(daf("dum", 0.9), -0.15), t_q + 2 * BEAT, 0.6)
+    place(drums, stereo(daf("tak"), 0.3), t_q + 3 * BEAT, 0.4)
+    for j in range(8):
+        place(leads, stereo(oud(cell[(k * 8 + j) % 8], 0.4), -0.2 if j % 2 == 0 else 0.2), t_q + j * EIGHTH, 0.45)
+    t_q += 4 * BEAT
+    k += 1
+place(pads, stereo(strings_block(CH["Gm"], word("s5", 11) - word("s5", 3) + 0.6, 1000, 1.0)), word("s5", 3))   # Qasr al-Bint
+place(leads, stereo(bronze(43, 1.8, 1.0)), word("s5", 11), 0.75)               # "abalos" — bronze grave
+place(pads, stereo(strings_block(CH["D"], word("s5", 21) - word("s5", 12) + 0.4, 1300, 1.0)), word("s5", 12))  # teatro
+for j, m in enumerate(SCALE_HIJAZ + [81, 86]):                                   # "quarenta e cinco fileiras" — sinos subindo
+    place(leads, stereo(bell(m, 1.2, 0.55), -0.3 + 0.4 * (j % 2)), word("s5", 14) + j * 0.085, 0.42)
+place(pads, stereo(pad(CH["D"], S[5] - word("s5", 23) + 0.3, 1200, 0.8)), word("s5", 23))
+for k, t0 in enumerate(np.arange(word("s5", 23), S[5] - 0.2, BEAT)):            # "uma longa rua de colunas" — passos
+    place(drums, stereo(daf("dum", 1.0 if k % 2 == 0 else 0.92), -0.1), t0, 0.5)
+    place(leads, stereo(ney([62, 63, 66, 67][k % 4], 0.6, 0.6), 0.1), t0, 0.4)
+place(fx, stereo(riser(1.3)), S[5] - 1.4, 0.35)
+
+# ================================================================ 6) escala — pad + ney; oitocentas fachadas (marimba em corridas); Túmulos; Mosteiro; degraus
+place(low, stereo(drone(38, S[6] - S[5] + 0.3, 0.7)), S[5])
+place(pads, stereo(pad(CH["Dhij"], word("s6", 7) - S[5], 900, 0.8)), S[5])
+for m, w, d in [(62, 0, 1.2), (66, 2, 1.0), (69, 3, 1.4)]:                      # "E paredes viram arquitetura"
+    place(leads, stereo(ney(m, d, 0.8)), word("s6", w), 0.7)
+for r in range(6):                                                               # "oitocentas fachadas" — as fachadas acendem
+    for j in range(6):
+        t0 = word("s6", 4) + r * 2 * BEAT + j * EIGHTH * 0.5
+        m = SCALE_HIJAZ[(r + j) % len(SCALE_HIJAZ)]
+        place(leads, stereo(marimba(m, 0.5, 1.0), -0.4 + 0.8 * j / 6), t0, 0.45 * (0.6 + 0.4 * j / 6))
+    place(leads, stereo(marimba(SCALE_HIJAZ[(r + 6) % len(SCALE_HIJAZ)] + 12, 1.2, 1.2), 0.0), word("s6", 4) + r * 2 * BEAT + 6 * EIGHTH * 0.5, 0.5)
+place(pads, stereo(strings_block(CH["Bb"], word("s6", 10) - word("s6", 7) + 0.5, 1100, 1.0)), word("s6", 7))   # Túmulos Reais
+place(pads, stereo(strings_block(CH["Gm"], word("s6", 13) - word("s6", 10) + 0.3, 1000, 0.9)), word("s6", 10))
+place(pads, stereo(strings_block(CH["D"], word("s6", 20) - word("s6", 13) + 0.6, 1400, 1.0)), word("s6", 13))  # Mosteiro
+for j, m in enumerate([74, 78, 81, 86]):                                          # "quarenta e sete metros no alto" — sinos
+    place(leads, stereo(bell(m, 2.0, 0.7), -0.3 + 0.2 * j), word("s6", 14) + j * 0.2, 0.6)
+t_s = word("s6", 21)
+k = 0
+while t_s < S[6] - 0.3:                                                           # "de oitocentos degraus" — o daf sobe em afinação
+    place(drums, stereo(daf("dum", 1.0 + 0.012 * k), -0.15), t_s, 0.6)
+    place(drums, stereo(daf("tak", 1.0 + 0.012 * k), 0.3), t_s + EIGHTH, 0.35)
+    t_s += EIGHTH * 2
+    k += 1
+place(fx, stereo(riser(1.6)), S[6] - 1.7, 0.45)
+
+# ================================================================ 7) terremoto — o daf desacelera; terremoto; templo/teatro/rua; as fachadas ficam; esvazia
+t_d = S[6] + 0.1
+step = EIGHTH
+k = 0
+while t_d < word("s7", 3) + 0.2:                                                  # "Em 363, um terremoto" — desacelera até parar
+    place(drums, stereo(daf("dum" if k % 2 == 0 else "tak"), -0.1), t_d, 0.55)
+    t_d += step
+    step *= 1.09
+    k += 1
+place(low, stereo(drone(38, word("s7", 21) - S[6], 0.7)), S[6])
+place(pads, stereo(pad(CH["Dhij"], word("s7", 21) - S[6], 700, 0.6)), S[6])
+t_quake = word("s7", 3)
+place(low, stereo(drone(26, word("s7", 10) - t_quake + 0.6, 1.2)), t_quake)      # ré0 — o terremoto
+place(pads, stereo(strings_block([38, 39, 45, 46], word("s7", 10) - t_quake + 0.4, 700, 1.0)), t_quake, 0.8)   # cluster
+for j in range(5):                                                               # trancos do solo
+    place(drums, stereo(soft_hit(1.0)), t_quake + j * 0.6, 0.65)
+for j, m in enumerate([62, 57, 50]):                                             # "Templo, teatro e rua" — 3 bronzes descendentes
+    place(leads, stereo(bronze(m, 1.2, 0.9), -0.3 + 0.3 * j), word("s7", 10) + j * 0.3, 0.7)
+place(drums, stereo(soft_hit(1.3)), word("s7", 20), 0.75)                       # "vai ao chão" — baque
+for m, w, d in [(62, 21, 1.2), (63, 22, 0.9), (66, 23, 1.5), (69, 25, 1.8)]:   # "As fachadas ficam: elas são o penhasco" — tema
+    place(leads, stereo(ney(m, d, 0.85), 0.0), word("s7", w), 0.75)
+place(pads, stereo(strings_block(CH["D"], word("s7", 28) - word("s7", 21) + 0.6, 1000, 0.8)), word("s7", 21))
+place(fx, stereo(wind_bed(S[7] - word("s7", 27), 0.45)), word("s7", 27))        # "A cidade esvazia" — vento na noite
+place(leads, stereo(bell(74, 2.4, 0.6), 0.2), word("s7", 28), 0.6)               # um sino só
+place(pads, stereo(pad([38, 45], S[7] - word("s7", 28) + 0.3, 500, 0.6)), word("s7", 28))   # a noite
+
+# ================================================================ 8) hoje — manhã em ré maior: pad + ney (o tema resolvido); bronzes em 1985/2007; silêncio; acorde final
+place(low, stereo(drone(38, word("s8", 25) - S[7] + 0.2, 0.8)), S[7])
+place(pads, stereo(pad(CH["Dadd9"], word("s8", 25) - S[7], 1300, 0.9)), S[7])
+place(pads, stereo(strings_block(CH["D"], word("s8", 13) - S[7] + 0.5, 1300, 0.8)), S[7])
+for m, w, d in [(69, 0, 1.6), (70, 2, 0.9), (69, 5, 1.3), (67, 8, 0.9), (66, 10, 1.6)]:   # "Hoje o vento e o sal roem..."
+    place(leads, stereo(ney(m, d, 0.8)), word("s8", w), 0.7)
+for k, t0 in enumerate(np.arange(word("s8", 6), word("s8", 12), BEAT * 1.5)):  # "cerca de um centímetro por milênio" — marimba lenta
+    place(leads, stereo(marimba([62, 66, 69, 66][k % 4], 1.0), 0.2), t0, 0.45)
+place(leads, stereo(bronze(62, 2.0, 1.0)), word("s8", 13), 0.8)                 # "Patrimônio em 1985" — bronze em ré
+place(leads, stereo(bronze(69, 2.0, 0.9), 0.2), word("s8", 16), 0.75)           # "maravilha em 2007" — bronze em lá
+for j, m in enumerate([74, 78, 81]):                                             # sinos
+    place(leads, stereo(bell(m, 1.6, 0.6), -0.3 + 0.3 * j), word("s8", 16) + 0.1 + j * 0.14, 0.5)
+for k, t0 in enumerate(np.arange(word("s8", 19), word("s8", 25) - 0.3, BEAT)):  # "quase seiscentas mil visitas por ano" — daf em semínimas
+    place(drums, stereo(daf("dum", 1.0 if k % 2 == 0 else 0.92), -0.1), t0, 0.5)
+    place(drums, stereo(daf("tak"), 0.3), t0 + EIGHTH, 0.25)
+t_agora = word("s8", 25)                                                        # "Agora você sabe" → silêncio
+t_end = max(word("s8", 27), DUR - 1.3)   # o último acorde entra em "sabe" (a fala deste vídeo termina a ~89,0 s)
+place(pads, stereo(pad(CH["Dadd9"], DUR - t_end + 0.3, 1400, 1.0)), t_end)
+for j, m in enumerate([74, 78, 81]):
     place(leads, stereo(bell(m, 1.6, 0.8), -0.3 + 0.3 * j), t_end + j * 0.05, 0.7)
-place(low, stereo(drone(31, DUR - t_end + 0.2, 0.9)), t_end)
+place(low, stereo(drone(38, DUR - t_end + 0.2, 0.9)), t_end)
 
 # ================================================================ mixagem
 delay = int(BEAT * 0.75 * SR)

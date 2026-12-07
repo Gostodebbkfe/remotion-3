@@ -3,12 +3,13 @@ import { PALETTE, SKY } from "../theme";
 import { clamp } from "../utils/animation";
 import { track } from "../data/scenes";
 
-// Fundo atrás do diorama (canvas transparente): céu de Roma — dia claro ↔ noite de lua pela trilha
-// night.amount; estrelas e a lua (com halo) só de noite. O brilho quente no horizonte leste é o mar/fogo.
+// Fundo atrás do diorama (canvas transparente): céu do deserto — dia claro ↔ noite de lua pela trilha
+// night.amount (cena 7); tempestade de inverno pela trilha storm.amount (cena 3); estrelas e a lua só de noite.
 export const Background: React.FC = () => {
   const frame = useCurrentFrame();
   const night = clamp(track("night.amount", frame), 0, 1);
-  const day = [...SKY.surface];
+  const storm = clamp(track("storm.amount", frame, 0), 0, 1);
+  const day = SKY.surface.map((col, i) => interpolateColors(storm, [0, 1], [col, SKY.storm[i]]));
   const nightCol = day.map((col, i) => interpolateColors(night, [0, 1], [col, SKY.night[i]]));
   return (
     <AbsoluteFill>
@@ -20,7 +21,7 @@ export const Background: React.FC = () => {
       <AbsoluteFill style={{ opacity: night, background: "radial-gradient(circle at 76% 15%, rgba(243,240,220,0.28) 0%, rgba(243,240,220,0.10) 7%, rgba(243,240,220,0) 16%)" }} />
       <div style={{ position: "absolute", left: 762, top: 246, width: 86, height: 86, borderRadius: 43, background: PALETTE.moon, opacity: night, boxShadow: "0 0 40px rgba(243,240,220,0.35)" }} />
       <div style={{ position: "absolute", left: 744, top: 236, width: 86, height: 86, borderRadius: 43, background: SKY.night[0], opacity: night }} />
-      {/* brilho quente no horizonte (fogueiras/mar), só de noite */}
+      {/* brilho quente no horizonte (areia iluminada), só de noite */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 18% at 62% 58%, rgba(255,150,70,0.14) 0%, rgba(255,150,70,0) 100%)", opacity: night }} />
     </AbsoluteFill>
   );

@@ -991,23 +991,174 @@ def rubble(d=1.8):
     return np.tanh((y + dust) * 1.2) * env(d, 0.01, 0.4)[:, None]
 
 
+# ---------------------------------------------------------------- Petra (vídeo 7): deserto, caravana, enchente, cisternas
+def thunder_far(d=4.5):
+    """Trovão longe do desfiladeiro: sem estalo — só um estrondo grave que anda em ondas lentas, com cauda longa."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    swell = 0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 0.31 * t + 0.2)) * np.exp(-t / 3.2)
+    body = lp(n, 110) * 3.0 * swell[:, None]
+    f = 38 + 14 * np.sin(2 * np.pi * 0.4 * t)
+    boom = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 * swell)[:, None]
+    roll = bp(n, 250, 700) * 0.35 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t + 1.0))[:, None]
+    return np.tanh((body + boom + roll) * 1.1) * env(d, 0.35, 1.8)[:, None]
+
+
+def flood_rush(d=4.2):
+    """Enchente relâmpago no desfiladeiro: rugido de água que cresce rápido, pedras rolando, espirro agudo, cauda de chuva."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    p = np.clip(t / 1.3, 0, 1)
+    roar = sweep_bp(n, 180 + 900 * p + 120 * np.sin(2 * np.pi * 0.9 * t), q=1.3) * (0.2 + 0.8 * p)[:, None]
+    roar *= (np.exp(-np.clip(t - 2.0, 0, None) / 1.1))[:, None]
+    hiss = bp(n, 2500, 9000) * (0.35 * p * np.exp(-np.clip(t - 1.8, 0, None) / 0.9))[:, None]
+    deep = lp(n, 90) * 2.4 * (0.3 + 0.7 * p)[:, None] * np.exp(-np.clip(t - 1.6, 0, None) / 1.3)[:, None]
+    y = roar * 0.9 + hiss + deep
+    for t0 in np.sort(rng.uniform(0.4, d - 0.4, 14)):
+        i = int(t0 * SR)
+        k = tt(0.3)
+        thump = np.sin(2 * np.pi * np.cumsum(60 + 50 * np.exp(-k / 0.07)) / SR) * np.exp(-k / 0.12)
+        seg = (thump + lp(rng.standard_normal(len(k)), 500) * np.exp(-k / 0.05) * 0.8) * rng.uniform(0.3, 0.9)
+        y[i : i + len(k), 0] += seg[: len(y) - i]
+        y[i : i + len(k), 1] += seg[: len(y) - i] * 0.7
+    return np.tanh(y * 1.2) * env(d, 0.05, 0.9)[:, None]
+
+
+def camel_steps(d=3.2):
+    """Passo de camelo na areia: batidas surdas e macias em pares (4 patas), com raspagem de areia; sem casco duro."""
+    t = tt(d)
+    out = np.zeros((len(t), 2))
+    t0 = 0.08
+    while t0 < d - 0.3:
+        for j, (dt, g) in enumerate([(0.0, 1.0), (0.26, 0.75), (0.52, 0.85), (0.78, 0.6)]):
+            i = int((t0 + dt) * SR)
+            ln = int(0.2 * SR)
+            if i + ln >= len(t):
+                break
+            u = np.arange(ln) / SR
+            f = 62 + 10 * rng.random() + 6 * j
+            pad = np.sin(2 * np.pi * f * u) * np.exp(-u / 0.05)
+            sand = lp(rng.standard_normal((ln, 2)), 1400) * np.exp(-u / 0.035)[:, None] * 0.45
+            out[i : i + ln, 0] += (pad * 0.9 + sand[:, 0]) * g
+            out[i : i + ln, 1] += (pad * 0.9 + sand[:, 1]) * g
+        t0 += 1.05
+    return out * env(d, 0.1, 0.5)[:, None]
+
+
+def caravan_bell(d=2.6):
+    """Sino pequeno de caravana: dois balanços amortecidos (partials 1, 2,4, 4,1), longe e para um lado."""
+    t = tt(d)
+    y = np.zeros((len(t), 2))
+    for at, g in ((0.05, 1.0), (0.42, 0.8), (0.9, 0.5)):
+        i = int(at * SR)
+        k = tt(1.2)
+        x = sum(np.sin(2 * np.pi * 1760 * m * k) * np.exp(-k * (5 + 6 * j)) / m ** 0.5 for j, m in enumerate((1.0, 2.41, 4.05)))
+        y[i : i + len(k), 0] += (x * g)[: len(y) - i]
+        y[i : i + len(k), 1] += (x * g * 0.45)[: len(y) - i]
+    return y * 0.6 * env(d, 0.003, 0.6)[:, None]
+
+
+def coins(d=1.3):
+    """Moedas de pedágio: tinidos metálicos inarmônicos curtos, em cacho, terminando num chacoalho."""
+    t = tt(d)
+    y = np.zeros((len(t), 2))
+    times = np.sort(np.concatenate([rng.uniform(0.02, 0.5, 5), rng.uniform(0.75, 1.0, 10)]))
+    for t0 in times:
+        i = int(t0 * SR)
+        k = tt(0.12)
+        f0 = rng.uniform(2800, 5200)
+        ping = sum(np.sin(2 * np.pi * f0 * m * k) * np.exp(-k / (0.03 / m)) / m for m in (1.0, 1.73, 2.9))
+        g = rng.uniform(0.35, 1.0) * (0.6 if t0 > 0.75 else 1.0)
+        y[i : i + len(k), rng.integers(0, 2)] += (ping * g * 0.6)[: len(y) - i]
+    return y * env(d, 0.005, 0.2)[:, None]
+
+
+def water_flow(d=3.6):
+    """Água correndo no canal coberto: ruído 400–2500 Hz estável com ondulação lenta, bolhas pequenas, leve eco fechado."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    body = sweep_bp(n, 900 + 200 * np.sin(2 * np.pi * 0.5 * t), q=2.0) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.33 * t + 1.0))[:, None]
+    gl = bubbles(d, 60, 800, 2000)
+    x = body * 0.7 + pan(gl, -0.2) * 0.35
+    x[4800:] += x[:-4800] * 0.18  # eco curto do canal
+    return x * env(d, 0.4, 0.8)[:, None]
+
+
+def echo_drip(d=2.6):
+    """Gota numa cisterna: ploink + ecos repetidos cada vez mais fracos (câmara fechada, cauda de 1,5 s)."""
+    y = np.zeros((int(d * SR), 2))
+    src = water_drop(1100, 0.5)[:, 0]
+    delay = int(0.21 * SR)
+    for j, g in enumerate((1.0, 0.55, 0.32, 0.18, 0.1)):
+        i = int(0.05 * SR) + j * delay
+        y[i : i + len(src), 0] += (src * g)[: len(y) - i]
+        y[i : i + len(src), 1] += (src * g * (0.6 + 0.4 * (j % 2)))[: len(y) - i]
+    src2 = water_drop(820, 0.5)[:, 0]
+    for j, g in enumerate((0.8, 0.4, 0.2)):
+        i = int(1.35 * SR) + j * delay
+        y[i : i + len(src2), 0] += (src2 * g)[: len(y) - i]
+        y[i : i + len(src2), 1] += (src2 * g * 0.7)[: len(y) - i]
+    return y * env(d, 0.002, 0.5)[:, None]
+
+
+def wind_high(d=5.5):
+    """Vento no alto do penhasco: banda mais alta (500–2500 Hz), apito fino oscilante e rajadas rápidas."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    gust = 0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 0.37 * t + 0.4)) * np.abs(np.sin(2 * np.pi * 0.11 * t + 2.1))
+    body = sweep_bp(n, 900 + 500 * np.sin(2 * np.pi * 0.21 * t), q=1.1) * gust[:, None]
+    whistle = np.sin(2 * np.pi * np.cumsum(1400 + 300 * np.sin(2 * np.pi * 0.27 * t)) / SR) * 0.05 * gust
+    return (body * 0.8 + whistle[:, None]) * env(d, 0.8, 1.4)[:, None]
+
+
+def rock_slide(d=2.2):
+    """Deslizamento de pedra: estalo seco, cascata de clacs e um rolar grave contínuo que decai."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    crack = hp(n, 1500) * np.exp(-t / 0.04)[:, None] * 1.2
+    roll = lp(n, 260) * 2.2 * (np.exp(-np.clip(t - 0.15, 0, None) / 0.7) * np.minimum(1, t / 0.05))[:, None]
+    y = crack + roll
+    for t0 in np.sort(rng.uniform(0.02, d - 0.2, 70)):
+        i = int(t0 * SR)
+        k = tt(0.06)
+        seg = lp(rng.standard_normal(len(k)), rng.uniform(1200, 4000)) * np.exp(-k / 0.012)
+        amp = (1 - t0 / d) ** 1.3 * rng.uniform(0.3, 1.0)
+        y[i : i + len(k), rng.integers(0, 2)] += (seg * amp)[: len(y) - i]
+    return np.tanh(y * 0.9) * env(d, 0.003, 0.5)[:, None]
+
+
+def wood_beam(d=1.7):
+    """Viga de madeira sendo assentada: ranger seco, 'toc' oco grave e um assentamento curto."""
+    t = tt(d)
+    n = rng.standard_normal((len(t), 2))
+    f = 120 + 40 * np.sin(2 * np.pi * 3.1 * t) + 18 * np.sin(2 * np.pi * 11 * t)
+    creak = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.12 * (0.3 + 0.7 * np.abs(np.sin(2 * np.pi * 7 * t))) * np.exp(-t / 0.9)
+    creak = lp(creak, 1800)
+    y = creak[:, None] + bp(n, 600, 2600) * 0.12 * np.exp(-t / 0.6)[:, None]
+    i = int(1.05 * SR)
+    k = tt(0.5)
+    tok = np.sin(2 * np.pi * np.cumsum(170 * 2 ** (-np.minimum(1, k / 0.05) * 0.6)) / SR) * np.exp(-k / 0.09)
+    tok += lp(rng.standard_normal(len(k)), 1200) * np.exp(-k / 0.03) * 0.6
+    y[i : i + len(k), 0] += tok[: len(y) - i]
+    y[i : i + len(k), 1] += tok[: len(y) - i] * 0.8
+    return np.tanh(y * 1.3) * env(d, 0.03, 0.3)[:, None]
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-# reaproveitados da biblioteca
+# reaproveitados da biblioteca (vídeos 4–6)
 save("whoosh", whoosh(0.7)); save("whoosh-soft", whoosh(0.9, 300, 6, 0.3)); save("badge", badge()); save("tick", tick())
 save("shimmer", shimmer()); save("pop", pop()); save("click", click()); save("thud", thud()); save("glow", glow())
 save("rumble-soft", rumble_soft()); save("crackle", crackle()); save("fire-low", fire_low()); save("ding", ding()); save("paper", paper())
-# deste roteiro
-save("hammer", hammer())
-save("chisel", chisel()); save("chisel-2", chisel(0.35, 1.18))
-save("stone-drop", stone_drop()); save("rope-creak", rope_creak()); save("build-rumble", build_rumble()); save("plaster-sweep", plaster_sweep())
-save("chime", chime()); save("serpent-glow", serpent_glow()); save("shadow-tick", shadow_tick()); save("ghost", ghost()); save("inner-rise", inner_rise())
-save("throne-shimmer", throne_shimmer()); save("deep-rumble", deep_rumble()); save("wind-dry", wind_dry()); save("leaves", leaves()); save("page", page())
+save("hammer", hammer()); save("chisel", chisel()); save("chisel-2", chisel(0.35, 1.18)); save("stone-drop", stone_drop())
+save("rope-creak", rope_creak()); save("build-rumble", build_rumble()); save("plaster-sweep", plaster_sweep())
+save("chime", chime()); save("deep-rumble", deep_rumble()); save("wind-dry", wind_dry()); save("leaves", leaves())
 save("camera-click", camera_click()); save("question", question()); save("ruler-rise", ruler_rise()); save("card", card())
-save("water-drop", water_drop()); save("offering-drop", water_drop(560, 0.6)); save("splash", splash()); save("jungle-birds", jungle_birds())
-save("sun-shimmer", sun_shimmer()); save("crowd-today", crowd_today()); save("crowd-murmur", crowd_murmur()); save("final", final_g())
-# novos do vídeo 6 (Coliseu)
-save("water-lap", water_lap()); save("drain", drain()); save("concrete-pour", concrete_pour()); save("cart-rattle", cart_rattle())
-save("clank", clank()); save("cloth-flap", cloth_flap()); save("wind", wind()); save("crowd-cheer", crowd_cheer())
-save("trapdoor", trapdoor()); save("chain-clank", chain_clank()); save("winch", winch()); save("lion-roar", lion_roar())
+save("water-drop", water_drop()); save("splash", splash()); save("sun-shimmer", sun_shimmer()); save("crowd-today", crowd_today())
+save("crowd-murmur", crowd_murmur()); save("final", final_g()); save("rain", rain()); save("wind", wind()); save("fill", fill())
+save("flow", flow()); save("gush", gush()); save("thunder", thunder()); save("clank", clank()); save("winch", winch())
 save("quake", quake()); save("stone-crash", stone_crash()); save("crumble", rubble())
+# novos do vídeo 7 (Petra)
+save("thunder-far", thunder_far()); save("flood-rush", flood_rush()); save("camel-steps", camel_steps()); save("caravan-bell", caravan_bell())
+save("coins", coins()); save("water-flow", water_flow()); save("echo-drip", echo_drip()); save("wind-high", wind_high())
+save("rock-slide", rock_slide()); save("wood-beam", wood_beam())
 print("sfx:", len(list(OUT.glob("*.wav"))), "arquivos")

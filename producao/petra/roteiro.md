@@ -1,11 +1,10 @@
 # Roteiro — Petra: como foi construída (e por que ainda está de pé) — Short 90 s
 
-> Vídeo 7 — **FASE 1 (planejamento, 2026-12-07) — AGUARDANDO APROVAÇÃO.** Convenção de timestamps MM:SS a 30 fps; quadros em
+> Vídeo 7 — **FASE 1 APROVADA · FASE 2 ENTREGUE (2026-12-07).** Convenção de timestamps MM:SS a 30 fps; quadros em
 > intervalo semiaberto [início, fim); 90 s = 2700 frames (0–2699). Os tempos de §2 são os planejados (estimativa pré-TTS a
-> 155 palavras/min); os cortes reais passam a ser derivados da narração medida (`utils/timing.ts`), como nos vídeos 1–6.
-> O projeto em `producao/petra/` já tem o motor copiado do vídeo 6 (configs, `scripts/`, `utils/`, `Figure`/`Instanced`/
-> `TechnicalBadge`/`AnimatedCaptions`), com a identidade trocada (composição `PetraShort`, saídas `out/petra-*`, legenda do
-> preview, `PLANNED_SECONDS` deste roteiro). O **mundo 3D ainda é o do Coliseu** — é reescrito na Fase 2 conforme §1.3.
+> 155 palavras/min); **os cortes reais, medidos sobre a voz escolhida (voice-04), são 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 ·
+> 2337 · 2700 (12,73 · 21,97 · 34,20 · 44,33 · 54,43 · 64,93 · 77,90 · 90,00 s)** — todas as âncoras do `scene-plan.ts` (câmera,
+> trilhas, badges, cues) são por palavra real. O mundo 3D de Petra (§1.3) está implementado em `src/components/`.
 
 **Mesmo formato e processo dos vídeos 1–6:** Short vertical 1080 × 1920, 90 s, 30 fps, pt-BR, narração única, diorama low-poly 3D
 (React Three Fiber) construído diante do espectador, painéis 2D esquemáticos, badges técnicos, legendas palavra a palavra, fecho

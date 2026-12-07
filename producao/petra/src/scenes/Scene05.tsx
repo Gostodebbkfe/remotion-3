@@ -1,21 +1,24 @@
 import { PALETTE } from "../theme";
-import { useSceneClock, type SceneProps } from "./common";
-import { WorldLabel } from "../components/WorldLabel";
-import { COLOSSEUM_A, COLOSSEUM_B, COLOSSEUM_H, ell } from "../components/siteConstants";
+import { QASR, TEMENOS_X, THEATRE, THEATRE_ROWS } from "../components/siteConstants";
+import { Counter, Pin } from "./petra2d";
+import { Tag, useSceneClock, type SceneProps } from "./common";
+import { track } from "../data/scenes";
+import { clamp } from "../utils/animation";
 
-// Cena 5 · o velário: 240 mastros no ático, lona em 24 setores, marinheiros de Miseno puxando as cordas do lado de fora.
+// Cena 5 · como (3) — a cidade construída: Qasr al-Bint bloco a bloco com as vigas de junípero (raio-x da parede), o teatro
+// de 45 fileiras cortado de baixo para cima (contador), a rua de colunas se estendendo até a Porta do Temenos.
 
-const T_MAST = ((300 + 25) * Math.PI) / 180; // um mastro do lado noroeste (emquadramento do close)
-
-export const VelarioScene = {
+export const CidadeScene = {
   Overlay: ({ scene }: SceneProps) => {
-    const { pose, at, vis } = useSceneClock(scene);
-    const mastTop = ell(COLOSSEUM_A - 0.8, COLOSSEUM_B - 0.8, T_MAST, COLOSSEUM_H + 6);
-    const sailor = ell(COLOSSEUM_A + 13.5, COLOSSEUM_B + 13.5, T_MAST, 1.5);
+    const { pose, frame, at, vis } = useSceneClock(scene);
+    const rows = THEATRE_ROWS * clamp(track("theatre.carve", frame, 0), 0, 1);
     return (
       <>
-        <WorldLabel pose={pose} point={mastTop} text="240 MASTROS" appear={vis(at(3), at(7))} offset={[0, -70]} accent={PALETTE.warning} />
-        <WorldLabel pose={pose} point={sailor} text="1 000 MARINHEIROS" appear={vis(at(10), at(15))} offset={[0, 60]} accent="#4fdcff" />
+        <Pin pose={pose} point={[QASR[0] + 12.4, 12.5, QASR[2]]} text="VIGAS DE JUNÍPERO" appear={vis(at(6), at(11))} dx={90} dy={-70} accent="#e8d9a8" />
+        <Tag x={540} y={1210} text="REDUZEM O CISALHAMENTO" appear={vis(at(7), at(11))} accent="#e8d9a8" size={30} />
+        <Counter x={540} y={1060} value={rows} appear={vis(at(12), at(21))} label="FILEIRAS CORTADAS NA ROCHA" color={PALETTE.warning} size={110} format={(n) => `${Math.round(n)}`} />
+        <Pin pose={pose} point={[THEATRE[0] - 16, 27, 323]} text="TÚMULOS CORTADOS" appear={vis(at(16), at(20))} dx={-90} dy={-60} accent="#e8d9a8" />
+        <Pin pose={pose} point={[TEMENOS_X, 18, 150]} text="PORTA DO TEMENOS" appear={vis(at(24))} dx={0} dy={-110} accent="#e8d9a8" />
       </>
     );
   },

@@ -1,14 +1,23 @@
+import { PALETTE } from "../theme";
+import { TRENCH } from "../components/siteConstants";
+import { Counter, Pin } from "./petra2d";
 import { useSceneClock, type SceneProps } from "./common";
-import { WorldLabel } from "../components/WorldLabel";
+import { track } from "../data/scenes";
+import { clamp } from "../utils/animation";
 
-// Cena 8 · hoje: o anel norte de pé com os contrafortes, o hipogeu a céu aberto, turistas; 1980, 2007, 15 milhões.
+// Cena 8 · por que ainda está de pé (2) — hoje: turistas na praça do Tesouro, a poeira da erosão (≈ 1 cm por milênio),
+// selos 1985 e 2007, a contagem de visitas de 2025, a trincheira (só 15% escavado) e o recuo final antes do fecho.
 
 export const HojeScene = {
   Overlay: ({ scene }: SceneProps) => {
-    const { pose, at, vis } = useSceneClock(scene);
+    const { pose, frame, at, vis } = useSceneClock(scene);
+    const cm = clamp(track("counter.erosion", frame, 0), 0, 1);
+    const visits = 582550 * clamp(track("counter.visits", frame, 0), 0, 1);
     return (
       <>
-        <WorldLabel pose={pose} point={[-88, 24, 7]} text="CONTRAFORTE · 1820" appear={vis(at(9), at(15))} offset={[0, -60]} accent="#e8d9a8" />
+        <Counter x={540} y={1060} value={cm} appear={vis(at(6), at(12))} label="TAXA DE EROSÃO" sub="10–20 mm por milênio na face vertical" color={PALETTE.warning} size={84} format={(n) => `≈ ${n.toFixed(1).replace(".", ",")} CM / MILÊNIO`} />
+        <Counter x={540} y={1060} value={visits} appear={vis(at(19), at(25))} label="VISITAS EM 2025" sub="+27% sobre 2024 · recorde" color={PALETTE.warning} size={104} />
+        <Pin pose={pose} point={[TRENCH[0], 2.2, TRENCH[2]]} text="SÓ 15% ESCAVADO" appear={vis(at(20), at(25))} dx={-90} dy={-80} accent={PALETTE.warning} />
       </>
     );
   },

@@ -7,7 +7,7 @@ import { VIDEO } from "./data/scenes";
 // Troque o id e mantenha durationInFrames = SECONDS × 30 (utils/timing.ts); scenes.ts valida a soma.
 // Capa (thumbnail) do Short: o mundo 3D num quadro escolhido (cena 4: El Castillo rebocado, 3/4 da face norte)
 // + título. Renderize com scripts/thumbnail.mjs (usa inputProps para trocar o quadro sem editar aqui).
-const THUMB_FRAME = 60; // gancho: o Tesouro de Petra ao sair do Siq, acima do título da capa (y >= 1090) — quadro a definir na Fase 2
+const THUMB_FRAME = 1330; // cena 5 abrindo (dia, cidade de pé, Tesouro entalhado, sem água nem raio-x): o Tesouro de frente na câmera fixa da capa
 
 export const RemotionRoot: React.FC = () => {
   return (

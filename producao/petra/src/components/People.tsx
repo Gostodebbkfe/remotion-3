@@ -1,0 +1,143 @@
+import { useMemo } from "react";
+import type { FigurePose } from "./Figure";
+import { FigureSet } from "./Figure";
+import { clamp, lerp, rand, type Vec3 } from "../utils/animation";
+import { CITY, DAM, PLAZA, QASR, routePoint, STREET_Z, TREASURY, TRENCH } from "./siteConstants";
+
+// Gente do diorama (Figures instanciadas, escala 2,5 = 1,75 m): operários da represa (chegam pelo wadi e sobem com a
+// parede), entalhadores do Tesouro em pé na banqueta de rocha não cortada (que desce com o entalhe) e carregadores no
+// pátio, operários da cidade construída, moradores que esvaziam a cidade pelo corredor e pelo Siq (cena 7), turistas de
+// hoje na praça (chegam pela saída do Siq), arqueólogos na trincheira e os condutores da caravana. Tudo por trilha.
+export type PeopleProps = {
+  frame: number;
+  dam: number; // 0–1: operários da represa (chegando pelo wadi)
+  damBuild: number; // altura da represa (0–1) para eles ficarem em cima
+  ledge: number; // 0–1: entalhadores na banqueta
+  carve: number; // 0–1: fração entalhada (a banqueta desce)
+  ledgeLeave: number; // 0–1: saem andando pela banqueta
+  ground: number; // 0–1: carregadores no pátio
+  city: number; // 0–1: operários da cidade
+  residents: number; // 0–1: moradores no vale
+  leave: number; // 0–1: progresso da saída (cena 7)
+  tourists: number; // 0–1: turistas (chegam pelo Siq)
+  arch: number; // 0–1: arqueólogos na trincheira
+  caravan: number; // progresso da caravana (condutores)
+  caravanOn: number;
+};
+
+const S = 2.5; // escala da figura (1,75 m)
+/** 0→1 da k-ésima de n figuras ao longo da trilha t (entrada escalonada, em escala). */
+const appear = (t: number, k: number, n: number) => clamp(t * (n + 2) - k, 0, 1);
+const ROBES = [0, 1, 2, 3, 5, 6, 7];
+const robe = (k: number) => ROBES[k % ROBES.length];
+
+/** Posição ao longo de uma polilinha por progresso 0–1 (comprimento de arco). */
+const alongPath = (path: Vec3[], s: number): { p: Vec3; yaw: number } => {
+  const segs: number[] = [0];
+  for (let i = 1; i < path.length; i++) segs.push(segs[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][2] - path[i - 1][2]));
+  const total = segs[segs.length - 1] || 1;
+  const d = clamp(s, 0, 1) * total;
+  for (let i = 1; i < path.length; i++) {
+    if (d <= segs[i] || i === path.length - 1) {
+      const t = clamp((d - segs[i - 1]) / Math.max(1e-6, segs[i] - segs[i - 1]), 0, 1);
+      const a = path[i - 1];
+      const b = path[i];
+      return { p: [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)], yaw: Math.atan2(b[0] - a[0], b[2] - a[2]) };
+    }
+  }
+  return { p: path[path.length - 1], yaw: 0 };
+};
+
+const EXIT: Vec3[] = [[-120, 0, 84], [60, 0, 80], [200, 0, 24], [240, 0, 0], [330, 0, 0], [700, 0, 0]]; // segue pelo Siq além da câmera (ninguém fica parado no fim do caminho)
+
+export const People: React.FC<PeopleProps> = ({ frame, dam, damBuild, ledge, carve, ledgeLeave, ground, city, residents, leave, tourists, arch, caravan, caravanOn }) => {
+  const poses = useMemo(() => {
+    const out: FigurePose[] = [];
+    // represa: 8 operários chegam pelo wadi (x 960 -> 907) e trabalham sobre a parede que sobe
+    if (dam > 0.02) {
+      for (let k = 0; k < 8; k++) {
+        const x = lerp(960, 908, dam) + (k % 2 ? 1.5 : -1.5);
+        const z = -5.5 + k * 1.55;
+        const y = DAM.h * damBuild * (dam > 0.98 ? 1 : 0) + 0.1;
+        const hammer = Math.sin(frame * 0.3 + k) * 0.5 + 0.5;
+        out.push({ x, y, z, yaw: Math.PI / 2 + (rand(`dy${k}`) - 0.5), scale: S * appear(dam, k, 8), robe: robe(k), accent: k % 3, hat: (k % 3) as 0 | 1 | 2, bend: 0.25 * hammer, rArm: 1.2 + hammer, rTool: 1 });
+      }
+    }
+    // Tesouro: 6 entalhadores na banqueta (y = 39·(1-carve) + 1), olhando para a rocha (−x), cinzel; saem andando para +z
+    if (ledge > 0.02) {
+      for (let k = 0; k < 6; k++) {
+        const z0 = TREASURY.z - 10 + k * 4;
+        const z = z0 + ledgeLeave * 26;
+        const chis = Math.sin(frame * 0.45 + k * 1.3) * 0.5 + 0.5;
+        out.push({ x: TREASURY.x + 3.1, y: TREASURY.h * (1 - carve) + 1.05, z, yaw: -Math.PI / 2 + (ledgeLeave > 0.02 ? ledgeLeave * 1.2 : 0), scale: S * appear(ledge, k, 6), robe: robe(k + 2), accent: 1, hat: (k % 2) as 0 | 1, bend: 0.35 + 0.15 * chis, rArm: 0.9 + chis * 0.6, rTool: 4, stride: ledgeLeave > 0.02 ? 0.35 : 0, walk: frame * 0.3 + k });
+      }
+    }
+    // pátio do Tesouro: 4 carregadores de blocos indo e voltando
+    if (ground > 0.02) {
+      for (let k = 0; k < 4; k++) {
+        const t = (frame * 0.006 + k * 0.25) % 2;
+        const back = t > 1;
+        const u = back ? 2 - t : t;
+        const z = lerp(TREASURY.z - 11, TREASURY.z + 11, u);
+        out.push({ x: TREASURY.x + 9 + k * 2.2, y: 0.05, z, yaw: back ? Math.PI : 0, scale: S, robe: robe(k + 4), accent: 2, bare: true, load: 1, stride: 0.4, walk: frame * 0.3 + k * 2 });
+      }
+    }
+    // cidade: 10 operários ao redor do Qasr e 4 na rua
+    if (city > 0.02) {
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * Math.PI * 2;
+        const x = QASR[0] + Math.cos(a) * 20;
+        const z = QASR[2] + Math.sin(a) * 15;
+        const hammer = Math.sin(frame * 0.3 + k * 0.9) * 0.5 + 0.5;
+        out.push({ x, y: 0.05, z, yaw: Math.atan2(-Math.cos(a), -Math.sin(a)), scale: S * appear(city, k, 10), robe: robe(k + 1), accent: k % 4, hat: (k % 2) as 0 | 1, bend: 0.2 * hammer, rArm: 1.1 + hammer * 0.8, rTool: k % 3 === 0 ? 4 : 1 });
+      }
+      for (let k = 0; k < 4; k++) {
+        out.push({ x: -200 - k * 40, y: 0.05, z: STREET_Z + 6 + k * 1.5, yaw: Math.PI, scale: S * appear(city, 10 + k, 14), robe: robe(k + 5), accent: 0, load: k % 2 ? 2 : 1, stride: 0.35, walk: frame * 0.28 + k });
+      }
+    }
+    // moradores: 24 no vale; com `leave`, saem pelo corredor e entram no Siq (cada um com um atraso)
+    if (residents > 0.02) {
+      for (let k = 0; k < 24; k++) {
+        const hx = CITY.x0 + 40 + rand(`rx${k}`) * (CITY.x1 - CITY.x0 - 80);
+        const hz = STREET_Z - 30 + rand(`rz${k}`) * 60;
+        const s = clamp(leave * 1.35 - (k / 24) * 0.35, 0, 1);
+        const spot: Vec3 = [hx, 0.05, hz];
+        const path: Vec3[] = [spot, [lerp(hx, -120, 0.7), 0.05, lerp(hz, 84, 0.7)], ...EXIT];
+        const a = alongPath(path, s);
+        const moving = s > 0.001 && s < 0.999;
+        const idle = Math.sin(frame * 0.05 + k) * 0.6;
+        out.push({ x: a.p[0] + (moving ? 0 : idle * 2), y: 0.05, z: a.p[2], yaw: a.yaw, scale: S, robe: robe(k + 3), accent: k % 4, hat: (k % 3) as 0 | 1 | 2, load: k % 3 === 0 ? 2 : k % 3 === 1 ? 1 : 0, stride: moving ? 0.4 : 0, walk: frame * 0.3 + k });
+      }
+    }
+    // turistas: 36 na praça, chegando pela saída do Siq; roupas claras (10–19)
+    if (tourists > 0.02) {
+      for (let k = 0; k < 36; k++) {
+        const tx = PLAZA.x0 + 25 + rand(`tx${k}`) * (PLAZA.x1 - PLAZA.x0 - 40);
+        const tz = PLAZA.z0 + 20 + rand(`tz${k}`) * (PLAZA.z1 - PLAZA.z0 - 40);
+        const u = clamp(tourists * 1.3 - (k / 36) * 0.3, 0, 1);
+        const x = lerp(330, tx, u);
+        const z = lerp(0, tz, u);
+        const moving = u < 0.999 || k % 3 === 0;
+        out.push({ x, y: 0.05, z, yaw: moving ? Math.atan2(tx - x, tz - z) : rand(`ty${k}`) * 6.28, scale: S, robe: 10 + (k % 10), accent: k % 4, hat: (k % 4 === 0 ? 1 : 0) as 0 | 1, stride: moving ? 0.35 : 0, walk: frame * 0.3 + k });
+      }
+    }
+    // arqueólogos na trincheira
+    if (arch > 0.02) {
+      for (let k = 0; k < 4; k++) {
+        const dig = Math.sin(frame * 0.35 + k) * 0.5 + 0.5;
+        out.push({ x: TRENCH[0] - 7 + k * 4.5, y: 0.05, z: TRENCH[2] + (k % 2 ? 2.2 : -2.2), yaw: k % 2 ? Math.PI : 0, scale: S * appear(arch, k, 4), robe: 8, accent: 3, hat: 2, bend: 0.5 + 0.2 * dig, rArm: 0.8 + dig * 0.5, rTool: k < 2 ? 4 : 5 });
+      }
+    }
+    // condutores da caravana (a pé, ao lado dos camelos)
+    if (caravanOn > 0.02) {
+      for (let k = 0; k < 4; k++) {
+        const s = clamp(caravan - k * 0.055 - 0.02, 0, 1);
+        const p = routePoint(s);
+        const q = routePoint(Math.min(1, s + 0.01));
+        out.push({ x: p[0], y: p[1] + 0.05, z: p[2] + (k % 2 ? 3.4 : -3.4), yaw: Math.atan2(q[0] - p[0], q[2] - p[2]), scale: S, robe: robe(k + 6), accent: 1, hat: 2, stride: 0.4, walk: frame * 0.3 + k, rTool: 3, rArm: 0.5 });
+      }
+    }
+    return out;
+  }, [frame, dam, damBuild, ledge, carve, ledgeLeave, ground, city, residents, leave, tourists, arch, caravan, caravanOn]);
+  return <FigureSet poses={poses} />;
+};

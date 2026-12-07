@@ -22,12 +22,12 @@ mp4, out = Path(sys.argv[1]), Path(sys.argv[2])
 SHEET = ROOT / "out" / "sheet"
 SHEET.mkdir(parents=True, exist_ok=True)
 
-# cortes REAIS (src/data/scenes.ts com vo.json; frames 364 · 662 · 1024 · 1355 · 1642 · 1963 · 2377 → 2700)
-CUTS = [364, 662, 1024, 1355, 1642, 1963, 2377]
-SCENES = ["1 gancho", "2 lago", "3 obra", "4 arcos", "5 velário", "6 hipogeu", "7 ruína", "8 hoje"]
-# quadros-chave: régua 48 m · lago + ROMA · anel de concreto 12 m · anel subindo · Tívoli · materiais · 80 arcos ·
-# abóbadas · velário · marinheiros · hipogeu · alçapão · leão · terremoto · anel sul caído · palácios · contraforte · hoje
-KEY = [300, 420, 582, 760, 815, 1000, 1115, 1242, 1470, 1530, 1800, 1870, 1945, 2170, 2265, 2330, 2370, 2600]
+# cortes REAIS (src/data/scenes.ts com vo.json da voice-04; frames 382 · 659 · 1026 · 1330 · 1633 · 1948 · 2337 → 2700)
+CUTS = [382, 659, 1026, 1330, 1633, 1948, 2337]
+SCENES = ["1 gancho", "2 rota", "3 água", "4 Tesouro", "5 cidade", "6 escala", "7 terremoto", "8 hoje"]
+# quadros-chave: Siq · Tesouro · COMO? · caravana · vale · chuva · represa · canal · cisternas · parede lisa · fachada entalhada · urna ·
+# Qasr · teatro · rua · pins 800 · Túmulos Reais · Mosteiro · terremoto · ruína · INTACTAS · esvazia · hoje · trincheira · visitas · fecho
+KEY = [120, 300, 372, 560, 640, 720, 800, 880, 1000, 1100, 1230, 1300, 1420, 1500, 1600, 1700, 1780, 1900, 2010, 2100, 2270, 2330, 2400, 2500, 2600, 2680]
 
 
 def scene_of(f: int) -> str:

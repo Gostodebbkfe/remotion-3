@@ -43,8 +43,10 @@ NUM_WORDS = {  # números falados -> palavras, para contagem de sílabas
     # vídeo 5 (Chichén Itzá)
     "91": "noventa e um", "365": "trezentos e sessenta e cinco", "1200": "mil e duzentos",
     "1843": "mil oitocentos e quarenta e três", "1920": "mil novecentos e vinte", "2006": "dois mil e seis", "2": "dois",
-    # vídeo 7 (Petra)
+    # vídeo 6 (Coliseu)
     "80": "oitenta", "1349": "mil trezentos e quarenta e nove", "1980": "mil novecentos e oitenta", "2007": "dois mil e sete",
+    # vídeo 7 (Petra)
+    "363": "trezentos e sessenta e três", "1985": "mil novecentos e oitenta e cinco",
 }
 VOWELS = re.compile(r"[aeiouáéíóúâêôãõàü]+", re.I)
 

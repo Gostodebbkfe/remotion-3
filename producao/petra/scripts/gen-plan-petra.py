@@ -1,11 +1,12 @@
-"""Gerador pontual do scene-plan.ts do vídeo 6 (Coliseu de Roma, Fase 1). Não faz parte do pipeline: o plano gerado é a
-fonte da verdade e, a partir daqui, mudanças são feitas AQUI (nunca em scene-plan.ts à mão) e o gerador é re-rodado.
-Uso: python3 scripts/gen-plan-coliseu.py
+"""Gerador pontual do scene-plan.ts do vídeo 7 (Petra, Fase 2). Não faz parte do pipeline: o plano gerado é a fonte da
+verdade e, a partir daqui, mudanças são feitas AQUI (nunca em scene-plan.ts à mão) e o gerador é re-rodado.
+Uso: python3 scripts/gen-plan-petra.py && python3 scripts/sync-plan.py && python3 scripts/validate_plan.py
+&& npx tsx scripts/plan-probe.ts && npx tsc --noEmit && npx eslint src
 
-Lê scripts/narration.json e o cabeçalho de tipos/utilitários do plano do vídeo 5 (producao/chichen-itza), troca os
+Lê scripts/narration.json e o cabeçalho de tipos/utilitários do plano do vídeo 3 (producao/chichen-itza), troca os
 imports das constantes do mundo e escreve as 8 cenas (câmera, objetos, trilhas, badges, destaques, legendas em blocos
-<= 17 caracteres e cues de áudio). Depois: python3 scripts/sync-plan.py && python3 scripts/validate_plan.py 6
-&& npx tsx scripts/plan-probe.ts && npx tsc --noEmit && npx eslint src.
+<= 17 caracteres e cues de áudio). Os quadros das palavras W("sN", i) vêm do vo.json REAL (utils/timing.ts): os cortes
+reais são 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 · 2337 · 2700.
 """
 import json
 import re
@@ -15,31 +16,32 @@ ROOT = Path(__file__).resolve().parent.parent
 N = json.loads((ROOT / "scripts" / "narration.json").read_text(encoding="utf-8"))
 OLD = (ROOT.parent / "chichen-itza" / "scene-plan.ts").read_text(encoding="utf-8")
 
-PLANNED = [11.5, 10.5, 11.5, 11, 9.5, 10.5, 14, 11.5]
+PLANNED = [11.5, 10, 13, 11.5, 11, 10, 12, 11]
 assert abs(sum(PLANNED) - 90) < 1e-9, sum(PLANNED)
 FRAMES = [round(x * 30) for x in PLANNED]
 assert sum(FRAMES) == 2700, FRAMES
 
 # Quebras manuais de legenda (índice da 1ª palavra, texto) — locução inteira no mesmo bloco, sempre <= 17 caracteres.
 MANUAL = {
-    "s1": [(0, "Roma, ano 80:"), (3, "o maior"), (5, "anfiteatro"), (6, "do mundo,"), (8, "cinquenta mil"), (10, "lugares,"), (11, "quarenta e oito"),
-          (14, "metros."), (15, "O anel sul"), (18, "desabou; o resto"), (21, "aguenta há quase"), (24, "dois mil anos."), (27, "Como?")],
-    "s2": [(0, "Tudo começa num"), (3, "lago: o lago do"), (7, "palácio de Nero."), (10, "Vespasiano manda"), (12, "drenar e despejar"),
-          (15, "um anel de"), (18, "concreto de doze"), (21, "metros."), (22, "A base de tudo.")],
-    "s3": [(0, "Depois, dez anos"), (3, "de obra:"), (5, "cem mil metros"), (8, "cúbicos de"), (10, "travertino,"), (11, "de Tívoli. Tufa"),
-          (14, "por dentro,"), (16, "concreto nas"), (18, "abóbadas e"), (20, "trezentas"), (21, "toneladas de"), (23, "ferro prendendo"),
-          (25, "pedra em pedra.")],
-    "s4": [(0, "O segredo está"), (3, "no vazio:"), (5, "oitenta arcos"), (7, "por andar; o peso"), (11, "desce pelos"), (13, "pilares e o"),
-          (16, "prédio não racha."), (19, "Abóbadas de"), (21, "concreto com"), (23, "cinza vulcânica:"), (25, "só endurece.")],
-    "s5": [(0, "Lá em cima,"), (3, "duzentos e"), (5, "quarenta mastros"), (7, "erguem o velário:"), (10, "lona armada por"),
-          (13, "mil marinheiros."), (15, "Sombra para"), (17, "cinquenta mil,"), (19, "sem colunas"), (21, "no meio.")],
-    "s6": [(0, "Embaixo da"), (2, "arena, outro"), (4, "mundo: dois"), (6, "andares de"), (8, "túneis e jaulas."), (11, "Guinchos fazem"),
-          (13, "subir leões e"), (16, "cenário por"), (18, "alçapões. A"), (20, "arena é um palco"), (24, "com armadilha.")],
-    "s7": [(0, "Os jogos acabam;"), (3, "o prédio vira"), (6, "pedreira:"), (7, "arrancam o ferro"), (10, "das juntas."), (12, "Em 1349, um"),
-          (15, "terremoto"), (16, "derruba o anel"), (19, "sul, em terreno"), (22, "mais mole."), (24, "A pedra vai para"), (28, "os palácios"),
-          (30, "de Roma. O norte"), (34, "aguenta.")],
-    "s8": [(0, "Patrimônio da"), (2, "humanidade"), (3, "em 1980,"), (5, "maravilha do"), (7, "mundo em 2007,"), (10, "quinze milhões"),
-          (12, "de visitas"), (14, "por ano. Ninguém"), (17, "mais luta aqui."), (20, "Agora você sabe.")],
+    "s1": [(0, "Petra, Jordânia:"), (2, "uma cidade"), (4, "entalhada"), (5, "na rocha,"), (7, "quase quarenta"), (9, "metros de fachada"),
+          (12, "no Tesouro."), (14, "Terremotos"), (15, "derrubaram"), (16, "a cidade;"), (18, "as fachadas"), (20, "seguem de pé"),
+          (23, "há dois mil anos."), (27, "Como?")],
+    "s2": [(0, "Tudo começa"), (2, "com incenso:"), (4, "a rota passa"), (7, "por aqui."), (9, "Os nabateus"), (11, "cobram pedágio"),
+          (13, "e controlam"), (15, "os poços,"), (17, "num vale"), (19, "escondido"), (20, "atrás de um"), (23, "desfiladeiro.")],
+    "s3": [(0, "Chuva no deserto"), (3, "é enchente."), (5, "Na entrada"), (7, "do desfiladeiro,"), (9, "represa de treze"), (12, "metros"),
+          (13, "e um túnel"), (16, "de desvio"), (18, "de quase noventa."), (21, "Lá dentro,"), (23, "canal e tubos"), (26, "de cerâmica;"),
+          (28, "na cidade,"), (30, "duzentas"), (31, "cisternas.")],
+    "s4": [(0, "O Tesouro:"), (2, "fachada entalhada"), (4, "de cima"), (6, "para baixo,"), (8, "sem andaimes."), (10, "Seis colunas"),
+          (12, "coríntias,"), (13, "um templo"), (15, "circular"), (16, "no segundo"), (18, "andar,"), (19, "uma urna"), (21, "no topo."),
+          (23, "Três anos"), (25, "de obra.")],
+    "s5": [(0, "A cidade"), (2, "construída:"), (3, "Qasr al-Bint,"), (5, "com vigas"), (7, "de junípero"), (9, "contra os abalos."),
+          (12, "Um teatro"), (14, "de quarenta"), (16, "e cinco fileiras"), (19, "na rocha."), (21, "E uma longa"), (24, "rua de colunas.")],
+    "s6": [(0, "E paredes viram"), (3, "arquitetura:"), (4, "oitocentas"), (5, "fachadas."), (6, "Os Túmulos Reais,"), (9, "na parede leste."),
+          (12, "O Mosteiro,"), (14, "quarenta e sete"), (17, "metros,"), (18, "no alto"), (20, "de oitocentos"), (22, "degraus.")],
+    "s7": [(0, "Em 363,"), (2, "um terremoto"), (4, "atinge Petra:"), (6, "quase metade rui."), (9, "Templo, teatro,"), (11, "rua: o que"),
+          (14, "foi construído"), (16, "vai ao chão."), (19, "As fachadas"), (21, "ficam: elas"), (23, "são o penhasco."), (26, "A cidade"), (28, "esvazia.")],
+    "s8": [(0, "Hoje, o vento"), (3, "e o sal roem"), (7, "cerca de um"), (10, "centímetro"), (11, "por milênio."), (13, "Patrimônio"), (14, "em 1985,"),
+          (16, "maravilha"), (17, "em 2007,"), (19, "quase seiscentas"), (21, "mil visitas"), (23, "por ano."), (25, "Agora"), (26, "você sabe.")],
 }
 
 
@@ -85,103 +87,136 @@ def narr(k):
     return 'narration("%s", "planned")' % k
 
 
-# ---------------------------------------------------------------- cabeçalho (tipos + utilitários) do plano do vídeo 5
+# ---------------------------------------------------------------- cabeçalho (tipos + utilitários) do plano do vídeo 3
 header = OLD[:OLD.index("/** Poses de câmera em comum")]
 header = header.replace('import { CENOTE_CENTER, CENOTE_INNER, PYRAMID_HALF, QUARRY_TARGET } from "./src/components/siteConstants";',
-                        'import { PALACES, QUARRY } from "./src/components/siteConstants";')
+                        'import { MONASTERY, QASR, THEATRE, TREASURY } from "./src/components/siteConstants";')
 assert "siteConstants" in header
 header = re.sub(r"// scene-plan\.ts — Fase 1 \(roteiro, 2026-12-05\)\..*?câmera/áudio são LOCAIS à cena; startFrame é global\.",
-                "// scene-plan.ts — Fase 1 (roteiro, 2026-12-06). Contrato de dados; src/data/scenes.ts é a cópia em sincronia\n"
-                "// (gere com `python3 scripts/sync-plan.py`). Vídeo 6 (\"Coliseu de Roma: como foi construído — e por que ainda está de pé\").\n"
-                "// Os imports apontam para utils/ do projeto e utils/timing.ts deve ser configurado com TIMING_PLAN abaixo. Frames de animações/badges/\n"
-                "// câmera/áudio são LOCAIS à cena; startFrame é global.", header, flags=re.S)
-assert "Vídeo 6" in header
+                "// scene-plan.ts — Fase 2 (roteiro aprovado em 2026-12-07; cortes reais da narração voice-04). Contrato de dados;\n"
+                "// src/data/scenes.ts é a cópia em sincronia (gere com `python3 scripts/sync-plan.py`). Vídeo 7 (\"Petra: como foi\n"
+                "// construída — e por que ainda está de pé\"). Os imports apontam para utils/ do projeto e utils/timing.ts deriva os cortes\n"
+                "// do vo.json medido. Frames de animações/badges/câmera/áudio são LOCAIS à cena; startFrame é global.", header, flags=re.S)
+assert "Vídeo 7" in header
 header = re.sub(r"plannedSeconds: \[.*?// soma 90 s → .*? = 2700 frames",
-                "plannedSeconds: [11.5, 10.5, 11.5, 11, 9.5, 10.5, 14, 11.5], // soma 90 s → %s = 2700 frames" % "·".join(str(x) for x in FRAMES), header)
-assert "plannedSeconds: [11.5, 10.5" in header
+                "plannedSeconds: [11.5, 10, 13, 11.5, 11, 10, 12, 11], // soma 90 s → %s = 2700 frames (nominal; os cortes reais vêm do vo.json: 382 · 277 · 367 · 304 · 303 · 315 · 389 · 363)" % "·".join(str(x) for x in FRAMES), header)
+assert "plannedSeconds: [11.5, 10, 13" in header
 
 # ---------------------------------------------------------------- poses, objetos
-poses = '''/** Poses de câmera em comum entre cenas (a última chave de uma cena = primeira da seguinte). Tudo de DIA.
- *  Mundo: centro da arena na origem; 1 u3d = 1 m (elipse 189 × 156 m, muro externo de 48 m; arena 87 × 55 m).
- *  SUL = +z (é o lado onde o anel externo desabou); NORTE = −z (o anel externo que segue de pé). Leste = +x (jazida de
- *  Tívoli e Via Tiburtina); oeste = −x (contraforte de Stern, 1820); palácios de Roma a sudeste (cena 7). Convenção orbit:
- *  az 0 = câmera no SUL olhando para o norte, az 90 = LESTE, az 180 = NORTE, az 270 = OESTE. Câmera longe: o prédio é
- *  grande para um quadro 9:16 (largura visível ≈ 0,24 × dist, altura ≈ 0,43 × dist) — planos gerais a 620–760 m,
- *  closes a 60–340 m. */
+poses = '''/** Poses de câmera em comum entre as cenas (a última chave de uma cena = primeira da seguinte). Vídeo de DIA claro, exceto
+ *  a cena 7 (anoitecer pela trilha night.amount) e a tempestade da cena 3 (storm.amount / rain.amount); luz dourada baixa no
+ *  voo ao Mosteiro (sun.low, cena 6).
+ *  Mundo (1 u3d = 1 m): x = leste, z = sul, y = cima. Siq = fenda ao longo de x de 240 (praça do Tesouro) a 900 (boca), paredes
+ *  de 80 m, meia-largura 6. Praça do Tesouro x 60–240 / z −90…100; Tesouro em x = 60, z = −20, de frente para +x (39 m × 25 m).
+ *  Corredor/Rua das Fachadas x −80…60 / z 60…100. Cidade x −560…−80 / z 40…260; rua colonnada em z = 150 (Porta do Temenos
+ *  x = −110 → Qasr al-Bint [−495, 0, 190], 23 m); teatro [−200, 0, 262] com a cavea para sul; Túmulos Reais na parede z = 40.
+ *  Mosteiro na face leste do maciço oeste (x = −560, y = 60, z = −60). Represa x = 905; túnel até [855, 1, −96]; Wadi Musa
+ *  no platô leste (x 1010–1320, y = 24). Convenção orbit: az 0 = câmera no SUL (+z) olhando para o norte, az 90 = LESTE (+x),
+ *  az 180 = NORTE, az 270 = OESTE; elevação positiva = de cima. Quadro 9:16 com FOV 24°: largura visível ≈ 0,24 × dist,
+ *  altura ≈ 0,43 × dist — planos gerais a 700–1800 m, closes a 60–150 m. Maciços: 80 m (Siq), 70 m (vale), 100 m (oeste),
+ *  24 m (platô leste) — a câmera nunca fica dentro da rocha. */
 const P = {
-  // s1 — gancho: o Coliseu como está hoje (anel norte de pé, sul sem o anel externo), do sul-sudeste; dolly-in lento
-  todayFar: Object.assign(orbit([6, 20, 0], 790, 34, 10), { zoom: 0.95 }), // sudeste: o anel sul (baixo) à direita, o norte (48 m) atrás
-  todayMid: Object.assign(orbit([6, 20, 0], 660, 45, 11), { zoom: 0.92 }), // a régua 48 m fica na ponta LESTE do anel norte (contraforte de Valadier)
-  // s2 — por quê: o lago de Nero visto do sul (Domus Aurea na margem norte); depois a seção sudeste do anel de concreto (solo translúcido)
-  lagoFar: orbit([0, -2, -70], 330, 0, 30), // do sul, alto: a água embaixo, a Domus Aurea na margem norte
-  lagoRing: orbit([30, -4, 25], 170, 40, 26), // dentro do quadrante cortado pelo raio-x, olhando a face externa do anel e as paredes de terra
-  // s3 — como (1): a obra — fachada oeste com os guindastes de roda; a jazida de Tívoli; a fachada subindo
-  obraWide: orbit([-20, 16, 0], 340, 292, 14),
-  quarryView: orbit([QUARRY[0] - 8, 5, QUARRY[2] + 4], 240, 318, 21), // do sudoeste: o morro de travertino em terraços, a rampa e a Via Tiburtina chegando
-  obraWide2: orbit([-10, 20, 0], 300, 300, 12),
-  // s4 — como (2): as arcadas — frontal da face norte (10 vãos, altura toda); tracking; plano geral alto (plateia)
-  arcadeFront: orbit([0, 24, -78], 310, 180, 4),
-  arcadeTrack: orbit([40, 24, -78], 300, 165, 8),
-  arcadeWide: orbit([0, 14, -30], 420, 200, 30), // el 30°: sem isso o muro externo esconde a cavea
-  // s5 — como (3): o velário — close de um mastro no ático nordeste (t = 325°); plano geral alto da lona; os marinheiros puxando as cordas
-  mastClose: orbit([76, 49, -44], 110, 125, 10),
-  velarioWide: orbit([0, 30, 0], 560, 40, 28),
-  sailorClose: orbit([75, 15, -42], 210, 110, 16), // de fora: marinheiros embaixo, ático, mastros e lona em cima
-  // s6 — como (4): o hipogeu — alto sobre a arena (o quarto sudeste do piso abre); depois descendo para o alçapão do elevador
-  arenaHigh: orbit([10, 0, 10], 160, 160, 48),
-  hypoClose: orbit([6, -2.5, 6.5], 62, 330, 52), // de cima, dentro da tigela, no poço do elevador e na jaula do leão (quadrante SE)
-  // s7 — por que está assim (1): a pedreira e o terremoto — o lado sul de perto (o anel externo cai); depois os palácios ao sudeste
-  ruinSouth: orbit([0, 20, 20], 700, 22, 12),
-  ruinWide: orbit([0, 20, 10], 690, 40, 13),
-  palacesView: orbit([PALACES[0] * 0.25, 20, PALACES[2] * 0.25], 700, 50, 15), // os palácios a sudeste entram pelo lado direito
-  // s8 — hoje: a ponta oeste (contraforte de Stern), o anel norte de pé e o sul aberto; recuo final
-  todayWest: Object.assign(orbit([0, 20, 0], 640, 262, 10), { zoom: 0.86 }),
-  todayEnd: Object.assign(orbit([6, 12, 14], 360, 345, 12), { zoom: 0.86 }), // push-in final (sul, el 12° para passar por cima do Palatino): a praça, a cerca, os turistas e a carcaça sul de perto
+  // s1 — gancho: dentro do Siq, baixo (y ≈ 6–10), avançando entre paredes de 80 m; o vão abre e o Tesouro surge de frente
+  siqIn: orbit([330, 24, 0], 130, 90, -8), // câmera em x ≈ 460, y ≈ 6: a fenda à frente, paredes saindo do quadro
+  siqMid: orbit([230, 22, 2], 120, 90, -6), // x ≈ 350, no eixo do corredor: nichos passam no 1º plano
+  tesouroFar: orbit([TREASURY.x, 18.5, TREASURY.z], 191, 84, 2), // na boca (x ≈ 250, no eixo do corredor): o Tesouro de frente, ainda pequeno
+  tesouroMid: orbit([TREASURY.x, 18.5, TREASURY.z], 145, 82, 3), // dolly-in até 145 m: a fachada de 39 m × 25 m cabe inteira
+  ganchoHigh: orbit([70, 20, -10], 210, 55, 28), // grua sobre a praça (câmera na quina SE, 119 m acima): o Tesouro de 3/4 com o paredão atrás
+  // s2 — por quê (ali): planalto a leste visto de alto (boca do Siq, arco, Wadi Musa); depois o vale fechado do outro lado
+  rotaWide: orbit([1080, 8, 8], 230, 72, 16), // do leste, sobre o wadi aberto (71 m): a caravana avança para o portão, na boca do Siq
+  valeFechado: orbit([880, 10, 0], 100, 90, 12), // dentro da boca do Siq (x ≈ 978), olhando o corredor: o vale fica escondido atrás dele
+  // s3 — como (1): a boca do Siq pelo leito do wadi (represa, túnel em raio-x), o canal dentro do Siq, as cisternas sob a cidade
+  damSlot: orbit([905, 6, 0], 120, 90, 6), // dentro do cânion leste: a enxurrada vem de trás da câmera e bate na boca do Siq
+  damClose: orbit([905, 7, 0], 70, 90, 5), // a represa bloco a bloco, de perto
+  damTop: orbit([905, 7, 0], 120, 90, 72), // sobe na vertical para cima do paredão (saída do cânion sem atravessar rocha)
+  tunnelView: orbit([880, 2, -52], 280, 29, 60), // de alto, no eixo do túnel (câmera no SE): o túnel Al-Mudhlim atravessa o esporo em raio-x, de baixo (represa) a cima (Wadi Mudhlim)
+  siqCanal: orbit([600, 2, 0], 60, 90, 32), // dentro do Siq em raio-x, olhando o piso de cima (34 m): canal coberto (esq.) e tubos de cerâmica (dir.)
+  siqTop: orbit([600, 4, 0], 160, 90, 80), // na vertical sobre o Siq: entra e sai do cânion na vertical
+  cisternas: orbit([-400, 0, 220], 300, 90, 50), // de cima, pelo leste: a grade 3 × 3 de cisternas (x −425…−375 · z 195…245) cabe no quadro com o piso translúcido
+  // s4 — como (2): a parede do Tesouro ainda inteira (3/4), o 1º pavimento, o tholos, a urna, a fachada inteira
+  tesouroRaw: orbit([TREASURY.x, 20, TREASURY.z], 110, 62, 8),
+  tesouroLow: orbit([TREASURY.x, 8, TREASURY.z], 70, 68, 4),
+  tesouroTholos: orbit([TREASURY.x, 25, TREASURY.z], 70, 80, 6),
+  tesouroUrn: orbit([TREASURY.x, 35, TREASURY.z], 60, 85, 8),
+  // s5 — como (3): o centro do vale — Qasr al-Bint de perto (vigas), o teatro na encosta sul, a rua de colunas
+  qasr: orbit([QASR[0], 12, 170], 300, 80, 20),
+  qasrClose: orbit([QASR[0], 12, 180], 150, 60, 12),
+  theatre: orbit([THEATRE[0], 10, 285], 380, 180, 32), // do norte, alto: as 45 fileiras sobem na encosta sul
+  street: orbit([-290, 6, 150], 300, 90, 22), // ao longo da rua, de leste (Porta do Temenos) para oeste
+  // s6 — como (4): o vale inteiro (as fachadas acendem em onda), o paredão dos Túmulos Reais, o voo até o Mosteiro
+  fachadasWide: orbit([-320, 25, 150], 520, 60, 35),
+  royal: orbit([-225, 10, 40], 260, 40, 25),
+  monastery: orbit([MONASTERY.x + 4, 84, MONASTERY.z], 190, 55, 6), // do sudeste do pátio: o Ad-Deir de 3/4, a escadaria e o terraço à direita
+  monasteryWide: orbit([MONASTERY.x + 20, 70, MONASTERY.z + 10], 420, 8, 18), // recuo para o alto do vale, ao sul, olhando pelo pátio: o Mosteiro no alto, a cidade embaixo
+  // s7 — por que ainda está de pé (1): o centro do vale do nordeste (a tarde cai), os escombros, o paredão intacto sob a lua, a saída
+  cityNE: orbit([-380, 15, 160], 380, 135, 24),
+  cityRuin: orbit([-420, 10, 170], 260, 110, 18),
+  royalNight: orbit([-225, 0, 40], 230, 35, 14), // alvo na base do paredão: as fachadas ficam na metade de cima do quadro (o painel de corte entra embaixo)
+  exitView: orbit([300, 1.5, 0], 70, 90, 9), // dentro do Siq (x ≈ 369, 12 m acima do piso): os moradores entram no corredor e passam sob a câmera
+  // s8 — hoje: o Tesouro de frente com os turistas, a trincheira, e o recuo final para leste (Wadi Musa no platô, o Siq, o vale)
+  trench: orbit([165, 2, 65], 110, 150, 35), // da praça (câmera a NW da trincheira), olhando para SE
+  plazaHigh: orbit([165, 2, 65], 110, 135, 75), // sobe na vertical sobre a praça antes de voar para leste
+  riseSE: orbit([500, 10, 0], 400, 100, 45),
+  finalEast: orbit([1150, 10, 0], 520, 90, 10), // de leste, a 100 m do platô: Wadi Musa em primeiro plano, o paredão do Siq e o vale atrás
 };
 
 const OBJ = {
-  valley: { id: "valley", type: "vale-de-roma-entre-o-palatino-o-esquilino-e-o-célio-cidade-ao-redor", visible: true },
-  lake: { id: "lake", type: "lago-artificial-de-nero-bacia-drenada-leito-de-argila", visible: true },
-  domus: { id: "domus", type: "domus-aurea-pórtico-e-pavilhões-na-margem-norte-do-lago", visible: true },
-  foundation: { id: "foundation", type: "anel-de-concreto-de-12-m-sob-o-muro-externo", visible: true },
-  colosseum: { id: "colosseum", type: "coliseu-80-vaos-3-arcadas-ático-anel-interno-cavea-arena", visible: true },
-  hypogeum: { id: "hypogeum", type: "hipogeu-2-andares-túneis-jaulas-guinchos-elevador-do-leão", visible: true },
-  velarium: { id: "velarium", type: "velário-240-mastros-lona-em-24-setores", visible: true },
-  crowd: { id: "crowd", type: "plateia-na-cavea", visible: true },
-  site: { id: "site", type: "canteiro-de-obras-guindastes-de-roda-andaimes-operários-carroças", visible: true },
-  quarry: { id: "quarry", type: "jazida-de-travertino-de-tívoli-a-leste-com-a-via-tiburtina", visible: true },
-  rubble: { id: "rubble", type: "entulho-do-anel-externo-sul", visible: true },
-  buttresses: { id: "buttresses", type: "contrafortes-de-tijolo-stern-1820-oeste-e-valadier-1826-leste", visible: true },
-  palaces: { id: "palaces", type: "palácios-de-roma-que-recebem-a-pedra-do-anel-sul", visible: true },
-  today: { id: "today", type: "turistas-de-hoje-piso-térreo-passagem-do-hipogeu-e-plataforma-moderna", visible: true },
+  cliffs: { id: "cliffs", type: "maciços-de-arenito-umm-ishrin-em-camadas-com-fachadas-rupestres-instanciadas", visible: true },
+  siq: { id: "siq", type: "fenda-do-siq-1,2-km-paredes-de-80-m-nichos-e-betilos", visible: true },
+  water: { id: "water", type: "obras-hidráulicas-represa-bab-as-siq-túnel-al-mudhlim-canal-coberto-tubos-de-cerâmica", visible: true },
+  treasury: { id: "treasury", type: "tesouro-al-khazneh-39-m-×-25-m-6-colunas-coríntias-tholos-urna", visible: true },
+  city: { id: "city", type: "cidade-construída-qasr-al-bint-leões-alados-grande-templo-casas-de-taipa", visible: true },
+  theatre: { id: "theatre", type: "teatro-45-fileiras-cortado-na-encosta-sul-frons-scaenae-de-alvenaria", visible: true },
+  street: { id: "street", type: "rua-colonnada-lojas-e-porta-do-temenos", visible: true },
+  royal: { id: "royal", type: "túmulos-reais-na-parede-norte-urna-seda-coríntio-palácio", visible: true },
+  monastery: { id: "monastery", type: "mosteiro-ad-deir-47-m-×-48-m-no-alto-com-escadaria-na-rocha", visible: true },
+  caravan: { id: "caravan", type: "caravana-de-camelos-e-condutores-na-rota-do-incenso", visible: true },
+  people: { id: "people", type: "gente-do-diorama-operários-entalhadores-moradores-turistas-arqueólogos", visible: true },
+  today: { id: "today", type: "petra-de-hoje-wadi-musa-no-platô-centro-de-visitantes-trincheira-poeira-de-erosão", visible: true },
 };
 
 '''
 
-ids = ["scene-01-gancho", "scene-02-lago", "scene-03-obra", "scene-04-arcos", "scene-05-velario", "scene-06-hipogeu", "scene-07-ruina", "scene-08-hoje"]
+ids = ["scene-01-gancho", "scene-02-rota", "scene-03-agua", "scene-04-entalhe", "scene-05-cidade", "scene-06-escala", "scene-07-terremoto", "scene-08-hoje"]
 titles = [
-    "1 · gancho: o maior anfiteatro do mundo, 50 mil lugares, 48 m — o anel sul desabou, o resto aguenta há 2 mil anos",
-    "2 · por quê (ali): o lago de Nero é drenado e um anel de concreto de 12 m vira a base de tudo",
-    "3 · como (1): dez anos de obra — travertino de Tívoli, tufa, concreto e 300 t de ferro nas juntas",
-    "4 · como (2): 80 arcos por andar — o peso desce pelos pilares; abóbadas de concreto com cinza vulcânica",
-    "5 · como (3): o velário — 240 mastros, lona armada por mil marinheiros",
-    "6 · como (4): o hipogeu — dois andares de túneis e jaulas, guinchos e alçapões",
-    "7 · por que está assim (1): pedreira, o terremoto de 1349 derruba o anel sul, a pedra vira palácio, o norte aguenta",
-    "8 · hoje: patrimônio 1980, maravilha 2007, 15 milhões de visitas — ninguém mais luta aqui",
+    "1 · gancho: Petra, quase 40 m de fachada na rocha; terremotos derrubaram a cidade, as fachadas seguem de pé — Como?",
+    "2 · por quê (ali): a rota do incenso passa por aqui — pedágio e poços, um vale escondido atrás do desfiladeiro",
+    "3 · como (1): domar a enchente — represa de 13 m, túnel de desvio de 88 m, canal e tubos no Siq, 200 cisternas",
+    "4 · como (2): o Tesouro entalhado de cima para baixo, sem andaimes — 6 colunas, tholos, urna; 3 anos",
+    "5 · como (3): a cidade construída — Qasr al-Bint com vigas de junípero, teatro de 45 fileiras, rua de colunas",
+    "6 · como (4): a escala — 800 fachadas, Túmulos Reais, o Mosteiro de 47 m no alto de 800 degraus",
+    "7 · por que ainda está de pé (1): 363 — o que foi construído cai, as fachadas ficam (elas são o penhasco), a cidade esvazia",
+    "8 · por que ainda está de pé (2): hoje — 1 cm por milênio, 1985, 2007, 582 mil visitas — agora você sabe",
 ]
+
 cams = [
-    'key(0, P.todayFar), key(end(0), P.todayMid, "linear"),',
-    'key(0, P.todayMid), key(6, P.lagoFar, "soft"), key(%s, P.lagoFar, "linear"), key(%s, P.lagoRing, "soft"), key(end(1), P.lagoRing, "linear"),' % (W("s2", 14), W("s2", 18)),
-    'key(0, P.lagoRing), key(6, P.obraWide, "soft"), key(%s, P.obraWide, "linear"), key(%s, P.quarryView, "soft"), key(%s, P.quarryView, "linear"), key(%s, P.obraWide2, "soft"), key(end(2), P.obraWide2, "linear"),' % (W("s3", 10), W("s3", 11), W("s3", 13), W("s3", 15)),
-    'key(0, P.obraWide2), key(6, P.arcadeFront, "soft"), key(%s, P.arcadeFront, "linear"), key(%s, P.arcadeTrack, "soft"), key(%s, P.arcadeWide, "soft"), key(end(3), P.arcadeWide, "linear"),' % (W("s4", 8), W("s4", 18), W("s4", 20)),
-    'key(0, P.arcadeWide), key(6, P.mastClose, "soft"), key(%s, P.mastClose, "linear"), key(%s, P.velarioWide, "soft"), key(%s, P.sailorClose, "soft"), key(end(4), P.sailorClose, "linear"),' % (W("s5", 8), W("s5", 9), W("s5", 14)),
-    'key(0, P.sailorClose), key(6, P.arenaHigh, "soft"), key(%s, P.arenaHigh, "linear"), key(%s, P.hypoClose, "soft"), key(end(5), P.hypoClose, "linear"),' % (W("s6", 5), W("s6", 11)),
-    # s7 começa onde a s6 terminou (hipogeu aberto, jaula no alçapão): "Os jogos acabam" fecha o piso e a jaula desce;
-    # "o prédio vira pedreira" puxa a câmera para o lado sul (onde o anel cai) — sem corte seco nem chicotada de 6 quadros
-    'key(0, P.hypoClose), key(%s, P.hypoClose, "linear"), key(%s, P.ruinSouth, "soft"), key(%s, P.ruinSouth, "linear"), key(%s, P.ruinWide, "soft"), key(%s, P.palacesView, "soft"), key(end(6), P.palacesView, "linear"),' % (W("s7", 2), W("s7", 7), W("s7", 12), W("s7", 16), W("s7", 24)),
-    'key(0, P.palacesView), key(6, P.todayWest, "soft"), key(%s, P.todayWest, "linear"), key(end(7), P.todayEnd, "linear"),' % W("s8", 10),
+    # s1: dentro do Siq (dolly), o vão abre no "quase" (W7), dolly-in até 120 m na régua, grua no "Terremotos" (W14)
+    'key(0, P.siqIn), key(%s, P.siqMid, "linear"), key(%s, P.tesouroFar, "soft"), key(%s, P.tesouroMid, "linear"), key(%s, P.ganchoHigh, "soft"), key(end(0), P.ganchoHigh, "linear"),'
+    % (W("s1", 5), W("s1", 7) + " + 10", W("s1", 13), W("s1", 14)),
+    # s2: corte para o planalto leste (6 quadros); a caravana anda; mergulho para o vale fechado no "vale" (W18)
+    'key(0, P.ganchoHigh), key(6, P.rotaWide, "soft"), key(%s, P.rotaWide, "linear"), key(%s, P.valeFechado, "soft"), key(end(1), P.valeFechado, "linear"),' % (W("s2", 17), W("s2", 20)),
+    # s3: corte para a boca do Siq; a represa de perto no "represa" (W9); o túnel em raio-x (W15–W20); o Siq por dentro (W21);
+    # o vale em raio-x para as cisternas (W28)
+    'key(0, P.valeFechado), key(%s, P.damSlot, "soft"), key(%s, P.damSlot, "linear"), key(%s, P.damClose, "soft"), key(%s, P.damClose, "linear"), key(%s, P.damTop, "inOut"), key(%s, P.tunnelView, "soft"), key(%s, P.tunnelView, "linear"), key(%s, P.siqTop, "soft"), key(%s, P.siqCanal, "inOut"), key(%s, P.siqCanal, "linear"), key(%s, P.siqTop, "inOut"), key(%s, P.cisternas, "soft"), key(end(2), P.cisternas, "linear"),'
+    % (W("s3", 1), W("s3", 9), W("s3", 13), W("s3", 14), W("s3", 15), W("s3", 17), W("s3", 19), W("s3", 20), W("s3", 21), W("s3", 26), W("s3", 27), W("s3", 28)),
+    # s4: corte para a parede inteira; 1º pavimento no "Seis colunas" (W10); pan para o tholos (W14); a urna (W20); a fachada toda (W23)
+    'key(0, P.cisternas), key(6, P.tesouroRaw, "soft"), key(%s, P.tesouroRaw, "linear"), key(%s, P.tesouroLow, "soft"), key(%s, P.tesouroLow, "linear"), key(%s, P.tesouroTholos, "soft"), key(%s, P.tesouroTholos, "linear"), key(%s, P.tesouroUrn, "soft"), key(%s, P.tesouroUrn, "linear"), key(%s, P.tesouroMid, "soft"), key(end(3), P.tesouroMid, "linear"),'
+    % (W("s4", 9), W("s4", 11), W("s4", 13), W("s4", 15), W("s4", 19), W("s4", 21), W("s4", 22), W("s4", 26)),
+    # s5: corte para o Qasr (sobe bloco a bloco); de perto nas vigas (W6–W11); o teatro (W12–W20); a rua (W21)
+    'key(0, P.tesouroMid), key(6, P.qasr, "soft"), key(%s, P.qasr, "linear"), key(%s, P.qasrClose, "soft"), key(%s, P.qasrClose, "linear"), key(%s, P.theatre, "soft"), key(%s, P.theatre, "linear"), key(%s, P.street, "soft"), key(end(4), P.street, "linear"),'
+    % (W("s5", 5), W("s5", 8), W("s5", 11), W("s5", 14), W("s5", 20), W("s5", 23)),
+    # s6: contínuo — sobe e orbita para o vale inteiro no "oitocentas" (W4); Túmulos Reais (W6); voo ao Mosteiro (W12); recuo (W18)
+    'key(0, P.street), key(%s, P.fachadasWide, "soft"), key(%s, P.fachadasWide, "linear"), key(%s, P.royal, "soft"), key(%s, P.royal, "linear"), key(%s, P.monastery, "soft"), key(%s, P.monastery, "linear"), key(%s, P.monasteryWide, "soft"), key(end(5), P.monasteryWide, "linear"),'
+    % (W("s6", 4), W("s6", 5), W("s6", 8), W("s6", 11), W("s6", 14), W("s6", 18), W("s6", 22)),
+    # s7: corte para o vale do nordeste (a tarde cai); orbita os escombros no "o que foi construído" (W12); sobe ao paredão
+    # intacto no "As fachadas ficam" (W19); a saída pelo Siq no "A cidade esvazia" (W26); a noite passa para a manhã
+    'key(0, P.monasteryWide), key(6, P.cityNE, "soft"), key(%s, P.cityNE, "linear"), key(%s, P.cityRuin, "soft"), key(%s, P.cityRuin, "linear"), key(%s, P.royalNight, "soft"), key(%s, P.royalNight, "linear"), key(%s + 1, P.exitView, "soft"), key(end(6), P.exitView, "linear"),'
+    % (W("s7", 11), W("s7", 16), W("s7", 18), W("s7", 21), W("s7", 28), W("s7", 28)),
+    # s8: corte para o Tesouro de frente (dia); pan para a trincheira no "quase seiscentas" (W19); sobe e recua para leste no "Agora" (W25)
+    'key(0, P.exitView), key(6, P.tesouroMid, "soft"), key(%s, P.tesouroMid, "linear"), key(%s, P.trench, "soft"), key(%s, P.trench, "linear"), key(%s + 10, P.plazaHigh, "inOut"), key(%s, P.riseSE, "soft"), key(end(7) - 14, P.finalEast, "soft"), key(end(7), P.finalEast, "linear"),'
+    % (W("s8", 18), W("s8", 21), W("s8", 24), W("s8", 24), W("s8", 26)),
 ]
-movements = ["dolly-in", "dolly-in", "orbit", "tracking", "dolly-out", "dolly-in", "orbit", "dolly-out"]
+movements = ["dolly-in", "dolly-in", "dolly-in", "dolly-in", "orbit", "orbit", "orbit", "dolly-out"]
 
 
 def O(oid, state=None):
@@ -192,111 +227,150 @@ def X(oid, typ, a, b):
     return (oid, typ, a, b)
 
 
-BASE = [O("valley"), O("colosseum")]
+BASE = [O("cliffs"), O("siq"), O("royal"), O("monastery")]
 objects = [
-    BASE + [O("rubble"), O("buttresses"), O("today", ("sem turistas", "turistas no piso térreo e na plataforma moderna")), X("ruler", "régua-vertical-48-m-2D", "oculta", "48 m desenhados na ponta leste do anel norte"), X("southLabel", "rótulo-2D-ANEL-SUL-DESABOU", "oculto", "em vermelho sobre o lado sul")],
-    [O("valley"), O("colosseum", ("sem Coliseu (antes da obra)", "sem Coliseu")), O("lake", ("cheio, com a Domus Aurea na margem", "drenado: leito de argila e emissários")), O("domus", ("Domus Aurea de Nero", "Domus Aurea de Nero")),
-     O("foundation", ("sem anel", "anel de concreto de 12 m despejado de baixo para cima")), X("xray", "solo-translúcido-para-ver-o-anel", "opaco", "translúcido"), X("dim12", "cota-2D-12-m-na-seção-sudeste", "oculta", "12 m de profundidade")],
-    [O("valley"), O("colosseum", ("só a fundação (build 0)", "fachada completa (build 1)")), O("foundation"), O("site", ("sem canteiro", "guindastes de roda, andaimes, operários e carroças")), O("quarry"), X("materials", "painel-2D-MATERIAIS", "oculto", "4 linhas acendendo com a voz")],
-    BASE + [O("site", ("canteiro de obra", "sem canteiro")), O("crowd", ("sem plateia", "plateia enche a cavea"))],
-    BASE + [O("velarium", ("sem mastros nem lona", "240 mastros, lona em 24 setores, marinheiros nas cordas")), O("crowd")],
-    BASE + [O("hypogeum", ("coberto pelo piso da arena", "quarto sudeste do piso aberto: túneis, jaulas, guinchos; jaula do leão sobe pelo alçapão")), O("crowd")],
-    BASE + [O("hypogeum", ("quarto SE do piso aberto, jaula do leão no alçapão", "piso fecha, a jaula desce, plateia vai embora")), O("rubble", ("sem entulho", "anel externo sul caído, entulho na base")), O("palaces", ("sem palácios", "3 palácios se erguem a sudeste com a pedra do anel sul")), X("quake", "terremoto-de-1349-mundo-treme", "parado", "tremendo")],
-    BASE + [O("rubble"), O("buttresses", ("sem contrafortes", "contrafortes de Stern (1820) e Valadier (1826)")), O("today", ("sem turistas", "turistas")), X("fade", "fade-para-preto", "0", "1 no fim")],
+    BASE + [O("water", ("seco (hoje)", "seco (hoje)")), O("treasury", ("fachada inteira (hoje)", "fachada inteira")), O("city", ("Qasr em ruína, rua tombada (hoje)", "idem")), O("theatre"), O("street", ("colunas tombadas", "colunas tombadas")), X("ruler", "régua-2D-39-m-na-fachada", "oculta", "sobe do chão ao topo")],
+    BASE + [O("water"), O("treasury"), O("city", ("sem templos nem rua (antes da obra)", "idem")), O("caravan", ("caravana parada a leste", "caravana caminha até o portão")), X("gate", "portão-do-pedágio-na-boca-do-siq", "aberto", "fechado (dois batentes)"), X("wells", "poços-ao-longo-da-rota", "apagados", "acesos em sequência"), X("route", "rota-pontilhada-2D-Arábia→Mediterrâneo", "oculta", "desenhada até o portão")],
+    BASE + [O("water", ("seco", "represa de 13 m, túnel em raio-x, canal e tubos com água, cisternas cheias")), O("treasury"), O("city", ("só casas e cisternas", "cisternas enchendo")), O("caravan", ("no portão", "no portão")), X("xray", "raio-x-dos-maciços-e-do-piso", "opaco", "translúcido"), X("storm", "chuva-e-céu-de-temporal", "claro", "chuva (W0–W11)")],
+    BASE + [O("water"), O("treasury", ("parede lisa com a banqueta de trabalho", "fachada entalhada de cima para baixo")), O("city", ("só casas", "só casas")), O("people", ("sem gente", "entalhadores na banqueta, carregadores no pátio; saem pela banqueta"))],
+    BASE + [O("water", ("canal e tubos com água", "idem")), O("treasury"), O("city", ("sem templos", "Qasr al-Bint e Leões Alados erguidos bloco a bloco")), O("theatre", ("encosta lisa", "45 fileiras cortadas de baixo para cima")), O("street", ("sem colunas", "colunas e lojas em sequência até a Porta do Temenos")), O("people", ("moradores no vale, operários no Qasr e na rua", "idem")), X("beams", "vigas-de-junípero-na-parede-do-qasr", "ocultas", "em destaque (raio-x)")],
+    BASE + [O("water", ("canal e tubos com água", "idem")), O("treasury"), O("city"), O("theatre"), O("street"), O("people", ("moradores no vale", "moradores no vale")), X("wave", "fachadas-rupestres-acendem-em-onda", "apagadas", "acesas (contador até 800)")],
+    BASE + [O("water", ("canal com água", "canal rachado, água parada")), O("treasury", ("fachada inteira", "fachada inteira (intacta)")), O("city", ("de pé", "Qasr sem o topo, Leões Alados desabado, casas esvaziadas")), O("theatre", ("de pé", "frons scaenae caída; cavea intacta")), O("street", ("colunas de pé", "colunas tombadas")), O("people", ("moradores no vale", "moradores saem pelo Siq; a cidade esvazia")), X("quake", "terremoto-de-363-mundo-treme", "parado", "tremendo"), X("night", "anoitecer-na-cena-7", "dia", "0,45 de noite → manhã")],
+    BASE + [O("water", ("canal seco", "canal seco")), O("treasury", ("fachada inteira", "fachada inteira")), O("city", ("escombros", "escombros")), O("street", ("colunas tombadas", "colunas tombadas")), O("people", ("sem moradores", "turistas na praça, arqueólogos na trincheira")), O("today", ("Wadi Musa oculta", "Wadi Musa no platô, trincheira, poeira de erosão")), X("fade", "fade-para-preto", "0", "1 no fim")],
 ]
 
-# trilhas: (alvo, início, fim, de, para[, easing])
-Z = [("plaza.on", "0", "0"), ("colosseum.build", "1", "1"), ("ruin.on", "0", "0"), ("floor.on", "1", "1"), ("floor.cut", "0", "0"), ("masts.on", "0", "0"), ("velarium.on", "0", "0"), ("crowd.on", "0", "0"),
-     ("weed.on", "0", "0"), ("lift.on", "0", "0"), ("show.on", "0", "0"), ("buttress.on", "0", "0"), ("modernFloor.on", "0", "0"), ("lakebed.on", "0", "0"), ("lake.level", "0", "0"),
-     ("ground.xray", "0", "0"), ("foundation.on", "1", "1"), ("drains.on", "0", "0"), ("domus.on", "0", "0"), ("city.on", "1", "1"), ("road.on", "0", "0"), ("quarry.on", "0", "0"),
-     ("palaces.on", "0", "0"), ("site.on", "0", "0"), ("carts.on", "0", "0"), ("sailors.on", "0", "0"), ("walkers.on", "0", "0"), ("today.on", "0", "0"), ("quake.on", "0", "0"), ("night.amount", "0", "0")]
+# trilhas: (alvo, valor no início de cada cena) — o estado do mundo "hoje" (cena 1) é o padrão; cada cena sobrescreve
+Z = [("dam.build", "1", "1"), ("water.flood", "0", "0"), ("water.siq", "0", "0"), ("water.pond", "0", "0"), ("water.tunnel", "0", "0"), ("water.mudhlim", "0", "0"),
+     ("water.canal", "0", "0"), ("water.pipe", "0", "0"), ("water.break", "0", "0"), ("gate.on", "1", "1"), ("wells.on", "0", "0"),
+     ("cliffs.xray", "0", "0"), ("ground.xray", "0", "0"), ("facades.highlight", "0", "0"), ("treasury.carve", "1", "1"), ("cistern.fill", "0", "0"),
+     ("city.build", "1", "1"), ("theatre.carve", "1", "1"), ("street.build", "1", "1"), ("city.houses", "1", "1"), ("ruin.on", "1", "1"), ("beam.highlight", "0", "0"),
+     ("caravan.on", "1", "1"), ("caravan.progress", "0.5", "0.5"),
+     ("people.dam", "0", "0"), ("people.ledge", "0", "0"), ("people.ledgeLeave", "0", "0"), ("people.ground", "0", "0"), ("people.city", "0", "0"), ("people.residents", "0", "0"),
+     ("people.leave", "0", "0"), ("people.tourists", "0", "0"), ("people.arch", "0", "0"),
+     ("town.on", "0", "0"), ("trench.on", "0", "0"), ("erosion.on", "0", "0"),
+     ("quake.on", "0", "0"), ("night.amount", "0", "0"), ("sun.low", "0", "0"), ("storm.amount", "0", "0"), ("rain.amount", "0", "0"), ("fade", "0", "0"),
+     ("counter.years", "0", "0"), ("counter.erosion", "0", "0"), ("counter.visits", "0", "0"), ("ruler.reveal", "0", "0")]
 
 
 def state(**kw):
-    """Trilhas de estado no início da cena (0→2 frames), com sobreposições nomeadas."""
+    """Trilhas de estado no início da cena (0→2 frames), com sobreposições nomeadas (underscore → ponto)."""
     d = {t: (a, b) for t, a, b in Z}
     for k, v in kw.items():
         d[k.replace("_", ".")] = (str(v), str(v))
     return [(t, "0", "2", a, b) for t, (a, b) in d.items()]
 
 
+E0 = "end(0) - 4"
 anims = [
-    state(ruin_on=1, buttress_on=1, modernFloor_on=1, weed_on=0, today_on=0.6, plaza_on=1) +
-    [("ruler.reveal", W("s1", 11), W("s1", 14), "0", "1", "inOut")],
-    state(colosseum_build=0, foundation_on=0, lakebed_on=1, lake_level=1, domus_on=1, city=0.35) +
-    [("lake.level", W("s2", 4), W("s2", 11), "1", "0", "inOut"), ("drains.on", W("s2", 12), W("s2", 14), "0", "1", "inOut"),
-     ("ground.xray", W("s2", 14), W("s2", 16), "0", "1", "inOut"), ("foundation.on", W("s2", 15), W("s2", 22), "0", "1", "linear")],
-    state(colosseum_build=0, foundation_on=1, city=0.35, road_on=1, quarry_on=1, site_on=1) +
-    [("carts.on", "2", "end(2)", "0", "1.4", "linear"), ("colosseum.build", W("s3", 4), W("s3", 24), "0", "1", "linear"),
-     ("city.on", W("s3", 20), "end(2) - 4", "0.35", "1", "linear")], # a cidade cresce junto com a obra (sem pulo no corte)
-    state(road_on=1, quarry_on=1, site_on=1, carts_on=1.4) +
-    [("site.on", W("s4", 2) + " - 10", W("s4", 2) + " + 3", "1", "0", "linear"), ("carts.on", W("s4", 2) + " - 10", W("s4", 2) + " + 3", "1.4", "0", "linear"),
-     ("crowd.on", W("s4", 20), "end(3) - 2", "0", "1", "linear")],
-    state(crowd_on=1, road_on=1, quarry_on=1) +
-    [("masts.on", W("s5", 3), W("s5", 7), "0", "1", "linear"), ("velarium.on", W("s5", 8), W("s5", 14), "0", "1", "inOut"), ("sailors.on", W("s5", 11), W("s5", 13), "0", "1", "linear")],
-    state(crowd_on=1, road_on=1, quarry_on=1, masts_on=1, velarium_on=1, sailors_on=1) + # S6 abre ainda nos marinheiros da lona: nada pode sumir no corte
-    [("floor.cut", W("s6", 2), W("s6", 6), "0", "1", "inOut"), ("lift.on", W("s6", 12), W("s6", 18), "0", "1", "inOut"), ("show.on", W("s6", 19), W("s6", 22), "0", "1", "inOut")],
-    state(weed_on=0.6, floor_cut=1, lift_on=1, show_on=1, crowd_on=1, road_on=1, quarry_on=1, masts_on=1, velarium_on=1, sailors_on=1) +
-    [("masts.on", "2", "24", "1", "0", "linear"), ("velarium.on", "2", "24", "1", "0", "linear"), ("sailors.on", "2", "24", "1", "0", "linear"), # lona baixa fora de quadro (câmera ainda dentro da tigela)
-     ("lift.on", "2", W("s7", 2), "1", "0", "linear"), ("show.on", "2", W("s7", 2), "1", "0", "linear"), ("floor.cut", W("s7", 1), W("s7", 3), "1", "0", "inOut"),
-     ("crowd.on", "2", W("s7", 3), "1", "0", "linear"), ("night.amount", W("s7", 13), W("s7", 16), "0", "0.45", "inOut"),
-     ("quake.on", W("s7", 14), W("s7", 15), "0", "1", "linear"), ("quake.on", W("s7", 15), W("s7", 19), "1", "0", "linear"),
-     ("ruin.on", W("s7", 16), W("s7", 24), "0", "1", "linear"), ("night.amount", W("s7", 19), W("s7", 26), "0.45", "0", "inOut"),
-     ("palaces.on", W("s7", 26), W("s7", 32), "0", "1", "inOut"), ("buttress.on", W("s7", 34), "end(6) - 4", "0", "1", "inOut")],
-    state(ruin_on=1, weed_on=0.6, buttress_on=1, palaces_on=1, road_on=1, quarry_on=1) + # S8 abre na mesma pose de S7: palácios e pedreira continuam lá
-    [("weed.on", W("s8", 0), W("s8", 6), "0.6", "0", "linear"), ("modernFloor.on", W("s8", 0), W("s8", 4), "0", "1", "inOut"),
-     ("plaza.on", W("s8", 0), W("s8", 5), "0", "1", "inOut"),
-     ("today.on", W("s8", 10), W("s8", 16), "0", "0.8", "linear"),
-     ("fade", "end(7) - 14", "end(7) - 2", "0", "1", "inOut")],
+    # s1 — hoje: cidade em ruínas, fachadas de pé; a régua 39 m sobe em "quase quarenta metros" (W7→W10)
+    state(dam_build=0) + [("ruler.reveal", W("s1", 7), W("s1", 10), "0", "1", "inOut")],
+    # s2 — antes da cidade construída; a caravana caminha até o portão (W0→W17); o portão fecha no "pedágio" (W12); os poços acendem (W16)
+    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=0.45, gate_on=0, dam_build=0) +
+    [("caravan.progress", "2", W("s2", 17), "0.45", "1", "linear"), ("gate.on", W("s2", 12), W("s2", 14), "0", "1", "inOut"), ("wells.on", W("s2", 16), W("s2", 19), "0", "1", "linear")],
+    # s3 — a enchente (W0), a represa (W9→W13) represa a água, o túnel desvia (W15→W20), o canal e os tubos (W21→W27), as cisternas (W28→W31)
+    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=1, gate_on=1, wells_on=1, dam_build=0) +
+    [("storm.amount", "2", W("s3", 0), "0", "1", "linear"), ("rain.amount", "2", W("s3", 0), "0", "1", "linear"),
+     ("water.flood", "2", W("s3", 4), "0", "1.5", "inOut"), ("water.siq", W("s3", 2), W("s3", 5), "0", "1.5", "inOut"),
+     ("people.dam", W("s3", 5), W("s3", 9), "0", "1", "linear"),
+     ("dam.build", W("s3", 9), W("s3", 13), "0", "1", "linear"), ("water.siq", W("s3", 9), W("s3", 13), "1.5", "0", "inOut"),
+     ("water.pond", W("s3", 11), W("s3", 15), "0", "11", "inOut"),
+     ("rain.amount", W("s3", 8), W("s3", 11), "1", "0", "linear"), ("storm.amount", W("s3", 9), W("s3", 14), "1", "0", "linear"),
+     ("cliffs.xray", W("s3", 13), W("s3", 16), "0", "1", "inOut"),
+     ("water.tunnel", W("s3", 15), W("s3", 19), "0", "1", "linear"), ("water.pond", W("s3", 16), W("s3", 20), "11", "3", "inOut"),
+     ("water.mudhlim", W("s3", 17), W("s3", 20), "0", "3", "inOut"), ("water.flood", W("s3", 16), W("s3", 20), "1.5", "0.6", "inOut"),
+     ("water.canal", W("s3", 21), W("s3", 24), "0", "1", "linear"), ("water.pipe", W("s3", 23), W("s3", 27), "0", "1", "linear"),
+     ("ground.xray", W("s3", 27), W("s3", 29), "0", "1", "inOut"), ("cistern.fill", W("s3", 28), W("s3", 31), "0", "1", "inOut")],
+    # s4 — a parede inteira; o entalhe de cima para baixo (W4→W10) com os operários na banqueta; os carregadores no pátio;
+    # em "Três anos" (W23) o contador e a saída pela banqueta
+    state(cliffs_xray=0, ground_xray=0, water_flood=0, water_siq=0, water_pond=0, water_tunnel=0, water_mudhlim=0, water_canal=0, water_pipe=0, cistern_fill=0, dam_build=1,
+          treasury_carve=0, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=1, wells_on=1) +
+    [("people.ledge", "2", W("s4", 3), "0", "1", "linear"), ("people.ground", W("s4", 4), W("s4", 8), "0", "1", "linear"),
+     ("treasury.carve", W("s4", 4), W("s4", 10), "0", "1", "inOut"),
+     ("counter.years", W("s4", 23), W("s4", 26), "0", "1", "inOut"), ("people.ledgeLeave", W("s4", 23), "end(3) - 2", "0", "1", "linear")],
+    # s5 — a cidade construída: o Qasr sobe (W3→W11) com os operários; as vigas em destaque (W6→W11); o teatro (W12→W20); a rua (W21→W26)
+    state(cliffs_xray=0, ground_xray=0, water_canal=1, water_pipe=1, treasury_carve=1, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, people_residents=1, people_ledge=0, people_ground=0, counter_years=1) +
+    [("people.city", W("s5", 2), W("s5", 4), "0", "1", "linear"), ("city.build", W("s5", 3), W("s5", 11), "0", "1", "linear"),
+     ("beam.highlight", W("s5", 6), W("s5", 7), "0", "1", "inOut"), ("beam.highlight", W("s5", 11), W("s5", 13), "1", "0", "inOut"),
+     ("theatre.carve", W("s5", 12), W("s5", 20), "0", "1", "linear"), ("street.build", W("s5", 21), W("s5", 26), "0", "1", "linear")],
+    # s6 — a escala: as fachadas acendem em onda (W4) e apagam depois dos Túmulos (W12); luz dourada baixa no voo ao Mosteiro (W14→W18)
+    state(city_build=1, theatre_carve=1, street_build=1, ruin_on=0, people_residents=1, people_city=0, water_canal=1, water_pipe=1) +
+    [("facades.highlight", W("s6", 4), W("s6", 5), "0", "1", "inOut"), ("facades.highlight", W("s6", 12), W("s6", 14), "1", "0", "inOut"),
+     ("sun.low", W("s6", 14), W("s6", 18), "0", "0.7", "inOut")],
+    # s7 — 363: a tarde cai (W0→W2); o terremoto (W3→W12); o que foi construído cai (W3→W10); o canal racha (W8→W12);
+    # o paredão intacto sob a lua (W19); a cidade esvazia (W26); a noite passa para a manhã (W28)
+    state(sun_low=0, city_build=1, theatre_carve=1, street_build=1, ruin_on=0, people_residents=1, people_city=0, facades_highlight=0, water_canal=1, water_pipe=1, water_break=0) +
+    [("night.amount", "2", W("s7", 2), "0", "0.7", "inOut"),
+     ("quake.on", W("s7", 3), W("s7", 4), "0", "1", "linear"), ("quake.on", W("s7", 10), W("s7", 12), "1", "0", "linear"),
+     ("ruin.on", W("s7", 3), W("s7", 10), "0", "1", "linear"), ("water.break", W("s7", 8), W("s7", 12), "0", "1", "linear"), ("water.canal", W("s7", 9), W("s7", 12), "1", "0", "linear"),
+     ("people.leave", W("s7", 10), "end(6) - 2", "0", "0.47", "linear"), ("night.amount", W("s7", 28), "end(6) - 2", "0.7", "0", "inOut")],
+    # s8 — hoje: os turistas chegam pelo Siq (W0→W8); a poeira de erosão (W6); a trincheira e os arqueólogos (W19); Wadi Musa no recuo (W24); fade
+    # (a caravana do incenso fica fora: no recuo final o portão aparece de cima e ela estaria parada nele)
+    state(ruin_on=1, city_build=1, theatre_carve=1, street_build=1, city_houses=0, people_residents=0, people_leave=1, people_city=0, water_canal=0, water_break=1, trench_on=1, counter_years=0, caravan_on=0) +
+    [("people.tourists", "2", W("s8", 8), "0", "1", "linear"), ("erosion.on", W("s8", 6), W("s8", 9), "0", "1", "inOut"), ("counter.erosion", W("s8", 6), W("s8", 12), "0", "1", "inOut"),
+     ("people.arch", W("s8", 19), W("s8", 21), "0", "1", "linear"), ("counter.visits", W("s8", 19), W("s8", 24), "0", "1", "inOut"),
+     ("town.on", W("s8", 24), "end(7) - 30", "0", "1", "inOut"), ("fade", "end(7) - 14", "end(7) - 2", "0", "1", "inOut")],
 ]
 
 badges = [
-    [('COLOSEU · 48 M', "info", "Anfiteatro Flávio · inaugurado em 80 d.C.", Wp("s1", 3, 2), "end(0) - 4")],
-    [('UM LAGO NO MEIO DE ROMA', "warning", "Lago artificial da Domus Aurea de Nero", Wp("s2", 3, 2), W("s2", 10)),
-     ('ANEL DE CONCRETO · 12 M', "info", "Vala de 31 m de largura no leito de argila", Wp("s2", 18, 2), "end(1) - 4")],
-    [('DEZ ANOS DE OBRA', "info", "70–72 → 80 d.C. · Vespasiano e Tito", Wp("s3", 1, 1), W("s3", 5)),
-     ('TRAVERTINO DE TÍVOLI', "positive", "100 mil m³ · blocos a seco, presos por grapas de ferro", Wp("s3", 10, 1), "end(2) - 4")],
-    [('80 ARCOS POR ANDAR', "info", "3 arcadas + ático · 76 entradas numeradas", Wp("s4", 5, 1), W("s4", 14)),
-     ('PESO NOS PILARES', "positive", "Abóbadas de concreto com pozolana · cinza vulcânica", Wp("s4", 16, 1), "end(3) - 4")],
-    [('VELÁRIO · 240 MASTROS', "info", "Lona em 24 setores · consoles de bronze no ático", Wp("s5", 6, 1), W("s5", 12)),
-     ('1 000 MARINHEIROS', "warning", "Da frota de Miseno · sombra para ~50 mil", Wp("s5", 13, 1), "end(4) - 4")],
-    [('HIPOGEU · 2 ANDARES', "info", "Túneis, jaulas e ~60 cabrestantes (Domiciano)", Wp("s6", 5, 1), W("s6", 11)),
-     ('A ARENA É UM PALCO', "warning", "Leões e cenários sobem por ~60 alçapões", Wp("s6", 19, 1), "end(5) - 4")],
-    [('PEDREIRA', "negative", "Séculos de saque: grapas de ferro arrancadas das juntas", Wp("s7", 5, 1), W("s7", 12)),
-     ('TERREMOTO DE 1349', "negative", "O anel externo sul cai — solo aluvial mais mole", Wp("s7", 14, 1), W("s7", 23)),
-     ('A PEDRA VIROU PALÁCIO', "warning", "Venezia · Cancelleria · Farnese · Barberini", Wp("s7", 26, 1), W("s7", 32)),
-     ('O NORTE AGUENTA', "positive", "Contrafortes de Stern (1820) e Valadier (1826)", Wp("s7", 33, 1), "end(6) - 2")],
-    [('PATRIMÔNIO · 1980', "positive", "UNESCO · com o Fórum Romano e o Palatino", Wp("s8", 0, 1), W("s8", 5)),
-     ('MARAVILHA MUNDIAL · 2007', "positive", "New7Wonders · voto global", Wp("s8", 5, 1), W("s8", 9)),
-     ('14,7 MILHÕES DE VISITAS', "info", "Em 2024 · monumento estatal mais visitado da Itália", Wp("s8", 10, 1), W("s8", 16)),
-     ('NINGUÉM MAIS LUTA AQUI', "info", "Os jogos acabaram; ficou a pedra", Wp("s8", 16, 1), "end(7) - 12")],
+    [("TESOURO · 39–40 M", "info", "Al-Khazneh · túmulo real, séc. I d.C.", Wp("s1", 2, 1), E0)],
+    [("ROTA DO INCENSO", "warning", "Arábia → Mediterrâneo · pedágio e poços", Wp("s2", 3, 1), W("s2", 9)),
+     ("VALE ESCONDIDO", "positive", "Siq: 1,2 km de desfiladeiro · 3 m no mais estreito", Wp("s2", 18, 1), "end(1) - 4")],
+    [("ENCHENTES RELÂMPAGO", "negative", "O Siq vira rio num temporal de inverno", Wp("s3", 1, 1), W("s3", 5)),
+     ("REPRESA · 13 M", "positive", "Bab as-Siq + túnel de desvio Al-Mudhlim · 88 m", Wp("s3", 10, 1), W("s3", 20)),
+     ("CANAL + TUBOS", "positive", "Canal coberto ao sul · tubos de cerâmica ao norte", Wp("s3", 23, 1), W("s3", 27)),
+     ("200 CISTERNAS", "positive", "Cidade de 20–30 mil habitantes", Wp("s3", 30, 1), "end(2) - 4")],
+    [("DE CIMA PARA BAIXO", "info", "Sem andaime: operários em pé na rocha não cortada", Wp("s4", 4, 1), W("s4", 9)),
+     ("6 COLUNAS CORÍNTIAS", "info", "Frontão inferior · 2 pavimentos · 39 m × 25 m", Wp("s4", 10, 1), W("s4", 18)),
+     ("THOLOS E URNA NO TOPO", "info", "Templo circular entre frontões partidos · urna de arenito maciço", Wp("s4", 15, 1), W("s4", 22)),
+     ("3 ANOS DE OBRA", "positive", "Estimativa de Rababeh (2005) e da missão jordana", Wp("s4", 23, 1), "end(3) - 4")],
+    [("QASR AL-BINT · 23 M", "info", "Vigas de junípero: rede antisísmica nas paredes", Wp("s5", 3, 1), W("s5", 11)),
+     ("TEATRO · 45 FILEIRAS", "info", "Cortado na encosta · atravessa túmulos antigos · 95 m", Wp("s5", 12, 1), W("s5", 20)),
+     ("RUA DE COLUNAS", "info", "Eixo da cidade: lojas, Temenos e templos", Wp("s5", 21, 1), "end(4) - 4")],
+    [("800 FACHADAS", "info", "Monumentos rupestres catalogados (Rababeh 2005)", Wp("s6", 4, 1), W("s6", 5) + " + 8"),
+     ("TÚMULOS REAIS", "info", "Parede leste · Urna · Seda · Coríntio · Palácio", Wp("s6", 7, 1), W("s6", 11)),
+     ("MOSTEIRO · 47 M", "info", "Ad-Deir · 48 m de largura · 800 degraus", Wp("s6", 13, 1), "end(5) - 4")],
+    [("TERREMOTO · 363", "negative", "19 de maio · Cirilo de Jerusalém: 'quase metade'", Wp("s7", 3, 1), W("s7", 8)),
+     ("O QUE FOI CONSTRUÍDO CAI", "negative", "Templo, teatro, rua e o sistema de água", Wp("s7", 12, 1), W("s7", 18)),
+     ("ELAS SÃO O PENHASCO", "positive", "Fachada rupestre = face do morro: nada para desabar", Wp("s7", 20, 1), W("s7", 25)),
+     ("ABALOS: 419 · 551 · 747", "negative", "A cidade esvazia; beduínos ficam nas cavernas", Wp("s7", 26, 1), "end(6) - 4")],
+    [("EROSÃO · 1 CM/MILÊNIO", "info", "Vento e sal · até 40 mm em 50–100 anos pelo tato", Wp("s8", 6, 1), W("s8", 12)),
+     ("PATRIMÔNIO · 1985", "positive", "UNESCO · Parque Arqueológico de Petra", Wp("s8", 13, 1), W("s8", 16)),
+     ("MARAVILHA MUNDIAL · 2007", "positive", "New7Wonders · voto global", Wp("s8", 16, 1), W("s8", 19)),
+     ("582 MIL VISITAS · 2025", "info", "+27% sobre 2024 · só 15% escavado", Wp("s8", 19, 1), W("s8", 24))],
 ]
 
 highlights = [
-    ["ROMA", "80", "ANFITEATRO", "MUNDO", "CINQUENTA", "MIL", "LUGARES", "QUARENTA", "OITO", "METROS", "ANEL", "SUL", "DESABOU", "RESTO", "AGUENTA", "DOIS", "ANOS", "COMO"],
-    ["LAGO", "PALÁCIO", "NERO", "VESPASIANO", "DRENAR", "ANEL", "CONCRETO", "DOZE", "METROS", "BASE"],
-    ["DEZ", "ANOS", "OBRA", "CEM", "MIL", "METROS", "CÚBICOS", "TRAVERTINO", "TÍVOLI", "TUFA", "DENTRO", "CONCRETO", "ABÓBADAS", "TREZENTAS", "TONELADAS", "FERRO", "PEDRA"],
-    ["SEGREDO", "VAZIO", "OITENTA", "ARCOS", "ANDAR", "PESO", "DESCE", "PILARES", "PRÉDIO", "RACHA", "ABÓBADAS", "CONCRETO", "CINZA", "VULCÂNICA", "ENDURECE"],
-    ["CIMA", "DUZENTOS", "QUARENTA", "MASTROS", "ERGUEM", "VELÁRIO", "LONA", "ARMADA", "MIL", "MARINHEIROS", "SOMBRA", "CINQUENTA", "MIL", "COLUNAS", "MEIO"],
-    ["EMBAIXO", "ARENA", "MUNDO", "DOIS", "ANDARES", "TÚNEIS", "JAULAS", "GUINCHOS", "SUBIR", "LEÕES", "CENÁRIO", "ALÇAPÕES", "ARENA", "PALCO", "ARMADILHA"],
-    ["JOGOS", "ACABAM", "PRÉDIO", "VIRA", "PEDREIRA", "ARRANCAM", "FERRO", "JUNTAS", "1349", "TERREMOTO", "DERRUBA", "ANEL", "SUL", "TERRENO", "MOLE", "PEDRA", "PALÁCIOS", "ROMA", "NORTE", "AGUENTA"],
-    ["PATRIMÔNIO", "HUMANIDADE", "1980", "MARAVILHA", "MUNDO", "2007", "QUINZE", "MILHÕES", "VISITAS", "ANO", "NINGUÉM", "MAIS", "LUTA", "AQUI", "AGORA", "SABE"],
+    ["PETRA", "JORDÂNIA", "CIDADE", "ENTALHADA", "ROCHA", "QUASE", "QUARENTA", "METROS", "FACHADA", "TESOURO", "TERREMOTOS", "DERRUBARAM", "FACHADAS", "SEGUEM", "PÉ", "DOIS", "MIL", "ANOS", "COMO"],
+    ["INCENSO", "ROTA", "NABATEUS", "PEDÁGIO", "POÇOS", "VALE", "ESCONDIDO", "DESFILADEIRO"],
+    ["CHUVA", "ENCHENTE", "REPRESA", "TREZE", "METROS", "TÚNEL", "DESVIO", "QUASE", "NOVENTA", "CANAL", "TUBOS", "CERÂMICA", "CIDADE", "DUZENTAS", "CISTERNAS"],
+    ["TESOURO", "FACHADA", "ENTALHADA", "CIMA", "BAIXO", "ANDAIMES", "SEIS", "COLUNAS", "CORÍNTIAS", "TEMPLO", "CIRCULAR", "SEGUNDO", "ANDAR", "URNA", "TOPO", "TRÊS", "ANOS", "OBRA"],
+    ["CIDADE", "CONSTRUÍDA", "QASR", "AL-BINT", "VIGAS", "JUNÍPERO", "ABALOS", "TEATRO", "QUARENTA", "CINCO", "FILEIRAS", "ROCHA", "RUA", "COLUNAS"],
+    ["PAREDES", "ARQUITETURA", "OITOCENTAS", "FACHADAS", "TÚMULOS", "REAIS", "PAREDE", "LESTE", "MOSTEIRO", "QUARENTA", "SETE", "METROS", "ALTO", "OITOCENTOS", "DEGRAUS"],
+    ["363", "TERREMOTO", "ATINGE", "PETRA", "QUASE", "METADE", "RUI", "TEMPLO", "TEATRO", "RUA", "CONSTRUÍDO", "CHÃO", "FACHADAS", "FICAM", "PENHASCO", "CIDADE", "ESVAZIA"],
+    ["HOJE", "VENTO", "SAL", "ROEM", "CENTÍMETRO", "MILÊNIO", "PATRIMÔNIO", "1985", "MARAVILHA", "2007", "QUASE", "SEISCENTAS", "MIL", "VISITAS", "ANO", "AGORA", "SABE"],
 ]
 
 audio = [
-    [narr("s1"), sfx("whoosh", 0, 0.3), sfx("crowd-today", W("s1", 0), 0.16), sfx("badge", W("s1", 5), 0.28), sfx("ruler-rise", W("s1", 11), 0.26), sfx("question", W("s1", 27), 0.3)],
-    [narr("s2"), sfx("whoosh-soft", 0, 0.25), sfx("water-lap", W("s2", 0), 0.22), sfx("badge", W("s2", 5), 0.28), sfx("drain", W("s2", 11), 0.3), sfx("shimmer", W("s2", 14), 0.2), sfx("concrete-pour", W("s2", 15), 0.3), sfx("badge", W("s2", 20), 0.28)],
-    [narr("s3"), sfx("whoosh-soft", 0, 0.25), sfx("cart-rattle", W("s3", 0), 0.2), sfx("build-rumble", W("s3", 4), 0.26), sfx("badge", W("s3", 2), 0.28), sfx("rope-creak", W("s3", 6), 0.24),
-     sfx("chisel", W("s3", 13), 0.26), sfx("stone-drop", W("s3", 19), 0.3), sfx("badge", W("s3", 11), 0.28), sfx("tick", W("s3", 13), 0.22), sfx("tick", W("s3", 16), 0.22), sfx("tick", W("s3", 20), 0.22), sfx("clank", W("s3", 23), 0.24)],
-    [narr("s4"), sfx("whoosh-soft", 0, 0.25)] + [sfx("tick", W("s4", 5 + k), 0.2) for k in range(0, 6, 2)] +
-    [sfx("badge", W("s4", 6), 0.28), sfx("deep-rumble", W("s4", 11), 0.28), sfx("badge", W("s4", 17), 0.28), sfx("crowd-murmur", W("s4", 20), 0.18)],
-    [narr("s5"), sfx("whoosh-soft", 0, 0.25), sfx("rope-creak", W("s5", 3), 0.26), sfx("hammer", W("s5", 4), 0.22), sfx("hammer", W("s5", 5), 0.22), sfx("hammer", W("s5", 6), 0.22), sfx("badge", W("s5", 7), 0.28),
-     sfx("cloth-flap", W("s5", 8), 0.3), sfx("wind", W("s5", 9), 0.2), sfx("crowd-cheer", W("s5", 12), 0.22), sfx("badge", W("s5", 14), 0.28)],
-    [narr("s6"), sfx("whoosh-soft", 0, 0.25), sfx("deep-rumble", W("s6", 0), 0.3), sfx("trapdoor", W("s6", 2), 0.3), sfx("badge", W("s6", 6), 0.28), sfx("chain-clank", W("s6", 12), 0.26), sfx("winch", W("s6", 13), 0.3),
-     sfx("lion-roar", W("s6", 14), 0.3), sfx("crowd-cheer", W("s6", 15), 0.22), sfx("thud", W("s6", 19), 0.3), sfx("badge", W("s6", 20), 0.28)],
-    [narr("s7"), sfx("whoosh-soft", W("s7", 2), 0.25), sfx("wind-dry", W("s7", 0), 0.22), sfx("badge", W("s7", 6), 0.28), sfx("chisel-2", W("s7", 8), 0.26), sfx("clank", W("s7", 10), 0.24), sfx("badge", W("s7", 15), 0.28),
-     sfx("quake", W("s7", 14), 0.36), sfx("stone-crash", W("s7", 17), 0.36), sfx("crumble", W("s7", 19), 0.3), sfx("badge", W("s7", 27), 0.28), sfx("rumble-soft", W("s7", 27), 0.24), sfx("badge", W("s7", 34), 0.28)],
-    [narr("s8"), sfx("whoosh-soft", 0, 0.25), sfx("crowd-today", W("s8", 0), 0.18), sfx("badge", W("s8", 1), 0.28), sfx("badge", W("s8", 6), 0.28), sfx("badge", W("s8", 11), 0.28), sfx("camera-click", W("s8", 14), 0.26), sfx("shimmer", W("s8", 20), 0.24), sfx("final", W("s8", 21), 0.32)],
+    [narr("s1"), sfx("whoosh", 0, 0.3), sfx("wind", W("s1", 0), 0.2), sfx("badge", Wp("s1", 2, 1), 0.28), sfx("ruler-rise", W("s1", 7), 0.26), sfx("shimmer", W("s1", 12), 0.2), sfx("question", W("s1", 27), 0.3)],
+    [narr("s2"), sfx("whoosh-soft", 0, 0.25), sfx("camel-steps", W("s2", 4), 0.3), sfx("badge", Wp("s2", 3, 1), 0.28), sfx("caravan-bell", W("s2", 7), 0.26), sfx("coins", W("s2", 12), 0.3), sfx("tick", W("s2", 16), 0.2), sfx("tick", W("s2", 17), 0.2), sfx("wind-high", W("s2", 18), 0.24), sfx("badge", Wp("s2", 18, 1), 0.28)],
+    [narr("s3"), sfx("rain", 0, 0.32), sfx("thunder-far", W("s3", 2), 0.3), sfx("flood-rush", W("s3", 1), 0.3), sfx("badge", Wp("s3", 1, 1), 0.28),
+     sfx("hammer", W("s3", 9), 0.24), sfx("hammer", W("s3", 10), 0.24), sfx("hammer", W("s3", 11), 0.24), sfx("stone-drop", W("s3", 13), 0.3), sfx("badge", Wp("s3", 10, 1), 0.28),
+     sfx("whoosh-soft", W("s3", 13), 0.22), sfx("water-flow", W("s3", 15), 0.3), sfx("echo-drip", W("s3", 21), 0.26), sfx("water-flow", W("s3", 23), 0.22), sfx("echo-drip", W("s3", 25), 0.22),
+     sfx("badge", Wp("s3", 23, 1), 0.28), sfx("fill", W("s3", 28), 0.28), sfx("badge", Wp("s3", 30, 1), 0.28)],
+    [narr("s4"), sfx("whoosh-soft", 0, 0.25), sfx("chisel", W("s4", 2), 0.24), sfx("rock-slide", W("s4", 5), 0.3), sfx("chisel", W("s4", 6), 0.24), sfx("badge", Wp("s4", 4, 1), 0.28),
+     sfx("chisel", W("s4", 8), 0.24), sfx("tick", W("s4", 10), 0.22), sfx("tick", W("s4", 11), 0.22), sfx("badge", Wp("s4", 10, 1), 0.28), sfx("tick", W("s4", 14), 0.22), sfx("tick", W("s4", 17), 0.22),
+     sfx("badge", Wp("s4", 15, 1), 0.28), sfx("tick", W("s4", 20), 0.22), sfx("shimmer", W("s4", 23), 0.24), sfx("badge", Wp("s4", 23, 1), 0.28)],
+    [narr("s5"), sfx("whoosh-soft", 0, 0.25), sfx("rope-creak", W("s5", 3), 0.24), sfx("winch", W("s5", 5), 0.28), sfx("stone-drop", W("s5", 6), 0.3), sfx("badge", Wp("s5", 3, 1), 0.28),
+     sfx("wood-beam", W("s5", 6), 0.3), sfx("stone-drop", W("s5", 8), 0.3), sfx("stone-drop", W("s5", 10), 0.3), sfx("badge", Wp("s5", 12, 1), 0.28),
+     sfx("chisel", W("s5", 13), 0.22), sfx("chisel", W("s5", 15), 0.22), sfx("chisel", W("s5", 17), 0.22), sfx("chisel", W("s5", 19), 0.22), sfx("badge", Wp("s5", 21, 1), 0.28),
+     sfx("clank", W("s5", 22), 0.24), sfx("stone-drop", W("s5", 24), 0.26), sfx("clank", W("s5", 26), 0.24)],
+    [narr("s6"), sfx("whoosh-soft", 0, 0.25), sfx("shimmer", W("s6", 4), 0.24), sfx("tick", W("s6", 4), 0.16), sfx("tick", W("s6", 5), 0.16), sfx("tick", W("s6", 6), 0.16), sfx("tick", W("s6", 7), 0.16), sfx("badge", Wp("s6", 4, 1), 0.28),
+     sfx("badge", Wp("s6", 7, 1), 0.28), sfx("wind-high", W("s6", 12), 0.22), sfx("badge", Wp("s6", 13, 1), 0.28), sfx("shimmer", W("s6", 14), 0.26), sfx("sun-shimmer", W("s6", 18), 0.2)],
+    [narr("s7"), sfx("wind", 0, 0.2), sfx("quake", W("s7", 3), 0.36), sfx("badge", Wp("s7", 3, 1), 0.28), sfx("stone-crash", W("s7", 6), 0.36), sfx("crumble", W("s7", 9), 0.3),
+     sfx("stone-crash", W("s7", 12), 0.3), sfx("badge", Wp("s7", 12, 1), 0.28), sfx("crumble", W("s7", 14), 0.26), sfx("rumble-soft", W("s7", 16), 0.24),
+     sfx("deep-rumble", W("s7", 21), 0.22), sfx("badge", Wp("s7", 20, 1), 0.28), sfx("badge", Wp("s7", 26, 1), 0.28), sfx("camel-steps", W("s7", 27), 0.18)],
+    [narr("s8"), sfx("whoosh-soft", 0, 0.25), sfx("crowd-today", W("s8", 0), 0.18), sfx("wind", W("s8", 2), 0.16), sfx("badge", Wp("s8", 6, 1), 0.28), sfx("badge", Wp("s8", 13, 1), 0.28),
+     sfx("camera-click", W("s8", 14), 0.26), sfx("badge", Wp("s8", 16, 1), 0.28), sfx("badge", Wp("s8", 19, 1), 0.28), sfx("camera-click", W("s8", 22), 0.22), sfx("shimmer", W("s8", 25), 0.22), sfx("final", W("s8", 26), 0.32)],
 ]
 
 # ---------------------------------------------------------------- montagem
@@ -313,7 +387,7 @@ for i in range(8):
         elif len(o) == 2:
             objs.append('{ ...OBJ.%s, state: { start: "%s", end: "%s" } }' % (o[0], o[1][0], o[1][1]))
         else:
-            objs.append('{ id: "%s\", type: "%s", visible: true, state: { start: "%s", end: "%s" } }' % o)
+            objs.append('{ id: "%s", type: "%s", visible: true, state: { start: "%s", end: "%s" } }' % o)
     out.append("    objects: [\n      %s,\n    ],\n" % ",\n      ".join(objs))
     lines = []
     for a in anims[i]:
@@ -334,4 +408,8 @@ tail_start = OLD.rindex("// Verificação de integridade da timeline (executada 
 out.append(OLD[tail_start:])
 text = "".join(out)
 (ROOT / "scene-plan.ts").write_text(text, encoding="utf-8")
-print("scene-plan.ts gerado:", len(text.splitlines()), "linhas ·", sum(len(v.split()) for v in N.values()), "palavras")
+nb = sum(len(b) for b in badges)
+for b in badges:
+    for bb in b:
+        assert len(bb[0]) <= 24, bb[0]
+print("scene-plan.ts gerado:", len(text.splitlines()), "linhas ·", sum(len(v.split()) for v in N.values()), "palavras ·", nb, "badges")
