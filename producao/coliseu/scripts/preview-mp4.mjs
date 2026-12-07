@@ -17,7 +17,7 @@ const HTML = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><met
 video{max-height:78vh;max-width:94vw;border-radius:14px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 p{margin:0;opacity:.75;text-align:center}</style></head>
 <body><div class="wrap"><video controls loop playsinline preload="metadata" poster="/${path.basename(poster)}" src="/${name}"></video>
-<p>A Torre Eiffel: como foi construída (e por que ainda está lá) · 1080×1920 · 30 fps · 90 s · −14 LUFS</p></div></body></html>`;
+<p>Coliseu de Roma: como foi construído (e por que ainda está lá) · v2 · 1080×1920 · 30 fps · 90 s · −14 LUFS</p></div></body></html>`;
 
 createServer((req, res) => {
   const url = decodeURIComponent((req.url ?? "/").split("?")[0]);
