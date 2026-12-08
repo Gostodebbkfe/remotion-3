@@ -11,13 +11,13 @@ const name = path.basename(file);
 const poster = path.join(dir, "preview-poster.jpg");
 const TYPES = { ".mp4": "video/mp4", ".jpg": "image/jpeg", ".png": "image/png" };
 const HTML = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petra: como foi construída — vídeo 7 (90 s)</title>
+<title>Petra: como foi construída — vídeo 7 (124 s)</title>
 <style>html,body{margin:0;height:100%;background:#0b1220;color:#e6edf7;font:15px/1.4 system-ui,sans-serif}
 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;box-sizing:border-box}
 video{max-height:78vh;max-width:94vw;border-radius:14px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 p{margin:0;opacity:.75;text-align:center}</style></head>
 <body><div class="wrap"><video controls loop playsinline preload="metadata" poster="/${path.basename(poster)}" src="/${name}"></video>
-<p>Petra, Jordânia: como foi construída (e por que ainda está de pé) · 1080×1920 · 30 fps · 90 s · −14 LUFS</p></div></body></html>`;
+<p>Petra, Jordânia: como foi construída (e por que ainda está de pé) · 1080×1920 · 30 fps · 124 s · −14 LUFS</p></div></body></html>`;
 
 createServer((req, res) => {
   const url = decodeURIComponent((req.url ?? "/").split("?")[0]);

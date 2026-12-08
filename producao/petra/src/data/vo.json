@@ -1,1139 +1,1579 @@
 {
  "s1": {
   "text": "Petra, Jordânia: uma cidade entalhada na rocha, quase quarenta metros de fachada no Tesouro. Terremotos derrubaram a cidade; as fachadas seguem de pé há dois mil anos. Como?",
-  "seconds": 12.071,
+  "seconds": 12.365,
   "words": [
    {
     "text": "Petra,",
     "start": 0.05,
-    "end": 0.49
+    "end": 0.5
    },
    {
     "text": "Jordânia:",
-    "start": 0.67,
-    "end": 1.27
+    "start": 0.69,
+    "end": 1.31
    },
    {
     "text": "uma",
-    "start": 1.48,
-    "end": 1.821
+    "start": 1.5,
+    "end": 1.854
    },
    {
     "text": "cidade",
-    "start": 1.821,
-    "end": 2.294
+    "start": 1.854,
+    "end": 2.343
    },
    {
     "text": "entalhada",
-    "start": 2.294,
-    "end": 2.898
+    "start": 2.343,
+    "end": 2.969
    },
    {
     "text": "na",
-    "start": 2.898,
-    "end": 3.109
+    "start": 2.969,
+    "end": 3.186
    },
    {
     "text": "rocha,",
-    "start": 3.109,
-    "end": 3.45
+    "start": 3.186,
+    "end": 3.54
    },
    {
     "text": "quase",
-    "start": 3.64,
-    "end": 3.987
+    "start": 3.74,
+    "end": 4.093
    },
    {
     "text": "quarenta",
-    "start": 3.987,
-    "end": 4.467
+    "start": 4.093,
+    "end": 4.583
    },
    {
     "text": "metros",
-    "start": 4.467,
-    "end": 4.813
+    "start": 4.583,
+    "end": 4.936
    },
    {
     "text": "de",
-    "start": 4.813,
-    "end": 5.027
+    "start": 4.936,
+    "end": 5.154
    },
    {
     "text": "fachada",
-    "start": 5.027,
-    "end": 5.507
+    "start": 5.154,
+    "end": 5.643
    },
    {
     "text": "no",
-    "start": 5.507,
-    "end": 5.72
+    "start": 5.643,
+    "end": 5.861
    },
    {
     "text": "Tesouro.",
-    "start": 5.72,
-    "end": 6.2
+    "start": 5.861,
+    "end": 6.35
    },
    {
     "text": "Terremotos",
-    "start": 6.6,
-    "end": 7.178
+    "start": 6.77,
+    "end": 7.361
    },
    {
     "text": "derrubaram",
-    "start": 7.178,
-    "end": 7.756
+    "start": 7.361,
+    "end": 7.952
    },
    {
     "text": "a",
-    "start": 7.756,
-    "end": 7.958
+    "start": 7.952,
+    "end": 8.158
    },
    {
     "text": "cidade;",
-    "start": 7.958,
-    "end": 8.41
+    "start": 8.158,
+    "end": 8.62
    },
    {
     "text": "as",
-    "start": 8.61,
-    "end": 8.851
+    "start": 8.82,
+    "end": 9.068
    },
    {
     "text": "fachadas",
-    "start": 8.851,
-    "end": 9.393
+    "start": 9.068,
+    "end": 9.625
    },
    {
     "text": "seguem",
-    "start": 9.393,
-    "end": 9.784
+    "start": 9.625,
+    "end": 10.028
    },
    {
     "text": "de",
-    "start": 9.784,
-    "end": 10.025
+    "start": 10.028,
+    "end": 10.276
    },
    {
     "text": "pé",
-    "start": 10.025,
-    "end": 10.266
+    "start": 10.276,
+    "end": 10.524
    },
    {
     "text": "há",
-    "start": 10.266,
-    "end": 10.507
+    "start": 10.524,
+    "end": 10.772
    },
    {
     "text": "dois",
-    "start": 10.507,
-    "end": 10.748
+    "start": 10.772,
+    "end": 11.019
    },
    {
     "text": "mil",
-    "start": 10.748,
-    "end": 10.989
+    "start": 11.019,
+    "end": 11.267
    },
    {
     "text": "anos.",
-    "start": 10.989,
-    "end": 11.38
+    "start": 11.267,
+    "end": 11.67
    },
    {
     "text": "Como?",
-    "start": 11.7,
-    "end": 12.02
+    "start": 11.98,
+    "end": 12.32
    }
   ]
  },
  "s2": {
-  "text": "Tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale escondido atrás de um desfiladeiro.",
-  "seconds": 8.807,
+  "text": "Tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale escondido atrás de um desfiladeiro. No portão, cada caravana para: o cobrador confere a carga e, só então, a passagem se abre.",
+  "seconds": 14.125,
   "words": [
    {
     "text": "Tudo",
     "start": 0.06,
-    "end": 0.388
+    "end": 0.391
    },
    {
     "text": "começa",
-    "start": 0.388,
-    "end": 0.843
+    "start": 0.391,
+    "end": 0.849
    },
    {
     "text": "com",
-    "start": 0.843,
-    "end": 1.045
+    "start": 0.849,
+    "end": 1.052
    },
    {
     "text": "incenso:",
-    "start": 1.045,
-    "end": 1.5
+    "start": 1.052,
+    "end": 1.51
    },
    {
     "text": "a",
-    "start": 1.7,
-    "end": 1.875
+    "start": 1.85,
+    "end": 2.016
    },
    {
     "text": "rota",
-    "start": 1.875,
-    "end": 2.158
+    "start": 2.016,
+    "end": 2.285
    },
    {
     "text": "passa",
-    "start": 2.158,
-    "end": 2.442
+    "start": 2.285,
+    "end": 2.555
    },
    {
     "text": "por",
-    "start": 2.442,
-    "end": 2.616
+    "start": 2.555,
+    "end": 2.721
    },
    {
     "text": "aqui.",
-    "start": 2.616,
-    "end": 2.9
+    "start": 2.721,
+    "end": 2.99
    },
    {
     "text": "Os",
-    "start": 3.16,
-    "end": 3.403
+    "start": 3.32,
+    "end": 3.534
    },
    {
     "text": "nabateus",
-    "start": 3.403,
-    "end": 3.95
+    "start": 3.534,
+    "end": 4.015
    },
    {
     "text": "cobram",
-    "start": 3.95,
-    "end": 4.345
+    "start": 4.015,
+    "end": 4.363
    },
    {
     "text": "pedágio",
-    "start": 4.345,
-    "end": 4.892
+    "start": 4.363,
+    "end": 4.844
    },
    {
     "text": "e",
-    "start": 4.892,
-    "end": 5.135
+    "start": 4.844,
+    "end": 5.058
    },
    {
     "text": "controlam",
-    "start": 5.135,
-    "end": 5.682
+    "start": 5.058,
+    "end": 5.539
    },
    {
     "text": "os",
-    "start": 5.682,
-    "end": 5.925
+    "start": 5.539,
+    "end": 5.753
    },
    {
     "text": "poços,",
-    "start": 5.925,
-    "end": 6.32
+    "start": 5.753,
+    "end": 6.1
    },
    {
     "text": "num",
-    "start": 6.53,
-    "end": 6.707
+    "start": 6.3,
+    "end": 6.47
    },
    {
     "text": "vale",
-    "start": 6.707,
-    "end": 6.994
+    "start": 6.47,
+    "end": 6.747
    },
    {
     "text": "escondido",
-    "start": 6.994,
-    "end": 7.501
+    "start": 6.747,
+    "end": 7.237
    },
    {
     "text": "atrás",
-    "start": 7.501,
-    "end": 7.789
+    "start": 7.237,
+    "end": 7.513
    },
    {
     "text": "de",
-    "start": 7.789,
-    "end": 7.965
+    "start": 7.513,
+    "end": 7.684
    },
    {
     "text": "um",
-    "start": 7.965,
-    "end": 8.142
+    "start": 7.684,
+    "end": 7.854
    },
    {
     "text": "desfiladeiro.",
-    "start": 8.142,
-    "end": 8.76
+    "start": 7.854,
+    "end": 8.45
+   },
+   {
+    "text": "No",
+    "start": 8.77,
+    "end": 8.964
+   },
+   {
+    "text": "portão,",
+    "start": 8.964,
+    "end": 9.28
+   },
+   {
+    "text": "cada",
+    "start": 9.53,
+    "end": 9.785
+   },
+   {
+    "text": "caravana",
+    "start": 9.785,
+    "end": 10.235
+   },
+   {
+    "text": "para:",
+    "start": 10.235,
+    "end": 10.49
+   },
+   {
+    "text": "o",
+    "start": 10.8,
+    "end": 10.953
+   },
+   {
+    "text": "cobrador",
+    "start": 10.953,
+    "end": 11.299
+   },
+   {
+    "text": "confere",
+    "start": 11.299,
+    "end": 11.644
+   },
+   {
+    "text": "a",
+    "start": 11.644,
+    "end": 11.797
+   },
+   {
+    "text": "carga",
+    "start": 11.797,
+    "end": 12.047
+   },
+   {
+    "text": "e,",
+    "start": 12.047,
+    "end": 12.2
+   },
+   {
+    "text": "só",
+    "start": 12.38,
+    "end": 12.628
+   },
+   {
+    "text": "então,",
+    "start": 12.628,
+    "end": 13.03
+   },
+   {
+    "text": "a",
+    "start": 13.2,
+    "end": 13.348
+   },
+   {
+    "text": "passagem",
+    "start": 13.348,
+    "end": 13.681
+   },
+   {
+    "text": "se",
+    "start": 13.681,
+    "end": 13.829
+   },
+   {
+    "text": "abre.",
+    "start": 13.829,
+    "end": 14.07
    }
   ]
  },
  "s3": {
-  "text": "Chuva no deserto é enchente. Na entrada do desfiladeiro, represa de treze metros e um túnel de desvio de quase noventa. Lá dentro, canal e tubos de cerâmica; na cidade, duzentas cisternas.",
-  "seconds": 11.788,
+  "text": "Chuva no deserto é enchente: a água desce das colinas em minutos e arrasta tudo pelo leito. Na entrada do desfiladeiro, uma represa de treze metros, erguida bloco a bloco sobre andaimes de madeira, e um túnel de desvio de quase noventa metros, para a enchente contornar a entrada. Lá dentro, canal coberto e tubos de cerâmica; na cidade, duzentas cisternas.",
+  "seconds": 22.679,
   "words": [
    {
     "text": "Chuva",
     "start": 0.06,
-    "end": 0.412
+    "end": 0.45
    },
    {
     "text": "no",
-    "start": 0.412,
-    "end": 0.629
+    "start": 0.45,
+    "end": 0.69
    },
    {
     "text": "deserto",
-    "start": 0.629,
-    "end": 1.116
+    "start": 0.69,
+    "end": 1.23
    },
    {
     "text": "é",
-    "start": 1.116,
-    "end": 1.333
+    "start": 1.23,
+    "end": 1.47
    },
    {
-    "text": "enchente.",
-    "start": 1.333,
-    "end": 1.82
+    "text": "enchente:",
+    "start": 1.47,
+    "end": 2.01
+   },
+   {
+    "text": "a",
+    "start": 2.22,
+    "end": 2.418
+   },
+   {
+    "text": "água",
+    "start": 2.418,
+    "end": 2.74
+   },
+   {
+    "text": "desce",
+    "start": 2.74,
+    "end": 3.062
+   },
+   {
+    "text": "das",
+    "start": 3.062,
+    "end": 3.26
+   },
+   {
+    "text": "colinas",
+    "start": 3.26,
+    "end": 3.706
+   },
+   {
+    "text": "em",
+    "start": 3.706,
+    "end": 3.904
+   },
+   {
+    "text": "minutos",
+    "start": 3.904,
+    "end": 4.35
+   },
+   {
+    "text": "e",
+    "start": 4.35,
+    "end": 4.548
+   },
+   {
+    "text": "arrasta",
+    "start": 4.548,
+    "end": 4.994
+   },
+   {
+    "text": "tudo",
+    "start": 4.994,
+    "end": 5.316
+   },
+   {
+    "text": "pelo",
+    "start": 5.316,
+    "end": 5.638
+   },
+   {
+    "text": "leito.",
+    "start": 5.638,
+    "end": 5.96
    },
    {
     "text": "Na",
-    "start": 2.14,
-    "end": 2.301
+    "start": 6.3,
+    "end": 6.488
    },
    {
     "text": "entrada",
-    "start": 2.301,
-    "end": 2.664
+    "start": 6.488,
+    "end": 6.912
    },
    {
     "text": "do",
-    "start": 2.664,
-    "end": 2.825
+    "start": 6.912,
+    "end": 7.101
    },
    {
     "text": "desfiladeiro,",
-    "start": 2.825,
-    "end": 3.39
+    "start": 7.101,
+    "end": 7.76
+   },
+   {
+    "text": "uma",
+    "start": 7.92,
+    "end": 8.278
    },
    {
     "text": "represa",
-    "start": 3.6,
-    "end": 4.06
+    "start": 8.278,
+    "end": 8.774
    },
    {
     "text": "de",
-    "start": 4.06,
-    "end": 4.264
+    "start": 8.774,
+    "end": 8.994
    },
    {
     "text": "treze",
-    "start": 4.264,
-    "end": 4.596
+    "start": 8.994,
+    "end": 9.352
    },
    {
-    "text": "metros",
-    "start": 4.596,
-    "end": 4.928
+    "text": "metros,",
+    "start": 9.352,
+    "end": 9.71
+   },
+   {
+    "text": "erguida",
+    "start": 9.91,
+    "end": 10.306
+   },
+   {
+    "text": "bloco",
+    "start": 10.306,
+    "end": 10.593
+   },
+   {
+    "text": "a",
+    "start": 10.593,
+    "end": 10.769
+   },
+   {
+    "text": "bloco",
+    "start": 10.769,
+    "end": 11.055
+   },
+   {
+    "text": "sobre",
+    "start": 11.055,
+    "end": 11.341
+   },
+   {
+    "text": "andaimes",
+    "start": 11.341,
+    "end": 11.738
+   },
+   {
+    "text": "de",
+    "start": 11.738,
+    "end": 11.914
+   },
+   {
+    "text": "madeira,",
+    "start": 11.914,
+    "end": 12.31
    },
    {
     "text": "e",
-    "start": 4.928,
-    "end": 5.132
+    "start": 12.5,
+    "end": 12.713
    },
    {
     "text": "um",
-    "start": 5.132,
-    "end": 5.336
+    "start": 12.713,
+    "end": 12.925
    },
    {
     "text": "túnel",
-    "start": 5.336,
-    "end": 5.668
+    "start": 12.925,
+    "end": 13.27
    },
    {
     "text": "de",
-    "start": 5.668,
-    "end": 5.872
+    "start": 13.27,
+    "end": 13.483
    },
    {
     "text": "desvio",
-    "start": 5.872,
-    "end": 6.204
+    "start": 13.483,
+    "end": 13.828
    },
    {
     "text": "de",
-    "start": 6.204,
-    "end": 6.409
+    "start": 13.828,
+    "end": 14.041
    },
    {
     "text": "quase",
-    "start": 6.409,
-    "end": 6.74
+    "start": 14.041,
+    "end": 14.386
    },
    {
-    "text": "noventa.",
-    "start": 6.74,
-    "end": 7.2
+    "text": "noventa",
+    "start": 14.386,
+    "end": 14.865
+   },
+   {
+    "text": "metros,",
+    "start": 14.865,
+    "end": 15.21
+   },
+   {
+    "text": "para",
+    "start": 15.4,
+    "end": 15.652
+   },
+   {
+    "text": "a",
+    "start": 15.652,
+    "end": 15.807
+   },
+   {
+    "text": "enchente",
+    "start": 15.807,
+    "end": 16.157
+   },
+   {
+    "text": "contornar",
+    "start": 16.157,
+    "end": 16.506
+   },
+   {
+    "text": "a",
+    "start": 16.506,
+    "end": 16.661
+   },
+   {
+    "text": "entrada.",
+    "start": 16.661,
+    "end": 17.01
    },
    {
     "text": "Lá",
-    "start": 7.51,
-    "end": 7.678
+    "start": 17.34,
+    "end": 17.591
    },
    {
     "text": "dentro,",
-    "start": 7.678,
-    "end": 7.95
+    "start": 17.591,
+    "end": 18.0
    },
    {
     "text": "canal",
-    "start": 8.16,
-    "end": 8.454
+    "start": 18.21,
+    "end": 18.523
+   },
+   {
+    "text": "coberto",
+    "start": 18.523,
+    "end": 18.957
    },
    {
     "text": "e",
-    "start": 8.454,
-    "end": 8.635
+    "start": 18.957,
+    "end": 19.15
    },
    {
     "text": "tubos",
-    "start": 8.635,
-    "end": 8.929
+    "start": 19.15,
+    "end": 19.463
    },
    {
     "text": "de",
-    "start": 8.929,
-    "end": 9.11
+    "start": 19.463,
+    "end": 19.656
    },
    {
     "text": "cerâmica;",
-    "start": 9.11,
-    "end": 9.63
+    "start": 19.656,
+    "end": 20.21
    },
    {
     "text": "na",
-    "start": 9.95,
-    "end": 10.107
+    "start": 20.41,
+    "end": 20.628
    },
    {
     "text": "cidade,",
-    "start": 10.107,
-    "end": 10.46
+    "start": 20.628,
+    "end": 21.12
    },
    {
     "text": "duzentas",
-    "start": 10.66,
-    "end": 11.2
+    "start": 21.32,
+    "end": 21.975
    },
    {
     "text": "cisternas.",
-    "start": 11.2,
-    "end": 11.74
+    "start": 21.975,
+    "end": 22.63
    }
   ]
  },
  "s4": {
-  "text": "O Tesouro: fachada entalhada de cima para baixo, sem andaimes. Seis colunas coríntias, um templo circular no segundo andar, uma urna no topo. Três anos de obra.",
-  "seconds": 9.681,
+  "text": "O Tesouro: fachada entalhada de cima para baixo, sem andaimes. Os entalhadores descem pela rocha conforme ela nasce: primeiro a silhueta, depois as molduras, por fim os detalhes. Seis colunas coríntias, um templo circular no segundo andar, uma urna no topo. Três anos de obra.",
+  "seconds": 18.297,
   "words": [
    {
     "text": "O",
     "start": 0.05,
-    "end": 0.225
+    "end": 1.025
    },
    {
     "text": "Tesouro:",
-    "start": 0.225,
-    "end": 0.62
+    "start": 1.025,
+    "end": 3.22
    },
    {
     "text": "fachada",
-    "start": 0.82,
-    "end": 1.213
+    "start": 3.38,
+    "end": 3.56
    },
    {
     "text": "entalhada",
-    "start": 1.213,
-    "end": 1.715
+    "start": 3.56,
+    "end": 3.79
    },
    {
     "text": "de",
-    "start": 1.715,
-    "end": 1.889
+    "start": 3.79,
+    "end": 3.87
    },
    {
     "text": "cima",
-    "start": 1.889,
-    "end": 2.173
+    "start": 3.87,
+    "end": 4.0
    },
    {
     "text": "para",
-    "start": 2.173,
-    "end": 2.456
+    "start": 4.0,
+    "end": 4.13
    },
    {
     "text": "baixo,",
-    "start": 2.456,
-    "end": 2.74
+    "start": 4.13,
+    "end": 4.26
    },
    {
     "text": "sem",
-    "start": 2.93,
-    "end": 3.167
+    "start": 4.47,
+    "end": 5.381
    },
    {
     "text": "andaimes.",
-    "start": 3.167,
-    "end": 3.7
+    "start": 5.381,
+    "end": 7.43
+   },
+   {
+    "text": "Os",
+    "start": 7.74,
+    "end": 7.808
+   },
+   {
+    "text": "entalhadores",
+    "start": 7.808,
+    "end": 8.046
+   },
+   {
+    "text": "descem",
+    "start": 8.046,
+    "end": 8.156
+   },
+   {
+    "text": "pela",
+    "start": 8.156,
+    "end": 8.266
+   },
+   {
+    "text": "rocha",
+    "start": 8.266,
+    "end": 8.377
+   },
+   {
+    "text": "conforme",
+    "start": 8.377,
+    "end": 8.529
+   },
+   {
+    "text": "ela",
+    "start": 8.529,
+    "end": 8.64
+   },
+   {
+    "text": "nasce:",
+    "start": 8.64,
+    "end": 8.75
+   },
+   {
+    "text": "primeiro",
+    "start": 8.96,
+    "end": 9.418
+   },
+   {
+    "text": "a",
+    "start": 9.418,
+    "end": 9.622
+   },
+   {
+    "text": "silhueta,",
+    "start": 9.622,
+    "end": 10.08
+   },
+   {
+    "text": "depois",
+    "start": 10.27,
+    "end": 10.417
+   },
+   {
+    "text": "as",
+    "start": 10.417,
+    "end": 10.507
+   },
+   {
+    "text": "molduras,",
+    "start": 10.507,
+    "end": 10.71
+   },
+   {
+    "text": "por",
+    "start": 10.85,
+    "end": 10.98
+   },
+   {
+    "text": "fim",
+    "start": 10.98,
+    "end": 11.109
+   },
+   {
+    "text": "os",
+    "start": 11.109,
+    "end": 11.239
+   },
+   {
+    "text": "detalhes.",
+    "start": 11.239,
+    "end": 11.53
    },
    {
     "text": "Seis",
-    "start": 4.01,
-    "end": 4.245
+    "start": 11.74,
+    "end": 12.049
    },
    {
     "text": "colunas",
-    "start": 4.245,
-    "end": 4.772
+    "start": 12.049,
+    "end": 12.745
    },
    {
     "text": "coríntias,",
-    "start": 4.772,
-    "end": 5.3
+    "start": 12.745,
+    "end": 13.44
    },
    {
     "text": "um",
-    "start": 5.49,
-    "end": 5.677
+    "start": 13.64,
+    "end": 13.841
    },
    {
     "text": "templo",
-    "start": 5.677,
-    "end": 5.982
+    "start": 13.841,
+    "end": 14.166
    },
    {
     "text": "circular",
-    "start": 5.982,
-    "end": 6.404
+    "start": 14.166,
+    "end": 14.618
    },
    {
     "text": "no",
-    "start": 6.404,
-    "end": 6.591
+    "start": 14.618,
+    "end": 14.818
    },
    {
     "text": "segundo",
-    "start": 6.591,
-    "end": 6.895
+    "start": 14.818,
+    "end": 15.144
    },
    {
     "text": "andar,",
-    "start": 6.895,
-    "end": 7.2
+    "start": 15.144,
+    "end": 15.47
    },
    {
     "text": "uma",
-    "start": 7.38,
-    "end": 7.648
+    "start": 15.77,
+    "end": 16.066
    },
    {
     "text": "urna",
-    "start": 7.648,
-    "end": 7.917
+    "start": 16.066,
+    "end": 16.362
    },
    {
     "text": "no",
-    "start": 7.917,
-    "end": 8.082
+    "start": 16.362,
+    "end": 16.544
    },
    {
     "text": "topo.",
-    "start": 8.082,
-    "end": 8.35
+    "start": 16.544,
+    "end": 16.84
    },
    {
     "text": "Três",
-    "start": 8.65,
-    "end": 8.837
+    "start": 17.17,
+    "end": 17.374
    },
    {
     "text": "anos",
-    "start": 8.837,
-    "end": 9.14
+    "start": 17.374,
+    "end": 17.705
    },
    {
     "text": "de",
-    "start": 9.14,
-    "end": 9.327
+    "start": 17.705,
+    "end": 17.909
    },
    {
     "text": "obra.",
-    "start": 9.327,
-    "end": 9.63
+    "start": 17.909,
+    "end": 18.24
    }
   ]
  },
  "s5": {
-  "text": "A cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos. Um teatro de quarenta e cinco fileiras na rocha. E uma longa rua de colunas.",
-  "seconds": 9.632,
+  "text": "A cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos, sobe sobre um pódio de degraus; cordas e cunhas erguem os blocos. Um teatro de quarenta e cinco fileiras, cortado na encosta de baixo para cima, com a parede de cena em alvenaria. E uma longa rua de colunas.",
+  "seconds": 17.702,
   "words": [
    {
     "text": "A",
-    "start": 0.04,
-    "end": 0.253
+    "start": 0.05,
+    "end": 0.255
    },
    {
     "text": "cidade",
-    "start": 0.253,
-    "end": 0.731
+    "start": 0.255,
+    "end": 0.718
    },
    {
     "text": "construída:",
-    "start": 0.731,
-    "end": 1.21
+    "start": 0.718,
+    "end": 1.18
    },
    {
     "text": "Qasr",
-    "start": 1.53,
-    "end": 1.869
+    "start": 1.5,
+    "end": 1.866
    },
    {
     "text": "al-Bint,",
-    "start": 1.869,
-    "end": 2.42
+    "start": 1.866,
+    "end": 2.46
    },
    {
     "text": "com",
-    "start": 2.72,
-    "end": 2.916
+    "start": 2.66,
+    "end": 2.853
    },
    {
     "text": "vigas",
-    "start": 2.916,
-    "end": 3.235
+    "start": 2.853,
+    "end": 3.165
    },
    {
     "text": "de",
-    "start": 3.235,
-    "end": 3.431
+    "start": 3.165,
+    "end": 3.358
    },
    {
     "text": "junípero",
-    "start": 3.431,
-    "end": 3.994
+    "start": 3.358,
+    "end": 3.911
    },
    {
     "text": "contra",
-    "start": 3.994,
-    "end": 4.313
+    "start": 3.911,
+    "end": 4.224
    },
    {
     "text": "os",
-    "start": 4.313,
-    "end": 4.509
+    "start": 4.224,
+    "end": 4.417
    },
    {
-    "text": "abalos.",
-    "start": 4.509,
-    "end": 4.95
+    "text": "abalos,",
+    "start": 4.417,
+    "end": 4.85
    },
    {
-    "text": "Um",
-    "start": 5.26,
-    "end": 5.44
+    "text": "sobe",
+    "start": 5.05,
+    "end": 5.373
    },
    {
-    "text": "teatro",
-    "start": 5.44,
-    "end": 5.733
+    "text": "sobre",
+    "start": 5.373,
+    "end": 5.696
+   },
+   {
+    "text": "um",
+    "start": 5.696,
+    "end": 5.895
+   },
+   {
+    "text": "pódio",
+    "start": 5.895,
+    "end": 6.218
    },
    {
     "text": "de",
-    "start": 5.733,
-    "end": 5.913
+    "start": 6.218,
+    "end": 6.417
    },
    {
-    "text": "quarenta",
-    "start": 5.913,
-    "end": 6.319
+    "text": "degraus;",
+    "start": 6.417,
+    "end": 6.74
+   },
+   {
+    "text": "cordas",
+    "start": 7.05,
+    "end": 7.442
    },
    {
     "text": "e",
-    "start": 6.319,
-    "end": 6.499
+    "start": 7.442,
+    "end": 7.683
    },
    {
-    "text": "cinco",
-    "start": 6.499,
-    "end": 6.792
+    "text": "cunhas",
+    "start": 7.683,
+    "end": 8.075
    },
    {
-    "text": "fileiras",
-    "start": 6.792,
-    "end": 7.197
+    "text": "erguem",
+    "start": 8.075,
+    "end": 8.467
    },
    {
-    "text": "na",
-    "start": 7.197,
-    "end": 7.377
+    "text": "os",
+    "start": 8.467,
+    "end": 8.708
    },
    {
-    "text": "rocha.",
-    "start": 7.377,
-    "end": 7.67
+    "text": "blocos.",
+    "start": 8.708,
+    "end": 9.1
    },
    {
-    "text": "E",
-    "start": 7.97,
-    "end": 8.161
+    "text": "Um",
+    "start": 9.32,
+    "end": 9.538
    },
    {
-    "text": "uma",
-    "start": 8.161,
-    "end": 8.47
-   },
-   {
-    "text": "longa",
-    "start": 8.47,
-    "end": 8.78
-   },
-   {
-    "text": "rua",
-    "start": 8.78,
-    "end": 8.971
+    "text": "teatro",
+    "start": 9.538,
+    "end": 9.891
    },
    {
     "text": "de",
-    "start": 8.971,
-    "end": 9.161
+    "start": 9.891,
+    "end": 10.109
+   },
+   {
+    "text": "quarenta",
+    "start": 10.109,
+    "end": 10.599
+   },
+   {
+    "text": "e",
+    "start": 10.599,
+    "end": 10.817
+   },
+   {
+    "text": "cinco",
+    "start": 10.817,
+    "end": 11.17
+   },
+   {
+    "text": "fileiras,",
+    "start": 11.17,
+    "end": 11.66
+   },
+   {
+    "text": "cortado",
+    "start": 11.87,
+    "end": 12.26
+   },
+   {
+    "text": "na",
+    "start": 12.26,
+    "end": 12.433
+   },
+   {
+    "text": "encosta",
+    "start": 12.433,
+    "end": 12.823
+   },
+   {
+    "text": "de",
+    "start": 12.823,
+    "end": 12.996
+   },
+   {
+    "text": "baixo",
+    "start": 12.996,
+    "end": 13.277
+   },
+   {
+    "text": "para",
+    "start": 13.277,
+    "end": 13.559
+   },
+   {
+    "text": "cima,",
+    "start": 13.559,
+    "end": 13.84
+   },
+   {
+    "text": "com",
+    "start": 14.07,
+    "end": 14.226
+   },
+   {
+    "text": "a",
+    "start": 14.226,
+    "end": 14.383
+   },
+   {
+    "text": "parede",
+    "start": 14.383,
+    "end": 14.734
+   },
+   {
+    "text": "de",
+    "start": 14.734,
+    "end": 14.89
+   },
+   {
+    "text": "cena",
+    "start": 14.89,
+    "end": 15.144
+   },
+   {
+    "text": "em",
+    "start": 15.144,
+    "end": 15.301
+   },
+   {
+    "text": "alvenaria.",
+    "start": 15.301,
+    "end": 15.75
+   },
+   {
+    "text": "E",
+    "start": 16.07,
+    "end": 16.256
+   },
+   {
+    "text": "uma",
+    "start": 16.256,
+    "end": 16.558
+   },
+   {
+    "text": "longa",
+    "start": 16.558,
+    "end": 16.86
+   },
+   {
+    "text": "rua",
+    "start": 16.86,
+    "end": 17.046
+   },
+   {
+    "text": "de",
+    "start": 17.046,
+    "end": 17.232
    },
    {
     "text": "colunas.",
-    "start": 9.161,
-    "end": 9.59
+    "start": 17.232,
+    "end": 17.65
    }
   ]
  },
  "s6": {
   "text": "E paredes viram arquitetura: oitocentas fachadas. Os Túmulos Reais, na parede leste. O Mosteiro, quarenta e sete metros, no alto de oitocentos degraus.",
-  "seconds": 10.039,
+  "seconds": 10.301,
   "words": [
    {
     "text": "E",
     "start": 0.05,
-    "end": 0.249
+    "end": 0.254
    },
    {
     "text": "paredes",
-    "start": 0.249,
-    "end": 0.698
+    "start": 0.254,
+    "end": 0.714
    },
    {
     "text": "viram",
-    "start": 0.698,
-    "end": 1.022
+    "start": 0.714,
+    "end": 1.045
    },
    {
     "text": "arquitetura:",
-    "start": 1.022,
-    "end": 1.72
+    "start": 1.045,
+    "end": 1.76
    },
    {
     "text": "oitocentas",
-    "start": 2.04,
-    "end": 2.78
+    "start": 2.08,
+    "end": 2.843
    },
    {
     "text": "fachadas.",
-    "start": 2.78,
-    "end": 3.36
+    "start": 2.843,
+    "end": 3.44
    },
    {
     "text": "Os",
-    "start": 3.68,
-    "end": 3.925
+    "start": 3.76,
+    "end": 4.014
    },
    {
     "text": "Túmulos",
-    "start": 3.925,
-    "end": 4.475
+    "start": 4.014,
+    "end": 4.586
    },
    {
     "text": "Reais,",
-    "start": 4.475,
-    "end": 4.72
+    "start": 4.586,
+    "end": 4.84
    },
    {
     "text": "na",
-    "start": 4.85,
-    "end": 5.026
+    "start": 4.96,
+    "end": 5.143
    },
    {
     "text": "parede",
-    "start": 5.026,
-    "end": 5.423
+    "start": 5.143,
+    "end": 5.553
    },
    {
     "text": "leste.",
-    "start": 5.423,
-    "end": 5.71
+    "start": 5.553,
+    "end": 5.85
    },
    {
     "text": "O",
-    "start": 6.01,
-    "end": 6.21
+    "start": 6.16,
+    "end": 6.363
    },
    {
     "text": "Mosteiro,",
-    "start": 6.21,
-    "end": 6.66
+    "start": 6.363,
+    "end": 6.82
    },
    {
     "text": "quarenta",
-    "start": 6.85,
-    "end": 7.276
+    "start": 7.02,
+    "end": 7.456
    },
    {
     "text": "e",
-    "start": 7.276,
-    "end": 7.465
+    "start": 7.456,
+    "end": 7.65
    },
    {
     "text": "sete",
-    "start": 7.465,
-    "end": 7.772
+    "start": 7.65,
+    "end": 7.965
    },
    {
     "text": "metros,",
-    "start": 7.772,
-    "end": 8.08
+    "start": 7.965,
+    "end": 8.28
    },
    {
     "text": "no",
-    "start": 8.23,
-    "end": 8.448
+    "start": 8.43,
+    "end": 8.654
    },
    {
     "text": "alto",
-    "start": 8.448,
-    "end": 8.802
+    "start": 8.654,
+    "end": 9.018
    },
    {
     "text": "de",
-    "start": 8.802,
-    "end": 9.02
+    "start": 9.018,
+    "end": 9.242
    },
    {
     "text": "oitocentos",
-    "start": 9.02,
-    "end": 9.646
+    "start": 9.242,
+    "end": 9.886
    },
    {
     "text": "degraus.",
-    "start": 9.646,
-    "end": 10.0
+    "start": 9.886,
+    "end": 10.25
    }
   ]
  },
  "s7": {
   "text": "Em 363, um terremoto atinge Petra: quase metade rui. Templo, teatro, rua: o que foi construído vai ao chão. As fachadas ficam: elas são o penhasco. A cidade esvazia.",
-  "seconds": 12.542,
+  "seconds": 12.846,
   "words": [
    {
     "text": "Em",
     "start": 0.05,
-    "end": 0.26
+    "end": 0.264
    },
    {
     "text": "363,",
-    "start": 0.26,
-    "end": 1.52
+    "start": 0.264,
+    "end": 1.55
    },
    {
     "text": "um",
-    "start": 1.71,
-    "end": 1.986
+    "start": 1.76,
+    "end": 2.041
    },
    {
     "text": "terremoto",
-    "start": 1.986,
-    "end": 2.78
+    "start": 2.041,
+    "end": 2.85
    },
    {
     "text": "atinge",
-    "start": 2.78,
-    "end": 3.401
+    "start": 2.85,
+    "end": 3.483
    },
    {
     "text": "Petra:",
-    "start": 3.401,
-    "end": 3.85
+    "start": 3.483,
+    "end": 3.94
    },
    {
     "text": "quase",
-    "start": 3.98,
-    "end": 4.17
+    "start": 4.08,
+    "end": 4.277
    },
    {
     "text": "metade",
-    "start": 4.17,
-    "end": 4.433
+    "start": 4.277,
+    "end": 4.549
    },
    {
     "text": "rui.",
-    "start": 4.433,
-    "end": 4.55
+    "start": 4.549,
+    "end": 4.67
    },
    {
     "text": "Templo,",
-    "start": 4.87,
-    "end": 5.25
+    "start": 4.98,
+    "end": 5.38
    },
    {
     "text": "teatro,",
-    "start": 5.58,
-    "end": 6.08
+    "start": 5.71,
+    "end": 6.23
    },
    {
     "text": "rua:",
-    "start": 6.39,
-    "end": 6.76
+    "start": 6.56,
+    "end": 6.93
    },
    {
     "text": "o",
-    "start": 7.07,
-    "end": 7.263
+    "start": 7.24,
+    "end": 7.439
    },
    {
     "text": "que",
-    "start": 7.263,
-    "end": 7.455
+    "start": 7.439,
+    "end": 7.638
    },
    {
     "text": "foi",
-    "start": 7.455,
-    "end": 7.648
+    "start": 7.638,
+    "end": 7.836
    },
    {
     "text": "construído",
-    "start": 7.648,
-    "end": 8.082
+    "start": 7.836,
+    "end": 8.284
    },
    {
     "text": "vai",
-    "start": 8.082,
-    "end": 8.275
+    "start": 8.284,
+    "end": 8.482
    },
    {
     "text": "ao",
-    "start": 8.275,
-    "end": 8.467
+    "start": 8.482,
+    "end": 8.681
    },
    {
     "text": "chão.",
-    "start": 8.467,
-    "end": 8.66
+    "start": 8.681,
+    "end": 8.88
    },
    {
     "text": "As",
-    "start": 8.97,
-    "end": 9.163
+    "start": 9.2,
+    "end": 9.395
    },
    {
     "text": "fachadas",
-    "start": 9.163,
-    "end": 9.597
+    "start": 9.395,
+    "end": 9.833
    },
    {
     "text": "ficam:",
-    "start": 9.597,
-    "end": 9.91
+    "start": 9.833,
+    "end": 10.15
    },
    {
     "text": "elas",
-    "start": 10.22,
-    "end": 10.483
+    "start": 10.46,
+    "end": 10.734
    },
    {
     "text": "são",
-    "start": 10.483,
-    "end": 10.644
+    "start": 10.734,
+    "end": 10.902
    },
    {
     "text": "o",
-    "start": 10.644,
-    "end": 10.806
+    "start": 10.902,
+    "end": 11.071
    },
    {
     "text": "penhasco.",
-    "start": 10.806,
-    "end": 11.17
+    "start": 11.071,
+    "end": 11.45
    },
    {
     "text": "A",
-    "start": 11.48,
-    "end": 11.664
+    "start": 11.76,
+    "end": 11.949
    },
    {
     "text": "cidade",
-    "start": 11.664,
-    "end": 12.077
+    "start": 11.949,
+    "end": 12.375
    },
    {
     "text": "esvazia.",
-    "start": 12.077,
-    "end": 12.49
+    "start": 12.375,
+    "end": 12.8
    }
   ]
  },
  "s8": {
   "text": "Hoje, o vento e o sal roem cerca de um centímetro por milênio. Patrimônio em 1985, maravilha em 2007, quase seiscentas mil visitas por ano. Agora você sabe.",
-  "seconds": 11.297,
+  "seconds": 11.567,
   "words": [
    {
     "text": "Hoje,",
     "start": 0.05,
-    "end": 0.45
+    "end": 0.46
    },
    {
     "text": "o",
-    "start": 0.56,
-    "end": 0.762
+    "start": 0.58,
+    "end": 0.786
    },
    {
     "text": "vento",
-    "start": 0.762,
-    "end": 1.089
+    "start": 0.786,
+    "end": 1.12
    },
    {
     "text": "e",
-    "start": 1.089,
-    "end": 1.291
+    "start": 1.12,
+    "end": 1.326
    },
    {
     "text": "o",
-    "start": 1.291,
-    "end": 1.492
+    "start": 1.326,
+    "end": 1.532
    },
    {
     "text": "sal",
-    "start": 1.492,
-    "end": 1.694
+    "start": 1.532,
+    "end": 1.738
    },
    {
     "text": "roem",
-    "start": 1.694,
-    "end": 1.895
+    "start": 1.738,
+    "end": 1.943
    },
    {
     "text": "cerca",
-    "start": 1.895,
-    "end": 2.223
+    "start": 1.943,
+    "end": 2.278
    },
    {
     "text": "de",
-    "start": 2.223,
-    "end": 2.424
+    "start": 2.278,
+    "end": 2.484
    },
    {
     "text": "um",
-    "start": 2.424,
-    "end": 2.626
+    "start": 2.484,
+    "end": 2.689
    },
    {
     "text": "centímetro",
-    "start": 2.626,
-    "end": 3.205
+    "start": 2.689,
+    "end": 3.281
    },
    {
     "text": "por",
-    "start": 3.205,
-    "end": 3.407
+    "start": 3.281,
+    "end": 3.487
    },
    {
     "text": "milênio.",
-    "start": 3.407,
-    "end": 3.86
+    "start": 3.487,
+    "end": 3.95
    },
    {
     "text": "Patrimônio",
-    "start": 4.18,
-    "end": 4.684
+    "start": 4.28,
+    "end": 4.796
    },
    {
     "text": "em",
-    "start": 4.684,
-    "end": 4.859
+    "start": 4.796,
+    "end": 4.976
    },
    {
     "text": "1985,",
-    "start": 4.859,
-    "end": 6.24
+    "start": 4.976,
+    "end": 6.39
    },
    {
     "text": "maravilha",
-    "start": 6.44,
-    "end": 6.997
+    "start": 6.6,
+    "end": 7.173
    },
    {
     "text": "em",
-    "start": 6.997,
-    "end": 7.191
+    "start": 7.173,
+    "end": 7.372
    },
    {
     "text": "2007,",
-    "start": 7.191,
-    "end": 7.87
+    "start": 7.372,
+    "end": 8.07
    },
    {
     "text": "quase",
-    "start": 8.14,
-    "end": 8.47
+    "start": 8.35,
+    "end": 8.688
    },
    {
     "text": "seiscentas",
-    "start": 8.47,
-    "end": 8.927
+    "start": 8.688,
+    "end": 9.157
    },
    {
     "text": "mil",
-    "start": 8.927,
-    "end": 9.13
+    "start": 9.157,
+    "end": 9.365
    },
    {
     "text": "visitas",
-    "start": 9.13,
-    "end": 9.587
+    "start": 9.365,
+    "end": 9.833
    },
    {
     "text": "por",
-    "start": 9.587,
-    "end": 9.79
+    "start": 9.833,
+    "end": 10.042
    },
    {
     "text": "ano.",
-    "start": 9.79,
-    "end": 10.12
+    "start": 10.042,
+    "end": 10.38
    },
    {
     "text": "Agora",
-    "start": 10.44,
-    "end": 10.767
+    "start": 10.7,
+    "end": 11.04
    },
    {
     "text": "você",
-    "start": 10.767,
-    "end": 11.004
+    "start": 11.04,
+    "end": 11.285
    },
    {
     "text": "sabe.",
-    "start": 11.004,
-    "end": 11.24
+    "start": 11.285,
+    "end": 11.53
    }
   ]
  }

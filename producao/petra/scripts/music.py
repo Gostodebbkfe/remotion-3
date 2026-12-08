@@ -1,4 +1,4 @@
-"""Trilha do vídeo 7 — Petra (Jordânia) (90 s, gerada por código; 94 bpm, hijaz em ré).
+"""Trilha do vídeo 7 — Petra (Jordânia) (124 s, gerada por código; 94 bpm, hijaz em ré).
 
 Hijaz em ré (ré · mi♭ · fá♯ · sol · lá · si♭ · dó): o semitom + segunda aumentada (ré→mi♭→fá♯) é a cor do deserto.
 Bordão em ré com quinta aberta (o vale fechado) atravessa o vídeo; o ritmo de caravana é o daf (pandeiro: dum grave +
@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "audio" / "music.wav"
 
 SR = 48000
-DUR = 90.0
+DUR = 124.0
 N = int(SR * DUR)
 BPM = 94
 BEAT = 60 / BPM          # 0,638 s
@@ -58,7 +58,7 @@ _t = FIRST_VO
 for _k in KEYS:
     VO_START[_k] = _t
     _t += vo[_k]["seconds"] + GAP
-CUTS_F = [0] + [int(round((VO_START[k] - LEAD) * 30)) for k in KEYS[1:]] + [2700]
+CUTS_F = [0] + [int(round((VO_START[k] - LEAD) * 30)) for k in KEYS[1:]] + [3720]
 S = [c / 30 for c in CUTS_F]
 
 
@@ -71,9 +71,9 @@ def word(key, idx, offset=0.0):
 ANCHORS = [
     ("TESOURO", "s1", 13), ("TERREMOTOS", "s1", 14), ("COMO", "s1", 27),
     ("INCESO", "s2", 3), ("PEDAGIO", "s2", 12), ("VALE", "s2", 18), ("DESFILEIRO", "s2", 23),
-    ("ENCHENTE", "s3", 4), ("REPRESA", "s3", 9), ("TUNEL", "s3", 15), ("CANAL", "s3", 23), ("CISTERNAS", "s3", 31),
-    ("FACHADA", "s4", 2), ("COLUNAS", "s4", 11), ("TEMPLO", "s4", 14), ("URNA", "s4", 20), ("OBRA", "s4", 26),
-    ("QASR", "s5", 3), ("ABALOS", "s5", 11), ("TEATRO", "s5", 13), ("RUA", "s5", 24),
+    ("ENCHENTE", "s3", 4), ("REPRESA", "s3", 22), ("ANDAIMES", "s3", 31), ("TUNEL", "s3", 36), ("CANAL", "s3", 51), ("CISTERNAS", "s3", 60),
+    ("FACHADA", "s4", 2), ("SILHUETA", "s4", 20), ("COLUNAS", "s4", 29), ("TEMPLO", "s4", 32), ("URNA", "s4", 38), ("OBRA", "s4", 44),
+    ("QASR", "s5", 3), ("ABALOS", "s5", 11), ("CORDAS", "s5", 18), ("TEATRO", "s5", 25), ("ALVENARIA", "s5", 44), ("RUA", "s5", 48),
     ("OITOCENTAS", "s6", 4), ("TUMULOS", "s6", 7), ("MOSTEIRO", "s6", 13), ("DEGRAUS", "s6", 22),
     ("TERREMOTO", "s7", 3), ("TEMPLO", "s7", 9), ("FACHADAS", "s7", 20), ("ESVAZIA", "s7", 28),
     ("HOJE", "s8", 0), ("PATRIMONIO", "s8", 13), ("MARAVILHA", "s8", 16), ("AGORA", "s8", 25), ("SABE", "s8", 27),
@@ -663,7 +663,7 @@ for k, t0 in enumerate(np.arange(word("s8", 19), word("s8", 25) - 0.3, BEAT)):  
     place(drums, stereo(daf("dum", 1.0 if k % 2 == 0 else 0.92), -0.1), t0, 0.5)
     place(drums, stereo(daf("tak"), 0.3), t0 + EIGHTH, 0.25)
 t_agora = word("s8", 25)                                                        # "Agora você sabe" → silêncio
-t_end = max(word("s8", 27), DUR - 1.3)   # o último acorde entra em "sabe" (a fala deste vídeo termina a ~89,0 s)
+t_end = max(word("s8", 27), DUR - 1.3)   # o último acorde entra em "sabe" (a fala deste vídeo termina a ~123,2 s)
 place(pads, stereo(pad(CH["Dadd9"], DUR - t_end + 0.3, 1400, 1.0)), t_end)
 for j, m in enumerate([74, 78, 81]):
     place(leads, stereo(bell(m, 1.6, 0.8), -0.3 + 0.3 * j), t_end + j * 0.05, 0.7)

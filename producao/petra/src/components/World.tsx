@@ -24,7 +24,7 @@ export const World: React.FC = () => {
   return (
     <group>
       <Cliffs xray={xray} groundXray={groundXray} highlight={T("facades.highlight")} carve={carve} frame={frame} trenchHole={T("trench.on") > 0.5} />
-      <Siq dam={dam} flood={T("water.flood")} siq={T("water.siq")} pond={T("water.pond")} tunnel={T("water.tunnel")} mudhlim={T("water.mudhlim")} canal={T("water.canal")} pipe={T("water.pipe")} brk={T("water.break")} xray={xray} gate={T("gate.on", 1)} wells={T("wells.on")} />
+      <Siq dam={dam} flood={T("water.flood")} siq={T("water.siq")} pond={T("water.pond")} tunnel={T("water.tunnel")} mudhlim={T("water.mudhlim")} canal={T("water.canal")} pipe={T("water.pipe")} brk={T("water.break")} xray={xray} gate={T("gate.on", 1)} gateOpen={T("gate.open")} wells={T("wells.on")} />
       <City build={T("city.build", 1)} theatre={T("theatre.carve", 1)} street={T("street.build", 1)} houses={T("city.houses", 1)} ruin={T("ruin.on")} streetRuin={T("ruin.street", 1)} beam={T("beam.highlight")} groundXray={groundXray} cistern={T("cistern.fill")} />
       <Caravan on={caravanOn} progress={caravan} frame={frame} />
       <People frame={frame} dam={T("people.dam")} damBuild={dam} ledge={T("people.ledge")} carve={carve} ledgeLeave={T("people.ledgeLeave")} ground={T("people.ground")} city={T("people.city")} residents={T("people.residents")} leave={T("people.leave")} tourists={T("people.tourists")} arch={T("people.arch")} caravan={caravan} caravanOn={caravanOn} />

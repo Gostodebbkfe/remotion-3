@@ -35,6 +35,7 @@ const cisternMat = new THREE.MeshStandardMaterial({ color: "#f4efe4", ...MATTE, 
 const cisternWaterMat = new THREE.MeshStandardMaterial({ color: "#4fa3c9", ...MATTE, emissive: new THREE.Color("#1d5570"), emissiveIntensity: 0.6, transparent: true, opacity: 0.95 });
 const rubbleMat = new THREE.MeshStandardMaterial({ color: PALETTE.stoneDark, ...MATTE });
 const houseMat = new THREE.MeshStandardMaterial({ color: "#ffffff", ...MATTE, transparent: true, opacity: 1 });
+const ropeCityMat = new THREE.MeshStandardMaterial({ color: "#8a6a44", ...MATTE });
 const houseRoofMat = new THREE.MeshStandardMaterial({ color: PALETTE.stoneDark, ...MATTE, transparent: true, opacity: 1 });
 const STONE = new THREE.Color(PALETTE.stone);
 const STONE_D = new THREE.Color(PALETTE.stoneDark);
@@ -265,6 +266,28 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
       {r > 0.3 ? <Piece p={[QASR[0] + 6, 1.5, QASR[2] + 10]} s={[18, 3 * r, 8]} g={1} m={rubbleMat} /> : null}
       {b > 0.12 ? <Instanced items={ashlar} geometry={UNIT_BOX} material={whiteMat} color={null} /> : null}
       {b > 0.12 ? <Instanced items={beams} geometry={UNIT_BOX} material={woodMat} /> : null}
+      {/* pódio de degraus do Qasr (sobe junto com o templo) e o bloco erguido por cordas e cunhas durante a obra */}
+      {[0, 1, 2, 3].map((k) => (
+        <Piece key={`pod${k}`} p={[QASR[0], 0.35 + k * 0.7, QASR[2]]} s={[38 - k * 2.4, 0.7, 28 - k * 2.4]} g={seq(b, k, 8)} r={r * 0.12} m={stoneDarkMat} />
+      ))}
+      {b > 0.04 && b < 0.985 ? (
+        <group>
+          <mesh position={[QASR[0] + 15, 7, QASR[2] + 6]} material={woodMat} castShadow>
+            <boxGeometry args={[0.5, 14, 0.5]} />
+          </mesh>
+          {[0, 1].map((k) => {
+            const y1 = 2 + b * 17;
+            return (
+              <mesh key={k} position={[QASR[0] + 13.6, (14 + y1) / 2, QASR[2] + 5 + k * 2]} material={ropeCityMat} rotation={[0, 0, Math.atan2(1.4, 14 - y1)]}>
+                <boxGeometry args={[0.1, Math.hypot(1.4, 14 - y1), 0.1]} />
+              </mesh>
+            );
+          })}
+          <mesh position={[QASR[0] + 12, 2 + b * 17, QASR[2] + 6]} material={stoneMat} castShadow>
+            <boxGeometry args={[3.2, 1.8, 2.2]} />
+          </mesh>
+        </group>
+      ) : null}
       {/* Templo dos Leões Alados (norte da rua, em frente ao Qasr) */}
       <Piece p={[TWL[0], 1.5, TWL[2]]} s={[30, 3, 24]} g={seq(b, 9, 16)} r={r * 0.2} />
       <Piece p={[TWL[0], 7, TWL[2]]} s={[18, 8, 14]} g={seq(b, 10, 16)} r={r * 0.7} />
@@ -280,6 +303,24 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
       <Piece p={[THEATRE[0], 6, THEATRE[2] - 58]} s={[34, 12, 3]} g={seq(b, 15, 16)} r={r} tilt={0.32} m={stoneMat} />
       <Piece p={[THEATRE[0] - 19, 3, THEATRE[2] - 58]} s={[4, 6, 3]} g={seq(b, 15, 16)} r={r} m={stoneMat} />
       <Piece p={[THEATRE[0] + 19, 3, THEATRE[2] - 58]} s={[4, 6, 3]} g={seq(b, 15, 16)} r={r} m={stoneMat} />
+      {/* frons scaenae detalhado: pódio, colunas coríntias, nichos e entablamento (parede de cena em alvenaria) */}
+      <Piece p={[THEATRE[0], 0.7, THEATRE[2] - 56.2]} s={[36, 1.4, 4]} g={seq(b, 14, 16)} r={r * 0.2} m={stoneDarkMat} />
+      {[-14, -7, 0, 7, 14].map((dx) => (
+        <group key={`fc${dx}`} position={[THEATRE[0] + dx, 1.4, THEATRE[2] - 56.2]}>
+          <mesh position={[0, 3.2, 0]} material={stoneDarkMat}>
+            <cylinderGeometry args={[0.75, 0.75, 6.4, 8]} />
+          </mesh>
+          <mesh position={[0, 6.7, 0]} material={stoneMat}>
+            <boxGeometry args={[1.9, 0.6, 1.9]} />
+          </mesh>
+        </group>
+      ))}
+      <Piece p={[THEATRE[0], 7.4, THEATRE[2] - 56.2]} s={[34, 1.1, 2.2]} g={seq(b, 15, 16)} r={r * 0.6} m={stoneMat} />
+      {[-10.5, -3.5, 3.5, 10.5].map((dx) => (
+        <mesh key={`fn${dx}`} position={[THEATRE[0] + dx, 3.4, THEATRE[2] - 55.1]} material={recessMat}>
+          <boxGeometry args={[2.4, 3.6, 0.4]} />
+        </mesh>
+      ))}
       {r > 0.05 ? <Instanced items={fronsRubble} geometry={UNIT_BOX} material={rubbleMat} /> : null}
       {/* túmulos antigos que o teatro atingiu: fachadas rupestres na parede do fundo da reentrância (z = 326), ACIMA da
           cavea — moldura clara, recesso escuro, porta e frontão (o mesmo desenho das fachadas menores de Cliffs.tsx).

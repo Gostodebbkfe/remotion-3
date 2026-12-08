@@ -14,9 +14,9 @@ export const RotaScene = {
     return (
       <>
         <RouteLine pose={pose} points={[...ROUTE]} appear={vis(at(3), at(9), 10, 8)} label="ARÁBIA → MEDITERRÂNEO · 2.400 KM" sub="pedágio e controle dos poços" />
-        <WorldLabel pose={pose} point={[GATE_X, 12, 0]} text="PEDÁGIO" appear={vis(at(12), at(17))} offset={[0, -50]} accent={PALETTE.warning} size={30} />
+        <WorldLabel pose={pose} point={[GATE_X, 12, 0]} text="PEDÁGIO" appear={vis(at(11), at(16))} offset={[0, -50]} accent={PALETTE.warning} size={30} />
         {wells.map((w, i) => (
-          <WorldLabel key={i} pose={pose} point={[w[0], 3, w[2] + 7]} text={i === 0 ? "POÇOS" : "POÇO"} appear={vis(at(16 + i), at(19))} offset={[0, -40 - i * 70]} accent={PALETTE.warning} size={28} />
+          <WorldLabel key={i} pose={pose} point={[w[0], 3, w[2] + 7]} text={i === 0 ? "POÇOS" : "POÇO"} appear={vis(at(15 + i), at(19))} offset={[0, -40 - i * 70]} accent={PALETTE.warning} size={28} />
         ))}
       </>
     );

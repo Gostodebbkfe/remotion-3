@@ -21,15 +21,15 @@ NARRATION = json.loads((ROOT / "scripts" / "narration.json").read_text(encoding=
 FPS = 30
 LEAD = 0.25
 WPM = float(sys.argv[1]) if len(sys.argv) > 1 else 155.0  # só usado antes do TTS (sem vo.json)
-planned = [11.5, 10, 13, 11.5, 11, 10, 12, 11]
-assert abs(sum(planned) - 90) < 1e-9, sum(planned)
+planned = [13, 14.6, 23.14, 18.73, 18.17, 10.73, 13.3, 12.33]
+assert abs(sum(planned) - 124) < 1e-9, sum(planned)
 keys = list(NARRATION.keys())
 words = {k: v.split() for k, v in NARRATION.items()}
 
 # Com a narração medida (src/data/vo.json), os cortes e os quadros das palavras são os REAIS (mesma conta de utils/timing.ts):
-# cada fala começa em FIRST_VO + durações + GAPS acumulados; o corte da cena i é VO_START − LEAD; a última cena termina em 2700.
+# cada fala começa em FIRST_VO + durações + GAPS acumulados; o corte da cena i é VO_START − LEAD; a última cena termina em 3720.
 VO_JSON = ROOT / "src" / "data" / "vo.json"
-FIRST_VO, GAPS, SECONDS = 0.45, 0.45, 90
+FIRST_VO, GAPS, SECONDS = 0.45, 0.45, 124
 if VO_JSON.exists():
     VO = json.loads(VO_JSON.read_text(encoding="utf-8"))
     assert all(k in VO for k in keys), "vo.json incompleto"

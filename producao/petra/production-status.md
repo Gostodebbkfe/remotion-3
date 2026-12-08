@@ -1,7 +1,7 @@
 # Status — Vídeo 7 (Petra, Jordânia)
 
 **Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-07)** · **AJUSTES v2 ENTREGUES (2026-12-07)** ·
-**AJUSTES v3 ENTREGUES (2026-12-07)**
+**AJUSTES v3 ENTREGUES (2026-12-07)** · **AJUSTES v4 ENTREGUES (2026-12-08)**
 
 ## Fase 1
 - [x] Pesquisa (tabela por fato em `roteiro.md` §5.1; ≥ 2 fontes por número da narração)
@@ -125,8 +125,42 @@
       51 946 588 B; 206 em range)
 - [x] Docs (README, status, roteiro, README raiz) · commit local (sem push) · resposta
 
+## Ajustes v4 (2026-12-08) — mais detalhe: pedágio, represa com andaimes, entalhe, Qasr e teatro
+- [x] Pedido: *S2 portão/pedágio detalhado* · *S3 represa com andaimes e contexto de enchente* · *S4/S6 entalhe mais detalhado* ·
+      *S5 Qasr/teatro* · *corrigir a rocha "na frente dos trabalhadores" no entalhe* · manter estilo e pipeline
+- [x] Narração s2–s5 reescrita e regerada com a mesma voz (`voice-04`): **306 palavras** (v3 218), 8 falas de
+      28/41/61/45/51/23/29/28 palavras, `vo.json` = 123,48 s → vídeo **124 s / 3720 quadros**, cortes
+      **0 · 390 · 828 · 1522 · 2084 · 2629 · 2951 · 3350 · 3720**; `timing.ts` 124 s; `music.py` regerada (124 s, mesma grade)
+- [x] `gen-plan-petra.py` → 3720 q · 32 badges · `validate_plan.py` OK (continuidade de câmera entre cenas, chaves crescentes,
+      legendas dentro da cena) · `sync-plan.py` · `tsc`/`eslint` verdes
+- [x] Artefato do entalhe corrigido: o tholos furava a laje do 2º pavimento e a rocha aparecia "na frente dos trabalhadores" →
+      decorativos do `Facade.tsx` com `dz` próprio
+- [x] S2: portão detalhado no `Siq.tsx` (torres com ameias, barreira que sobe em `gate.open` W37→W40, mesa do cobrador, guardas) +
+      três planos (`gateWide` 200/84/8 · `gateClose` 120/84/6 · `gateLow` 60/80/3) + caravana mais compacta (`k*0.02`) e com
+      `progress` adiantado; badge VALE ESCONDIDO termina em W23
+- [x] S3: represa com andaimes (`scaffoldItems`: pranchas a cada 2,6 m + montantes/diagonais), costelas de madeira no túnel
+      (a cada 9 m), canal/tubos, 200 cisternas; `floodWide` elevada (26 → 34) e cams reescritas → `camera-probe.ts`: **0 quadros em
+      rocha** (1 aviso baixo em f899). O plano do túnel ficou na represa com a água baixando (a boca, no Wadi Mudhlim, está sob o
+      terreno: 3 tentativas de câmera — dentro, de lado e na boca — mostraram só rocha/terreno)
+- [x] S4: entalhe em três passos (silhueta → molduras → detalhes), badges/pins/counters reancorados na fala nova
+      (`Scene04.tsx`), `tesouroLow` 84/68/7
+- [x] S5: Qasr com pódio de degraus + cordas e cunhas, teatro com frons scaenae, pins/counter reancorados (`Scene05.tsx`)
+- [x] Stills de conferência (0,5×): f500/700/800 (portão + caravana), f950–1480 (enchente/andaimes/túnel/canal/cisternas),
+      f1650–2450 (entalhe/Qasr/teatro) — sheets `/tmp/v4f…v4n.png`
+- [x] `Root.tsx` `THUMB_FRAME` 1330 → 1780 · `delivery-sheet.py` e `storyboard-sheet.py` com os cortes v4 · `preview-mp4.mjs` 124 s
+- [x] Render v4 completo 3720 q (concurrency 1, **14 950 s = 4,03 s/q**) → `out/petra-raw-v4.mp4`
+- [x] QC do 1º render: dois planos ruins — o do túnel (a câmera de dentro via só a lâmina de água; a boca do túnel, no Wadi
+      Mudhlim, está sob o terreno) e o close da parede de cena (a câmera ficava atrás do frons) → túnel na represa com a água
+      baixando + `theatreFront` do lado da cavea; **re-render só de S3 (828–1521) e S5 (2084–2628)** e emenda por cópia de
+      fluxo (`petra-raw-v4b.mp4`, áudio original intacto, crf 16)
+- [x] `loudnorm.py` → `out/petra.mp4` **124,01 s · 3720 q · −14,0 LUFS · LRA 3,2 LU · pico −1,40 dBFS · 73,7 MB** ·
+      `audiocheck.py` 0 amostras ≥ −0,1 dBFS · `check-audio.py` 44 ready / 0 faltando · folha de entrega (42 q) · capa · storyboard
+- [x] Docs (README, status, roteiro, README raiz) · commit local (sem push)
+
 ## Entregas
-`out/petra.mp4` (v3) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw-v3.mp4` (render v3 cru) · `storyboard/storyboard-sheet.png` ·
+`out/petra.mp4` (v4) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw-v4b.mp4` (render v4 com S3/S5 corrigidas) ·
+`out/petra-raw-v4.mp4` (1º render v4) · `storyboard/storyboard-sheet.png` ·
+`out/petra-v3.mp4` (final da v3, arquivado) · `out/petra-raw-v3.mp4` (render v3 cru) ·
 `out/petra-v2.mp4` (final da v2, arquivado) · `out/petra-raw-v2.mp4` (render v2 cru) · `out/petra-v1.mp4` (final da v1, arquivado) ·
 `out/petra-raw.mp4` (render v1 cru, com a caravana na S8)
 

@@ -9,7 +9,7 @@ export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 /** Duração-alvo total (s). O último plano termina exatamente aqui. */
-export const SECONDS = 90;
+export const SECONDS = 124;
 export const DURATION = SECONDS * FPS;
 
 export const f = (seconds: number) => Math.round(seconds * FPS);
@@ -21,7 +21,7 @@ export const VO_KEYS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"] as const
 export type VoKey = (typeof VO_KEYS)[number];
 
 /** Durações planejadas no roteiro (s), uma por cena; somam SECONDS. */
-const PLANNED_SECONDS = [11.5, 10, 13, 11.5, 11, 10, 12, 11]; // vídeo 7 (Petra: "como foi construída — e por que ainda está de pé")
+const PLANNED_SECONDS = [13, 14.6, 23.14, 18.73, 18.17, 10.73, 13.3, 12.33]; // vídeo 7 (Petra: "como foi construída — e por que ainda está de pé")
 /** A 1ª fala entra depois do whoosh de abertura. */
 const FIRST_VO = 0.45;
 /** O corte de cada cena acontece este tanto antes da 1ª sílaba da sua fala. */

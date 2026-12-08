@@ -21,12 +21,13 @@ export type SiqProps = {
   pipe: number; // 0–1: água nos tubos de cerâmica
   brk: number; // 0–1: canal rachado (cena 7)
   xray: number; // 0–1: maciços translúcidos (lajes do canal também)
-  gate: number; // 0–1: portão do pedágio
+  gate: number; // 0–1: portão do pedágio (estrutura erguida)
+  gateOpen: number; // 0–1: barreira levadiça levantada (a passagem se abre)
   wells: number; // 0–1: poços (anéis de pedra) acesos ao longo da rota
 };
 
 const rockMat = new THREE.MeshStandardMaterial({ color: PALETTE.cliffDark, ...MATTE, transparent: true, opacity: 1 });
-const tunnelMat = new THREE.MeshStandardMaterial({ color: "#6e452c", ...MATTE, side: THREE.DoubleSide, emissive: new THREE.Color("#2a170c"), emissiveIntensity: 0.3 }); // escuro para ler sobre a rocha translúcida do raio-x
+const tunnelMat = new THREE.MeshStandardMaterial({ color: "#7a4e30", ...MATTE, side: THREE.DoubleSide, emissive: new THREE.Color("#3a2210"), emissiveIntensity: 0.55 }); // escuro para ler sobre a rocha translúcida do raio-x
 const blockMat = new THREE.MeshStandardMaterial({ color: PALETTE.cutDark, ...MATTE });
 const waterMat = new THREE.MeshStandardMaterial({ color: PALETTE.flood, ...MATTE, transparent: true, opacity: 0.88 });
 const clearMat = new THREE.MeshStandardMaterial({ color: "#5fc3e8", ...MATTE, transparent: true, opacity: 0.95, emissive: new THREE.Color("#1d6f8f"), emissiveIntensity: 0.8 });
@@ -39,13 +40,15 @@ const darkMat = new THREE.MeshStandardMaterial({ color: PALETTE.recess, ...MATTE
 const CERAMIC = new THREE.Color(PALETTE.ceramic);
 const PIPE_WATER = new THREE.Color("#5fa8c9");
 const wellMat = new THREE.MeshStandardMaterial({ color: PALETTE.stoneDark, ...MATTE });
+const flagMat = new THREE.MeshStandardMaterial({ color: "#a63d3d", ...MATTE });
+const crateMat = new THREE.MeshStandardMaterial({ color: "#d9c9a4", ...MATTE });
 const wellWaterMat = new THREE.MeshStandardMaterial({ color: PALETTE.water, ...MATTE, transparent: true, opacity: 0.9 });
 const WELL_S = [0.22, 0.42, 0.6, 0.8, 0.94];
 
 const DAM_ROWS = 6;
 const DAM_COLS = 8;
 
-export const Siq: React.FC<SiqProps> = ({ dam, flood, siq, pond, tunnel, mudhlim, canal, pipe, brk, xray, gate, wells }) => {
+export const Siq: React.FC<SiqProps> = ({ dam, flood, siq, pond, tunnel, mudhlim, canal, pipe, brk, xray, gate, gateOpen = 0, wells }) => {
   const op = 1 - 0.86 * clamp(xray, 0, 1);
   rockMat.opacity = op;
   lidMat.opacity = 1 - 0.85 * clamp(xray, 0, 1);
@@ -65,6 +68,24 @@ export const Siq: React.FC<SiqProps> = ({ dam, flood, siq, pond, tunnel, mudhlim
     }
     return out;
   }, [dam, bw, bh]);
+  // andaimes de madeira da represa (v4): dois planos de pranchas a cada 2,6 m, montantes, travessas e diagonais;
+  // cada nível só existe quando a represa já chegou nele — os operários trabalham EM PÉ nas pranchas
+  const scaffoldItems = useMemo(() => {
+    const out: Instance[] = [];
+    for (let lv = 0; lv < 5; lv++) {
+      const g = clamp(dam * 6 - lv, 0, 1);
+      if (g <= 0.01) continue;
+      const y = 1.1 + lv * 2.6;
+      for (const sx of [-2.9, 2.9]) {
+        out.push({ p: [DAM.x + sx, y, 0], s: [1.5, 0.18, DAM.len + 3] });
+        for (let z = -DAM.len / 2 - 1; z <= DAM.len / 2 + 1; z += 2.3) out.push({ p: [DAM.x + sx, y / 2 + 0.05, z], s: [0.24, y, 0.24] });
+      }
+      for (let z = -DAM.len / 2 - 1; z <= DAM.len / 2 + 1; z += 2.3) out.push({ p: [DAM.x, y - 0.25, z], s: [5.8, 0.18, 0.18] });
+      for (let z = -DAM.len / 2 - 1; z <= DAM.len / 2 + 1; z += 4.6)
+        out.push({ p: [DAM.x + 2.9, y / 2 + 0.2, z], r: [0, 0, Math.atan2(2.6, 2.3)], s: [0.16, Math.hypot(2.6, 2.3), 0.16] });
+    }
+    return out;
+  }, [dam]);
   // túnel: cilindro de rocha escavada (só no raio-x) + água que avança da represa até Wadi Mudhlim
   const tunnelGeo = useMemo(() => {
     const a = new THREE.Vector3(...TUNNEL[0]);
@@ -108,13 +129,20 @@ export const Siq: React.FC<SiqProps> = ({ dam, flood, siq, pond, tunnel, mudhlim
       {mudhlim > 0.01 ? <mesh position={[855, mudhlim / 2, (MUDHLIM.z0 + MUDHLIM.z1) / 2]} scale={[30, mudhlim, MUDHLIM.z1 - MUDHLIM.z0]} material={waterMat} >
           <boxGeometry args={[1, 1, 1]} />
         </mesh> : null}
-      {/* represa: 48 blocos assentados em fiadas */}
+      {/* andaimes de madeira + represa: 48 blocos assentados em fiadas */}
+      <Instanced items={scaffoldItems} geometry={UNIT_BOX} material={woodMat} shadow />
       <Instanced items={damItems} geometry={UNIT_BOX} material={blockMat} shadow />
       {/* túnel Al-Mudhlim: rocha escavada (raio-x) e água avançando */}
       <group position={tunnelGeo.pos} quaternion={tunnelGeo.quat}>
         <mesh material={tunnelMat}>
           <cylinderGeometry args={[3.4, 3.4, tunnelGeo.len, 8, 1, true]} />
         </mesh>
+        {/* costelas de madeira a cada 9 m: sem elas o túnel lia como um cilindro liso */}
+        {Array.from({ length: Math.floor(tunnelGeo.len / 9) }, (_, i) => (
+          <mesh key={i} position={[0, -tunnelGeo.len / 2 + 4.5 + i * 9, 0]} material={woodMat}>
+            <torusGeometry args={[3.3, 0.22, 4, 10]} />
+          </mesh>
+        ))}
         <mesh position={[0, -tunnelGeo.len / 2 + (tunnelGeo.len * clamp(tunnel, 0, 1)) / 2, 0]} material={clearMat} visible={tunnel > 0.01}>
           <cylinderGeometry args={[2.3, 2.3, Math.max(0.01, tunnelGeo.len * clamp(tunnel, 0, 1)), 8, 1]} />
         </mesh>
@@ -151,17 +179,58 @@ export const Siq: React.FC<SiqProps> = ({ dam, flood, siq, pond, tunnel, mudhlim
         );
       })}
       {/* portão do pedágio na boca do Siq e pegamentos do arco monumental (desabado em 1896) */}
+      {/* pedágio (v4): duas torres de pedra almenadas com estandartes, travessão fixo, cabine do cobrador, mesa de
+          carga com as malas conferidas e a barreira levadiça — abaixada ela fecha a passagem e levanta no "se abre" */}
       {gate > 0.01 ? (
         <group position={[GATE_X, 0, 0]} scale={[1, gate, 1]}>
-          <mesh position={[0, 5, -6.5]} material={woodMat}>
-            <boxGeometry args={[2, 10, 2]} />
+          {[-1, 1].map((sg) => (
+            <group key={sg} position={[0, 0, sg * 7.5]}>
+              <mesh position={[0, 6, 0]} material={wallMat} castShadow>
+                <boxGeometry args={[3.4, 12, 3.4]} />
+              </mesh>
+              <mesh position={[0, 12.4, 0]} material={blockMat} castShadow>
+                <boxGeometry args={[4.2, 0.8, 4.2]} />
+              </mesh>
+              {[-1.3, 0, 1.3].map((dz) => (
+                <mesh key={dz} position={[dz, 13.1, 0]} material={blockMat}>
+                  <boxGeometry args={[1.0, 0.6, 4.2]} />
+                </mesh>
+              ))}
+              <mesh position={[0, 15.4, 0]} material={woodMat}>
+                <boxGeometry args={[0.16, 5, 0.16]} />
+              </mesh>
+              <mesh position={[0.75, 16.9, 0]} material={flagMat}>
+                <boxGeometry args={[1.5, 1.7, 0.08]} />
+              </mesh>
+            </group>
+          ))}
+          <mesh position={[0, 11.7, 0]} material={woodMat} castShadow>
+            <boxGeometry args={[2.6, 1.2, 18.5]} />
           </mesh>
-          <mesh position={[0, 5, 6.5]} material={woodMat}>
-            <boxGeometry args={[2, 10, 2]} />
+          <group position={[0, 1.7, -7]} rotation={[-gateOpen * 1.45, 0, 0]}>
+            <mesh position={[0, 0, 7.2]} material={woodMat} castShadow>
+              <boxGeometry args={[0.4, 0.4, 14.4]} />
+            </mesh>
+            {[1.8, 5.4, 9, 12.6].map((z) => (
+              <mesh key={z} position={[0, -0.55, z]} material={woodMat}>
+                <boxGeometry args={[0.3, 1.2, 0.3]} />
+              </mesh>
+            ))}
+          </group>
+          <mesh position={[-5.6, 1.6, 9.6]} material={wallMat} castShadow>
+            <boxGeometry args={[5.6, 3.2, 5.6]} />
           </mesh>
-          <mesh position={[0, 10.4, 0]} material={woodMat}>
-            <boxGeometry args={[2.4, 1.4, 15]} />
+          <mesh position={[-5.6, 3.5, 9.6]} material={blockMat}>
+            <boxGeometry args={[6.4, 0.6, 6.4]} />
           </mesh>
+          <mesh position={[4.6, 0.5, 10]} material={blockMat} castShadow>
+            <boxGeometry args={[5, 1, 2.8]} />
+          </mesh>
+          {[3.3, 4.6, 5.9].map((x) => (
+            <mesh key={x} position={[x, 1.4, 10]} material={crateMat} castShadow>
+              <boxGeometry args={[1, 1.1, 1]} />
+            </mesh>
+          ))}
         </group>
       ) : null}
       <mesh position={[SIQ_X1 + 3, 7, -9]} material={rockMat}>

@@ -1,8 +1,8 @@
 """Folha do storyboard (Fase 1): 8 imagens-conceito + legendas, a partir de storyboard/s1..s8.png.
 
 As imagens são quadros do diorama 3D (prévias em 540x960, sem narração), NÃO frames do vídeo final. Os tempos vêm
-de scripts/narration.json (contagem de palavras) e dos cortes reais da narração (0 · 382 · 659 · 1026 · 1330 · 1633 ·
-1948 · 2337 · 2700 quadros).
+de scripts/narration.json (contagem de palavras) e dos cortes reais da narração v4 (0 · 390 · 828 · 1522 · 2084 · 2629 ·
+2951 · 3350 · 3720 quadros).
 Uso: HOME=/home/user python3 scripts/storyboard-sheet.py
 """
 from __future__ import annotations
@@ -13,13 +13,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-# cortes REAIS com a narração (voice-04): 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 · 2337 · 2700 quadros (/30)
-_CUTS = [0, 382, 659, 1026, 1330, 1633, 1948, 2337, 2700]
+# cortes REAIS com a narração v4 (voice-04): 0 · 390 · 828 · 1522 · 2084 · 2629 · 2951 · 3350 · 3720 quadros (/30)
+_CUTS = [0, 390, 828, 1522, 2084, 2629, 2951, 3350, 3720]
 PLANNED = [(_CUTS[i + 1] - _CUTS[i]) / 30 for i in range(8)]
 NARR = json.loads((ROOT / "scripts" / "narration.json").read_text(encoding="utf-8"))
 
 TITLE = "STORYBOARD - \"Petra: como foi construída — e por que ainda está de pé\" - Vídeo 7"
-SUB = ("Short 90 s · 1080x1920 · 30 fps · pt-BR · narração: {words} palavras · quadros do diorama 3D gerado por código "
+SUB = ("Short 124 s · 1080x1920 · 30 fps · pt-BR · narração: {words} palavras · quadros do diorama 3D gerado por código "
        "(prévia em 540x960, sem narração; não é o render final)")
 SUB2 = [
     "Mundo único 3D (x leste · z sul · 1 u = 1 m): a rota do incenso no platô leste, a boca do Siq com a represa e o túnel, o desfiladeiro de paredes de 80 m,",

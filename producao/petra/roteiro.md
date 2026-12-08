@@ -1,4 +1,4 @@
-# Roteiro — Petra: como foi construída (e por que ainda está de pé) — Short 90 s
+# Roteiro — Petra: como foi construída (e por que ainda está de pé) — Short 124 s
 
 > Vídeo 7 — **FASE 1 APROVADA · FASE 2 ENTREGUE (2026-12-07) · AJUSTES v2 ENTREGUES (2026-12-07: trabalhadores detalhados, fim do
 > piscar — narração, cortes e plano da cena inalterados; ver README "Ajustes v2") · AJUSTES v3 ENTREGUES (2026-12-07: "janelas"
@@ -81,7 +81,7 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 > W(n) = quadro local da n-ésima palavra da fala (índice 0) — estimado em 155 palavras/min até o TTS; os badges aparecem
 > 1 quadro após a palavra e somem `fim − 4` (ou na palavra indicada). Textos de badge ≤ 24 caracteres.
 
-### Cena 1 · Gancho — quase quarenta metros de fachada na rocha (00:00,0–00:11,5 · 345 frames)
+### Cena 1 · Gancho — quase quarenta metros de fachada na rocha (00:00,0–00:13,0 · 390 frames)
 - **Narração (28 palavras):** "Petra, Jordânia: uma cidade entalhada na rocha, quase quarenta metros de fachada no Tesouro.
   Terremotos derrubaram a cidade; as fachadas seguem de pé há dois mil anos. Como?"
 - **Imagem:** câmera **dentro do Siq**, baixa (y 2 m), avançando entre paredes de 80 m com uma faixa de céu; luz refletida em
@@ -93,72 +93,80 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 - **Badge:** ℹ **TESOURO · 39–40 M** — "Al-Khazneh · túmulo real, séc. I d.C." (W2 → fim−4).
 - **Áudio:** whoosh de abertura; vento no desfiladeiro (eco); badge; régua subindo; "question".
 
-### Cena 2 · Por quê (ali) — a rota do incenso e o vale escondido (00:11,5–00:21,5 · 300 frames)
-- **Narração (24):** "Tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale
-  escondido atrás de um desfiladeiro."
-- **Imagem:** corte para **visto de alto, do leste** (plano geral 1.400 m): planalto desértico, a boca do Siq com o Arco
-  Monumental (pegamentos) e, atrás das montanhas, o vale fechado. Uma **rota pontilhada 2D** entra pelo leste com o rótulo
-  **ARÁBIA → MEDITERRÂNEO · 2.400 KM** (W3→W8); **caravana de camelos** (low-poly, 6 animais + 4 condutores) caminha para a
-  boca do Siq; em "pedágio" (W12) um **portão de pedra** com dois guardas fecha o vão (rótulo **PEDÁGIO**); em "poços"
-  (W16) **poços** (anéis de pedra) acendem ao longo da rota com o rótulo **POÇOS**; em "vale escondido" (W18) a câmera mergulha
-  para a fenda (orbit + dolly-in 1.400 → 320 m) e mostra o vale fechado do outro lado.
-- **Badges:** ❓ **ROTA DO INCENSO** — "Arábia → Mediterrâneo · pedágio e poços" (W3 → W9); ✔ **VALE ESCONDIDO** — "Siq: 1,2 km
-  de desfiladeiro, 3 m no ponto mais estreito" (W18 → fim−4).
-- **Áudio:** whoosh-soft; passos de camelo (ritmo grave); sino de caravana; badge; moedas (pedágio); badge.
+### Cena 2 · Por quê (ali) — a rota do incenso, o pedágio e o vale escondido (00:13,0–00:27,6 · 438 frames)
+- **Narração (41):** "Tudo começa com incenso: a rota passa por aqui. Os nabateus cobram pedágio e controlam os poços, num vale
+  escondido atrás de um desfiladeiro. No portão, cada caravana para: o cobrador confere a carga e, só então, a passagem se abre."
+- **Imagem:** corte para o **visto de alto, do leste** (plano geral 1.400 m): o platô desértico, a boca do Siq e, atrás dos
+  maciços, o vale fechado. **Rota pontilhada 2D** entra pelo leste com o rótulo **ARÁBIA → MEDITERRÂNEO · 2.400 KM** (W3→W9) e a
+  **caravana** (6 camelos + condutores) caminha para o portão; em "pedágio" (W11) a câmera desce para o **portão do pedágio** —
+  duas torres de pedra, barreira abaixada, mesa do cobrador e dois guardas — em três planos encadeados (geral do portão, close da
+  barreira e da mesa, plano baixo no vão); em "poços" (W15) os **poços** acendem ao longo da rota; em "vale escondido" (W18) a
+  câmera recua e sobe para mostrar a fenda fechada entre os paredões; em "a passagem se abre" (W37→W40) a **barreira sobe** e a
+  caravana atravessa o vão.
+- **Badges:** ❓ **ROTA DO INCENSO** — "Arábia → Mediterrâneo · o desfiladeiro esconde a cidade" (W3 → W9); ⚠ **PEDÁGIO NABATAEU** —
+  "Torre, barreira e cobrador: a rota era paga" (W11 → W16); ℹ **POÇOS CONTROLADOS** — "Água e passagem: as duas rendas do reino"
+  (W15 → W20); ✔ **VALE ESCONDIDO** — "Siq: 1,2 km de desfiladeiro · 3 m no mais estreito" (W18 → W23).
+- **Áudio:** whoosh-soft; passos de camelo; sino de caravana; badge; moedas (pedágio); badge; ranger da barreira (rope-creak) e
+  madeira ao abrir (wood-beam).
 
-### Cena 3 · Como (1) — domar a enchente: represa, túnel, canal, cisternas (00:21,5–00:34,5 · 390 frames)
-- **Narração (32):** "Chuva no deserto é enchente. Na entrada do desfiladeiro, represa de treze metros e um túnel de desvio de
-  quase noventa. Lá dentro, canal e tubos de cerâmica; na cidade, duzentas cisternas."
-- **Imagem:** continua da boca do Siq (cena 2), mais perto (320 m). Em "Chuva" (W0) **chuva** (partículas) e a **enxurrada**
-  desce o wadi de leste (plano d'água marrom com espuma, 0 → 1,5 m) e bate na boca do Siq (W0→W4); badge ✖ **ENCHENTES
-  RELÂMPAGO**; em "represa" (W9) operários erguem a **represa de 13 m** bloco a bloco (`dam.build` 0→1, W9→W13) e a água fica
-  represada atrás dela (sobe 0 → 11 m); em "túnel de desvio" (W15) **raio-x** do esporo mostra o **túnel de 88 m** (W15→W19) e a
-  água é **desviada** por ele para o Wadi Mudhlim (a lâmina desce de 11 → 3 m; nada some — o volume é redirecionado); em "Lá
-  dentro" (W21) a câmera entra no Siq em raio-x: **canal coberto** na parede sul (azul, correndo) e **tubos de cerâmica**
-  (tubos cônicos encaixados) na norte (W23→W27), nichos com betilos no 1º plano; em "na cidade" (W28) corte para o vale em
-  raio-x: **cisternas** (câmaras cônicas rebocadas sob o chão) enchem (W28→W31).
-- **Badges:** ✖ **ENCHENTES RELÂMPAGO** — "O Siq vira rio num temporal de inverno" (W1 → W5); ✔ **REPRESA · 13 M** — "Bab as-Siq
-  + túnel de desvio Al-Mudhlim · 88 m" (W10 → W20); ✔ **CANAL + TUBOS** — "Canal coberto ao sul · tubos de cerâmica ao norte"
-  (W23 → W27); ✔ **200 CISTERNAS** — "Cidade de 20–30 mil habitantes" (W30 → fim−4).
-- **Áudio:** chuva + trovão distante; enxurrada; whoosh-soft; badge; marteladas de pedra; badge; água correndo no túnel; gotas
-  com eco (Siq); água enchendo; badge.
+### Cena 3 · Como (1) — domar a enchente: represa com andaimes, túnel, canal, cisternas (00:27,6–00:50,7 · 694 frames)
+- **Narração (61):** "Chuva no deserto é enchente: a água desce das colinas em minutos e arrasta tudo pelo leito. Na entrada do
+  desfiladeiro, uma represa de treze metros, erguida bloco a bloco sobre andaimes de madeira, e um túnel de desvio de quase noventa
+  metros, para a enchente contornar a entrada. Lá dentro, canal coberto e tubos de cerâmica; na cidade, duzentas cisternas."
+- **Imagem:** plano geral do wadi sob **chuva** (W0→W7): a **enxurrada** desce o leito, arrasta blocos e bate na boca do Siq; em
+  "represa" (W22) a **represa de 13 m** sobe bloco a bloco **sobre andaimes de madeira** (pranchas a cada 2,6 m; operários em dupla
+  no topo e na base, `dam.build` 0→1, W22→W33) e a água fica represada atrás dela; em "andaimes" (W26) close dos andaimes; em
+  "túnel de desvio" (W34) a câmera entra no **túnel Al-Mudhlim** — visto de dentro, com costelas de madeira e 88 m de rocha — e a
+  água é desviada por ele para o Wadi Mudhlim (a lâmina baixa; o volume é redirecionado, nada some); em "Lá dentro" (W49) o Siq em
+  raio-x: **canal coberto** na parede sul e **tubos de cerâmica** na norte (W51→W56); em "duzentas cisternas" (W57) o plano das
+  **cisternas** sob a cidade (raio-x, câmaras cônicas rebocadas enchendo).
+- **Badges:** ✖ **ENCHENTES RELÂMPAGO** — "Chuva longe, água aqui: o leito seco enche em minutos" (W1 → W5); ✔ **REPRESA · 13 M** —
+  "Bab as-Siq + túnel de desvio Al-Mudhlim · 88 m" (W22 → W33); ℹ **ANDAIMES DE MADEIRA** — "Pranchas a cada 2,6 m: ninguém escala
+  a parede" (W26 → W33); ✔ **TÚNEL DE DESVIO** — "Al-Mudhlim · 88 m pela rocha · a enchente contorna a boca" (W34 → W48); ✔
+  **CANAL + TUBOS** — "Canal coberto ao sul · tubos de cerâmica ao norte" (W51 → W56); ✔ **200 CISTERNAS** — "Cidade de 20–30 mil
+  habitantes" (W57 → fim−4).
+- **Áudio:** chuva + trovão distante; enxurrada (flood-rush); whoosh-soft; badge; marteladas de pedra; madeira (wood-beam); água
+  correndo no túnel; gotas com eco (Siq); água enchendo; badge.
 
-### Cena 4 · Como (2) — o Tesouro: de cima para baixo, sem andaimes (00:34,5–00:46,0 · 345 frames)
-- **Narração (27):** "O Tesouro: fachada entalhada de cima para baixo, sem andaimes. Seis colunas coríntias, um templo circular
-  no segundo andar, uma urna no topo. Três anos de obra."
-- **Imagem:** corte para a **parede do Tesouro ainda inteira** (rocha lisa, com a plataforma de trabalho no topo e o desenho
-  da fachada em linha clara); câmera de 3/4, 110 m. Em "de cima para baixo" (W4→W9) a fachada é **revelada de cima para baixo**
-  (`treasury.carve` 0→1): a face bruta desce — a **cornija** aparece, depois o **2º pavimento** (tholos, frontões partidos,
-  **urna**), depois o **1º pavimento** (6 colunas + frontão); **operários em pé sobre a mureta de rocha não cortada** que
-  desce junto (Rababeh), cinzelando; **blocos e lascas** rolam para o pátio e ficam lá (fragmentos); rótulo 2D **SEM ANDAIMES**
-  com um "✖" sobre o desenho de um andaime; em "Seis colunas" (W10) a câmera aproxima do 1º pavimento (dolly 110 → 70 m) e
-  **pins** marcam: **CAPITÉL CORÍNTIO**, **FRONTÃO**; em "templo circular" (W14) pan para cima: pin **THOLOS**, **FRONTÕES
-  PARTIDOS**; em "urna" (W20) pin **URNA** (arenito maciço); em "Três anos" (W23) **contador 2D "3 ANOS"** e os operários saem
-  pela rampa (caminham; nada some).
-- **Badges:** ℹ **DE CIMA PARA BAIXO** — "Sem andaime: operários em pé na rocha não cortada" (W4 → W9); ℹ **6 COLUNAS CORÍNTIAS**
-  — "Frontão inferior · 2 pavimentos · 39 m × 25 m" (W10 → W18); ℹ **THOLOS E URNA NO TOPO** — "Templo circular entre frontões
-  partidos · urna de arenito maciço" (W15 → W22); ✔ **3 ANOS DE OBRA** — "Estimativa de Rababeh (2005) e da missão jordana"
-  (W23 → fim−4).
-- **Áudio:** whoosh-soft; cinzel ×n (ritmo); pedra caindo; badge; cinzel; tick nos pins; badge; raspagem; badge; acorde curto
-  em "Três anos".
+### Cena 4 · Como (2) — o Tesouro: de cima para baixo, sem andaimes (00:50,7–01:09,5 · 562 frames)
+- **Narração (45):** "O Tesouro: fachada entalhada de cima para baixo, sem andaimes. Os entalhadores descem pela rocha conforme ela
+  nasce: primeiro a silhueta, depois as molduras, por fim os detalhes. Seis colunas coríntias, um templo circular no segundo andar,
+  uma urna no topo. Três anos de obra."
+- **Imagem:** corte para a **parede do Tesouro ainda inteira** (rocha lisa, plataforma de trabalho no topo). Em "de cima para baixo"
+  (W4→W9) a fachada é revelada de cima para baixo (`treasury.carve` 0→1) com **operários em pé sobre a mureta de rocha não cortada**
+  que desce junto (Rababeh) — sem andaimes, rótulo 2D **SEM ANDAIMES** com um "✖" sobre o desenho de um andaime; em "primeiro a
+  silhueta, depois as molduras, por fim os detalhes" (W18→W27) a **fachada nasce em três passos**: contorno bruto no paredão, depois
+  as **molduras** dos dois pavimentos, por fim os **detalhes** (capitéis, cornija, urna) — badge **SILHUETA → MOLDURA**; em "Seis
+  colunas" (W28) a câmera aproxima do 1º pavimento e **pins** marcam **CAPITÉL CORÍNTIO** e **FRONTÃO**; em "templo circular" (W31)
+  pan para cima: pin **THOLOS** e **FRONTÕES PARTIDOS**; em "urna" (W37) pin **URNA** (arenito maciço); em "Três anos" (W41)
+  **contador 2D "3 ANOS"** e os operários saem pela rampa (caminham; nada some).
+- **Badges:** ℹ **DE CIMA PARA BAIXO** — "Sem andaime: operários em pé na rocha não cortada" (W4 → W9); ℹ **SILHUETA → MOLDURA** —
+  "O relevo nasce do bruto ao fino, em três passos" (W18 → W27); ℹ **6 COLUNAS CORÍNTIAS** — "Frontão inferior · 2 pavimentos ·
+  39 m × 25 m" (W28 → W36); ℹ **THOLOS E URNA NO TOPO** — "Templo circular entre frontões partidos · urna de arenito maciço"
+  (W31 → W40); ✔ **3 ANOS DE OBRA** — "Estimativa de Rababeh (2005) e da missão jordana" (W41 → fim−4).
+- **Áudio:** whoosh-soft; cinzel ×n (ritmo); pedra caindo; badge; cinzel; tick nos pins; badge; raspagem; badge; acorde curto em
+  "Três anos".
 
-### Cena 5 · Como (3) — a cidade construída: templo, teatro, rua de colunas (00:46,0–00:57,0 · 330 frames)
-- **Narração (27):** "A cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos. Um teatro de quarenta e cinco
-  fileiras na rocha. E uma longa rua de colunas."
-- **Imagem:** corte para o **centro do vale** (orbit leste → sul, 420 → 300 m). Em "Qasr al-Bint" (W3) o **templo de 23 m**
-  sobe bloco a bloco (`city.build` 0→1, W3→W11) com **guincho de madeira** e operários; em "vigas de junípero" (W6) **raio-x**
-  da parede mostra as **vigas escuras** em fiadas horizontais (pin **VIGAS DE JUNÍPERO**) e a legenda **REDUZEM O CISALHAMENTO**;
-  em "Um teatro" (W12) pan/orbit para a encosta sul: as **45 fileiras** são **cortadas de baixo para cima** (`theatre.carve`
-  0→1, W12→W20) — na parede acima da suma cavea ficam os **tocos de túmulos anteriores** cortados ao meio (pin **TÚMULOS
-  CORTADOS**); contador 2D das fileiras (1 → 45); em "rua de colunas" (W21) a **rua colonnada** se estende leste–oeste
-  (`street.build` 0→1, W21→W26): colunas erguem em sequência, lojas dos dois lados, a Porta do Temenos no fim.
-- **Badges:** ℹ **QASR AL-BINT · 23 M** — "Vigas de junípero: rede antisísmica nas paredes" (W3 → W11); ℹ **TEATRO · 45
-  FILEIRAS** — "Cortado na encosta · atravessa túmulos antigos · 95 m" (W12 → W20); ℹ **RUA DE COLUNAS** — "Eixo da cidade:
-  lojas, Temenos e templos" (W21 → fim−4).
+### Cena 5 · Como (3) — a cidade construída: Qasr, teatro e rua de colunas (01:09,5–01:27,6 · 545 frames)
+- **Narração (51):** "A cidade construída: Qasr al-Bint, com vigas de junípero contra os abalos, sobe sobre um pódio de degraus;
+  cordas e cunhas erguem os blocos. Um teatro de quarenta e cinco fileiras, cortado na encosta de baixo para cima, com a parede de
+  cena em alvenaria. E uma longa rua de colunas."
+- **Imagem:** corte para o **centro do vale**. Em "Qasr al-Bint" (W3) o **templo de 23 m** sobe bloco a bloco (`city.build` 0→1,
+  W3→W12) **sobre um pódio de degraus**; em "pódio de degraus" (W12) close do pódio; em "cordas e cunhas" (W15→W23) operários
+  erguem blocos com **cordas e cunhas** (guincho de madeira); em "vigas de junípero" (W6) **raio-x** da parede mostra as vigas
+  escuras em fiadas horizontais (pin **VIGAS DE JUNÍPERO**) e a legenda **REDUZEM O CISALHAMENTO**; em "Um teatro" (W24) pan/orbit
+  para a encosta sul: as **45 fileiras** são cortadas de baixo para cima (`theatre.carve` 0→1, W24→W37) — na parede acima da suma
+  cavea ficam os **tocos de túmulos anteriores** (pin **TÚMULOS CORTADOS**); contador 2D das fileiras (1 → 45); em "parede de cena"
+  (W38) close da **frons scaenae** em alvenaria (colunas e nichos); em "rua de colunas" (W45) a **rua colonnada** se estende
+  leste–oeste (`street.build` 0→1): colunas erguem em sequência, lojas dos dois lados, a Porta do Temenos no fim.
+- **Badges:** ℹ **QASR AL-BINT · 23 M** — "Vigas de junípero: rede antisísmica nas paredes" (W3 → W12); ℹ **PÓDIO E CORDAS** —
+  "Degraus de pedra · blocos erguidos com cordas e cunhas" (W12 → W23); ℹ **TEATRO · 45 FILEIRAS** — "Cortado na encosta ·
+  atravessa túmulos antigos · 95 m" (W24 → W37); ℹ **PAREDE DE CENA** — "Frons scaenae em alvenaria · colunas e nichos"
+  (W38 → W44); ℹ **RUA DE COLUNAS** — "Eixo da cidade: lojas, Temenos e templos" (W45 → fim−4).
 - **Áudio:** whoosh-soft; guincho (rope-creak); blocos assentando (stone-drop ×n); badge; tick (madeira); badge; cinzel ×n;
   contador (ticks acelerando); badge; colunas (clank/stone-drop em série).
 
-### Cena 6 · Como (4) — a escala: 800 fachadas, Túmulos Reais, Mosteiro (00:57,0–01:07,0 · 300 frames)
+### Cena 6 · Como (4) — a escala: 800 fachadas, Túmulos Reais, Mosteiro (01:27,6–01:38,4 · 322 frames)
 - **Narração (23):** "E paredes viram arquitetura: oitocentas fachadas. Os Túmulos Reais, na parede leste. O Mosteiro, quarenta
   e sete metros, no alto de oitocentos degraus."
 - **Imagem:** a câmera **sobe e orbita** para a parede leste (300 → 520 m). Em "oitocentas fachadas" (W4) **pins pequenos
@@ -173,7 +181,7 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 - **Áudio:** whoosh-soft; shimmer (pins acendendo); ticks em onda; badge; vento alto; badge; acorde aberto subindo (voo);
   badge.
 
-### Cena 7 · Por que ainda está de pé (1) — 363: a cidade cai, o penhasco fica (01:07,0–01:19,0 · 360 frames)
+### Cena 7 · Por que ainda está de pé (1) — 363: a cidade cai, o penhasco fica (01:38,4–01:51,7 · 399 frames)
 - **Narração (29):** "Em 363, um terremoto atinge Petra: quase metade rui. Templo, teatro, rua: o que foi construído vai ao
   chão. As fachadas ficam: elas são o penhasco. A cidade esvazia."
 - **Imagem:** corte para o centro do vale (visto do nordeste, 380 m), **a tarde cai** (`night.amount` 0 → 0,5 em W0→W2);
@@ -196,7 +204,7 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 - **Áudio:** vento; terremoto (quake + rumble); pedra caindo ×n (stone-crash); colunas tombando (crumble); água parando;
   badge ×2; silêncio curto; nota grave sustentada (fachadas); badge; passos distantes; badge.
 
-### Cena 8 · Por que ainda está de pé (2) — hoje: um centímetro por milênio (01:19,0–01:30,0 · 330 frames)
+### Cena 8 · Por que ainda está de pé (2) — hoje: um centímetro por milênio (01:51,7–02:04,0 · 370 frames)
 - **Narração (28):** "Hoje, o vento e o sal roem cerca de um centímetro por milênio. Patrimônio em 1985, maravilha em 2007,
   quase seiscentas mil visitas por ano. Agora você sabe."
 - **Imagem:** **dia claro**; corte para o Tesouro de frente (120 m): **turistas** na praça (`tourists.on`), **poeira fina**
@@ -216,12 +224,12 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 
 ## 3. Tempo
 
-Planejado (s): 11,5 · 10 · 13 · 11,5 · 11 · 10 · 12 · 11 = 90 → frames 345 · 300 · 390 · 345 · 330 · 300 · 360 · 330 = 2700.
-Primeira fala a 0,45 s; corte de cada cena 0,25 s antes da primeira sílaba; pausa de 0,45 s entre falas. **218 palavras** (vídeo 6:
-216). Cada duração foi escolhida para a última palavra da fala caber na cena a 155 palavras/min (margem ≥ 0,25 s; s3 é a fala
-mais longa, 32 palavras, e recebe 13 s). Com a narração real, os cortes passam a ser derivados das durações medidas
-(`utils/timing.ts`); se a voz for mais lenta (vídeo 6: `atempo` 1,139), ajusto `atempo` até ~1,10 ou corto palavras — sem mudar a
-estrutura. A última legenda de cada cena precisa terminar antes do fim da cena (sondado com `scripts/plan-probe.ts`).
+Planejado (s): 13,0 · 14,6 · 23,1 · 18,7 · 18,2 · 10,7 · 13,3 · 12,3 = 124 → frames 390 · 438 · 694 · 562 · 545 · 322 · 399 · 370 = 3720.
+Primeira fala a 0,45 s; corte de cada cena 0,25 s antes da primeira sílaba; pausa de 0,45 s entre falas. **306 palavras** (v3: 218).
+As falas da v4 cresceram porque o usuário pediu mais detalhe no pedágio (S2), na represa/andaimes/túnel (S3), no entalhe (S4) e no
+Qasr/teatro (S5); a s3 é a mais longa (61 palavras, 23,1 s). Com a narração real (`voice-04`, `vo.json` = 123,48 s), os cortes são
+derivados das durações medidas (`utils/timing.ts`); nenhuma fala precisou de `atempo`. A última legenda de cada cena termina antes do
+fim da cena (sondado com `scripts/plan-probe.ts`).
 
 ## 4. Áudio, legendas e trilha
 
@@ -232,7 +240,7 @@ estrutura. A última legenda de cada cena precisa terminar antes do fim da cena 
   whoosh-soft ×7, badge ×22, question, ruler-rise, wind, wind-high, camel-steps, caravan-bell, coins, rain, thunder-far,
   flood-rush, hammer, water-flow, echo-drip, chisel, chisel-2, stone-drop ×n, rock-slide, rope-creak, winch, tick ×n, clank,
   shimmer ×2, quake, stone-crash, crumble, rumble-soft, crowd-today, camera-click, final.
-- **Trilha** (`scripts/music.py`, 90 s, escrita para este tema; **escala hijaz / frígia dominante** (D E♭ F♯ G A B♭ C) para o clima
+- **Trilha** (`scripts/music.py`, 124 s, escrita para este tema; **escala hijaz / frígia dominante** (D E♭ F♯ G A B♭ C) para o clima
   nabateu; 94 bpm; grade de cortes calculada do `vo.json`): s1 **drone grave** em ré + cascata de notas curtas de "oud" (onda
   triangular com decay rápido) que abre num acorde quando o Tesouro aparece; s2 **ritmo de caminhada** (tambor de moldura em
   colcheias, acento em 2 e 4) + oud em ostinato; s3 tempestade (ruído filtrado descendente) → **arpejos de água** (pentatônica)

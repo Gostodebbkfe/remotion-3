@@ -56,7 +56,7 @@ export const Caravan: React.FC<{ on: number; progress: number; frame: number }> 
   const camels = useMemo(() => {
     const out: { p: Vec3; yaw: number; k: number }[] = [];
     for (let k = 0; k < 6; k++) {
-      const s = Math.max(0, Math.min(1, progress - k * 0.035));
+      const s = Math.max(0, Math.min(1, progress - k * 0.02));
       const p = routePoint(s);
       const q = routePoint(Math.min(1, s + 0.01));
       const dx = q[0] - p[0];

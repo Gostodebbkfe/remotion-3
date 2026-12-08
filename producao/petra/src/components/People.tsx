@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { Hat, Load, Tool, WorkerPose } from "./Worker";
 import { WorkerSet } from "./Worker";
 import { clamp, lerp, rand, type Vec3 } from "../utils/animation";
-import { CITY, DAM, PLAZA, QASR, routePoint, STREET_Z, TREASURY, TRENCH, TRENCH_DEPTH, TRENCH_WID } from "./siteConstants";
+import { CITY, GATE_X, PLAZA, QASR, routePoint, STREET_Z, TREASURY, TRENCH, TRENCH_DEPTH, TRENCH_WID } from "./siteConstants";
 
 // Gente do diorama (trabalhadores instanciados do Worker.tsx, escala 2,5 = 1,75 m): operários da represa (chegam pelo
 // wadi e sobem com a parede), entalhadores do Tesouro em pé na banqueta de rocha não cortada (que desce com o entalhe)
@@ -61,15 +61,17 @@ export const People: React.FC<PeopleProps> = ({ frame, dam, damBuild, ledge, car
     // represa: 8 operários chegam pelo wadi (x 960 -> 908) e trabalham sobre a parede que sobe — duplas de maço e
     // ponteira, marteladores, um com a vara (nivelando) e um com o cesto
     if (dam > 0.02) {
+      // v4: eles chegam pelo wadi e SOBEM PELOS ANDAIMES (nível fixo por operário), nunca escalando a parede
       for (let k = 0; k < 8; k++) {
         const x = lerp(960, 908, dam) + (k % 2 ? 1.5 : -1.5);
         const z = -5.5 + k * 1.55;
-        const y = DAM.h * damBuild * (dam > 0.98 ? 1 : 0) + 0.1;
+        const lv = k % 5; // nível do andaime em que trabalha (pranchas a cada 2,6 m)
+        const y = 1.25 + lv * 2.6;
         const hammer = Math.sin(frame * 0.3 + k) * 0.5 + 0.5;
         const tool = TOOL_SET[k];
         const lTool: Tool = tool === 4 ? 6 : tool === 6 ? 4 : 0;
         out.push({
-          x, y, z, yaw: Math.PI / 2 + (rand(`dy${k}`) - 0.5), scale: S * appear(dam, k, 8), robe: robe(k), accent: k % 3, hat: workerHat(k), hair: k % 4,
+          x, y, z, yaw: Math.PI / 2 + (rand(`dy${k}`) - 0.5), scale: S * appear(dam, k, 8) * clamp(damBuild * 6 - lv, 0, 1), robe: robe(k), accent: k % 3, hat: workerHat(k), hair: k % 4,
           bend: 0.25 * hammer, rArm: tool === 4 || tool === 5 ? 0.9 : tool === 3 ? 0.6 : 1.2 + hammer, rTool: tool, lArm: lTool === 6 ? 0.6 + hammer * 0.9 : lTool === 4 ? 0.85 : 0.15, lTool,
           load: k === 7 ? 2 : 0,
         });
@@ -84,7 +86,7 @@ export const People: React.FC<PeopleProps> = ({ frame, dam, damBuild, ledge, car
         const chis = Math.sin(frame * 0.45 + k * 1.3) * 0.5 + 0.5;
         const leaving = ledgeLeave > 0.02;
         out.push({
-          x: TREASURY.x + 3.1, y: TREASURY.h * (1 - carve) + 1.05, z, yaw: -Math.PI / 2 + (leaving ? ledgeLeave * 1.2 : 0), scale: S * appear(ledge, k, 6), robe: robe(k + 2), accent: 1,
+          x: TREASURY.x + 4.2, y: TREASURY.h * (1 - carve) + 1.05, z, yaw: -Math.PI / 2 + (leaving ? ledgeLeave * 1.2 : 0), scale: S * appear(ledge, k, 6), robe: robe(k + 2), accent: 1,
           hat: workerHat(k + 2), hair: (k + 1) % 4, beard: k % 3 !== 1,
           bend: 0.35 + 0.15 * chis, rArm: leaving ? 0.3 : 0.9 + chis * 0.3, rTool: 4, lArm: leaving ? 0.2 : 0.8 + chis * 1.0, lTool: 6,
           stride: leaving ? 0.35 : 0, walk: frame * 0.3 + k,
@@ -177,6 +179,17 @@ export const People: React.FC<PeopleProps> = ({ frame, dam, damBuild, ledge, car
           x: TRENCH[0] + dx, y, z: TRENCH[2] + dz, yaw: kneeling ? 0.25 + (k - 1) * 0.45 : k === 3 ? 0.15 : k === 5 ? -0.7 : 0.5, scale: S * appear(arch, k, 6), robe: [8, 8, 1, 7, 8, 3][k], accent: 3,
           hat: 1, hair: k % 4, beard: k % 3 === 0, sash: false, bend: kneeling ? 0.6 + 0.15 * dig : k === 3 ? 0.35 : 0.1, rArm: kneeling ? 0.9 + dig * 0.4 : 0.8, rTool: tool,
           lArm: tool === 4 ? 0.8 + dig * 0.9 : tool === 5 ? 0.7 : 0.15, lTool: tool === 4 ? 6 : 0,
+        });
+      });
+    }
+    // pedágio (cena 2): o cobrador em pé junto à cabine, braço estendido para a caravana que para diante dele,
+    // e um guarda do outro lado da barreira — a carga é conferida antes de a passagem se abrir
+    if (caravanOn > 0.02) {
+      [[GATE_X - 4.2, 5.6, 0], [GATE_X - 4.2, -5.2, 1]].forEach(([gx, gz, k0], kk) => {
+        const k = kk + 2;
+        out.push({
+          x: gx, y: 0.05, z: gz, yaw: Math.PI / 2 + (k0 ? -0.25 : 0.2), scale: S, robe: robe(k), accent: k0 ? 0 : 3, hat: 4, hair: k0 ? 1 : 2, beard: true,
+          bend: 0.05, rArm: k0 ? 0.4 : 1.45 + Math.sin(frame * 0.08) * 0.05, rTool: 0, lArm: k0 ? 0.9 : 0.25, lTool: 0, stride: 0, walk: 0,
         });
       });
     }

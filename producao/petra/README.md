@@ -1,16 +1,19 @@
 # Vídeo 7 — Petra: como foi construída (e por que ela ainda está de pé)
 
-Short vertical 1080×1920 · 90 s (2700 quadros) · 30 fps · pt-BR · Remotion + React Three Fiber (diorama low-poly).
+Short vertical 1080×1920 · 124 s (3720 quadros) · 30 fps · pt-BR · Remotion + React Three Fiber (diorama low-poly).
 Mesmo motor e processo dos vídeos 2–6 (`producao/torre-eiffel`, `chichen-itza`, `cristo-redentor-2`, `muralha-da-china-2`, `coliseu`).
 
-**Status: FASE 2 ENTREGUE — v3 (2026-12-07, ajustes: "janelas" flutuantes, terremoto close a close, trincheira em detalhe)**.
+**Status: FASE 2 ENTREGUE — v4 (2026-12-08, ajustes: portão do pedágio detalhado, represa com andaimes, túnel de dentro,
+entalhe em três passos, Qasr com pódio e teatro com parede de cena; narração reescrita — 306 palavras, 124 s)**.
 Entregas em `out/`:
-- `petra.mp4` — vídeo final (90,01 s · 2700 q · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,1 LU · pico −1,46 dBFS · 49,5 MB)
+- `petra.mp4` — vídeo final v4 (124,01 s · 3720 q · 1080×1920 · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,2 LU ·
+  pico −1,40 dBFS · 0 amostras ≥ −0,1 dBFS · 73,7 MB)
 - `petra-sheet.png` — folha de entrega (quadros-chave + 7 cortes, com timecodes e cena; `scripts/delivery-sheet.py`)
 - `petra-thumbnail.png` — capa (composição `Thumbnail`: o Tesouro de frente, 157 m, fachada inteira com a urna, abaixo do selo
   e acima do título)
-- `petra-raw-v3.mp4` — render v3 antes da normalização de loudness (`petra-raw-v2.mp4` e `petra-raw.mp4` = renders v2/v1 crus;
-  `petra-v2.mp4`/`petra-v1.mp4` = finais anteriores, arquivados)
+- `petra-raw-v4.mp4` — render v4 cru (S1/S2/S4/S6/S7/S8); `petra-raw-v4b.mp4` = o mesmo com S3 e S5 re-renderizadas depois do QC
+  (emenda por cópia de fluxo, áudio original intacto) e normalizado em `petra.mp4` (`petra-raw-v3.mp4`, `-v2`, `-v1` = renders anteriores crus;
+  `petra-v3.mp4`/`-v2`/`-v1` = finais anteriores, arquivados)
 
 Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5.1, declarações §5.2). Fase 1 aprovada em
 2026-12-06 (roteiro). Storyboard (8 quadros do diorama com os tempos reais) em `storyboard/storyboard-sheet.png`.
@@ -49,6 +52,33 @@ Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5
   2700 quadros, quadros 0–2340 idênticos ao render completo, nenhum salto na emenda.
 - **Continuidade**: a represa só existe a partir da S3; o êxodo da S7 (24 moradores) dura a segunda metade da cena e a coluna chega
   à boca do Siq em "A cidade esvazia"; a noite (0,7) vira manhã no fim da S7; Wadi Musa cresce na S8 ("Agora"); fade final.
+
+## Ajustes v4 (2026-12-08) — mais detalhe no pedágio, na represa, no entalhe e na cidade
+Pedido: *narrar e mostrar o pedágio no portão, a represa com andaimes e o contexto de enchente, o entalhe de cima para baixo sem
+andaimes em mais detalhe, o Qasr al-Bint e o teatro*; manter estilo e pipeline.
+- **Narração reescrita (s2–s5)** com a mesma voz (`voice-04`): **306 palavras** (v3: 218), `vo.json` = 123,48 s, vídeo **124 s /
+  3720 quadros**. Novos cortes **0 · 390 · 828 · 1522 · 2084 · 2629 · 2951 · 3350 · 3720** (390/438/694/562/545/322/399/370 q);
+  todas as âncoras continuam por palavra real (`W("sN", i)`), e o `validate_plan.py` segue verde (continuidade de câmera, chaves
+  crescentes, legendas dentro da cena).
+- **S2 — o pedágio no portão:** `Siq.tsx` ganhou um portão detalhado (duas torres de pedra com ameias, barreira de madeira que
+  **sobe** em "a passagem se abre" (`gate.open`, W37→W40), mesa do cobrador, guardas e a caravana parada no vão). Três planos
+  encadeados: `gateWide` (200 m) → `gateClose` (120 m, barreira e mesa) → `gateLow` (60 m, no vão, com a caravana passando).
+- **S3 — a enchente e a represa com andaimes:** plano geral do wadi sob chuva com a enxurrada descendo o leito (`floodWide`,
+  elevada para não furar os maciços — `camera-probe.ts`: **0 quadros em rocha**), represa de 13 m erguida bloco a bloco **sobre
+  andaimes de madeira** (`scaffoldItems`: pranchas a cada 2,6 m, montantes e diagonais, operários em dupla), o **túnel Al-Mudhlim**
+  (costelas de madeira a cada 9 m no tubo escavado; a boca do túnel ficou sob o terreno do Wadi Mudhlim, então o plano do túnel é
+  o da represa com a água baixando — o desvio — com o selo e o pin do túnel), canal coberto, tubos de cerâmica e o plano das
+  200 cisternas.
+- **S4 — o entalhe em três passos:** a fachada nasce **silhueta → molduras → detalhes** (três trilhas de carve encadeadas), com os
+  operários em pé na mureta de rocha não cortada; badges e pins reancorados na fala nova; o artefato "rocha na frente dos
+  trabalhadores" (tholos furando a laje) foi corrigido no `Facade.tsx` (decorativos com `dz` próprio).
+- **S5 — Qasr e teatro:** o Qasr al-Bint sobe **sobre um pódio de degraus**, com cordas e cunhas erguendo os blocos; o teatro ganhou
+  a **frons scaenae** (parede de cena em alvenaria com colunas e nichos) e o contador de fileiras reancorado em "quarenta e cinco".
+- **Câmera e continuidade:** `caravan.progress` adiantada (0,45 → 0,88 até W7; 0,94 até W17; 0,96 até W37) e espaçamento da
+  caravana fechado (`k*0.035` → `k*0.02`) para o trem caber no vão do portão; `gateLow` a 60 m; `THUMB_FRAME` 1330 → **1780**
+  (a capa passa a ser o Tesouro já entalhado, com o tholos e a urna).
+- **QC:** `camera-probe.ts` 0 quadros em rocha (1 aviso baixo em f899, a < 10 m do topo); `check-audio.py` 44 ready / 0 faltando;
+  `music.py` regerada para **124 s** (mesmo corte de acordes por palavra).
 
 ## Ajustes v2 (2026-12-07) — trabalhadores detalhados e fim do "piscar"
 Pedido: *"dê mais detalhes aos trabalhadores"* e *"artefatos visuais que ficam piscando a textura do vídeo"*.

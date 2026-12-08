@@ -49,13 +49,13 @@ const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; 
     <boxGeometry args={[1, 1, 1]} />
   </mesh>
 );
-const Cyl: React.FC<{ p: [number, number, number]; r: number; h: number; m: THREE.Material }> = ({ p, r, h, m }) => (
-  <mesh position={p} scale={[r, h, r]} material={m} castShadow>
+const Cyl: React.FC<{ p: [number, number, number]; r: number; h: number; m: THREE.Material; dz?: number }> = ({ p, r, h, m, dz = 1 }) => (
+  <mesh position={p} scale={[r, h, r * dz]} material={m} castShadow>
     <primitive object={COL_GEO} attach="geometry" />
   </mesh>
 );
-const Cone: React.FC<{ p: [number, number, number]; r: number; h: number; m: THREE.Material }> = ({ p, r, h, m }) => (
-  <mesh position={p} scale={[r, h, r]} material={m} castShadow>
+const Cone: React.FC<{ p: [number, number, number]; r: number; h: number; m: THREE.Material; dz?: number }> = ({ p, r, h, m, dz = 1 }) => (
+  <mesh position={p} scale={[r, h, r * dz]} material={m} castShadow>
     <primitive object={CONE_GEO} attach="geometry" />
   </mesh>
 );
@@ -119,16 +119,16 @@ export const Facade: React.FC<{ spec: FacadeSpec; position: Vec3; yaw: number; r
     const colH = Math.max(4, h - up0 - 8.5);
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      items.push(<Column key={`th${i}`} x={Math.cos(a) * 2.6} y0={up0 - 0.6} y1={up0 - 0.6 + colH} z={0.7 + Math.sin(a) * 1.2} r={0.55} />);
+      items.push(<Column key={`th${i}`} x={Math.cos(a) * 2.6} y0={up0 - 0.6} y1={up0 - 0.6 + colH} z={0.7 + Math.sin(a) * 0.45} r={0.55} />);
     }
-    items.push(<Cyl key="thBase" p={[0, up0 - 0.9, 0.7]} r={3.4} h={0.6} m={MAT.cutDark} />);
-    items.push(<Cyl key="thRing" p={[0, up0 - 0.6 + colH + 0.45, 0.7]} r={3.5} h={0.9} m={MAT.cut} />);
+    items.push(<Cyl key="thBase" p={[0, up0 - 0.9, 0.7]} r={3.4} h={0.6} m={MAT.cutDark} dz={0.3} />);
+    items.push(<Cyl key="thRing" p={[0, up0 - 0.6 + colH + 0.45, 0.7]} r={3.5} h={0.9} m={MAT.cut} dz={0.3} />);
     const coneH = Math.max(1.6, h - (up0 - 0.6 + colH + 0.9) - (urn ? 3.2 : 0.2));
-    items.push(<Cone key="thCone" p={[0, up0 - 0.6 + colH + 0.9 + coneH / 2, 0.7]} r={3.4} h={coneH} m={MAT.cutDark} />);
+    items.push(<Cone key="thCone" p={[0, up0 - 0.6 + colH + 0.9 + coneH / 2, 0.7]} r={3.4} h={coneH} m={MAT.cutDark} dz={0.3} />);
     if (urn) {
       const uy = up0 - 0.6 + colH + 0.9 + coneH;
-      items.push(<Cyl key="urnA" p={[0, uy + 1.0, 0.7]} r={0.95} h={2.0} m={MAT.cut} />);
-      items.push(<Cone key="urnB" p={[0, uy + 2.6, 0.7]} r={1.1} h={1.2} m={MAT.cut} />);
+      items.push(<Cyl key="urnA" p={[0, uy + 1.0, 0.7]} r={0.95} h={2.0} m={MAT.cut} dz={0.6} />);
+      items.push(<Cone key="urnB" p={[0, uy + 2.6, 0.7]} r={1.1} h={1.2} m={MAT.cut} dz={0.6} />);
     }
   } else {
     // colunata superior + frontão central + ático
@@ -147,8 +147,8 @@ export const Facade: React.FC<{ spec: FacadeSpec; position: Vec3; yaw: number; r
   // rocha bruta ainda por entalhar (só enquanto raw > 0): a laje desce de cima para baixo, a banqueta acompanha
   const rock = raw > 0.002 ? (
     <>
-      <Box p={[0, (h * raw) / 2, 1.6]} s={[w + 2.4, h * raw, 1.2]} m={MAT.cliffDark} />
-      <Box p={[0, h * raw + 0.5, 2.9]} s={[w + 2.4, 1.0, 1.6]} m={MAT.cliff} />
+      <Box p={[0, (h * raw) / 2, 2.8]} s={[w + 2.4, h * raw, 1.2]} m={MAT.cliffDark} />
+      <Box p={[0, h * raw + 0.5, 4.0]} s={[w + 2.4, 1.0, 1.6]} m={MAT.cliff} />
     </>
   ) : null;
   // "galoxé" (batentes e parede acima) na cor do paredão, para a fachada ficar recuada na rocha
