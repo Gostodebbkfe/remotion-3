@@ -26,8 +26,9 @@ SHEET.mkdir(parents=True, exist_ok=True)
 CUTS = [382, 659, 1026, 1330, 1633, 1948, 2337]
 SCENES = ["1 gancho", "2 rota", "3 água", "4 Tesouro", "5 cidade", "6 escala", "7 terremoto", "8 hoje"]
 # quadros-chave: Siq · Tesouro · COMO? · caravana · vale · chuva · represa · canal · cisternas · parede lisa · fachada entalhada · urna ·
-# Qasr · teatro · rua · pins 800 · Túmulos Reais · Mosteiro · terremoto · ruína · INTACTAS · esvazia · hoje · trincheira · visitas · fecho
-KEY = [120, 300, 372, 560, 640, 720, 800, 880, 1000, 1100, 1230, 1300, 1420, 1500, 1600, 1700, 1780, 1900, 2010, 2100, 2270, 2330, 2400, 2500, 2600, 2680]
+# Qasr · teatro · rua · pins 800 · Túmulos Reais · Mosteiro · terremoto · QASR DESABA · TEATRO DESABA · RUA DESABA · INTACTAS ·
+# esvazia · hoje · trincheira (médio · close · planta) · Wadi Musa · fecho   (v3: closes da S7 e da S8 alinhados às palavras)
+KEY = [120, 300, 372, 560, 640, 720, 800, 880, 1000, 1100, 1230, 1300, 1420, 1500, 1600, 1700, 1780, 1900, 2010, 2085, 2138, 2178, 2270, 2330, 2400, 2500, 2600, 2630, 2655, 2668, 2680]
 
 
 def scene_of(f: int) -> str:

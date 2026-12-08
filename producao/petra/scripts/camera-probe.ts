@@ -13,8 +13,12 @@ const inside = (poly: [number, number][], x: number, z: number) => {
 };
 
 const frames = Number(process.argv[2] ?? 2700);
+const from = Number(process.argv[3] ?? 0);
+// margem acima do topo de um maciço: com a câmera a menos de MARGIN m sobre a planta, a superfície do topo invade o quadro
+const MARGIN = 10;
 let bad = 0;
 let run: number[] = [];
+let low: number[] = [];
 const flush = () => {
   if (run.length) {
     const a = run[0];
@@ -25,20 +29,26 @@ const flush = () => {
     run = [];
   }
 };
-for (let f = 0; f < frames; f++) {
+for (let f = from; f < frames; f++) {
   const { position } = cameraPoseAt(f);
   const [x, y, z] = position;
   let hit = y < 1 || y > 2500;
+  let near = false;
   if (!hit) {
     for (const m of MASSIFS) {
-      if (y < m.h + 1 && inside(m.poly, x, z)) {
-        hit = true;
-        break;
+      if (inside(m.poly, x, z)) {
+        if (y < m.h + 1) {
+          hit = true;
+          break;
+        }
+        if (y < m.h + MARGIN) near = true;
       }
     }
   }
+  if (near) low.push(f);
   if (hit) run.push(f);
   else flush();
 }
 flush();
+if (low.length) console.log(`BAIXO (${low.length}): sobre a planta de um maciço a < ${MARGIN} m do topo — frames ${low.join(",")}`);
 console.log(`CLIFF_H=${CLIFF_H} · ${bad} frames com a câmera em rocha/piso`);

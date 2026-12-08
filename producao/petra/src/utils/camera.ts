@@ -1,4 +1,4 @@
-import { scenes } from "../data/scenes";
+import { scenes, track } from "../data/scenes";
 import { EASE, lerp, progress, type EaseName, type Vec3 } from "./animation";
 
 const CAMERA = { fov: 24 } as const;
@@ -43,7 +43,16 @@ export const cameraPoseAt = (frame: number): CameraPose => {
   const azimuth = lerp(a.azimuth, b.azimuth, t) + 0.012 * Math.sin(frame / 41);
   const elevation = lerp(a.elevation, b.elevation, t) + 0.006 * Math.sin(frame / 33 + 1.3);
   const zoom = lerp(a.zoom, b.zoom, t);
-  return { position: sphericalToPosition(target, distance, azimuth, elevation), target, fov: fovFor(zoom) };
+  // terremoto de 363 (trilha quake.on, cena 7): a câmera treme — posição e alvo deslocados juntos, isto é, um tremor
+  // de TRANSLAÇÃO (a imagem inteira oscila, sem paralaxe). Aqui na pose pura, e não no grupo do mundo, para que os
+  // rótulos 2D (WorldLabel/Pin, que projetam com esta mesma pose) trema­m junto com o que nomeiam. Amplitude ≈ 1,2 %
+  // da distância da câmera (0,8–4 m): o mesmo espaço em tela nos planos gerais (380 m) e nos closes (90–150 m);
+  // frequências baixas (períodos de 3,7–5,7 quadros) — tremor pesado, não um bate-cabe de 2 quadros.
+  const quake = Math.min(1, Math.max(0, track("quake.on", frame, 0)));
+  const sx = quake > 0 ? quake * Math.min(4, Math.max(0.8, distance * 0.012)) : 0;
+  const sh: Vec3 = [sx * Math.sin(frame * 1.3), sx * 0.7 * Math.sin(frame * 1.7 + 1), sx * 0.5 * Math.sin(frame * 1.1 + 2)];
+  const position = sphericalToPosition(target, distance, azimuth, elevation);
+  return { position: [position[0] + sh[0], position[1] + sh[1], position[2] + sh[2]], target: [target[0] + sh[0], target[1] + sh[1], target[2] + sh[2]], fov: fovFor(zoom) };
 };
 
 export const sphericalToPosition = (target: Vec3, distance: number, azimuth: number, elevation: number): Vec3 => [

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { Hat, Load, Tool, WorkerPose } from "./Worker";
 import { WorkerSet } from "./Worker";
 import { clamp, lerp, rand, type Vec3 } from "../utils/animation";
-import { CITY, DAM, PLAZA, QASR, routePoint, STREET_Z, TREASURY, TRENCH } from "./siteConstants";
+import { CITY, DAM, PLAZA, QASR, routePoint, STREET_Z, TREASURY, TRENCH, TRENCH_DEPTH, TRENCH_WID } from "./siteConstants";
 
 // Gente do diorama (trabalhadores instanciados do Worker.tsx, escala 2,5 = 1,75 m): operários da represa (chegam pelo
 // wadi e sobem com a parede), entalhadores do Tesouro em pé na banqueta de rocha não cortada (que desce com o entalhe)
@@ -156,19 +156,29 @@ export const People: React.FC<PeopleProps> = ({ frame, dam, damBuild, ledge, car
         out.push({ x, y: 0.05, z, yaw: moving ? Math.atan2(tx - x, tz - z) : rand(`ty${k}`) * 6.28, scale: S, robe: 10 + (k % 10), accent: k % 4, hat: (k % 4 === 0 ? 1 : 0) as Hat, hair: k % 4, beard: k % 2 === 0, sash: false, rTool: k % 4 === 1 ? 7 : 0, rArm: k % 4 === 1 ? 0.45 : 0.15, stride: moving ? 0.35 : 0, walk: frame * 0.3 + k });
       }
     }
-    // arqueólogos na trincheira: 6 — chapéu de aba, dois agachados com a ponteira (trincheira), dois com a escova/tábua,
-    // um com o maço, um em pé anotando (tábua na mão)
+    // arqueólogos na trincheira: 6 — chapéu de aba. Três ajoelhados DENTRO da escavação (no piso, junto à parede norte,
+    // com ponteira/maço), um em pé no fundo anotando na tábua, um na borda norte com a prancheta e um na peneira.
+    // A trincheira tem profundidade real (TRENCH_DEPTH): os que estão no piso ficam 2,6 m abaixo do chão da praça.
     if (arch > 0.02) {
-      for (let k = 0; k < 6; k++) {
+      const FLOOR = -TRENCH_DEPTH + 0.05;
+      const spots: [number, number, number, Tool, boolean][] = [
+        // [x relativo, y, z relativo, ferramenta, ajoelhado]
+        [-5.0, FLOOR, -1.5, 4, true],
+        [-1.5, FLOOR, -1.2, 6, true],
+        [2.2, FLOOR, -1.7, 4, true],
+        [4.8, FLOOR, 1.0, 5, false],
+        [-3.0, 0.05, -(TRENCH_WID / 2 + 1.1), 5, false],
+        [8.0, 0.05, -(TRENCH_WID / 2 + 1.9), 0, false],
+      ];
+      spots.forEach(([dx, y, dz, tool, kneeling], k) => {
         const dig = Math.sin(frame * 0.35 + k) * 0.5 + 0.5;
-        const kneeling = k < 3;
-        const tool: Tool = k < 2 ? 4 : k === 2 ? 6 : k === 3 ? 5 : k === 4 ? 6 : 5;
+        // de frente ou de 3/4 para a câmera (que olha do sul para o norte), cabeça baixa sobre o trabalho
         out.push({
-          x: TRENCH[0] - 9 + k * 3.6, y: 0.05, z: TRENCH[2] + (k % 2 ? 2.4 : -2.2), yaw: k % 2 ? Math.PI : 0, scale: S * appear(arch, k, 6), robe: [8, 8, 1, 7, 8, 3][k], accent: 3,
-          hat: 1, hair: k % 4, beard: k % 3 === 0, sash: false, bend: kneeling ? 0.6 + 0.15 * dig : 0.1, rArm: kneeling ? 0.9 + dig * 0.4 : 0.8, rTool: tool,
+          x: TRENCH[0] + dx, y, z: TRENCH[2] + dz, yaw: kneeling ? 0.25 + (k - 1) * 0.45 : k === 3 ? 0.15 : k === 5 ? -0.7 : 0.5, scale: S * appear(arch, k, 6), robe: [8, 8, 1, 7, 8, 3][k], accent: 3,
+          hat: 1, hair: k % 4, beard: k % 3 === 0, sash: false, bend: kneeling ? 0.6 + 0.15 * dig : k === 3 ? 0.35 : 0.1, rArm: kneeling ? 0.9 + dig * 0.4 : 0.8, rTool: tool,
           lArm: tool === 4 ? 0.8 + dig * 0.9 : tool === 5 ? 0.7 : 0.15, lTool: tool === 4 ? 6 : 0,
         });
-      }
+      });
     }
     // condutores da caravana (a pé, ao lado dos camelos): lenço de cabeça e vara
     if (caravanOn > 0.02) {

@@ -4,7 +4,7 @@
 // do vo.json medido. Frames de animações/badges/câmera/áudio são LOCAIS à cena; startFrame é global.
 import { evaluateTrack, orbit, type EaseName, type TrackAnimation, type Vec3 } from "./src/utils/animation";
 import { FPS, HEIGHT, WIDTH, SCENE_FRAMES, voLocal, wordLocal, type VoKey } from "./src/utils/timing";
-import { MONASTERY, QASR, THEATRE, TREASURY } from "./src/components/siteConstants";
+import { MONASTERY, QASR, THEATRE, TRENCH, TREASURY } from "./src/components/siteConstants";
 
 export type VideoConfig = { width: number; height: number; fps: number; durationInFrames: number; theme: string; language: string };
 export const VIDEO: VideoConfig = { width: WIDTH, height: HEIGHT, fps: FPS, durationInFrames: 90 * FPS, theme: "low-poly-3d", language: "pt-BR" };
@@ -87,15 +87,24 @@ const P = {
   royal: orbit([-225, 10, 40], 260, 40, 25),
   monastery: orbit([MONASTERY.x + 4, 84, MONASTERY.z], 190, 55, 6), // do sudeste do pátio: o Ad-Deir de 3/4, a escadaria e o terraço à direita
   monasteryWide: orbit([MONASTERY.x + 20, 70, MONASTERY.z + 10], 420, 8, 18), // recuo para o alto do vale, ao sul, olhando pelo pátio: o Mosteiro no alto, a cidade embaixo
-  // s7 — por que ainda está de pé (1): o centro do vale do nordeste (a tarde cai), os escombros, o paredão intacto sob a lua, a saída
+  // s7 — por que ainda está de pé (1): o centro do vale do nordeste (a tarde cai); DEPOIS um close para cada coisa destruída
+  // (Qasr al-Bint, frons scaenae do teatro, colunas da rua) e só então o paredão intacto sob a lua e a saída. Anoitecer a 0,5
+  // (e 0,75 só no paredão, sob a lua): a 0,7 os closes ficavam cinza e a destruição não se lia.
   cityNE: orbit([-380, 15, 160], 380, 135, 24),
   cityRuin: orbit([-420, 10, 170], 260, 110, 18),
+  qasrRuin: orbit([QASR[0] + 2, 10, QASR[2]], 118, 100, 10), // de leste (a entrada com as 4 colunas), 118 m: o topo desaba durante "quase metade rui. Templo"
+  qasrRuinNear: orbit([QASR[0] + 2, 9, QASR[2]], 100, 104, 8),
+  theatreRuin: orbit([THEATRE[0], 7, 210], 100, 176, 12), // do sul (da cidade), mirando o frons scaenae (z = 204): a parede de alvenaria cai; a cavea na rocha fica
+  theatreRuinNear: orbit([THEATRE[0], 6, 206], 70, 176, 10), // 70 m, quase frontal: a parede ocupa ~40 % da altura; a rua (z = 150) fica fora do quadro
+  streetRuin: orbit([-300, 4, 150], 120, 95, 9), // ao longo da rua, de leste, 15 m acima das colunas: elas tombam em sequência para o oeste
+  streetRuinNear: orbit([-320, 4, 150], 105, 92, 7),
   royalNight: orbit([-225, 0, 40], 230, 35, 14), // alvo na base do paredão: as fachadas ficam na metade de cima do quadro (o painel de corte entra embaixo)
   exitView: orbit([300, 1.5, 0], 70, 90, 9), // dentro do Siq (x ≈ 369, 12 m acima do piso): os moradores entram no corredor e passam sob a câmera
-  // s8 — hoje: o Tesouro de frente com os turistas, a trincheira, e o recuo final para leste (Wadi Musa no platô, o Siq, o vale)
-  trench: orbit([165, 2, 65], 110, 150, 35), // da praça (câmera a NW da trincheira), olhando para SE
-  plazaHigh: orbit([165, 2, 65], 110, 135, 75), // sobe na vertical sobre a praça antes de voar para leste
-  riseSE: orbit([500, 10, 0], 400, 100, 45),
+  // s8 — hoje: o Tesouro de frente com os turistas; a trincheira em dois planos (médio de ENE, depois close de SSE — a
+  // parede sul da praça está em z = 100, 30 m ao sul da trincheira: a câmera do close fica a 4 m dela, nunca dentro)
+  trenchMid: orbit([TRENCH[0] - 1, -0.6, TRENCH[2] - 1], 66, 70, 33), // 66 m: a trincheira inteira, a malha de cordéis, os montes de terra, os arqueólogos
+  trenchClose: orbit([TRENCH[0] - 2, -0.8, TRENCH[2] - 4], 36, 14, 38), // 36 m: o corte estratigráfico, os achados no piso, quem escava
+  trenchTop: orbit([TRENCH[0], 0, TRENCH[2]], 74, 90, 66), // sobe até 68 m sobre a trincheira e olha para baixo, de leste: a escavação inteira (26 × 7 m) preenche o quadro
   finalEast: orbit([1150, 10, 0], 520, 90, 10), // de leste, a 100 m do platô: Wadi Musa em primeiro plano, o paredão do Siq e o vale atrás
 };
 
@@ -162,6 +171,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 1, 1, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 1, 1, "linear"),
+      lin("ruin.street", 0, 2, 1, 1, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 0.5, 0.5, "linear"),
@@ -267,6 +277,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 0, 0, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 0.45, 0.45, "linear"),
@@ -375,6 +386,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 0, 0, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 1, 1, "linear"),
@@ -510,6 +522,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 0, 0, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 1, 1, "linear"),
@@ -632,6 +645,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 0, 0, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 0.5, 0.5, "linear"),
@@ -753,6 +767,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 1, 1, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 0.5, 0.5, "linear"),
@@ -828,7 +843,7 @@ const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.monasteryWide), key(6, P.cityNE, "soft"), key(W("s7", 11), P.cityNE, "linear"), key(W("s7", 16), P.cityRuin, "soft"), key(W("s7", 18), P.cityRuin, "linear"), key(W("s7", 21), P.royalNight, "soft"), key(W("s7", 28), P.royalNight, "linear"), key(W("s7", 28) + 1, P.exitView, "soft"), key(end(6), P.exitView, "linear"),
+        key(0, P.monasteryWide), key(6, P.cityNE, "soft"), key(56, P.cityNE, "linear"), key(70, P.cityRuin, "soft"), key(106, P.cityRuin, "linear"), key(112, P.qasrRuin, "soft"), key(W("s7", 9), P.qasrRuinNear, "linear"), key(W("s7", 10), P.qasrRuinNear, "linear"), key(W("s7", 10) + 1, P.theatreRuin, "linear"), key(W("s7", 11), P.theatreRuinNear, "linear"), key(W("s7", 11) + 1, P.streetRuin, "linear"), key(268, P.streetRuinNear, "linear"), key(W("s7", 21) - 6, P.royalNight, "soft"), key(W("s7", 26), P.royalNight, "linear"), key(W("s7", 26) + 1, P.exitView, "soft"), key(end(6), P.exitView, "linear"),
       ],
     },
     objects: [
@@ -843,7 +858,7 @@ const scenes: ScenePlan[] = [
       { ...OBJ.street, state: { start: "colunas de pé", end: "colunas tombadas" } },
       { ...OBJ.people, state: { start: "moradores no vale", end: "moradores saem pelo Siq; a cidade esvazia" } },
       { id: "quake", type: "terremoto-de-363-mundo-treme", visible: true, state: { start: "parado", end: "tremendo" } },
-      { id: "night", type: "anoitecer-na-cena-7", visible: true, state: { start: "dia", end: "0,45 de noite → manhã" } },
+      { id: "night", type: "anoitecer-na-cena-7", visible: true, state: { start: "dia", end: "0,5 de noite → 0,75 sob a lua → manhã" } },
     ],
     animations: [
       lin("dam.build", 0, 2, 1, 1, "linear"),
@@ -867,6 +882,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 1, 1, "linear"),
       lin("city.houses", 0, 2, 1, 1, "linear"),
       lin("ruin.on", 0, 2, 0, 0, "linear"),
+      lin("ruin.street", 0, 2, 0, 0, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 1, 1, "linear"),
       lin("caravan.progress", 0, 2, 0.5, 0.5, "linear"),
@@ -892,14 +908,16 @@ const scenes: ScenePlan[] = [
       lin("counter.erosion", 0, 2, 0, 0, "linear"),
       lin("counter.visits", 0, 2, 0, 0, "linear"),
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
-      lin("night.amount", 2, W("s7", 2), 0, 0.7, "inOut"),
+      lin("night.amount", 2, W("s7", 2), 0, 0.5, "inOut"),
+      lin("night.amount", W("s7", 20), W("s7", 22), 0.5, 0.75, "inOut"),
       lin("quake.on", W("s7", 3), W("s7", 4), 0, 1, "linear"),
-      lin("quake.on", W("s7", 10), W("s7", 12), 1, 0, "linear"),
-      lin("ruin.on", W("s7", 3), W("s7", 10), 0, 1, "linear"),
+      lin("quake.on", W("s7", 14), W("s7", 16), 1, 0, "linear"),
+      lin("ruin.on", W("s7", 3), W("s7", 16), 0, 1, "linear"),
+      lin("ruin.street", 196, 262, 0, 1, "linear"),
       lin("water.break", W("s7", 8), W("s7", 12), 0, 1, "linear"),
       lin("water.canal", W("s7", 9), W("s7", 12), 1, 0, "linear"),
       lin("people.leave", W("s7", 10), end(6) - 2, 0, 0.47, "linear"),
-      lin("night.amount", W("s7", 28), end(6) - 2, 0.7, 0, "inOut"),
+      lin("night.amount", W("s7", 28), end(6) - 2, 0.75, 0, "inOut"),
     ],
     badges: [
       { text: "TERREMOTO · 363", variant: "negative", subtitle: "19 de maio · Cirilo de Jerusalém: 'quase metade'", appearAt: W("s7", 3) + 1, disappearAt: W("s7", 8) },
@@ -928,9 +946,10 @@ const scenes: ScenePlan[] = [
       sfx("wind", 0, 0.2),
       sfx("quake", W("s7", 3), 0.36),
       sfx("badge", W("s7", 3) + 1, 0.28),
-      sfx("stone-crash", W("s7", 6), 0.36),
+      sfx("stone-crash", W("s7", 7), 0.34),
       sfx("crumble", W("s7", 9), 0.3),
-      sfx("stone-crash", W("s7", 12), 0.3),
+      sfx("stone-crash", W("s7", 10) + 1, 0.3),
+      sfx("stone-crash", W("s7", 11) + 1, 0.32),
       sfx("badge", W("s7", 12) + 1, 0.28),
       sfx("crumble", W("s7", 14), 0.26),
       sfx("rumble-soft", W("s7", 16), 0.24),
@@ -948,9 +967,9 @@ const scenes: ScenePlan[] = [
     voKey: "s8",
     narration: "Hoje, o vento e o sal roem cerca de um centímetro por milênio. Patrimônio em 1985, maravilha em 2007, quase seiscentas mil visitas por ano. Agora você sabe.",
     camera: {
-      projection: "perspective", movement: "dolly-out",
+      projection: "perspective", movement: "vertical",
       keys: [
-        key(0, P.exitView), key(6, P.tesouroMid, "soft"), key(W("s8", 18), P.tesouroMid, "linear"), key(W("s8", 21), P.trench, "soft"), key(W("s8", 24), P.trench, "linear"), key(W("s8", 24) + 10, P.plazaHigh, "inOut"), key(W("s8", 26), P.riseSE, "soft"), key(end(7) - 14, P.finalEast, "soft"), key(end(7), P.finalEast, "linear"),
+        key(0, P.exitView), key(6, P.tesouroMid, "soft"), key(W("s8", 18), P.tesouroMid, "linear"), key(W("s8", 19), P.tesouroMid, "linear"), key(W("s8", 19) + 1, P.trenchMid, "linear"), key(296, P.trenchClose, "soft"), key(310, P.trenchTop, "soft"), key(W("s8", 25) - 1, P.trenchTop, "linear"), key(W("s8", 25), P.finalEast, "linear"), key(end(7), P.finalEast, "linear"),
       ],
     },
     objects: [
@@ -988,6 +1007,7 @@ const scenes: ScenePlan[] = [
       lin("street.build", 0, 2, 1, 1, "linear"),
       lin("city.houses", 0, 2, 0, 0, "linear"),
       lin("ruin.on", 0, 2, 1, 1, "linear"),
+      lin("ruin.street", 0, 2, 1, 1, "linear"),
       lin("beam.highlight", 0, 2, 0, 0, "linear"),
       lin("caravan.on", 0, 2, 0, 0, "linear"),
       lin("caravan.progress", 0, 2, 0.5, 0.5, "linear"),

@@ -2,16 +2,16 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { MATTE, PALETTE } from "../theme";
 import { rand, type Vec3 } from "../utils/animation";
-import { Instanced, UNIT_BOX, type Instance } from "./Instanced";
+import { Instanced, PYRAMID, UNIT_BOX, type Instance } from "./Instanced";
 import { Facade, type FacadeSpec } from "./Facade";
-import { CITY, MASSIFS, MUDHLIM, MONASTERY, PLAZA, ROYAL, ROYAL_Z, TREASURY } from "./siteConstants";
+import { CITY, MASSIFS, MUDHLIM, MONASTERY, PLAZA, ROYAL, ROYAL_Z, TRENCH, TRENCH_LEN, TRENCH_WID, TREASURY } from "./siteConstants";
 
 // Os paredões de arenito: maciços em camadas (extrusões dos polígonos em planta, uma camada por faixa de estratificação,
 // com leve deslocamento por camada para o aspecto de mesa erosionada), as ~600 fachadas menores (instanciadas, com
 // destaque em onda na cena 6), o chão do vale (com recorte translúcido sobre a cidade para ver as cisternas), o terraço
 // do Mosteiro com a escadaria e as fachadas monumentais (Túmulos Reais, Mosteiro, Tesouro). Os maciços ficam translúcidos
 // com `xray` (represa/túnel, cena 3): nada fica "enterrado" sem um recorte declarado.
-export type CliffsProps = { xray: number; groundXray: number; highlight: number; carve: number; frame: number };
+export type CliffsProps = { xray: number; groundXray: number; highlight: number; carve: number; frame: number; trenchHole?: boolean };
 
 const LAYER_COLORS = ["#c47a5a", "#b8694a", "#d39a78", "#a8613f", "#cf8c6a"] as const;
 const layerMats = LAYER_COLORS.map((c) => new THREE.MeshStandardMaterial({ color: c, ...MATTE, transparent: true, opacity: 1 }));
@@ -38,22 +38,27 @@ const extrude = (poly: [number, number][], y0: number, h: number): THREE.BufferG
   return g;
 };
 
-/** Retângulo do chão com um recorte retangular (a "janela" translúcida sobre a cidade). */
-const rectWithHole = (x0: number, x1: number, z0: number, z1: number, hx0: number, hx1: number, hz0: number, hz1: number) => {
+/** Retângulo do chão com um recorte retangular (a "janela" translúcida sobre a cidade) e, opcionalmente, o buraco da
+ *  trincheira (só quando trench.on > 0: nos planos em que a trincheira não existe o chão é contínuo). */
+const rectWithHole = (x0: number, x1: number, z0: number, z1: number, hx0: number, hx1: number, hz0: number, hz1: number, hole2?: [number, number, number, number]) =>
+  rectWithHoles(x0, x1, z0, z1, hole2 ? [[hx0, hx1, hz0, hz1], hole2] : [[hx0, hx1, hz0, hz1]]);
+const rectWithHoles = (x0: number, x1: number, z0: number, z1: number, holes: [number, number, number, number][], depth = 0.06) => {
   const s = new THREE.Shape();
   s.moveTo(x0, -z0);
   s.lineTo(x1, -z0);
   s.lineTo(x1, -z1);
   s.lineTo(x0, -z1);
   s.closePath();
-  const hole = new THREE.Path();
-  hole.moveTo(hx0, -hz0);
-  hole.lineTo(hx0, -hz1);
-  hole.lineTo(hx1, -hz1);
-  hole.lineTo(hx1, -hz0);
-  hole.closePath();
-  s.holes.push(hole);
-  const g = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false });
+  for (const [a, b, c, d] of holes) {
+    const hole = new THREE.Path();
+    hole.moveTo(a, -c);
+    hole.lineTo(a, -d);
+    hole.lineTo(b, -d);
+    hole.lineTo(b, -c);
+    hole.closePath();
+    s.holes.push(hole);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false });
   g.rotateX(-Math.PI / 2);
   return g;
 };
@@ -72,7 +77,7 @@ const SEGMENTS: Seg[] = [
   { a: [-380, 40], b: [-80, 40], n: 30, size: [6, 14], rows: 3, maxH: 60 }, // parede norte do vale (Túmulos Reais e vizinhos)
   { a: [-380, -130], b: [-380, 40], n: 14, size: [6, 14], rows: 3, maxH: 60 }, // parede leste do pátio do Mosteiro
   { a: [-560, -130], b: [-380, -130], n: 14, size: [6, 14], rows: 3, maxH: 60 }, // parede norte do pátio do Mosteiro
-  { a: [-80, 260], b: [-560, 260], n: 44, size: [6, 14], rows: 3, maxH: 60 }, // parede sul do vale
+  { a: [-80, 260], b: [-138, 260], n: 4, size: [6, 14], rows: 3, maxH: 60 }, // parede sul do vale, trecho LESTE (da Porta do Temenos até a reentrância do teatro)
   { a: [-560, 40], b: [-560, -30], n: 5, size: [6, 12], rows: 2, maxH: 96, y0: 66 }, // parede oeste do pátio, acima do terraço (ao lado do Mosteiro)
   { a: [-560, -92], b: [-560, -130], n: 3, size: [6, 12], rows: 2, maxH: 96, y0: 66 },
   { a: [240, 6], b: [240, 100], n: 3, size: [6, 10], maxH: 50 }, // quina SE da praça
@@ -81,6 +86,22 @@ const SEGMENTS: Seg[] = [
   { a: [1400, -40], b: [1000.5, -40], n: 8, size: [4, 8], maxH: 20 }, // wadi leste aberto (parede norte)
   { a: [840, -20], b: [840, -170], n: 2, size: [4, 8], maxH: 60 }, // Wadi Mudhlim
   { a: [870, -170], b: [870, -20], n: 2, size: [4, 8], maxH: 60 },
+  // reentrância do teatro (x −262…−138, z 260…326): a parede sul do vale CONTINUA do outro lado e as três paredes da
+  // reentrância recebem túmulos — mas só ACIMA da cavea (y0 = 30), onde o teatro não cortou. Antes a parede sul era um
+  // segmento só, atravessando a reentrância: as fachadas ficavam suspensas sobre a plateia ("janelas flutuantes").
+  { a: [-262, 260], b: [-560, 260], n: 26, size: [6, 14], rows: 3, maxH: 60 }, // parede sul do vale, trecho OESTE (do outro lado da reentrância)
+  { a: [-138, 326], b: [-262, 326], n: 5, size: [6, 11], maxH: 70, y0: 30 }, // fundo da reentrância (parede norte, atrás da cavea)
+  { a: [-262, 326], b: [-262, 262], n: 4, size: [5, 10], rows: 2, maxH: 60 }, // parede OESTE da reentrância (x = −262), voltada para leste
+  { a: [-138, 262], b: [-138, 326], n: 4, size: [5, 10], rows: 2, maxH: 60 }, // parede LESTE da reentrância (x = −138), voltada para oeste
+];
+
+/** Zonas de exclusão (planta x/z + altura): onde uma fachada monumental já ocupa a parede, nenhuma fachada menor pode
+ *  nascer por cima — antes havia túmulos pequenos dentro do Tesouro (0:35) e dentro dos Túmulos Reais Seda, Coríntio e
+ *  Palácio (0:59), lidos como "janelas" coladas nas fachadas. */
+const EXCLUDE: { x0: number; x1: number; z0: number; z1: number; y1: number }[] = [
+  { x0: TREASURY.x - 2, x1: TREASURY.x + 2, z0: TREASURY.z - TREASURY.w / 2 - 2, z1: TREASURY.z + TREASURY.w / 2 + 2, y1: TREASURY.h + 3 },
+  { x0: MONASTERY.x - 2, x1: MONASTERY.x + 2, z0: MONASTERY.z - MONASTERY.w / 2 - 2, z1: MONASTERY.z + MONASTERY.w / 2 + 2, y1: MONASTERY.y + MONASTERY.h + 3 },
+  ...ROYAL.map((r) => ({ x0: r.x - r.w / 2 - 2, x1: r.x + r.w / 2 + 2, z0: ROYAL_Z - 2, z1: ROYAL_Z + 2, y1: r.h + 3 })),
 ];
 
 type Small = { p: Vec3; yaw: number; w: number; h: number; phase: number };
@@ -104,6 +125,11 @@ const buildSmallFacades = (): Small[] => {
       if (y + h > (sg.maxH ?? 60)) continue;
       const x = sg.a[0] + ux * len * t + nx * 0.3;
       const z = sg.a[1] + uz * len * t + nz * 0.3;
+      // meia-largura ao longo da parede + margem: a caixa da fachada (com moldura) não pode invadir uma zona de exclusão
+      const halfW = w / 2 + 1.6;
+      const ex = Math.abs(nx) > 0.5 ? halfW : 1.2; // extensão em x (a parede é perpendicular à normal)
+      const ez = Math.abs(nz) > 0.5 ? halfW : 1.2;
+      if (EXCLUDE.some((e) => x + ex > e.x0 && x - ex < e.x1 && z + ez > e.z0 && z - ez < e.z1 && y - h / 2 < e.y1)) continue;
       out.push({ p: [x, y + h / 2, z], yaw: Math.atan2(nx, nz), w, h, phase: Math.hypot(x + 300, z - 150) / 900 });
     }
   });
@@ -117,12 +143,13 @@ const waveK = (f: Small, frame: number, highlight: number) => {
   const t = frame / 30 - 0.2 - f.phase * 1.6;
   return highlight * (t > 0 ? 0.85 : Math.max(0, 1 + t * 2.2));
 };
-const GOLD = new THREE.Color(PALETTE.gold);
 const GOLD_HI = new THREE.Color("#fff2c0");
 const RECESS = new THREE.Color("#4a2a1c");
+const EMBER = new THREE.Color("#9a5a2c"); // recesso "aceso" no destaque: brasa, não amarelo chapado
+const DOOR = new THREE.Color("#2a160e"); // porta do túmulo: mais escura que o recesso, lê-se como vão
 const CUT = new THREE.Color(PALETTE.cut);
 
-export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, carve, frame }) => {
+export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, carve, frame, trenchHole: trenchHoleOn = false }) => {
   const massifGeos = useMemo(
     () =>
       MASSIFS.map((m) => {
@@ -135,10 +162,14 @@ export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, car
       }),
     [],
   );
-  const groundGeo = useMemo(() => rectWithHole(-950, 1450, -470, 470, CITY.x0, CITY.x1, CITY.z0, CITY.z1), []);
+  const trenchHole = trenchHoleOn ? ([TRENCH[0] - TRENCH_LEN / 2 - 0.3, TRENCH[0] + TRENCH_LEN / 2 + 0.3, TRENCH[2] - TRENCH_WID / 2 - 0.3, TRENCH[2] + TRENCH_WID / 2 + 0.3] as [number, number, number, number]) : undefined;
+  // chão com o recorte da cidade e, só quando a trincheira existe (trench.on), com o buraco da trincheira (verdadeira
+  // profundidade: o piso da escavação fica 2,6 m abaixo do chão da praça)
+  const groundGeo = useMemo(() => rectWithHole(-950, 1450, -470, 470, CITY.x0, CITY.x1, CITY.z0, CITY.z1, trenchHole), [trenchHole]);
   const cityFloorGeo = useMemo(() => new THREE.BoxGeometry(CITY.x1 - CITY.x0, 0.06, CITY.z1 - CITY.z0).translate((CITY.x0 + CITY.x1) / 2, 0, (CITY.z0 + CITY.z1) / 2), []);
   const wadiGeo = useMemo(() => new THREE.BoxGeometry(1180, 0.08, 12).translate(810, 0.04, 0), []);
-  const plazaGeo = useMemo(() => new THREE.BoxGeometry(PLAZA.x1 - PLAZA.x0 + 2, 0.05, PLAZA.z1 - PLAZA.z0 + 2).translate((PLAZA.x0 + PLAZA.x1) / 2, 0.03, (PLAZA.z0 + PLAZA.z1) / 2), []);
+  // o piso da praça (material do leito do wadi) também recebe o buraco da trincheira — senão ele tapa a escavação
+  const plazaGeo = useMemo(() => rectWithHoles(PLAZA.x0 - 1, PLAZA.x1 + 1, PLAZA.z0 - 1, PLAZA.z1 + 1, trenchHole ? [trenchHole] : [], 0.05), [trenchHole]);
   const terraceGeo = useMemo(() => new THREE.BoxGeometry(40, MONASTERY.y, 140).translate(-540, MONASTERY.y / 2, -60), []);
   const subsoilGeo = useMemo(() => new THREE.BoxGeometry(CITY.x1 - CITY.x0, 10, CITY.z1 - CITY.z0).translate((CITY.x0 + CITY.x1) / 2, -5.05, (CITY.z0 + CITY.z1) / 2), []);
   const mudhlimGeo = useMemo(() => new THREE.BoxGeometry(30, 0.1, MUDHLIM.z1 - MUDHLIM.z0).translate(855, 0.05, (MUDHLIM.z0 + MUDHLIM.z1) / 2), []);
@@ -175,11 +206,14 @@ export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, car
   const gx = Math.min(1, Math.max(0, groundXray));
   cityFloorMat.opacity = 1 - 0.85 * gx;
   subsoilMat.opacity = Math.min(1, gx * 1.5);
+  // cada fachada menor = moldura clara + recesso escuro + PORTA (retângulo mais fundo) + FRONTÃO piramidal em cima:
+  // lê-se como túmulo rupestre (o "abayeh" nabataeu), não como janela colada na parede. No destaque (onda da cena 6) a
+  // moldura e o frontão acendem em dourado e o recesso só esquenta — antes o recesso inteiro ficava amarelo (janelas).
   const recessItems = useMemo(
     () =>
       SMALL.map((f) => {
         const k = waveK(f, frame, highlight);
-        return { p: f.p, r: [0, f.yaw, 0], s: [f.w, f.h, 0.5], c: (k > 0 ? RECESS.clone().lerp(GOLD, k) : RECESS).getStyle() } as Instance;
+        return { p: f.p, r: [0, f.yaw, 0], s: [f.w, f.h, 0.5], c: (k > 0 ? RECESS.clone().lerp(EMBER, k) : RECESS).getStyle() } as Instance;
       }),
     [highlight, frame],
   );
@@ -188,6 +222,24 @@ export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, car
       SMALL.map((f) => {
         const k = waveK(f, frame, highlight);
         return { p: [f.p[0] - Math.sin(f.yaw) * 0.25, f.p[1], f.p[2] - Math.cos(f.yaw) * 0.25] as Vec3, r: [0, f.yaw, 0], s: [f.w + 1.2, f.h + 1.2, 0.5], c: (k > 0 ? CUT.clone().lerp(GOLD_HI, k) : CUT).getStyle() } as Instance;
+      }),
+    [highlight, frame],
+  );
+  const pedimentItems = useMemo(
+    () =>
+      SMALL.map((f) => {
+        const k = waveK(f, frame, highlight);
+        const pw = f.w + 1.2;
+        const ph = Math.min(3.2, pw * 0.32);
+        return { p: [f.p[0] - Math.sin(f.yaw) * 0.25, f.p[1] + (f.h + 1.2) / 2 - 0.05, f.p[2] - Math.cos(f.yaw) * 0.25] as Vec3, r: [0, f.yaw, 0], s: [pw / 1.414, ph, 0.5 / 1.414], c: (k > 0 ? CUT.clone().lerp(GOLD_HI, k) : CUT).getStyle() } as Instance;
+      }),
+    [highlight, frame],
+  );
+  const doorItems = useMemo(
+    () =>
+      SMALL.map((f) => {
+        const k = waveK(f, frame, highlight);
+        return { p: [f.p[0] + Math.sin(f.yaw) * 0.12, f.p[1] - f.h * 0.2, f.p[2] + Math.cos(f.yaw) * 0.12] as Vec3, r: [0, f.yaw, 0], s: [f.w * 0.36, f.h * 0.52, 0.5], c: (k > 0 ? DOOR.clone().lerp(RECESS, k) : DOOR).getStyle() } as Instance;
       }),
     [highlight, frame],
   );
@@ -205,6 +257,8 @@ export const Cliffs: React.FC<CliffsProps> = ({ xray, groundXray, highlight, car
       <Instanced items={stringers} geometry={UNIT_BOX} material={darkMat} />
       <Instanced items={frameItems} geometry={UNIT_BOX} material={whiteMat} color={null} />
       <Instanced items={recessItems} geometry={UNIT_BOX} material={whiteMat} color={null} />
+      <Instanced items={doorItems} geometry={UNIT_BOX} material={whiteMat} color={null} />
+      <Instanced items={pedimentItems} geometry={PYRAMID} material={whiteMat} color={null} />
       {ROYAL.map((r) => (
         <Facade key={r.name} spec={{ w: r.w, h: r.h, lowerH: r.h * 0.5, cols: r.cols, upperCols: true } as FacadeSpec} position={[r.x, 0, ROYAL_Z - 0.2]} yaw={0} />
       ))}

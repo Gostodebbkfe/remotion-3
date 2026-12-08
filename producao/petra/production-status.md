@@ -1,6 +1,7 @@
 # Status — Vídeo 7 (Petra, Jordânia)
 
-**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-07)** · **AJUSTES v2 ENTREGUES (2026-12-07)**
+**Fase 1 APROVADA (2026-12-06)** · **FASE 2 ENTREGUE — v1 (2026-12-07)** · **AJUSTES v2 ENTREGUES (2026-12-07)** ·
+**AJUSTES v3 ENTREGUES (2026-12-07)**
 
 ## Fase 1
 - [x] Pesquisa (tabela por fato em `roteiro.md` §5.1; ≥ 2 fontes por número da narração)
@@ -90,14 +91,51 @@
       300 · 530 · 800 · 1230 · 1545 · 1830 · 2270 · 2440) · poster do preview regenerado (quadro 2440)
 - [x] Docs (README, status, roteiro, README raiz) · commit local (sem push) · preview 3013 serve a v2 (HTTP 200/206)
 
+## Ajustes v3 (2026-12-07) — "janelas" flutuantes, terremoto close a close, trincheira em detalhe
+- [x] Pedido: *artefatos visuais em 0:35 e 0:59 ("janelas")* · *0:50 teatro com "janelas flutuantes"* · *a cena do terremoto deve
+      focalizar o que foi destruído (Templo, teatro, rua) em vez de plano geral* · *1:27 escavação: foco na trincheira e mais
+      detalhes*
+- [x] Diagnóstico (`out/stills/`, `/tmp/user-artifacts.png`, `/tmp/niches.png`, `/tmp/zoom-1052-1770.png`, probes `small-probe.ts`):
+      (a) 0:50 — três caixas escuras de 4 m de fundo (nichos) soltas no ar à frente da parede do teatro; (b) 0:35/0:59 — as
+      fachadas pequenas de `Cliffs.tsx` nasciam por cima do Tesouro e dos Túmulos Reais (sem porta nem frontão: retângulos
+      chapados); (c) dois segmentos da parede sul com endpoints trocados; (d) S7 — closes curtos e desalinhados da narração
+      (chaves fixas 112/159/189 vs W9/W10/W11 = 153/174/199; `W()` é 0-based), laje do Qasr suspensa (`Piece` limita a queda a
+      60 % da altura), anoitecer 0,7 deixando os closes cinza; (e) S8 — voo final `plazaHighWest → finalEast` sobre os topos
+      dos maciços do Siq (~10 quadros só de areia, trincheira ilegível), piso da praça tapando o furo da trincheira, trincheira
+      rasa; (f) `ruin.on` terminava antes de a câmera chegar à rua
+- [x] Correções: `City.tsx` (túmulos do teatro como fachadas rupestres na parede do fundo, `Piece fall`, fiadas do Qasr caindo
+      bloco a bloco, entulho do frons, trilha `ruin.street`, orquestra do teatro livre de casas), `Cliffs.tsx` (`EXCLUDE`,
+      porta + frontão nas fachadas pequenas, `rectWithHoles`, parede sul), `Today.tsx` (trincheira 2,6 m real), `People.tsx`
+      (6 arqueólogos), `utils/camera.ts` (tremor na pose), `Scene05/07/08` (pinos/rótulos), `siteConstants.ts`
+      (`TRENCH_*`, `TOMB_CUT`), `camera-probe.ts` (acusa câmera a < 10 m do topo de um maciço)
+- [x] `gen-plan-petra.py`: cams S7 (112 → W9 → W10+1 → W11+1 → 268 → W21−6 → W26 → W26+1) e S8 (… 296 close → 310 planta →
+      W25 CORTE → finalEast), trilha `ruin.street` (196→262), `night.amount` 0 → 0,5 → 0,75 → 0, stone-crash em W7/W10+1/W11+1;
+      `validate_plan.py` OK · `sync-plan.py` · `tsc`/`eslint` verdes · `camera-probe 2700`: 0 quadros em rocha, 0 baixos
+- [x] Stills 0,5× (S4 1026–1058 · S5 1230/1500/1560 · S6 1770/1775/1830 · S7 2000–2300 · S8 2590–2690) e 1× (1050, 1770,
+      2630, 2655) conferidos: sem janelas flutuantes; Qasr desabando com a laje caindo; teatro quase frontal com entulho;
+      rua com as colunas tombando; trincheira em close (contador 582.550 e pin legíveis) e em planta; corte para Wadi Musa
+- [x] Render v3 completo 2700 q (concurrency 1, **10 816 s = 180 min, 4,01 s/q**) → `out/petra-raw-v3.mp4` (52 013 287 B)
+      → `loudnorm.py` (medido −17,35 LUFS / −2,82 dBTP) → `out/petra.mp4` **90,01 s · 2700 q · 1080×1920 · −14,0 LUFS ·
+      LRA 3,1 LU · pico −1,46 dBFS · 0 amostras ≥ −0,1 dBFS · 51 946 588 B**
+- [x] QC v3: `check-audio.py` 44 ready / 0 faltando · `audiocheck.py` pico por segundo ≤ −1,5 dBFS · `flicker-probe` na S8
+      (2652–2672): corte limpo f2657→2658 (média 102), A→B→A 81–458 px (ruído); nos closes da S7 as diferenças grandes
+      (média 12–79) são o tremor do terremoto na pose + blocos caindo, não piscar · folha `petra-sheet.png` (38 q: 31-chave
+      + 7 cortes, com os closes TEMPLO/TEATRO/RUA DESABA e a trincheira em médio/close/planta) · capa `petra-thumbnail.png`
+      (504 669 B) · storyboard `s1..s8.png` + `storyboard-sheet.png` (671 231 B) regenerados · preview 3013 serve a v3 (200,
+      51 946 588 B; 206 em range)
+- [x] Docs (README, status, roteiro, README raiz) · commit local (sem push) · resposta
+
 ## Entregas
-`out/petra.mp4` (v2, 50,6 MB) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw-v2.mp4` (render v2 cru) · `storyboard/storyboard-sheet.png` ·
-`out/petra-v1.mp4` (final da v1, arquivado) · `out/petra-raw.mp4` (render v1 cru, com a caravana na S8)
+`out/petra.mp4` (v3) · `out/petra-sheet.png` · `out/petra-thumbnail.png` · `out/petra-raw-v3.mp4` (render v3 cru) · `storyboard/storyboard-sheet.png` ·
+`out/petra-v2.mp4` (final da v2, arquivado) · `out/petra-raw-v2.mp4` (render v2 cru) · `out/petra-v1.mp4` (final da v1, arquivado) ·
+`out/petra-raw.mp4` (render v1 cru, com a caravana na S8)
 
 ## Pendências / observações
 - A v2 é um render completo do zero (sem emendas): `out/petra-raw-v2.mp4` reproduz o final antes do loudnorm.
 - Tempos por palavra da VO estimados (alinhamento local, não forçado) — declarado no README e em `roteiro.md` §5.2.
+- A v3 é um render completo do zero (S1–S3 mudam com as fachadas pequenas de porta + frontão e a parede sul corrigida).
 - Itens visuais conhecidos (não bloqueiam): o painel de corte "FACHADA = ROCHA" (S7) cobre a base do paredão por ~2 s (as
-  fachadas ficam na metade de cima); o rótulo "INTACTAS HÁ 2 MIL ANOS" fica colado sob o badge; a trincheira (S8) é um retângulo
-  escuro na areia visto de cima; os ~1 s de voo `riseSE → finalEast` (S8) mostram só topos de platô; a transição S1→S2 é um
-  corte de 6 quadros por cima das paredes do Siq (acima de 80 m, sem cruzar rocha).
+  fachadas ficam na metade de cima); o rótulo "INTACTAS HÁ 2 MIL ANOS" fica colado sob o badge; a laje do topo do Qasr, ao cair,
+  fica levemente inclinada sobre as fiadas que restaram (lê-se como laje tombando); a transição S1→S2 é um corte de 6 quadros
+  por cima das paredes do Siq (acima de 80 m, sem cruzar rocha); a S4 abre com a pose final da S3 (chão do vale) e um whip de
+  6 quadros até o Tesouro.

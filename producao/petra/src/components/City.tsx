@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { MATTE, PALETTE } from "../theme";
 import { clamp, rand, type Vec3 } from "../utils/animation";
 import { Instanced, PYRAMID, PYRAMID_HALF, UNIT_BOX, UNIT_CYLINDER, type Instance } from "./Instanced";
+import { TOMB_CUT } from "./siteConstants";
 import { CITY, GREAT_TEMPLE, QASR, QASR_H, STREET_X0, STREET_X1, STREET_Z, TEMENOS_X, THEATRE, THEATRE_ROWS, TWL } from "./siteConstants";
 
 // A cidade CONSTRUÍDA no vale central (o que desaba em 363 — em contraste com as fachadas rupestres): Qasr al-Bint
@@ -16,6 +17,7 @@ export type CityProps = {
   street: number; // 0–1: colunas e lojas
   houses: number; // 0–1: casas
   ruin: number; // 0–1: terremoto de 363
+  streetRuin: number; // 0–1: a queda DAS COLUNAS DA RUA (trilha própria, ruin.street: cada uma tomba num momento aleatório)
   beam: number; // 0–1: destaque das vigas de junípero
   groundXray: number; // 0–1: chão da cidade translúcido (cisternas)
   cistern: number; // 0–1: cisternas cheias
@@ -28,6 +30,7 @@ const woodMat = new THREE.MeshStandardMaterial({ color: PALETTE.wood, ...MATTE }
 const rockMat = new THREE.MeshStandardMaterial({ color: PALETTE.cliffDark, ...MATTE, transparent: true, opacity: 1, side: THREE.DoubleSide });
 const seatMat = new THREE.MeshStandardMaterial({ color: PALETTE.cutDark, ...MATTE });
 const recessMat = new THREE.MeshStandardMaterial({ color: PALETTE.recess, ...MATTE });
+const tombDoorMat = new THREE.MeshStandardMaterial({ color: "#2a160e", ...MATTE });
 const cisternMat = new THREE.MeshStandardMaterial({ color: "#f4efe4", ...MATTE, side: THREE.DoubleSide });
 const cisternWaterMat = new THREE.MeshStandardMaterial({ color: "#4fa3c9", ...MATTE, emissive: new THREE.Color("#1d5570"), emissiveIntensity: 0.6, transparent: true, opacity: 0.95 });
 const rubbleMat = new THREE.MeshStandardMaterial({ color: PALETTE.stoneDark, ...MATTE });
@@ -39,9 +42,11 @@ const STONE_D = new THREE.Color(PALETTE.stoneDark);
 const seq = (t: number, i: number, n: number) => clamp(t * n - i, 0, 1);
 
 /** Peça de alvenaria que cresce no lugar (g = 0–1) e, com a ruína, desaba/squasha. */
-const Piece: React.FC<{ p: Vec3; s: Vec3; g: number; r?: number; m?: THREE.Material; tilt?: number }> = ({ p, s, g, r = 0, m = stoneMat, tilt = 0 }) => {
+// `fall`: queda máxima (em r = 1). Por padrão 60 % da altura da peça (ela se esmaga); a laje do topo do Qasr precisa de
+// um valor maior para acompanhar o bloco que está logo abaixo (senão ela fica suspensa no ar com um vão por baixo).
+const Piece: React.FC<{ p: Vec3; s: Vec3; g: number; r?: number; m?: THREE.Material; tilt?: number; fall?: number }> = ({ p, s, g, r = 0, m = stoneMat, tilt = 0, fall }) => {
   if (g <= 0.01) return null;
-  const drop = r * Math.min(p[1] - s[1] / 2 + 0.2, s[1] * 0.6);
+  const drop = r * (fall ?? Math.min(p[1] - s[1] / 2 + 0.2, s[1] * 0.6));
   const sy = s[1] * g * (1 - 0.65 * r);
   return (
     <mesh position={[p[0] + tilt * r * 2, p[1] - drop - (s[1] * g - sy) / 2, p[2]]} scale={[s[0], sy, s[2]]} rotation={[0, 0, tilt * r]} material={m} castShadow receiveShadow>
@@ -50,29 +55,33 @@ const Piece: React.FC<{ p: Vec3; s: Vec3; g: number; r?: number; m?: THREE.Mater
   );
 };
 
-export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin, beam, groundXray, cistern }) => {
+export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin, streetRuin, beam, groundXray, cistern }) => {
   const b = clamp(build, 0, 1);
   const r = clamp(ruin, 0, 1);
+  const rs = clamp(streetRuin, 0, 1);
+  const rQ = clamp(r * 1.5, 0, 1); // o Qasr esmaga mais depressa: o seu close (cena 7) acontece na primeira metade da ruína
   const t = clamp(theatre, 0, 1);
   const st = clamp(street, 0, 1);
   // ---- Qasr al-Bint: 8 peças em sequência
-  const qPieces: { p: Vec3; s: Vec3; k: number; m?: THREE.Material; tilt?: number; ruinK?: number }[] = [
+  const qPieces: { p: Vec3; s: Vec3; k: number; m?: THREE.Material; tilt?: number; ruinK?: number; fall?: number }[] = [
     { p: [QASR[0], 2, QASR[2]], s: [32, 4, 22], k: 0 },
     { p: [QASR[0], 4 + 6.5, QASR[2]], s: [24, 13, 16], k: 1, ruinK: 0.35 },
     { p: [QASR[0], 17 + 2.7, QASR[2]], s: [24, 5.4, 16], k: 2, ruinK: 1, tilt: 0.18 },
-    { p: [QASR[0], QASR_H - 0.3, QASR[2]], s: [26, 0.6, 18], k: 3, ruinK: 1, tilt: -0.12 },
+    { p: [QASR[0], QASR_H - 0.3, QASR[2]], s: [26, 0.6, 18], k: 3, ruinK: 1, tilt: -0.12, fall: 6.3 }, // cai junto com o bloco de baixo (que afunda 3,2 m e perde 65 % da altura)
     { p: [QASR[0] + 14.5, 9, QASR[2] - 5], s: [1.6, 10, 1.6], k: 4, m: stoneDarkMat, ruinK: 1, tilt: 0.3 },
     { p: [QASR[0] + 14.5, 9, QASR[2] - 1.7], s: [1.6, 10, 1.6], k: 5, m: stoneDarkMat, ruinK: 1, tilt: -0.3 },
     { p: [QASR[0] + 14.5, 9, QASR[2] + 1.7], s: [1.6, 10, 1.6], k: 6, m: stoneDarkMat, ruinK: 1, tilt: 0.25 },
     { p: [QASR[0] + 14.5, 9, QASR[2] + 5], s: [1.6, 10, 1.6], k: 7, m: stoneDarkMat, ruinK: 1, tilt: -0.25 },
   ];
+  // fiadas de blocos: as três fiadas de cima (y ≥ 11) se soltam com o terremoto — cada bloco cai (até ao chão, junto à
+  // base), desliza para fora da parede e gira um pouco, em instantes aleatórios dentro da ruína
   const ashlar = useMemo(() => {
     const out: Instance[] = [];
     const faces: { c: Vec3; n: Vec3; len: number }[] = [
-      { c: [QASR[0], 0, QASR[2] - 8.1], n: [0, 0, 1], len: 24 },
+      { c: [QASR[0], 0, QASR[2] - 8.1], n: [0, 0, -1], len: 24 },
       { c: [QASR[0], 0, QASR[2] + 8.1], n: [0, 0, 1], len: 24 },
-      { c: [QASR[0] - 12.1, 0, QASR[2]], n: [0, 0, 1], len: 16 },
-      { c: [QASR[0] + 12.1, 0, QASR[2]], n: [0, 0, 1], len: 16 },
+      { c: [QASR[0] - 12.1, 0, QASR[2]], n: [-1, 0, 0], len: 16 },
+      { c: [QASR[0] + 12.1, 0, QASR[2]], n: [1, 0, 0], len: 16 },
     ];
     faces.forEach((f, fi) => {
       const cols = Math.floor(f.len / 2);
@@ -80,19 +89,32 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
         for (let c = 0; c < cols; c++) {
           const off = (c + (row % 2 ? 0.5 : 0)) * 2 - f.len / 2 + 1;
           const y = 5 + row * 2;
-          const p: Vec3 = fi < 2 ? [f.c[0] + off, y, f.c[2]] : [f.c[0], y, f.c[2] + off];
-          out.push({ p, s: [fi < 2 ? 1.9 : 0.3, 1.9, fi < 2 ? 0.3 : 1.9], c: (rand(`a${fi}${row}${c}`) > 0.5 ? STONE : STONE_D).getStyle() });
+          let p: Vec3 = fi < 2 ? [f.c[0] + off, y, f.c[2]] : [f.c[0], y, f.c[2] + off];
+          const it: Instance = { p, s: [fi < 2 ? 1.9 : 0.3, 1.9, fi < 2 ? 0.3 : 1.9], c: (rand(`a${fi}${row}${c}`) > 0.5 ? STONE : STONE_D).getStyle() };
+          if (row >= 3 && r > 0.01) {
+            const fall = clamp(rQ * 2.2 - rand(`af${fi}${row}${c}`) * 1.3, 0, 1);
+            if (fall > 0) {
+              const out2 = fall * (2.5 + rand(`ao${fi}${row}${c}`) * 5);
+              const ground = 1.0 + rand(`ag${fi}${row}${c}`) * 1.4;
+              p = [p[0] + f.n[0] * out2, y + (ground - y) * fall, p[2] + f.n[2] * out2];
+              it.p = p;
+              it.r = [fall * rand(`ar${fi}${row}${c}`) * 1.2, fall * rand(`ay${fi}${row}${c}`) * 1.5, fall * rand(`az${fi}${row}${c}`) * 1.2];
+            }
+          }
+          out.push(it);
         }
       }
     });
     return out;
-  }, []);
+  }, [r, rQ]);
+  // as vigas de junípero acompanham a parede: as das fiadas de cima somem com a ruína (a parede já caiu), as de baixo ficam
   const beams = useMemo(() => {
     const out: Instance[] = [];
-    [[-8.1, 0], [8.1, 0]].forEach(([dz]) => [8.5, 12.5, 16].forEach((y) => [-9, -4.5, 0, 4.5, 9].forEach((dx) => out.push({ p: [QASR[0] + dx, y, QASR[2] + dz], s: [0.5 * (1 + beam * 1.6), 0.4 * (1 + beam * 1.6), 0.6 * (1 + beam * 1.6)] }))));
-    [[-12.1, 0], [12.1, 0]].forEach(([dx]) => [8.5, 12.5, 16].forEach((y) => [-6, -2, 2, 6].forEach((dz) => out.push({ p: [QASR[0] + dx, y, QASR[2] + dz], s: [0.6 * (1 + beam * 1.6), 0.4 * (1 + beam * 1.6), 0.5 * (1 + beam * 1.6)] }))));
+    const sc = (y: number) => (y >= 12.5 ? Math.max(0, 1 - rQ * 1.6) : 1 - 0.3 * rQ) * (1 + beam * 1.6);
+    [[-8.1, 0], [8.1, 0]].forEach(([dz]) => [8.5, 12.5, 16].forEach((y) => [-9, -4.5, 0, 4.5, 9].forEach((dx) => out.push({ p: [QASR[0] + dx, y, QASR[2] + dz], s: [0.5 * sc(y), 0.4 * sc(y), 0.6 * sc(y)] }))));
+    [[-12.1, 0], [12.1, 0]].forEach(([dx]) => [8.5, 12.5, 16].forEach((y) => [-6, -2, 2, 6].forEach((dz) => out.push({ p: [QASR[0] + dx, y, QASR[2] + dz], s: [0.6 * sc(y), 0.4 * sc(y), 0.5 * sc(y)] }))));
     return out;
-  }, [beam]);
+  }, [beam, rQ]);
   // ---- teatro: 45 fileiras × 16 segmentos, aparecendo de baixo para cima
   const SEG = 16;
   const rows = useMemo(() => {
@@ -112,6 +134,15 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
     }
     return out;
   }, [t]);
+  // entulho do frons scaenae: blocos que se acumulam à medida que a parede de alvenaria desaba (r)
+  const fronsRubble = useMemo(
+    () =>
+      Array.from({ length: 70 }, (_, i) => {
+        const g = clamp(r * 1.6 - rand(`fr${i}`) * 0.6, 0, 1);
+        return { p: [THEATRE[0] - 20 + rand(`fx${i}`) * 40, 0.35 * g, THEATRE[2] - 58 - (2.2 + rand(`fz${i}`) * 5.5)], r: [rand(`fx${i}`) * 0.3 * g, rand(`fy${i}`) * 3.1, rand(`fz${i}`) * 0.3 * g], s: [1.5 * g, 0.7 * g, 1.1 * g] } as Instance;
+      }),
+    [r],
+  );
   const slopeGeo = useMemo(() => {
     const s = new THREE.Shape();
     s.absarc(0, 0, 51, Math.PI, Math.PI * 2, false); // semicírculo sul (y <= 0 na forma => z >= 0 no mundo)
@@ -129,7 +160,7 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
     for (const side of [-1, 1]) {
       for (let x = STREET_X0 - 15; x >= STREET_X1 + 5; x -= 8.5) {
         const g = clamp(st * 82 - i, 0, 1);
-        const fall = clamp(r * 2.2 - (i / 82) * 1.4, 0, 1);
+        const fall = clamp(rs * 2.5 - rand(`cf${i}`) * 1.2, 0, 1); // cada coluna tomba num instante aleatório da trilha ruin.street
         const th = fall * 1.45;
         const dir = side;
         if (g > 0.01) {
@@ -143,7 +174,7 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
       }
     }
     return out;
-  }, [st, r]);
+  }, [st, rs]);
   const shops = useMemo(() => {
     const out: Instance[] = [];
     let i = 0;
@@ -170,6 +201,7 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
       if (x < -430 && x > -510 && z < 140) continue; // Leões Alados
       if (x > -370 && x < -290 && z > 205) continue; // Grande Templo
       if (Math.hypot(x - THEATRE[0], z - THEATRE[2]) < 62) continue;
+      if (Math.abs(x - THEATRE[0]) < 28 && z > 170 && z < 206) continue; // a orquestra em frente ao frons scaenae fica livre
       if (x > -140) continue; // Porta do Temenos
       const w = 6 + rand(`hw${k}`) * 6;
       const d = 6 + rand(`hd${k}`) * 6;
@@ -228,7 +260,7 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
     <group>
       {/* Qasr al-Bint */}
       {qPieces.map((q, i) => (
-        <Piece key={i} p={q.p} s={q.s} g={seq(b, q.k, 8)} r={r * (q.ruinK ?? 0.15)} m={q.m} tilt={q.tilt} />
+        <Piece key={i} p={q.p} s={q.s} g={seq(b, q.k, 8)} r={rQ * (q.ruinK ?? 0.15)} m={q.m} tilt={q.tilt} fall={q.fall} />
       ))}
       {r > 0.3 ? <Piece p={[QASR[0] + 6, 1.5, QASR[2] + 10]} s={[18, 3 * r, 8]} g={1} m={rubbleMat} /> : null}
       {b > 0.12 ? <Instanced items={ashlar} geometry={UNIT_BOX} material={whiteMat} color={null} /> : null}
@@ -245,13 +277,28 @@ export const City: React.FC<CityProps> = ({ build, theatre, street, houses, ruin
       {/* teatro: rampa de rocha bruta que some enquanto as fileiras são cortadas; frons scaenae (alvenaria) cai em 363 */}
       <mesh geometry={slopeGeo} position={[THEATRE[0], 0.2, THEATRE[2] + 0]} rotation={[-Math.atan(20 / 51), 0, 0]} material={rockMat} />
       <Instanced items={rows} geometry={UNIT_BOX} material={seatMat} shadow />
-      <Piece p={[THEATRE[0], 6, THEATRE[2] - 58]} s={[34, 12, 3]} g={seq(b, 15, 16)} r={r} tilt={0.2} m={stoneMat} />
+      <Piece p={[THEATRE[0], 6, THEATRE[2] - 58]} s={[34, 12, 3]} g={seq(b, 15, 16)} r={r} tilt={0.32} m={stoneMat} />
       <Piece p={[THEATRE[0] - 19, 3, THEATRE[2] - 58]} s={[4, 6, 3]} g={seq(b, 15, 16)} r={r} m={stoneMat} />
       <Piece p={[THEATRE[0] + 19, 3, THEATRE[2] - 58]} s={[4, 6, 3]} g={seq(b, 15, 16)} r={r} m={stoneMat} />
-      {[-16, 0, 16].map((dx) => (
-        <mesh key={dx} position={[THEATRE[0] + dx, 26, 323]} material={recessMat}>
-          <boxGeometry args={[6, 7, 4]} />
-        </mesh>
+      {r > 0.05 ? <Instanced items={fronsRubble} geometry={UNIT_BOX} material={rubbleMat} /> : null}
+      {/* túmulos antigos que o teatro atingiu: fachadas rupestres na parede do fundo da reentrância (z = 326), ACIMA da
+          cavea — moldura clara, recesso escuro, porta e frontão (o mesmo desenho das fachadas menores de Cliffs.tsx).
+          Antes eram três caixas escuras de 4 m de fundo soltas no ar à frente da parede ("janelas flutuantes"). */}
+      {TOMB_CUT.map((dx) => (
+        <group key={dx} position={[THEATRE[0] + dx, 29, 326]}>
+          <mesh position={[0, 0, -0.25]} material={stoneMat}>
+            <boxGeometry args={[7.2, 8.2, 0.5]} />
+          </mesh>
+          <mesh position={[0, 0, -0.6]} material={recessMat}>
+            <boxGeometry args={[6, 7, 0.5]} />
+          </mesh>
+          <mesh position={[0, -1.4, -0.72]} material={tombDoorMat}>
+            <boxGeometry args={[2.2, 3.6, 0.5]} />
+          </mesh>
+          <mesh position={[0, 4.05, -0.25]} scale={[7.2 / 1.414, 2.3, 0.5 / 1.414]} material={stoneMat}>
+            <primitive object={PYRAMID} attach="geometry" />
+          </mesh>
+        </group>
       ))}
       {/* rua colonnada + lojas + Porta do Temenos */}
       <Instanced items={columns} geometry={UNIT_CYLINDER} material={stoneDarkMat} />

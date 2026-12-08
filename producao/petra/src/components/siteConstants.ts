@@ -27,6 +27,8 @@ export const QASR_H = 23;
 export const TWL: Vec3 = [-470, 0, 108]; // Templo dos Leões Alados (norte da rua, em frente ao Qasr)
 export const GREAT_TEMPLE: Vec3 = [-330, 0, 232]; // sul da rua
 export const THEATRE: Vec3 = [-200, 0, 262]; // orquestra na borda sul da rua; a cavea sobe para sul, na encosta
+/** Túmulos antigos cortados pelo teatro: fachadas rupestres na parede do fundo da reentrância (deslocamentos em x). */
+export const TOMB_CUT = [-16, 0, 16] as const;
 export const THEATRE_ROWS = 45;
 
 /** Parede norte do vale: Túmulos Reais (de frente para +z). Ordem leste → oeste. */
@@ -56,8 +58,11 @@ export const GATE_X = 1012; // portão do pedágio na entrada do wadi aberto, lo
 export const WADI_MUSA = { x0: 1010, x1: 1320, z0: -170, z1: 170, y: 24 } as const;
 export const VISITOR_CENTER: Vec3 = [1000, 0, 40];
 
-/** Trincheira de escavação (hoje) na praça do Tesouro. */
+/** Trincheira de escavação (hoje) na praça do Tesouro: centro, comprimento (x), largura (z) e profundidade (m). */
 export const TRENCH: Vec3 = [170, 0, 70];
+export const TRENCH_LEN = 26;
+export const TRENCH_WID = 7;
+export const TRENCH_DEPTH = 2.6;
 
 /** Ponto da rota (polilinha) em s ∈ [0, 1] por comprimento de arco. */
 export const routePoint = (s: number): Vec3 => {

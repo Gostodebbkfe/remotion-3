@@ -1,7 +1,9 @@
 # Roteiro — Petra: como foi construída (e por que ainda está de pé) — Short 90 s
 
 > Vídeo 7 — **FASE 1 APROVADA · FASE 2 ENTREGUE (2026-12-07) · AJUSTES v2 ENTREGUES (2026-12-07: trabalhadores detalhados, fim do
-> piscar — narração, cortes e plano da cena inalterados; ver README "Ajustes v2").** Convenção de timestamps MM:SS a 30 fps; quadros em
+> piscar — narração, cortes e plano da cena inalterados; ver README "Ajustes v2") · AJUSTES v3 ENTREGUES (2026-12-07: "janelas"
+> flutuantes removidas, S7 em closes com cortes sobre "Templo / teatro / rua", S8 close + planta da trincheira — narração e
+> cortes entre cenas inalterados; §2 cenas 7 e 8 já descreve a v3; ver README "Ajustes v3").** Convenção de timestamps MM:SS a 30 fps; quadros em
 > intervalo semiaberto [início, fim); 90 s = 2700 frames (0–2699). Os tempos de §2 são os planejados (estimativa pré-TTS a
 > 155 palavras/min); **os cortes reais, medidos sobre a voz escolhida (voice-04), são 0 · 382 · 659 · 1026 · 1330 · 1633 · 1948 ·
 > 2337 · 2700 (12,73 · 21,97 · 34,20 · 44,33 · 54,43 · 64,93 · 77,90 · 90,00 s)** — todas as âncoras do `scene-plan.ts` (câmera,
@@ -174,12 +176,17 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 ### Cena 7 · Por que ainda está de pé (1) — 363: a cidade cai, o penhasco fica (01:07,0–01:19,0 · 360 frames)
 - **Narração (29):** "Em 363, um terremoto atinge Petra: quase metade rui. Templo, teatro, rua: o que foi construído vai ao
   chão. As fachadas ficam: elas são o penhasco. A cidade esvazia."
-- **Imagem:** corte para o centro do vale (visto do nordeste, 380 m), **a tarde cai** (`night.amount` 0 → 0,45 em W0→W2);
-  em "terremoto" (W3) a **terra treme** (`quake.on`), **poeira** em duas camadas, e em sequência (W3→W10): o **Qasr al-Bint
-  perde o topo** (`ruin.on` 0→1: blocos deslizam e ficam no chão), o **Templo dos Leões Alados** desaba, a **frons scaenae do
-  teatro** (alvenaria) cai, as **colunas da rua tombam** uma a uma, o **canal do Siq racha** e a **água para de correr**
-  (`water.break`); badge ✖ **TERREMOTO · 363**; em "o que foi construído" (W12) a câmera orbita os escombros (badge ✖ **O QUE
-  FOI CONSTRUÍDO CAI**); em "As fachadas ficam" (W19) a câmera **sobe para o paredão leste**: as fachadas dos Túmulos Reais
+- **Imagem:** corte para o centro do vale (visto do nordeste, 380 m), **a tarde cai** (`night.amount` 0 → 0,5 em W0→W2);
+  em "terremoto" (W3) a **terra treme** (`quake.on`; o tremor está na pose da câmera, então rótulos 2D e mundo tremem
+  juntos), **poeira** em duas camadas; a câmera **desce ao centro da cidade** (f70) e faz **um close para cada coisa
+  destruída, com o corte sobre a palavra que a nomeia**: **Qasr al-Bint** (f112 → W10): o topo desaba — a laje cai com o
+  bloco de baixo, as fiadas de cima se soltam bloco a bloco (rótulo **TEMPLO DESABA**; "quase metade rui. Templo,"); CORTE em
+  "teatro" (W10+1) para o **frons scaenae** de alvenaria tombando com o entulho aos pés (quase frontal a 70 m, a rua fora do
+  quadro; rótulo **TEATRO DESABA**); CORTE em "rua:" (W11+1) para as **colunas da rua tombando** uma a uma (trilha própria
+  `ruin.street`, cada coluna num instante aleatório do close; rótulo **RUA DESABA**; "o que foi construído vai ao chão");
+  o **Templo dos Leões Alados** e o **Grande Templo** desabam ao fundo (`ruin.on`), o **canal do Siq racha** e a **água para
+  de correr** (`water.break`); badge ✖ **TERREMOTO · 363**; badge ✖ **O QUE FOI CONSTRUÍDO CAI** (W12 → W18); em "As
+  fachadas ficam" (W20) a câmera **sobe para o paredão leste** (a noite adensa para 0,75, sob a lua): as fachadas dos Túmulos Reais
   **intactas** sob a lua; **corte transversal 2D** (painel) mostra a fachada como face do próprio penhasco — rótulo
   **FACHADA = ROCHA**; badge ✔ **ELAS SÃO O PENHASCO**; em "A cidade esvazia" (W26) **moradores saem pelo Siq** com jumentos
   (caminham até sumir na fenda), casas de taipa esvaziam; umas tendas beduínas ficam nas cavernas; a noite passa para a manhã.
@@ -195,9 +202,12 @@ está de pé" — ou pesaria demais nos 90 s. Ficam em §5.2 como nota.
 - **Imagem:** **dia claro**; corte para o Tesouro de frente (120 m): **turistas** na praça (`tourists.on`), **poeira fina**
   caindo da cornija (partículas) com a **medida 2D "≈ 1 CM / MILÊNIO"** (W6→W12) e pin **SAL** nas eflorescências brancas
   da base; em "Patrimônio em 1985" (W13) **selo ✔ 1985**; em "maravilha em 2007" (W16) **selo ✔ 2007**; em "visitas por ano"
-  (W19) **contagem 2D 582.550** com a praça cheia; na trincheira ao lado, **arqueólogos** com estacas (pin **SÓ 15% ESCAVADO**);
-  em "Agora você sabe" (W25) **recuo final** (crane 120 → 700 m, girando para leste) revelando **Wadi Musa** no platô, o Siq,
-  o vale e o Mosteiro ao fundo; brilho dourado suave; fade para preto nos últimos 14 frames (`fade` fim−14 → fim−2).
+  (W19) **contagem 2D até 582.550** com a praça cheia; **CORTE** para a trincheira (W19+1): plano médio de ENE → arco e push-in
+  até o **close** da escavação (2,6 m de profundidade real, paredes estratigráficas, malha de cordéis, estacas, sacos de areia,
+  achados no piso, **6 arqueólogos**; pin **SÓ 15% ESCAVADO**); em "ano" a câmera **sobe em vertical até a planta da
+  trincheira** (68 m, a escavação inteira no quadro) e em "Agora" (W25) **CORTE** para o plano final: **Wadi Musa** no platô
+  em primeiro plano, a fenda do Siq e o paredão atrás (520 m, de leste); brilho dourado suave; fade para preto nos últimos 14
+  frames (`fade` fim−14 → fim−2).
 - **Badges:** ℹ **EROSÃO · 1 CM/MILÊNIO** — "Vento e sal · até 40 mm em 50–100 anos pelo tato" (W6 → W12); ✔ **PATRIMÔNIO ·
   1985** — "UNESCO · Parque Arqueológico de Petra" (W13 → W15); ✔ **MARAVILHA MUNDIAL · 2007** — "New7Wonders · voto global"
   (W16 → W18); ℹ **582 MIL VISITAS · 2025** — "+27% sobre 2024 · só 15% escavado" (W19 → W24).

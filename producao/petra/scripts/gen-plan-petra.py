@@ -90,7 +90,7 @@ def narr(k):
 # ---------------------------------------------------------------- cabeçalho (tipos + utilitários) do plano do vídeo 3
 header = OLD[:OLD.index("/** Poses de câmera em comum")]
 header = header.replace('import { CENOTE_CENTER, CENOTE_INNER, PYRAMID_HALF, QUARRY_TARGET } from "./src/components/siteConstants";',
-                        'import { MONASTERY, QASR, THEATRE, TREASURY } from "./src/components/siteConstants";')
+                        'import { MONASTERY, QASR, THEATRE, TRENCH, TREASURY } from "./src/components/siteConstants";')
 assert "siteConstants" in header
 header = re.sub(r"// scene-plan\.ts — Fase 1 \(roteiro, 2026-12-05\)\..*?câmera/áudio são LOCAIS à cena; startFrame é global\.",
                 "// scene-plan.ts — Fase 2 (roteiro aprovado em 2026-12-07; cortes reais da narração voice-04). Contrato de dados;\n"
@@ -148,15 +148,24 @@ const P = {
   royal: orbit([-225, 10, 40], 260, 40, 25),
   monastery: orbit([MONASTERY.x + 4, 84, MONASTERY.z], 190, 55, 6), // do sudeste do pátio: o Ad-Deir de 3/4, a escadaria e o terraço à direita
   monasteryWide: orbit([MONASTERY.x + 20, 70, MONASTERY.z + 10], 420, 8, 18), // recuo para o alto do vale, ao sul, olhando pelo pátio: o Mosteiro no alto, a cidade embaixo
-  // s7 — por que ainda está de pé (1): o centro do vale do nordeste (a tarde cai), os escombros, o paredão intacto sob a lua, a saída
+  // s7 — por que ainda está de pé (1): o centro do vale do nordeste (a tarde cai); DEPOIS um close para cada coisa destruída
+  // (Qasr al-Bint, frons scaenae do teatro, colunas da rua) e só então o paredão intacto sob a lua e a saída. Anoitecer a 0,5
+  // (e 0,75 só no paredão, sob a lua): a 0,7 os closes ficavam cinza e a destruição não se lia.
   cityNE: orbit([-380, 15, 160], 380, 135, 24),
   cityRuin: orbit([-420, 10, 170], 260, 110, 18),
+  qasrRuin: orbit([QASR[0] + 2, 10, QASR[2]], 118, 100, 10), // de leste (a entrada com as 4 colunas), 118 m: o topo desaba durante "quase metade rui. Templo"
+  qasrRuinNear: orbit([QASR[0] + 2, 9, QASR[2]], 100, 104, 8),
+  theatreRuin: orbit([THEATRE[0], 7, 210], 100, 176, 12), // do sul (da cidade), mirando o frons scaenae (z = 204): a parede de alvenaria cai; a cavea na rocha fica
+  theatreRuinNear: orbit([THEATRE[0], 6, 206], 70, 176, 10), // 70 m, quase frontal: a parede ocupa ~40 % da altura; a rua (z = 150) fica fora do quadro
+  streetRuin: orbit([-300, 4, 150], 120, 95, 9), // ao longo da rua, de leste, 15 m acima das colunas: elas tombam em sequência para o oeste
+  streetRuinNear: orbit([-320, 4, 150], 105, 92, 7),
   royalNight: orbit([-225, 0, 40], 230, 35, 14), // alvo na base do paredão: as fachadas ficam na metade de cima do quadro (o painel de corte entra embaixo)
   exitView: orbit([300, 1.5, 0], 70, 90, 9), // dentro do Siq (x ≈ 369, 12 m acima do piso): os moradores entram no corredor e passam sob a câmera
-  // s8 — hoje: o Tesouro de frente com os turistas, a trincheira, e o recuo final para leste (Wadi Musa no platô, o Siq, o vale)
-  trench: orbit([165, 2, 65], 110, 150, 35), // da praça (câmera a NW da trincheira), olhando para SE
-  plazaHigh: orbit([165, 2, 65], 110, 135, 75), // sobe na vertical sobre a praça antes de voar para leste
-  riseSE: orbit([500, 10, 0], 400, 100, 45),
+  // s8 — hoje: o Tesouro de frente com os turistas; a trincheira em dois planos (médio de ENE, depois close de SSE — a
+  // parede sul da praça está em z = 100, 30 m ao sul da trincheira: a câmera do close fica a 4 m dela, nunca dentro)
+  trenchMid: orbit([TRENCH[0] - 1, -0.6, TRENCH[2] - 1], 66, 70, 33), // 66 m: a trincheira inteira, a malha de cordéis, os montes de terra, os arqueólogos
+  trenchClose: orbit([TRENCH[0] - 2, -0.8, TRENCH[2] - 4], 36, 14, 38), // 36 m: o corte estratigráfico, os achados no piso, quem escava
+  trenchTop: orbit([TRENCH[0], 0, TRENCH[2]], 74, 90, 66), // sobe até 68 m sobre a trincheira e olha para baixo, de leste: a escavação inteira (26 × 7 m) preenche o quadro
   finalEast: orbit([1150, 10, 0], 520, 90, 10), // de leste, a 100 m do platô: Wadi Musa em primeiro plano, o paredão do Siq e o vale atrás
 };
 
@@ -208,15 +217,21 @@ cams = [
     # s6: contínuo — sobe e orbita para o vale inteiro no "oitocentas" (W4); Túmulos Reais (W6); voo ao Mosteiro (W12); recuo (W18)
     'key(0, P.street), key(%s, P.fachadasWide, "soft"), key(%s, P.fachadasWide, "linear"), key(%s, P.royal, "soft"), key(%s, P.royal, "linear"), key(%s, P.monastery, "soft"), key(%s, P.monastery, "linear"), key(%s, P.monasteryWide, "soft"), key(end(5), P.monasteryWide, "linear"),'
     % (W("s6", 4), W("s6", 5), W("s6", 8), W("s6", 11), W("s6", 14), W("s6", 18), W("s6", 22)),
-    # s7: corte para o vale do nordeste (a tarde cai); orbita os escombros no "o que foi construído" (W12); sobe ao paredão
-    # intacto no "As fachadas ficam" (W19); a saída pelo Siq no "A cidade esvazia" (W26); a noite passa para a manhã
-    'key(0, P.monasteryWide), key(6, P.cityNE, "soft"), key(%s, P.cityNE, "linear"), key(%s, P.cityRuin, "soft"), key(%s, P.cityRuin, "linear"), key(%s, P.royalNight, "soft"), key(%s, P.royalNight, "linear"), key(%s + 1, P.exitView, "soft"), key(end(6), P.exitView, "linear"),'
-    % (W("s7", 11), W("s7", 16), W("s7", 18), W("s7", 21), W("s7", 28), W("s7", 28)),
-    # s8: corte para o Tesouro de frente (dia); pan para a trincheira no "quase seiscentas" (W19); sobe e recua para leste no "Agora" (W25)
-    'key(0, P.exitView), key(6, P.tesouroMid, "soft"), key(%s, P.tesouroMid, "linear"), key(%s, P.trench, "soft"), key(%s, P.trench, "linear"), key(%s + 10, P.plazaHigh, "inOut"), key(%s, P.riseSE, "soft"), key(end(7) - 14, P.finalEast, "soft"), key(end(7), P.finalEast, "linear"),'
-    % (W("s8", 18), W("s8", 21), W("s8", 24), W("s8", 24), W("s8", 26)),
+    # s7: corte para o vale do nordeste (a tarde cai) até o "terremoto" (W3); desce ao centro da cidade enquanto tudo treme;
+    # close do Qasr al-Bint desabando (f112→W9, "quase metade rui" + "Templo" nomeado em cima dele); CORTE para o teatro
+    # exatamente no "teatro" (W10+1→W11) e CORTE para a rua no "rua:" (W11+1→268, "o que foi construído vai ao chão") —
+    # cada corte acontece sobre a palavra que nomeia o que está caindo; sobe ao paredão intacto no "As fachadas ficam"
+    # (W20); a saída pelo Siq no "A cidade esvazia" (W26); a noite passa para a manhã
+    'key(0, P.monasteryWide), key(6, P.cityNE, "soft"), key(56, P.cityNE, "linear"), key(70, P.cityRuin, "soft"), key(106, P.cityRuin, "linear"), key(112, P.qasrRuin, "soft"), key(%s, P.qasrRuinNear, "linear"), key(%s, P.qasrRuinNear, "linear"), key(%s, P.theatreRuin, "linear"), key(%s, P.theatreRuinNear, "linear"), key(%s, P.streetRuin, "linear"), key(268, P.streetRuinNear, "linear"), key(%s, P.royalNight, "soft"), key(%s, P.royalNight, "linear"), key(%s + 1, P.exitView, "soft"), key(end(6), P.exitView, "linear"),'
+    % (W("s7", 9), W("s7", 10), W("s7", 10) + " + 1", W("s7", 11), W("s7", 11) + " + 1", W("s7", 21) + " - 6", W("s7", 26), W("s7", 26)),
+    # s8: corte para o Tesouro de frente (dia) até "2007" (W18); CORTE para a trincheira quando o selo "582 mil visitas" entra
+    # (W19+1), plano médio de ENE → arco e push-in até o close de SSE (até f298); sobe sobre a trincheira até o plano
+    # inteiro de cima (f310, seguro durante a pausa) e CORTE para o plano final no "Agora" (W25): Wadi Musa em primeiro
+    # plano. Um voo (whip) até lá atravessava os topos dos maciços do Siq: ~10 quadros só com areia (v2 e v3) — corta-se.
+    'key(0, P.exitView), key(6, P.tesouroMid, "soft"), key(%s, P.tesouroMid, "linear"), key(%s, P.tesouroMid, "linear"), key(%s + 1, P.trenchMid, "linear"), key(296, P.trenchClose, "soft"), key(310, P.trenchTop, "soft"), key(%s, P.trenchTop, "linear"), key(%s, P.finalEast, "linear"), key(end(7), P.finalEast, "linear"),'
+    % (W("s8", 18), W("s8", 19), W("s8", 19), W("s8", 25) + " - 1", W("s8", 25)),
 ]
-movements = ["dolly-in", "dolly-in", "dolly-in", "dolly-in", "orbit", "orbit", "orbit", "dolly-out"]
+movements = ["dolly-in", "dolly-in", "dolly-in", "dolly-in", "orbit", "orbit", "orbit", "vertical"]
 
 
 def O(oid, state=None):
@@ -235,7 +250,7 @@ objects = [
     BASE + [O("water"), O("treasury", ("parede lisa com a banqueta de trabalho", "fachada entalhada de cima para baixo")), O("city", ("só casas", "só casas")), O("people", ("sem gente", "entalhadores na banqueta, carregadores no pátio; saem pela banqueta"))],
     BASE + [O("water", ("canal e tubos com água", "idem")), O("treasury"), O("city", ("sem templos", "Qasr al-Bint e Leões Alados erguidos bloco a bloco")), O("theatre", ("encosta lisa", "45 fileiras cortadas de baixo para cima")), O("street", ("sem colunas", "colunas e lojas em sequência até a Porta do Temenos")), O("people", ("moradores no vale, operários no Qasr e na rua", "idem")), X("beams", "vigas-de-junípero-na-parede-do-qasr", "ocultas", "em destaque (raio-x)")],
     BASE + [O("water", ("canal e tubos com água", "idem")), O("treasury"), O("city"), O("theatre"), O("street"), O("people", ("moradores no vale", "moradores no vale")), X("wave", "fachadas-rupestres-acendem-em-onda", "apagadas", "acesas (contador até 800)")],
-    BASE + [O("water", ("canal com água", "canal rachado, água parada")), O("treasury", ("fachada inteira", "fachada inteira (intacta)")), O("city", ("de pé", "Qasr sem o topo, Leões Alados desabado, casas esvaziadas")), O("theatre", ("de pé", "frons scaenae caída; cavea intacta")), O("street", ("colunas de pé", "colunas tombadas")), O("people", ("moradores no vale", "moradores saem pelo Siq; a cidade esvazia")), X("quake", "terremoto-de-363-mundo-treme", "parado", "tremendo"), X("night", "anoitecer-na-cena-7", "dia", "0,45 de noite → manhã")],
+    BASE + [O("water", ("canal com água", "canal rachado, água parada")), O("treasury", ("fachada inteira", "fachada inteira (intacta)")), O("city", ("de pé", "Qasr sem o topo, Leões Alados desabado, casas esvaziadas")), O("theatre", ("de pé", "frons scaenae caída; cavea intacta")), O("street", ("colunas de pé", "colunas tombadas")), O("people", ("moradores no vale", "moradores saem pelo Siq; a cidade esvazia")), X("quake", "terremoto-de-363-mundo-treme", "parado", "tremendo"), X("night", "anoitecer-na-cena-7", "dia", "0,5 de noite → 0,75 sob a lua → manhã")],
     BASE + [O("water", ("canal seco", "canal seco")), O("treasury", ("fachada inteira", "fachada inteira")), O("city", ("escombros", "escombros")), O("street", ("colunas tombadas", "colunas tombadas")), O("people", ("sem moradores", "turistas na praça, arqueólogos na trincheira")), O("today", ("Wadi Musa oculta", "Wadi Musa no platô, trincheira, poeira de erosão")), X("fade", "fade-para-preto", "0", "1 no fim")],
 ]
 
@@ -243,7 +258,7 @@ objects = [
 Z = [("dam.build", "1", "1"), ("water.flood", "0", "0"), ("water.siq", "0", "0"), ("water.pond", "0", "0"), ("water.tunnel", "0", "0"), ("water.mudhlim", "0", "0"),
      ("water.canal", "0", "0"), ("water.pipe", "0", "0"), ("water.break", "0", "0"), ("gate.on", "1", "1"), ("wells.on", "0", "0"),
      ("cliffs.xray", "0", "0"), ("ground.xray", "0", "0"), ("facades.highlight", "0", "0"), ("treasury.carve", "1", "1"), ("cistern.fill", "0", "0"),
-     ("city.build", "1", "1"), ("theatre.carve", "1", "1"), ("street.build", "1", "1"), ("city.houses", "1", "1"), ("ruin.on", "1", "1"), ("beam.highlight", "0", "0"),
+     ("city.build", "1", "1"), ("theatre.carve", "1", "1"), ("street.build", "1", "1"), ("city.houses", "1", "1"), ("ruin.on", "1", "1"), ("ruin.street", "1", "1"), ("beam.highlight", "0", "0"),
      ("caravan.on", "1", "1"), ("caravan.progress", "0.5", "0.5"),
      ("people.dam", "0", "0"), ("people.ledge", "0", "0"), ("people.ledgeLeave", "0", "0"), ("people.ground", "0", "0"), ("people.city", "0", "0"), ("people.residents", "0", "0"),
      ("people.leave", "0", "0"), ("people.tourists", "0", "0"), ("people.arch", "0", "0"),
@@ -265,10 +280,10 @@ anims = [
     # s1 — hoje: cidade em ruínas, fachadas de pé; a régua 39 m sobe em "quase quarenta metros" (W7→W10)
     state(dam_build=0) + [("ruler.reveal", W("s1", 7), W("s1", 10), "0", "1", "inOut")],
     # s2 — antes da cidade construída; a caravana caminha até o portão (W0→W17); o portão fecha no "pedágio" (W12); os poços acendem (W16)
-    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=0.45, gate_on=0, dam_build=0) +
+    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, ruin_street=0, caravan_progress=0.45, gate_on=0, dam_build=0) +
     [("caravan.progress", "2", W("s2", 17), "0.45", "1", "linear"), ("gate.on", W("s2", 12), W("s2", 14), "0", "1", "inOut"), ("wells.on", W("s2", 16), W("s2", 19), "0", "1", "linear")],
     # s3 — a enchente (W0), a represa (W9→W13) represa a água, o túnel desvia (W15→W20), o canal e os tubos (W21→W27), as cisternas (W28→W31)
-    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=1, gate_on=1, wells_on=1, dam_build=0) +
+    state(city_build=0, theatre_carve=0, street_build=0, ruin_on=0, ruin_street=0, caravan_progress=1, gate_on=1, wells_on=1, dam_build=0) +
     [("storm.amount", "2", W("s3", 0), "0", "1", "linear"), ("rain.amount", "2", W("s3", 0), "0", "1", "linear"),
      ("water.flood", "2", W("s3", 4), "0", "1.5", "inOut"), ("water.siq", W("s3", 2), W("s3", 5), "0", "1.5", "inOut"),
      ("people.dam", W("s3", 5), W("s3", 9), "0", "1", "linear"),
@@ -283,26 +298,30 @@ anims = [
     # s4 — a parede inteira; o entalhe de cima para baixo (W4→W10) com os operários na banqueta; os carregadores no pátio;
     # em "Três anos" (W23) o contador e a saída pela banqueta
     state(cliffs_xray=0, ground_xray=0, water_flood=0, water_siq=0, water_pond=0, water_tunnel=0, water_mudhlim=0, water_canal=0, water_pipe=0, cistern_fill=0, dam_build=1,
-          treasury_carve=0, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, caravan_progress=1, wells_on=1) +
+          treasury_carve=0, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, ruin_street=0, caravan_progress=1, wells_on=1) +
     [("people.ledge", "2", W("s4", 3), "0", "1", "linear"), ("people.ground", W("s4", 4), W("s4", 8), "0", "1", "linear"),
      ("treasury.carve", W("s4", 4), W("s4", 10), "0", "1", "inOut"),
      ("counter.years", W("s4", 23), W("s4", 26), "0", "1", "inOut"), ("people.ledgeLeave", W("s4", 23), "end(3) - 2", "0", "1", "linear")],
     # s5 — a cidade construída: o Qasr sobe (W3→W11) com os operários; as vigas em destaque (W6→W11); o teatro (W12→W20); a rua (W21→W26)
-    state(cliffs_xray=0, ground_xray=0, water_canal=1, water_pipe=1, treasury_carve=1, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, people_residents=1, people_ledge=0, people_ground=0, counter_years=1) +
+    state(cliffs_xray=0, ground_xray=0, water_canal=1, water_pipe=1, treasury_carve=1, city_build=0, theatre_carve=0, street_build=0, ruin_on=0, ruin_street=0, people_residents=1, people_ledge=0, people_ground=0, counter_years=1) +
     [("people.city", W("s5", 2), W("s5", 4), "0", "1", "linear"), ("city.build", W("s5", 3), W("s5", 11), "0", "1", "linear"),
      ("beam.highlight", W("s5", 6), W("s5", 7), "0", "1", "inOut"), ("beam.highlight", W("s5", 11), W("s5", 13), "1", "0", "inOut"),
      ("theatre.carve", W("s5", 12), W("s5", 20), "0", "1", "linear"), ("street.build", W("s5", 21), W("s5", 26), "0", "1", "linear")],
     # s6 — a escala: as fachadas acendem em onda (W4) e apagam depois dos Túmulos (W12); luz dourada baixa no voo ao Mosteiro (W14→W18)
-    state(city_build=1, theatre_carve=1, street_build=1, ruin_on=0, people_residents=1, people_city=0, water_canal=1, water_pipe=1) +
+    state(city_build=1, theatre_carve=1, street_build=1, ruin_on=0, ruin_street=0, people_residents=1, people_city=0, water_canal=1, water_pipe=1) +
     [("facades.highlight", W("s6", 4), W("s6", 5), "0", "1", "inOut"), ("facades.highlight", W("s6", 12), W("s6", 14), "1", "0", "inOut"),
      ("sun.low", W("s6", 14), W("s6", 18), "0", "0.7", "inOut")],
-    # s7 — 363: a tarde cai (W0→W2); o terremoto (W3→W12); o que foi construído cai (W3→W10); o canal racha (W8→W12);
-    # o paredão intacto sob a lua (W19); a cidade esvazia (W26); a noite passa para a manhã (W28)
-    state(sun_low=0, city_build=1, theatre_carve=1, street_build=1, ruin_on=0, people_residents=1, people_city=0, facades_highlight=0, water_canal=1, water_pipe=1, water_break=0) +
-    [("night.amount", "2", W("s7", 2), "0", "0.7", "inOut"),
-     ("quake.on", W("s7", 3), W("s7", 4), "0", "1", "linear"), ("quake.on", W("s7", 10), W("s7", 12), "1", "0", "linear"),
-     ("ruin.on", W("s7", 3), W("s7", 10), "0", "1", "linear"), ("water.break", W("s7", 8), W("s7", 12), "0", "1", "linear"), ("water.canal", W("s7", 9), W("s7", 12), "1", "0", "linear"),
-     ("people.leave", W("s7", 10), "end(6) - 2", "0", "0.47", "linear"), ("night.amount", W("s7", 28), "end(6) - 2", "0.7", "0", "inOut")],
+    # s7 — 363: a tarde cai (W0→W2); o terremoto (W3→W16 — o tremor acompanha os três closes); o que foi construído cai
+    # (W3→W16: o Qasr esmaga no close, as colunas da rua tombam em onda até o fim do close da rua); o canal racha (W8→W12);
+    # o paredão intacto sob a lua (W20); a cidade esvazia (W26); a noite passa para a manhã (W28)
+    state(sun_low=0, city_build=1, theatre_carve=1, street_build=1, ruin_on=0, ruin_street=0, people_residents=1, people_city=0, facades_highlight=0, water_canal=1, water_pipe=1, water_break=0) +
+    [("night.amount", "2", W("s7", 2), "0", "0.5", "inOut"), ("night.amount", W("s7", 20), W("s7", 22), "0.5", "0.75", "inOut"),
+     ("quake.on", W("s7", 3), W("s7", 4), "0", "1", "linear"), ("quake.on", W("s7", 14), W("s7", 16), "1", "0", "linear"),
+     ("ruin.on", W("s7", 3), W("s7", 16), "0", "1", "linear"),
+     # as colunas da rua têm a sua própria trilha (só na cena da rua, f170→268): cada uma tomba num momento aleatório dentro
+     # do close — antes a onda de quedas terminava antes de a câmera chegar à rua e o close mostrava só o resultado
+     ("ruin.street", "196", "262", "0", "1", "linear"), ("water.break", W("s7", 8), W("s7", 12), "0", "1", "linear"), ("water.canal", W("s7", 9), W("s7", 12), "1", "0", "linear"),
+     ("people.leave", W("s7", 10), "end(6) - 2", "0", "0.47", "linear"), ("night.amount", W("s7", 28), "end(6) - 2", "0.75", "0", "inOut")],
     # s8 — hoje: os turistas chegam pelo Siq (W0→W8); a poeira de erosão (W6); a trincheira e os arqueólogos (W19); Wadi Musa no recuo (W24); fade
     # (a caravana do incenso fica fora: no recuo final o portão aparece de cima e ela estaria parada nele)
     state(ruin_on=1, city_build=1, theatre_carve=1, street_build=1, city_houses=0, people_residents=0, people_leave=1, people_city=0, water_canal=0, water_break=1, trench_on=1, counter_years=0, caravan_on=0) +
@@ -366,8 +385,8 @@ audio = [
      sfx("clank", W("s5", 22), 0.24), sfx("stone-drop", W("s5", 24), 0.26), sfx("clank", W("s5", 26), 0.24)],
     [narr("s6"), sfx("whoosh-soft", 0, 0.25), sfx("shimmer", W("s6", 4), 0.24), sfx("tick", W("s6", 4), 0.16), sfx("tick", W("s6", 5), 0.16), sfx("tick", W("s6", 6), 0.16), sfx("tick", W("s6", 7), 0.16), sfx("badge", Wp("s6", 4, 1), 0.28),
      sfx("badge", Wp("s6", 7, 1), 0.28), sfx("wind-high", W("s6", 12), 0.22), sfx("badge", Wp("s6", 13, 1), 0.28), sfx("shimmer", W("s6", 14), 0.26), sfx("sun-shimmer", W("s6", 18), 0.2)],
-    [narr("s7"), sfx("wind", 0, 0.2), sfx("quake", W("s7", 3), 0.36), sfx("badge", Wp("s7", 3, 1), 0.28), sfx("stone-crash", W("s7", 6), 0.36), sfx("crumble", W("s7", 9), 0.3),
-     sfx("stone-crash", W("s7", 12), 0.3), sfx("badge", Wp("s7", 12, 1), 0.28), sfx("crumble", W("s7", 14), 0.26), sfx("rumble-soft", W("s7", 16), 0.24),
+    [narr("s7"), sfx("wind", 0, 0.2), sfx("quake", W("s7", 3), 0.36), sfx("badge", Wp("s7", 3, 1), 0.28), sfx("stone-crash", W("s7", 7), 0.34), sfx("crumble", W("s7", 9), 0.3),
+     sfx("stone-crash", W("s7", 10) + " + 1", 0.3), sfx("stone-crash", W("s7", 11) + " + 1", 0.32), sfx("badge", Wp("s7", 12, 1), 0.28), sfx("crumble", W("s7", 14), 0.26), sfx("rumble-soft", W("s7", 16), 0.24),
      sfx("deep-rumble", W("s7", 21), 0.22), sfx("badge", Wp("s7", 20, 1), 0.28), sfx("badge", Wp("s7", 26, 1), 0.28), sfx("camel-steps", W("s7", 27), 0.18)],
     [narr("s8"), sfx("whoosh-soft", 0, 0.25), sfx("crowd-today", W("s8", 0), 0.18), sfx("wind", W("s8", 2), 0.16), sfx("badge", Wp("s8", 6, 1), 0.28), sfx("badge", Wp("s8", 13, 1), 0.28),
      sfx("camera-click", W("s8", 14), 0.26), sfx("badge", Wp("s8", 16, 1), 0.28), sfx("badge", Wp("s8", 19, 1), 0.28), sfx("camera-click", W("s8", 22), 0.22), sfx("shimmer", W("s8", 25), 0.22), sfx("final", W("s8", 26), 0.32)],

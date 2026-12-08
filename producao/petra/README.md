@@ -3,12 +3,14 @@
 Short vertical 1080×1920 · 90 s (2700 quadros) · 30 fps · pt-BR · Remotion + React Three Fiber (diorama low-poly).
 Mesmo motor e processo dos vídeos 2–6 (`producao/torre-eiffel`, `chichen-itza`, `cristo-redentor-2`, `muralha-da-china-2`, `coliseu`).
 
-**Status: FASE 2 ENTREGUE — v2 (2026-12-07, ajustes: trabalhadores detalhados + fim do piscar)**. Entregas em `out/`:
-- `petra.mp4` — vídeo final (90,01 s · 2700 q · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,1 LU · pico −1,36 dBFS · 50,6 MB)
+**Status: FASE 2 ENTREGUE — v3 (2026-12-07, ajustes: "janelas" flutuantes, terremoto close a close, trincheira em detalhe)**.
+Entregas em `out/`:
+- `petra.mp4` — vídeo final (90,01 s · 2700 q · H.264 + AAC 48 kHz estéreo · −14,0 LUFS · LRA 3,1 LU · pico −1,46 dBFS · 49,5 MB)
 - `petra-sheet.png` — folha de entrega (quadros-chave + 7 cortes, com timecodes e cena; `scripts/delivery-sheet.py`)
 - `petra-thumbnail.png` — capa (composição `Thumbnail`: o Tesouro de frente, 157 m, fachada inteira com a urna, abaixo do selo
   e acima do título)
-- `petra-raw-v2.mp4` — render v2 antes da normalização de loudness (`petra-raw.mp4` = render v1 cru, com a caravana na S8)
+- `petra-raw-v3.mp4` — render v3 antes da normalização de loudness (`petra-raw-v2.mp4` e `petra-raw.mp4` = renders v2/v1 crus;
+  `petra-v2.mp4`/`petra-v1.mp4` = finais anteriores, arquivados)
 
 Documento principal: `roteiro.md` (cenas, áudio §4, critérios §5, fontes §5.1, declarações §5.2). Fase 1 aprovada em
 2026-12-06 (roteiro). Storyboard (8 quadros do diorama com os tempos reais) em `storyboard/storyboard-sheet.png`.
@@ -81,6 +83,49 @@ Pedido: *"dê mais detalhes aos trabalhadores"* e *"artefatos visuais que ficam 
 - Medições antes/depois, loudness e tamanho: ver `production-status.md` (secção "Ajustes v2"): render 187 min (4,16 s/q), final
   −14,0 LUFS · pico −1,36 dBFS · 50,6 MB; poeira do Tesouro f2553 A→B→A 15 872 → 1 021 px.
 
+## Ajustes v3 (2026-12-07) — "janelas" flutuantes, terremoto close a close, trincheira em detalhe
+Pedido: *artefatos visuais em 0:35 e 0:59 ("janelas")*, *0:50 teatro com "janelas flutuantes"*, *a cena do terremoto deve
+focalizar o que foi destruído (Templo, teatro, rua) em vez do plano geral*, *1:27 escavação: foco na trincheira e mais detalhes*.
+- **Diagnóstico**: (a) os três túmulos antigos que o teatro atingiu (S5, 0:50) eram três caixas escuras de 4 m de fundo
+  soltas no ar à frente da parede da reentrância; (b) as fachadas pequenas de `Cliffs.tsx` nasciam em qualquer ponto dos
+  paredões — inclusive dentro do Tesouro (0:35) e dos Túmulos Reais Seda/Coríntio/Palácio (0:59) — e eram retângulos chapados
+  sem porta nem frontão; (c) dois segmentos da parede sul do vale tinham os endpoints trocados (o trecho leste atravessava a
+  reentrância do teatro); (d) na S7 os três closes eram curtos e **desalinhados da narração** (chaves fixas 112/159/189 contra
+  "Templo, teatro, rua" em W9/W10/W11 = 153/174/199 — `W()` é 0-based), a laje do topo do Qasr ficava **suspensa no ar**
+  (a `Piece` limita a queda a 60 % da própria altura) e o anoitecer a 0,7 deixava os closes cinza; (e) na S8 o voo final
+  (`plazaHighWest → finalEast`) atravessava os topos dos maciços do Siq — ~10 quadros só de areia e a trincheira ilegível; o
+  piso da praça tapava o buraco da trincheira (só o `groundGeo` tinha o furo); a trincheira era uma caixa rasa.
+- **Correções 3D** — `City.tsx`: túmulos do teatro como fachadas rupestres na parede do fundo (z = 326, acima da cavea:
+  moldura, recesso, porta, frontão — `TOMB_CUT`); `Piece` ganhou `fall` (a laje do Qasr cai junto com o bloco de baixo); as
+  três fiadas de cima do Qasr se soltam bloco a bloco em instantes aleatórios; entulho do frons scaenae (70 blocos que
+  crescem com a ruína); **trilha própria `ruin.street`** para as colunas da rua (cada uma tomba num instante aleatório dentro
+  do close — antes a onda terminava antes de a câmera chegar); casas de taipa fora da orquestra do teatro. `Cliffs.tsx`:
+  `EXCLUDE` (zonas das fachadas monumentais, onde nenhuma fachada pequena nasce), fachadas pequenas com **porta + frontão**
+  (pedimento) e recesso em brasa no destaque da S6, `rectWithHoles` (o piso da praça também recebe o furo da trincheira),
+  parede sul corrigida (leste −80 → −138, oeste −262 → −560). `Today.tsx`: trincheira com **profundidade real de 2,6 m**
+  (`TRENCH_DEPTH`), paredes estratigráficas, estacas de 1,2 m, cordéis a 0,95 m, achados no piso. `People.tsx`: 6 arqueólogos
+  dentro da trincheira. `utils/camera.ts`: o **tremor do terremoto** entrou na pose (posição e alvo deslocados juntos,
+  amplitude 0,8–4 m ∝ distância) — antes o `<group>` do mundo tremia e os rótulos 2D, não.
+- **Câmeras S7** (cortes **sobre a palavra** que nomeia o que cai): vale do nordeste (0–56) → centro da cidade com o tremor
+  (70–106) → close do **Qasr al-Bint** desabando (112 → W9/W10: "quase metade rui. Templo,") → CORTE no "teatro" para o
+  **frons scaenae** caindo (W10+1 → W11, quase frontal a 70 m; a rua fica fora do quadro) → CORTE no "rua:" para as
+  **colunas tombando** (W11+1 → 268) → paredão intacto sob a lua (W21−6 → W26) → Saída pelo Siq (W26+1). Rótulos 2D
+  "TEMPLO / TEATRO / RUA DESABA" ancorados em cada objeto, cada um visível só no seu close. Anoitecer a 0,5 nos closes e
+  0,75 só no paredão (sob a lua).
+- **Câmeras S8**: Tesouro de frente (0 → W18) → corte para a trincheira em "quase seiscentas" (W19+1): plano médio de
+  ENE → arco e push-in até o close (296) → **sobe em vertical até a planta da escavação** (310–320, 68 m, a trincheira
+  inteira no quadro) → **CORTE** no "Agora" (W25) para o plano final de Wadi Musa. Sem whip: qualquer voo até o planalto
+  leste mostra só topos de maciço.
+- **Stills 0,5× e 1× conferidos**: f1500/1560 teatro sem nichos; f1770/1775 Túmulos Reais com fachadas pequenas de
+  porta + frontão; f1050 (0:35) e f300 sem fachadas intrusas; S7 f2060–2216 (os três closes e os cortes); S8 f2630 close
+  com contador/pin legíveis, f2655 planta da trincheira, f2664 → Wadi Musa; `camera-probe` (agora também acusa câmera a
+  < 10 m do topo de um maciço): 0 quadros em rocha.
+- Medições: render completo 2700 q (concurrency 1) em **10 816 s = 180 min (4,01 s/q)** → `out/petra-raw-v3.mp4` (52,0 MB) →
+  `loudnorm.py` → `out/petra.mp4` **90,01 s · −14,0 LUFS · LRA 3,1 LU · pico −1,46 dBFS · 0 amostras ≥ −0,1 dBFS ·
+  51 946 588 B**; `check-audio.py` 44 ready / 0 faltando; `flicker-probe` no fim da S8 (2652–2672): corte limpo em f2657→2658
+  (diferença média 102) e sem A→B→A acima do ruído (81–458 px); folha `petra-sheet.png` (38 q), capa, storyboard e poster
+  regenerados. Detalhes em `production-status.md` (secção "Ajustes v3").
+
 ## Mapa
 - `roteiro.md` — briefing, 8 cenas, plano de áudio, critérios de aceite, fontes (tabela por fato) e declarações.
 - `scripts/narration.json` — as 8 falas (218 palavras). `src/data/vo.json` + `public/audio/vo/s1..s8.wav` — voz real (voice-04)
@@ -114,7 +159,7 @@ Pedido: *"dê mais detalhes aos trabalhadores"* e *"artefatos visuais que ficam 
 - Stills (meia resolução): `source scripts/chromium-env.sh && SCALE=0.5 node scripts/stills.mjs <frames>` → `out/stills/fNNNN.png`
   (apague `/tmp/remotion-webpack-bundle-*` depois — **nunca com um render em curso**: o render serve o bundle dessa pasta e cai com 404); grade: `HOME=/home/user python3 scripts/stills-grid.py <cols> fNNNN.png …`
 - Thumbnail: `source scripts/chromium-env.sh && node scripts/thumbnail.mjs` → `out/petra-thumbnail.png`
-- Render: `source scripts/chromium-env.sh && node scripts/render.mjs out/petra-raw-v2.mp4 --concurrency=1` (processo em segundo
+- Render: `source scripts/chromium-env.sh && node scripts/render.mjs out/petra-raw-v3.mp4 --concurrency=1` (processo em segundo
   plano; ~187 min com o canvas 2×, 4,16 s/q; durante o render não rode stills/thumbnail)
 - Piscar: `HOME=/home/user python3 scripts/flicker-probe.py out/petra.mp4 <f0> <f1> [x0 y0 x1 y1]` → diferenças quadro a quadro
   (A→B e A→B→A) e folha `out/stills/flicker-<f0>.png` (quadros exatos por índice; `-ss` antes de `-i` não serve)
