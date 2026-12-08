@@ -1,0 +1,1190 @@
+{
+ "s1": {
+  "text": "Agra, Índia: um túmulo de mármore de setenta e três metros na margem de um rio. Quatro séculos de enchentes, terremotos e poluição — e ele continua de pé. Como?",
+  "seconds": 11.527,
+  "words": [
+   {
+    "text": "Agra,",
+    "start": 0.05,
+    "end": 0.51
+   },
+   {
+    "text": "Índia:",
+    "start": 0.69,
+    "end": 1.64
+   },
+   {
+    "text": "um",
+    "start": 1.78,
+    "end": 1.973
+   },
+   {
+    "text": "túmulo",
+    "start": 1.973,
+    "end": 2.406
+   },
+   {
+    "text": "de",
+    "start": 2.406,
+    "end": 2.599
+   },
+   {
+    "text": "mármore",
+    "start": 2.599,
+    "end": 3.032
+   },
+   {
+    "text": "de",
+    "start": 3.032,
+    "end": 3.225
+   },
+   {
+    "text": "setenta",
+    "start": 3.225,
+    "end": 3.658
+   },
+   {
+    "text": "e",
+    "start": 3.658,
+    "end": 3.851
+   },
+   {
+    "text": "três",
+    "start": 3.851,
+    "end": 4.043
+   },
+   {
+    "text": "metros",
+    "start": 4.043,
+    "end": 4.356
+   },
+   {
+    "text": "na",
+    "start": 4.356,
+    "end": 4.549
+   },
+   {
+    "text": "margem",
+    "start": 4.549,
+    "end": 4.862
+   },
+   {
+    "text": "de",
+    "start": 4.862,
+    "end": 5.055
+   },
+   {
+    "text": "um",
+    "start": 5.055,
+    "end": 5.247
+   },
+   {
+    "text": "rio.",
+    "start": 5.247,
+    "end": 5.44
+   },
+   {
+    "text": "Quatro",
+    "start": 5.77,
+    "end": 6.139
+   },
+   {
+    "text": "séculos",
+    "start": 6.139,
+    "end": 6.651
+   },
+   {
+    "text": "de",
+    "start": 6.651,
+    "end": 6.878
+   },
+   {
+    "text": "enchentes,",
+    "start": 6.878,
+    "end": 7.39
+   },
+   {
+    "text": "terremotos",
+    "start": 7.61,
+    "end": 8.269
+   },
+   {
+    "text": "e",
+    "start": 8.269,
+    "end": 8.498
+   },
+   {
+    "text": "poluição",
+    "start": 8.498,
+    "end": 9.014
+   },
+   {
+    "text": "—",
+    "start": 9.014,
+    "end": 9.244
+   },
+   {
+    "text": "e",
+    "start": 9.244,
+    "end": 9.473
+   },
+   {
+    "text": "ele",
+    "start": 9.473,
+    "end": 9.846
+   },
+   {
+    "text": "continua",
+    "start": 9.846,
+    "end": 10.361
+   },
+   {
+    "text": "de",
+    "start": 10.361,
+    "end": 10.591
+   },
+   {
+    "text": "pé.",
+    "start": 10.591,
+    "end": 10.82
+   },
+   {
+    "text": "Como?",
+    "start": 11.18,
+    "end": 11.47
+   }
+  ]
+ },
+ "s2": {
+  "text": "Em 1631, Mumtaz Mahal morre ao dar à luz o décimo quarto filho. Shah Jahan manda erguer o túmulo mais caro do império na margem do Yamuna.",
+  "seconds": 10.582,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.05,
+    "end": 0.855
+   },
+   {
+    "text": "1631,",
+    "start": 0.855,
+    "end": 1.66
+   },
+   {
+    "text": "Mumtaz",
+    "start": 1.87,
+    "end": 2.257
+   },
+   {
+    "text": "Mahal",
+    "start": 2.257,
+    "end": 2.644
+   },
+   {
+    "text": "morre",
+    "start": 2.644,
+    "end": 3.03
+   },
+   {
+    "text": "ao",
+    "start": 3.03,
+    "end": 3.269
+   },
+   {
+    "text": "dar",
+    "start": 3.269,
+    "end": 3.507
+   },
+   {
+    "text": "à",
+    "start": 3.507,
+    "end": 3.745
+   },
+   {
+    "text": "luz",
+    "start": 3.745,
+    "end": 3.983
+   },
+   {
+    "text": "o",
+    "start": 3.983,
+    "end": 4.221
+   },
+   {
+    "text": "décimo",
+    "start": 4.221,
+    "end": 4.756
+   },
+   {
+    "text": "quarto",
+    "start": 4.756,
+    "end": 5.143
+   },
+   {
+    "text": "filho.",
+    "start": 5.143,
+    "end": 5.53
+   },
+   {
+    "text": "Shah",
+    "start": 5.75,
+    "end": 5.979
+   },
+   {
+    "text": "Jahan",
+    "start": 5.979,
+    "end": 6.352
+   },
+   {
+    "text": "manda",
+    "start": 6.352,
+    "end": 6.725
+   },
+   {
+    "text": "erguer",
+    "start": 6.725,
+    "end": 7.098
+   },
+   {
+    "text": "o",
+    "start": 7.098,
+    "end": 7.328
+   },
+   {
+    "text": "túmulo",
+    "start": 7.328,
+    "end": 7.844
+   },
+   {
+    "text": "mais",
+    "start": 7.844,
+    "end": 8.073
+   },
+   {
+    "text": "caro",
+    "start": 8.073,
+    "end": 8.446
+   },
+   {
+    "text": "do",
+    "start": 8.446,
+    "end": 8.676
+   },
+   {
+    "text": "império",
+    "start": 8.676,
+    "end": 9.192
+   },
+   {
+    "text": "na",
+    "start": 9.192,
+    "end": 9.421
+   },
+   {
+    "text": "margem",
+    "start": 9.421,
+    "end": 9.794
+   },
+   {
+    "text": "do",
+    "start": 9.794,
+    "end": 10.024
+   },
+   {
+    "text": "Yamuna.",
+    "start": 10.024,
+    "end": 10.54
+   }
+  ]
+ },
+ "s3": {
+  "text": "O solo da margem é macio. Os engenheiros cavam poços até a camada firme, enchem-nos de pedra e cal e erguem uma plataforma de arenito vermelho; sobre ela, o pedestal de mármore.",
+  "seconds": 11.869,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.272
+   },
+   {
+    "text": "solo",
+    "start": 0.272,
+    "end": 0.633
+   },
+   {
+    "text": "da",
+    "start": 0.633,
+    "end": 0.856
+   },
+   {
+    "text": "margem",
+    "start": 0.856,
+    "end": 1.217
+   },
+   {
+    "text": "é",
+    "start": 1.217,
+    "end": 1.439
+   },
+   {
+    "text": "macio.",
+    "start": 1.439,
+    "end": 1.8
+   },
+   {
+    "text": "Os",
+    "start": 2.14,
+    "end": 2.353
+   },
+   {
+    "text": "engenheiros",
+    "start": 2.353,
+    "end": 2.965
+   },
+   {
+    "text": "cavam",
+    "start": 2.965,
+    "end": 3.311
+   },
+   {
+    "text": "poços",
+    "start": 3.311,
+    "end": 3.657
+   },
+   {
+    "text": "até",
+    "start": 3.657,
+    "end": 4.002
+   },
+   {
+    "text": "a",
+    "start": 4.002,
+    "end": 4.215
+   },
+   {
+    "text": "camada",
+    "start": 4.215,
+    "end": 4.694
+   },
+   {
+    "text": "firme,",
+    "start": 4.694,
+    "end": 5.04
+   },
+   {
+    "text": "enchem-nos",
+    "start": 5.26,
+    "end": 5.72
+   },
+   {
+    "text": "de",
+    "start": 5.72,
+    "end": 5.924
+   },
+   {
+    "text": "pedra",
+    "start": 5.924,
+    "end": 6.256
+   },
+   {
+    "text": "e",
+    "start": 6.256,
+    "end": 6.46
+   },
+   {
+    "text": "cal",
+    "start": 6.46,
+    "end": 6.664
+   },
+   {
+    "text": "e",
+    "start": 6.664,
+    "end": 6.868
+   },
+   {
+    "text": "erguem",
+    "start": 6.868,
+    "end": 7.2
+   },
+   {
+    "text": "uma",
+    "start": 7.2,
+    "end": 7.532
+   },
+   {
+    "text": "plataforma",
+    "start": 7.532,
+    "end": 8.119
+   },
+   {
+    "text": "de",
+    "start": 8.119,
+    "end": 8.323
+   },
+   {
+    "text": "arenito",
+    "start": 8.323,
+    "end": 8.91
+   },
+   {
+    "text": "vermelho;",
+    "start": 8.91,
+    "end": 9.37
+   },
+   {
+    "text": "sobre",
+    "start": 9.71,
+    "end": 10.005
+   },
+   {
+    "text": "ela,",
+    "start": 10.005,
+    "end": 10.3
+   },
+   {
+    "text": "o",
+    "start": 10.53,
+    "end": 10.727
+   },
+   {
+    "text": "pedestal",
+    "start": 10.727,
+    "end": 11.17
+   },
+   {
+    "text": "de",
+    "start": 11.17,
+    "end": 11.367
+   },
+   {
+    "text": "mármore.",
+    "start": 11.367,
+    "end": 11.81
+   }
+  ]
+ },
+ "s4": {
+  "text": "O mármore vem de Makrana, a quatrocentos quilômetros: mil elefantes e uma rampa de terra de dezesseis quilômetros. O corpo do edifício é de tijolo; o mármore é só o revestimento.",
+  "seconds": 11.154,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.253
+   },
+   {
+    "text": "mármore",
+    "start": 0.253,
+    "end": 0.709
+   },
+   {
+    "text": "vem",
+    "start": 0.709,
+    "end": 0.911
+   },
+   {
+    "text": "de",
+    "start": 0.911,
+    "end": 1.114
+   },
+   {
+    "text": "Makrana,",
+    "start": 1.114,
+    "end": 1.57
+   },
+   {
+    "text": "a",
+    "start": 1.78,
+    "end": 2.002
+   },
+   {
+    "text": "quatrocentos",
+    "start": 2.002,
+    "end": 2.641
+   },
+   {
+    "text": "quilômetros:",
+    "start": 2.641,
+    "end": 3.28
+   },
+   {
+    "text": "mil",
+    "start": 3.28,
+    "end": 3.502
+   },
+   {
+    "text": "elefantes",
+    "start": 3.502,
+    "end": 4.141
+   },
+   {
+    "text": "e",
+    "start": 4.141,
+    "end": 4.363
+   },
+   {
+    "text": "uma",
+    "start": 4.363,
+    "end": 4.724
+   },
+   {
+    "text": "rampa",
+    "start": 4.724,
+    "end": 5.086
+   },
+   {
+    "text": "de",
+    "start": 5.086,
+    "end": 5.308
+   },
+   {
+    "text": "terra",
+    "start": 5.308,
+    "end": 5.669
+   },
+   {
+    "text": "de",
+    "start": 5.669,
+    "end": 5.891
+   },
+   {
+    "text": "dezesseis",
+    "start": 5.891,
+    "end": 6.391
+   },
+   {
+    "text": "quilômetros.",
+    "start": 6.391,
+    "end": 7.03
+   },
+   {
+    "text": "O",
+    "start": 7.39,
+    "end": 7.554
+   },
+   {
+    "text": "corpo",
+    "start": 7.554,
+    "end": 7.82
+   },
+   {
+    "text": "do",
+    "start": 7.82,
+    "end": 7.983
+   },
+   {
+    "text": "edifício",
+    "start": 7.983,
+    "end": 8.454
+   },
+   {
+    "text": "é",
+    "start": 8.454,
+    "end": 8.618
+   },
+   {
+    "text": "de",
+    "start": 8.618,
+    "end": 8.782
+   },
+   {
+    "text": "tijolo;",
+    "start": 8.782,
+    "end": 9.15
+   },
+   {
+    "text": "o",
+    "start": 9.49,
+    "end": 9.655
+   },
+   {
+    "text": "mármore",
+    "start": 9.655,
+    "end": 10.027
+   },
+   {
+    "text": "é",
+    "start": 10.027,
+    "end": 10.192
+   },
+   {
+    "text": "só",
+    "start": 10.192,
+    "end": 10.357
+   },
+   {
+    "text": "o",
+    "start": 10.357,
+    "end": 10.522
+   },
+   {
+    "text": "revestimento.",
+    "start": 10.522,
+    "end": 11.1
+   }
+  ]
+ },
+ "s5": {
+  "text": "Nesse mármore, quarenta e três pedras diferentes viram flores. Versos do Alcorão em caligrafia contornam os portais. E quatro minaretes emolduram o domo.",
+  "seconds": 10.63,
+  "words": [
+   {
+    "text": "Nesse",
+    "start": 0.05,
+    "end": 0.394
+   },
+   {
+    "text": "mármore,",
+    "start": 0.394,
+    "end": 0.87
+   },
+   {
+    "text": "quarenta",
+    "start": 1.09,
+    "end": 1.639
+   },
+   {
+    "text": "e",
+    "start": 1.639,
+    "end": 1.884
+   },
+   {
+    "text": "três",
+    "start": 1.884,
+    "end": 2.128
+   },
+   {
+    "text": "pedras",
+    "start": 2.128,
+    "end": 2.524
+   },
+   {
+    "text": "diferentes",
+    "start": 2.524,
+    "end": 3.226
+   },
+   {
+    "text": "viram",
+    "start": 3.226,
+    "end": 3.623
+   },
+   {
+    "text": "flores.",
+    "start": 3.623,
+    "end": 4.02
+   },
+   {
+    "text": "Versos",
+    "start": 4.24,
+    "end": 4.641
+   },
+   {
+    "text": "do",
+    "start": 4.641,
+    "end": 4.887
+   },
+   {
+    "text": "Alcorão",
+    "start": 4.887,
+    "end": 5.442
+   },
+   {
+    "text": "em",
+    "start": 5.442,
+    "end": 5.689
+   },
+   {
+    "text": "caligrafia",
+    "start": 5.689,
+    "end": 6.398
+   },
+   {
+    "text": "contornam",
+    "start": 6.398,
+    "end": 6.953
+   },
+   {
+    "text": "os",
+    "start": 6.953,
+    "end": 7.199
+   },
+   {
+    "text": "portais.",
+    "start": 7.199,
+    "end": 7.6
+   },
+   {
+    "text": "E",
+    "start": 7.81,
+    "end": 8.061
+   },
+   {
+    "text": "quatro",
+    "start": 8.061,
+    "end": 8.469
+   },
+   {
+    "text": "minaretes",
+    "start": 8.469,
+    "end": 9.19
+   },
+   {
+    "text": "emolduram",
+    "start": 9.19,
+    "end": 9.911
+   },
+   {
+    "text": "o",
+    "start": 9.911,
+    "end": 10.162
+   },
+   {
+    "text": "domo.",
+    "start": 10.162,
+    "end": 10.57
+   }
+  ]
+ },
+ "s6": {
+  "text": "O jardim é um charbagh: quatro quadrantes cortados por um espelho d'água. A mesquita de um lado, o jawab do outro — a simetria vale mais que a função.",
+  "seconds": 8.793,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.284
+   },
+   {
+    "text": "jardim",
+    "start": 0.284,
+    "end": 0.663
+   },
+   {
+    "text": "é",
+    "start": 0.663,
+    "end": 0.897
+   },
+   {
+    "text": "um",
+    "start": 0.897,
+    "end": 1.13
+   },
+   {
+    "text": "charbagh:",
+    "start": 1.13,
+    "end": 1.51
+   },
+   {
+    "text": "quatro",
+    "start": 1.86,
+    "end": 2.177
+   },
+   {
+    "text": "quadrantes",
+    "start": 2.177,
+    "end": 2.616
+   },
+   {
+    "text": "cortados",
+    "start": 2.616,
+    "end": 3.054
+   },
+   {
+    "text": "por",
+    "start": 3.054,
+    "end": 3.249
+   },
+   {
+    "text": "um",
+    "start": 3.249,
+    "end": 3.444
+   },
+   {
+    "text": "espelho",
+    "start": 3.444,
+    "end": 3.883
+   },
+   {
+    "text": "d'água.",
+    "start": 3.883,
+    "end": 4.2
+   },
+   {
+    "text": "A",
+    "start": 4.54,
+    "end": 4.691
+   },
+   {
+    "text": "mesquita",
+    "start": 4.691,
+    "end": 5.032
+   },
+   {
+    "text": "de",
+    "start": 5.032,
+    "end": 5.183
+   },
+   {
+    "text": "um",
+    "start": 5.183,
+    "end": 5.334
+   },
+   {
+    "text": "lado,",
+    "start": 5.334,
+    "end": 5.58
+   },
+   {
+    "text": "o",
+    "start": 5.79,
+    "end": 5.977
+   },
+   {
+    "text": "jawab",
+    "start": 5.977,
+    "end": 6.28
+   },
+   {
+    "text": "do",
+    "start": 6.28,
+    "end": 6.467
+   },
+   {
+    "text": "outro",
+    "start": 6.467,
+    "end": 6.77
+   },
+   {
+    "text": "—",
+    "start": 6.77,
+    "end": 6.957
+   },
+   {
+    "text": "a",
+    "start": 6.957,
+    "end": 7.143
+   },
+   {
+    "text": "simetria",
+    "start": 7.143,
+    "end": 7.563
+   },
+   {
+    "text": "vale",
+    "start": 7.563,
+    "end": 7.867
+   },
+   {
+    "text": "mais",
+    "start": 7.867,
+    "end": 8.053
+   },
+   {
+    "text": "que",
+    "start": 8.053,
+    "end": 8.24
+   },
+   {
+    "text": "a",
+    "start": 8.24,
+    "end": 8.427
+   },
+   {
+    "text": "função.",
+    "start": 8.427,
+    "end": 8.73
+   }
+  ]
+ },
+ "s7": {
+  "text": "O domo é duplo: duas cascas, uma dentro da outra. Os minaretes foram erguidos com uma leve inclinação para fora: se um terremoto os derrubar, caem longe do túmulo.",
+  "seconds": 10.421,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.05,
+    "end": 0.242
+   },
+   {
+    "text": "domo",
+    "start": 0.242,
+    "end": 0.555
+   },
+   {
+    "text": "é",
+    "start": 0.555,
+    "end": 0.747
+   },
+   {
+    "text": "duplo:",
+    "start": 0.747,
+    "end": 1.06
+   },
+   {
+    "text": "duas",
+    "start": 1.27,
+    "end": 1.594
+   },
+   {
+    "text": "cascas,",
+    "start": 1.594,
+    "end": 2.12
+   },
+   {
+    "text": "uma",
+    "start": 2.33,
+    "end": 2.612
+   },
+   {
+    "text": "dentro",
+    "start": 2.612,
+    "end": 2.894
+   },
+   {
+    "text": "da",
+    "start": 2.894,
+    "end": 3.068
+   },
+   {
+    "text": "outra.",
+    "start": 3.068,
+    "end": 3.35
+   },
+   {
+    "text": "Os",
+    "start": 3.56,
+    "end": 3.756
+   },
+   {
+    "text": "minaretes",
+    "start": 3.756,
+    "end": 4.319
+   },
+   {
+    "text": "foram",
+    "start": 4.319,
+    "end": 4.637
+   },
+   {
+    "text": "erguidos",
+    "start": 4.637,
+    "end": 5.078
+   },
+   {
+    "text": "com",
+    "start": 5.078,
+    "end": 5.274
+   },
+   {
+    "text": "uma",
+    "start": 5.274,
+    "end": 5.592
+   },
+   {
+    "text": "leve",
+    "start": 5.592,
+    "end": 5.91
+   },
+   {
+    "text": "inclinação",
+    "start": 5.91,
+    "end": 6.473
+   },
+   {
+    "text": "para",
+    "start": 6.473,
+    "end": 6.792
+   },
+   {
+    "text": "fora:",
+    "start": 6.792,
+    "end": 7.11
+   },
+   {
+    "text": "se",
+    "start": 7.33,
+    "end": 7.531
+   },
+   {
+    "text": "um",
+    "start": 7.531,
+    "end": 7.731
+   },
+   {
+    "text": "terremoto",
+    "start": 7.731,
+    "end": 8.308
+   },
+   {
+    "text": "os",
+    "start": 8.308,
+    "end": 8.509
+   },
+   {
+    "text": "derrubar,",
+    "start": 8.509,
+    "end": 8.96
+   },
+   {
+    "text": "caem",
+    "start": 9.19,
+    "end": 9.389
+   },
+   {
+    "text": "longe",
+    "start": 9.389,
+    "end": 9.713
+   },
+   {
+    "text": "do",
+    "start": 9.713,
+    "end": 9.912
+   },
+   {
+    "text": "túmulo.",
+    "start": 9.912,
+    "end": 10.36
+   }
+  ]
+ },
+ "s8": {
+  "text": "Hoje, a poluição amarela o mármore e uma lama de argila o limpa. Patrimônio da humanidade em 1983, sete milhões de visitas por ano. Agora você sabe.",
+  "seconds": 10.923,
+  "words": [
+   {
+    "text": "Hoje,",
+    "start": 0.05,
+    "end": 0.5
+   },
+   {
+    "text": "a",
+    "start": 0.64,
+    "end": 0.827
+   },
+   {
+    "text": "poluição",
+    "start": 0.827,
+    "end": 1.247
+   },
+   {
+    "text": "amarela",
+    "start": 1.247,
+    "end": 1.783
+   },
+   {
+    "text": "o",
+    "start": 1.783,
+    "end": 1.97
+   },
+   {
+    "text": "mármore",
+    "start": 1.97,
+    "end": 2.39
+   },
+   {
+    "text": "e",
+    "start": 2.39,
+    "end": 2.577
+   },
+   {
+    "text": "uma",
+    "start": 2.577,
+    "end": 2.88
+   },
+   {
+    "text": "lama",
+    "start": 2.88,
+    "end": 3.183
+   },
+   {
+    "text": "de",
+    "start": 3.183,
+    "end": 3.37
+   },
+   {
+    "text": "argila",
+    "start": 3.37,
+    "end": 3.79
+   },
+   {
+    "text": "o",
+    "start": 3.79,
+    "end": 3.977
+   },
+   {
+    "text": "limpa.",
+    "start": 3.977,
+    "end": 4.28
+   },
+   {
+    "text": "Patrimônio",
+    "start": 4.62,
+    "end": 5.512
+   },
+   {
+    "text": "da",
+    "start": 5.512,
+    "end": 5.823
+   },
+   {
+    "text": "humanidade",
+    "start": 5.823,
+    "end": 6.909
+   },
+   {
+    "text": "em",
+    "start": 6.909,
+    "end": 7.22
+   },
+   {
+    "text": "1983,",
+    "start": 7.22,
+    "end": 7.53
+   },
+   {
+    "text": "sete",
+    "start": 7.75,
+    "end": 8.079
+   },
+   {
+    "text": "milhões",
+    "start": 8.079,
+    "end": 8.409
+   },
+   {
+    "text": "de",
+    "start": 8.409,
+    "end": 8.612
+   },
+   {
+    "text": "visitas",
+    "start": 8.612,
+    "end": 9.068
+   },
+   {
+    "text": "por",
+    "start": 9.068,
+    "end": 9.271
+   },
+   {
+    "text": "ano.",
+    "start": 9.271,
+    "end": 9.6
+   },
+   {
+    "text": "Agora",
+    "start": 9.95,
+    "end": 10.326
+   },
+   {
+    "text": "você",
+    "start": 10.326,
+    "end": 10.598
+   },
+   {
+    "text": "sabe.",
+    "start": 10.598,
+    "end": 10.87
+   }
+  ]
+ }
+}
