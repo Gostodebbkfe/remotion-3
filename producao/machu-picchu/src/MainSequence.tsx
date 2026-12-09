@@ -11,12 +11,12 @@ import { World } from "./components/World";
 import { scenes, track } from "./data/scenes";
 import type { SceneModule } from "./scenes/types";
 import { GanchoScene } from "./scenes/Scene01";
-import { LocalScene } from "./scenes/Scene02";
-import { FundacaoScene } from "./scenes/Scene03";
-import { MarmoreScene } from "./scenes/Scene04";
-import { DetalheScene } from "./scenes/Scene05";
-import { JardimScene } from "./scenes/Scene06";
-import { PeScene } from "./scenes/Scene07";
+import { PachacutiScene } from "./scenes/Scene02";
+import { SubsoloScene } from "./scenes/Scene03";
+import { TerracosScene } from "./scenes/Scene04";
+import { PedrasScene } from "./scenes/Scene05";
+import { AguaScene } from "./scenes/Scene06";
+import { AbandonoScene } from "./scenes/Scene07";
 import { HojeScene } from "./scenes/Scene08";
 
 // Orquestra o vídeo a partir do array tipado de cenas (src/data/scenes.ts): um único canvas 3D — o World.tsx monta
@@ -24,14 +24,14 @@ import { HojeScene } from "./scenes/Scene08";
 // (track) e a troca de cena é só um movimento de câmera. Por cima, cada cena tem sua camada 2D.
 
 const MODULES: Record<string, SceneModule> = {
-  "scene-01-gancho": GanchoScene,
-  "scene-02-local": LocalScene,
-  "scene-03-fundacao": FundacaoScene,
-  "scene-04-marmore": MarmoreScene,
-  "scene-05-detalhe": DetalheScene,
-  "scene-06-jardim": JardimScene,
-  "scene-07-pe": PeScene,
-  "scene-08-hoje": HojeScene,
+  "01-gancho": GanchoScene,
+  "02-pachacuti": PachacutiScene,
+  "03-subsolo": SubsoloScene,
+  "04-terracos": TerracosScene,
+  "05-pedras": PedrasScene,
+  "06-agua": AguaScene,
+  "07-abandono": AbandonoScene,
+  "08-hoje": HojeScene,
 };
 
 const FadeOut: React.FC = () => {

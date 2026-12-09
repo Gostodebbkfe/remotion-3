@@ -21,7 +21,7 @@ export const VO_KEYS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"] as const
 export type VoKey = (typeof VO_KEYS)[number];
 
 /** Durações planejadas no roteiro (s), uma por cena; somam SECONDS. */
-const PLANNED_SECONDS = [11.5, 10, 13, 11.5, 11, 10, 12, 11]; // vídeo 8 (Taj Mahal: "como foi construído — e por que ainda está de pé")
+const PLANNED_SECONDS = [11, 10.5, 12, 11.5, 12, 11, 11, 11]; // vídeo 9 (Machu Picchu)
 /** A 1ª fala entra depois do whoosh de abertura. */
 const FIRST_VO = 0.45;
 /** O corte de cada cena acontece este tanto antes da 1ª sílaba da sua fala. */
