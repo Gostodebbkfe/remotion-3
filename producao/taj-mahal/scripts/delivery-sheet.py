@@ -22,14 +22,15 @@ mp4, out = Path(sys.argv[1]), Path(sys.argv[2])
 SHEET = ROOT / "out" / "sheet"
 SHEET.mkdir(parents=True, exist_ok=True)
 
-# cortes REAIS v4 (src/data/scenes.ts com vo.json da voice-04; frames 390 · 828 · 1522 · 2084 · 2629 · 2951 · 3350 → 3720)
-CUTS = [390, 828, 1522, 2084, 2629, 2951, 3350]
-SCENES = ["1 gancho", "2 rota", "3 água", "4 Tesouro", "5 cidade", "6 escala", "7 terremoto", "8 hoje"]
-# quadros-chave: Siq · Tesouro · COMO? · caravana · vale · chuva · represa · canal · cisternas · parede lisa · fachada entalhada · urna ·
-# Qasr · teatro · rua · pins 800 · Túmulos Reais · Mosteiro · terremoto · QASR DESABA · TEATRO DESABA · RUA DESABA · INTACTAS ·
-# esvazia · hoje · trincheira (médio · close · planta) · Wadi Musa · fecho   (v3: closes da S7 e da S8 alinhados às palavras)
-KEY = [120, 300, 372, 560, 700, 800, 900, 1000, 1100, 1200, 1300, 1420, 1480, 1560, 1700, 1800, 1950, 2050, 2150, 2250, 2400, 2550,
-       2700, 2850, 2920, 3000, 3080, 3150, 3250, 3320, 3400, 3450, 3500, 3600, 3700]
+# cortes REAIS (src/data/scenes.ts com vo.json da voice-04; frames 365 · 696 · 1066 · 1414 · 1746 · 2024 · 2350 → 2700)
+CUTS = [365, 696, 1066, 1414, 1746, 2024, 2350]
+SCENES = ["1 gancho", "2 1631", "3 fundação", "4 mármore", "5 detalhe", "6 jardim", "7 de pé", "8 hoje"]
+# quadros-chave: rio · régua 73 m · COMO? · terreno vazio · selo 1631 · local da obra · corte do solo · poços · terraço · pedestal ·
+# mapa Makrana · rampa · núcleo de tijolo · seção (revestimento) · portal · pietra dura · caligrafia · minaretes · charbagh ·
+# espelho d'água · mesquita/jawab · simetria · raio-x do domo · duas cascas · inclinação · terremoto · túmulo fica · hoje ·
+# amarelado · lama de argila · 1983 · visitas · AGORA VOCÊ SABE
+KEY = [20, 100, 200, 330, 360, 470, 560, 640, 740, 860, 940, 1050, 1150, 1250, 1330, 1390, 1500, 1560, 1650, 1720, 1800, 1900,
+       2000, 2010, 2060, 2180, 2250, 2330, 2420, 2520, 2600, 2680, 2690]
 
 
 def scene_of(f: int) -> str:

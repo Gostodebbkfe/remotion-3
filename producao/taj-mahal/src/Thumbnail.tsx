@@ -54,7 +54,7 @@ export const ThumbnailStill: React.FC<{ frame: number }> = ({ frame }) => {
           FOI CONSTRUÍDO
         </div>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 56, color: PALETTE.accent, whiteSpace: "nowrap", textShadow: "0 8px 18px rgba(0,0,0,0.4)", ...stroke(4) }}>
-          — e por que ela ainda está de pé
+          — e por que ele ainda está de pé
         </div>
       </div>
 

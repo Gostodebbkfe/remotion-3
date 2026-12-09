@@ -16,6 +16,7 @@ folha de entrega). `remotion-problem-resolve-video.zip` é o pacote de referênc
 | Chichén Itzá | `producao/chichen-itza/` | `chichen-itza.mp4` (v3) |
 | Coliseu de Roma | `producao/coliseu/` | `coliseu.mp4` (v2 — ajustes) |
 | Petra | `producao/petra/` | `petra.mp4` (v4 — 124 s: narração reescrita com pedágio no portão, represa com andaimes, túnel de dentro, entalhe em três passos, Qasr com pódio e teatro com parede de cena; v3: "janelas" flutuantes removidas, terremoto em closes, trincheira em close e planta) |
+| Taj Mahal | `producao/taj-mahal/` | `taj.mp4` (v1 — 90 s · −14,0 LUFS: fundação em poços, mármore de Makrana, núcleo de tijolo sob o revestimento em corte, pietra dura, charbagh, domo duplo em raio-x e minaretes inclinados para fora) |
 
 `producao/cristo-redentor/` e `producao/muralha-da-china/` guardam as primeiras versões dos vídeos 2 e 3 (mantidas por histórico).
 Em cada projeto: `roteiro.md` (briefing, cenas, fontes, declarações), `README.md` (mapa do projeto + comandos),
