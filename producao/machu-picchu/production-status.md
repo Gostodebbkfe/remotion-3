@@ -18,3 +18,13 @@
   People (construtores/turistas), Effects (névoa, chuva, poeira sísmica, fantasma de deslizamento).
 - Trilhas convertidas p/ alvo único (faults, route, rain, cut) após bug de semântica on/off.
 -Storyboard: storyboard/sheet-v1.png (16 quadros, 8 cenas) — aguardando aprovação.
+
+## Fase 2 — render + QC (concluído, v1)
+- Render completo: 2700 quadros em 6468 s (1h48), concurrency=1 → out/machu-raw.mp4 (25,7 MB).
+- Loudnorm: input −18,35 LUFS → out/machu.mp4 (25,0 MB) −14 LUFS; pico −1,45 dBFS; 0 amostras ≥ −0,1 dBFS.
+- RMS por segundo: −14 a −22 dBFS (dinâmica consistente com a série).
+- flicker-probe (900–1020 e 2500–2620): holds limpos (diff 0,00–0,08, sem pops); picos apenas em
+  movimentos de câmera e springs de badges (aliasing de movimento, aceitável).
+- delivery-sheet: out/delivery-sheet.png (44 quadros) — sequência contínua, sem quadros pretos/quebrados.
+- Thumbnail: out/machu-thumbnail.png (1080×1920).
+- Áudio: 30 arquivos citados como ready (8 VO + 21 SFX + trilha).

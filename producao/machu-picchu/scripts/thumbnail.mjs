@@ -1,4 +1,4 @@
-// Renderiza a capa (thumbnail) do Short em resolução total: out/taj-thumbnail.png (1080×1920).
+// Renderiza a capa (thumbnail) do Short em resolução total: out/machu-thumbnail.png (1080×1920).
 // Rode a partir da raiz do projeto Remotion, depois de `source scripts/chromium-env.sh`:
 //   node scripts/thumbnail.mjs                 -> quadro padrão da composição (Root.tsx, THUMB_FRAME)
 //   FRAME=2340 node scripts/thumbnail.mjs      -> outro quadro do vídeo como fundo
@@ -10,7 +10,7 @@ import path from "node:path";
 
 const COMP = process.env.COMP ?? "Thumbnail";
 const SCALE = Number(process.env.SCALE ?? 1);
-const output = path.resolve(process.env.OUT ?? "out/taj-thumbnail.png");
+const output = path.resolve(process.env.OUT ?? "out/machu-thumbnail.png");
 mkdirSync(path.dirname(output), { recursive: true });
 
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.ENTRY ?? "src/index.ts") });
