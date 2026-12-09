@@ -1,0 +1,1215 @@
+{
+ "s1": {
+  "text": "Peru, 1450: a 2.430 metros, entre dois picos e sobre duas falhas geológicas, os incas erguem uma cidade de pedra. Cinco séculos de chuva e terremotos — e nenhum muro caiu. Como?",
+  "seconds": 13.439,
+  "words": [
+   {
+    "text": "Peru,",
+    "start": 0.04,
+    "end": 0.4
+   },
+   {
+    "text": "1450:",
+    "start": 0.57,
+    "end": 2.1
+   },
+   {
+    "text": "a",
+    "start": 2.29,
+    "end": 2.88
+   },
+   {
+    "text": "2.430",
+    "start": 2.88,
+    "end": 3.471
+   },
+   {
+    "text": "metros,",
+    "start": 3.471,
+    "end": 4.43
+   },
+   {
+    "text": "entre",
+    "start": 4.63,
+    "end": 4.983
+   },
+   {
+    "text": "dois",
+    "start": 4.983,
+    "end": 5.201
+   },
+   {
+    "text": "picos",
+    "start": 5.201,
+    "end": 5.554
+   },
+   {
+    "text": "e",
+    "start": 5.554,
+    "end": 5.771
+   },
+   {
+    "text": "sobre",
+    "start": 5.771,
+    "end": 6.124
+   },
+   {
+    "text": "duas",
+    "start": 6.124,
+    "end": 6.342
+   },
+   {
+    "text": "falhas",
+    "start": 6.342,
+    "end": 6.695
+   },
+   {
+    "text": "geológicas,",
+    "start": 6.695,
+    "end": 7.32
+   },
+   {
+    "text": "os",
+    "start": 7.58,
+    "end": 7.747
+   },
+   {
+    "text": "incas",
+    "start": 7.747,
+    "end": 8.02
+   },
+   {
+    "text": "erguem",
+    "start": 8.02,
+    "end": 8.292
+   },
+   {
+    "text": "uma",
+    "start": 8.292,
+    "end": 8.564
+   },
+   {
+    "text": "cidade",
+    "start": 8.564,
+    "end": 8.94
+   },
+   {
+    "text": "de",
+    "start": 8.94,
+    "end": 9.108
+   },
+   {
+    "text": "pedra.",
+    "start": 9.108,
+    "end": 9.38
+   },
+   {
+    "text": "Cinco",
+    "start": 9.6,
+    "end": 9.918
+   },
+   {
+    "text": "séculos",
+    "start": 9.918,
+    "end": 10.358
+   },
+   {
+    "text": "de",
+    "start": 10.358,
+    "end": 10.553
+   },
+   {
+    "text": "chuva",
+    "start": 10.553,
+    "end": 10.871
+   },
+   {
+    "text": "e",
+    "start": 10.871,
+    "end": 11.066
+   },
+   {
+    "text": "terremotos",
+    "start": 11.066,
+    "end": 11.628
+   },
+   {
+    "text": "—",
+    "start": 11.628,
+    "end": 11.824
+   },
+   {
+    "text": "e",
+    "start": 11.824,
+    "end": 12.019
+   },
+   {
+    "text": "nenhum",
+    "start": 12.019,
+    "end": 12.337
+   },
+   {
+    "text": "muro",
+    "start": 12.337,
+    "end": 12.655
+   },
+   {
+    "text": "caiu.",
+    "start": 12.655,
+    "end": 12.85
+   },
+   {
+    "text": "Como?",
+    "start": 13.06,
+    "end": 13.38
+   }
+  ]
+ },
+ "s2": {
+  "text": "Pachacuti, o nono inca, escolhe esta crista: rota entre Cusco e a selva, picos sagrados no horizonte. Machu Picchu nasce retiro real e santuário — praças, templos e jardins suspensos.",
+  "seconds": 10.787,
+  "words": [
+   {
+    "text": "Pachacuti,",
+    "start": 0.04,
+    "end": 0.593
+   },
+   {
+    "text": "o",
+    "start": 0.593,
+    "end": 0.785
+   },
+   {
+    "text": "nono",
+    "start": 0.785,
+    "end": 1.098
+   },
+   {
+    "text": "inca,",
+    "start": 1.098,
+    "end": 1.41
+   },
+   {
+    "text": "escolhe",
+    "start": 1.54,
+    "end": 1.97
+   },
+   {
+    "text": "esta",
+    "start": 1.97,
+    "end": 2.28
+   },
+   {
+    "text": "crista:",
+    "start": 2.28,
+    "end": 2.59
+   },
+   {
+    "text": "rota",
+    "start": 2.81,
+    "end": 3.106
+   },
+   {
+    "text": "entre",
+    "start": 3.106,
+    "end": 3.403
+   },
+   {
+    "text": "Cusco",
+    "start": 3.403,
+    "end": 3.699
+   },
+   {
+    "text": "e",
+    "start": 3.699,
+    "end": 3.881
+   },
+   {
+    "text": "a",
+    "start": 3.881,
+    "end": 4.064
+   },
+   {
+    "text": "selva,",
+    "start": 4.064,
+    "end": 4.36
+   },
+   {
+    "text": "picos",
+    "start": 4.56,
+    "end": 4.866
+   },
+   {
+    "text": "sagrados",
+    "start": 4.866,
+    "end": 5.29
+   },
+   {
+    "text": "no",
+    "start": 5.29,
+    "end": 5.478
+   },
+   {
+    "text": "horizonte.",
+    "start": 5.478,
+    "end": 6.02
+   },
+   {
+    "text": "Machu",
+    "start": 6.23,
+    "end": 6.487
+   },
+   {
+    "text": "Picchu",
+    "start": 6.487,
+    "end": 6.743
+   },
+   {
+    "text": "nasce",
+    "start": 6.743,
+    "end": 7.0
+   },
+   {
+    "text": "retiro",
+    "start": 7.0,
+    "end": 7.355
+   },
+   {
+    "text": "real",
+    "start": 7.355,
+    "end": 7.513
+   },
+   {
+    "text": "e",
+    "start": 7.513,
+    "end": 7.67
+   },
+   {
+    "text": "santuário",
+    "start": 7.67,
+    "end": 8.026
+   },
+   {
+    "text": "—",
+    "start": 8.026,
+    "end": 8.183
+   },
+   {
+    "text": "praças,",
+    "start": 8.183,
+    "end": 8.44
+   },
+   {
+    "text": "templos",
+    "start": 8.65,
+    "end": 9.175
+   },
+   {
+    "text": "e",
+    "start": 9.175,
+    "end": 9.498
+   },
+   {
+    "text": "jardins",
+    "start": 9.498,
+    "end": 10.023
+   },
+   {
+    "text": "suspensos.",
+    "start": 10.023,
+    "end": 10.75
+   }
+  ]
+ },
+ "s3": {
+  "text": "Mas a maior parte da obra ninguém vê: por baixo, fundações e drenos subterrâneos de cascalho. Sessenta por cento do esforço está no subsolo. Sem ele, a montanha deslizaria.",
+  "seconds": 10.412,
+  "words": [
+   {
+    "text": "Mas",
+    "start": 0.04,
+    "end": 0.236
+   },
+   {
+    "text": "a",
+    "start": 0.236,
+    "end": 0.433
+   },
+   {
+    "text": "maior",
+    "start": 0.433,
+    "end": 0.629
+   },
+   {
+    "text": "parte",
+    "start": 0.629,
+    "end": 0.949
+   },
+   {
+    "text": "da",
+    "start": 0.949,
+    "end": 1.145
+   },
+   {
+    "text": "obra",
+    "start": 1.145,
+    "end": 1.464
+   },
+   {
+    "text": "ninguém",
+    "start": 1.464,
+    "end": 1.784
+   },
+   {
+    "text": "vê:",
+    "start": 1.784,
+    "end": 1.98
+   },
+   {
+    "text": "por",
+    "start": 2.2,
+    "end": 2.436
+   },
+   {
+    "text": "baixo,",
+    "start": 2.436,
+    "end": 2.82
+   },
+   {
+    "text": "fundações",
+    "start": 2.94,
+    "end": 3.455
+   },
+   {
+    "text": "e",
+    "start": 3.455,
+    "end": 3.685
+   },
+   {
+    "text": "drenos",
+    "start": 3.685,
+    "end": 4.057
+   },
+   {
+    "text": "subterrâneos",
+    "start": 4.057,
+    "end": 4.715
+   },
+   {
+    "text": "de",
+    "start": 4.715,
+    "end": 4.945
+   },
+   {
+    "text": "cascalho.",
+    "start": 4.945,
+    "end": 5.46
+   },
+   {
+    "text": "Sessenta",
+    "start": 5.8,
+    "end": 6.202
+   },
+   {
+    "text": "por",
+    "start": 6.202,
+    "end": 6.38
+   },
+   {
+    "text": "cento",
+    "start": 6.38,
+    "end": 6.67
+   },
+   {
+    "text": "do",
+    "start": 6.67,
+    "end": 6.848
+   },
+   {
+    "text": "esforço",
+    "start": 6.848,
+    "end": 7.25
+   },
+   {
+    "text": "está",
+    "start": 7.25,
+    "end": 7.54
+   },
+   {
+    "text": "no",
+    "start": 7.54,
+    "end": 7.718
+   },
+   {
+    "text": "subsolo.",
+    "start": 7.718,
+    "end": 8.12
+   },
+   {
+    "text": "Sem",
+    "start": 8.45,
+    "end": 8.66
+   },
+   {
+    "text": "ele,",
+    "start": 8.66,
+    "end": 9.0
+   },
+   {
+    "text": "a",
+    "start": 9.13,
+    "end": 9.331
+   },
+   {
+    "text": "montanha",
+    "start": 9.331,
+    "end": 9.783
+   },
+   {
+    "text": "deslizaria.",
+    "start": 9.783,
+    "end": 10.36
+   }
+  ]
+ },
+ "s4": {
+  "text": "Setecentos terraços sobem a encosta: por dentro, camadas de pedra, cascalho, areia e solo — um filtro que bebe a chuva. Os terraços seguram a montanha e alimentam a cidade.",
+  "seconds": 10.366,
+  "words": [
+   {
+    "text": "Setecentos",
+    "start": 0.03,
+    "end": 0.66
+   },
+   {
+    "text": "terraços",
+    "start": 0.66,
+    "end": 1.152
+   },
+   {
+    "text": "sobem",
+    "start": 1.152,
+    "end": 1.508
+   },
+   {
+    "text": "a",
+    "start": 1.508,
+    "end": 1.727
+   },
+   {
+    "text": "encosta:",
+    "start": 1.727,
+    "end": 2.22
+   },
+   {
+    "text": "por",
+    "start": 2.55,
+    "end": 2.891
+   },
+   {
+    "text": "dentro,",
+    "start": 2.891,
+    "end": 3.444
+   },
+   {
+    "text": "camadas",
+    "start": 3.444,
+    "end": 4.21
+   },
+   {
+    "text": "de",
+    "start": 4.21,
+    "end": 4.551
+   },
+   {
+    "text": "pedra,",
+    "start": 4.551,
+    "end": 5.104
+   },
+   {
+    "text": "cascalho,",
+    "start": 5.104,
+    "end": 5.87
+   },
+   {
+    "text": "areia",
+    "start": 6.07,
+    "end": 6.233
+   },
+   {
+    "text": "e",
+    "start": 6.233,
+    "end": 6.334
+   },
+   {
+    "text": "solo",
+    "start": 6.334,
+    "end": 6.497
+   },
+   {
+    "text": "—",
+    "start": 6.497,
+    "end": 6.598
+   },
+   {
+    "text": "um",
+    "start": 6.598,
+    "end": 6.699
+   },
+   {
+    "text": "filtro",
+    "start": 6.699,
+    "end": 6.862
+   },
+   {
+    "text": "que",
+    "start": 6.862,
+    "end": 6.963
+   },
+   {
+    "text": "bebe",
+    "start": 6.963,
+    "end": 7.126
+   },
+   {
+    "text": "a",
+    "start": 7.126,
+    "end": 7.227
+   },
+   {
+    "text": "chuva.",
+    "start": 7.227,
+    "end": 7.39
+   },
+   {
+    "text": "Os",
+    "start": 7.72,
+    "end": 7.89
+   },
+   {
+    "text": "terraços",
+    "start": 7.89,
+    "end": 8.274
+   },
+   {
+    "text": "seguram",
+    "start": 8.274,
+    "end": 8.551
+   },
+   {
+    "text": "a",
+    "start": 8.551,
+    "end": 8.722
+   },
+   {
+    "text": "montanha",
+    "start": 8.722,
+    "end": 9.105
+   },
+   {
+    "text": "e",
+    "start": 9.105,
+    "end": 9.276
+   },
+   {
+    "text": "alimentam",
+    "start": 9.276,
+    "end": 9.766
+   },
+   {
+    "text": "a",
+    "start": 9.766,
+    "end": 9.936
+   },
+   {
+    "text": "cidade.",
+    "start": 9.936,
+    "end": 10.32
+   }
+  ]
+ },
+ "s5": {
+  "text": "O granito vem da própria montanha: uma pedreira no meio da cidade. Pedras encaixadas sem argamassa: trapezoidais, inclinadas para dentro — quando a terra treme, os muros dançam e voltam ao lugar.",
+  "seconds": 11.371,
+  "words": [
+   {
+    "text": "O",
+    "start": 0.03,
+    "end": 0.224
+   },
+   {
+    "text": "granito",
+    "start": 0.224,
+    "end": 0.66
+   },
+   {
+    "text": "vem",
+    "start": 0.66,
+    "end": 0.854
+   },
+   {
+    "text": "da",
+    "start": 0.854,
+    "end": 1.048
+   },
+   {
+    "text": "própria",
+    "start": 1.048,
+    "end": 1.364
+   },
+   {
+    "text": "montanha:",
+    "start": 1.364,
+    "end": 1.8
+   },
+   {
+    "text": "uma",
+    "start": 2.01,
+    "end": 2.302
+   },
+   {
+    "text": "pedreira",
+    "start": 2.302,
+    "end": 2.706
+   },
+   {
+    "text": "no",
+    "start": 2.706,
+    "end": 2.886
+   },
+   {
+    "text": "meio",
+    "start": 2.886,
+    "end": 3.066
+   },
+   {
+    "text": "da",
+    "start": 3.066,
+    "end": 3.246
+   },
+   {
+    "text": "cidade.",
+    "start": 3.246,
+    "end": 3.65
+   },
+   {
+    "text": "Pedras",
+    "start": 3.99,
+    "end": 4.347
+   },
+   {
+    "text": "encaixadas",
+    "start": 4.347,
+    "end": 4.979
+   },
+   {
+    "text": "sem",
+    "start": 4.979,
+    "end": 5.198
+   },
+   {
+    "text": "argamassa:",
+    "start": 5.198,
+    "end": 5.83
+   },
+   {
+    "text": "trapezoidais,",
+    "start": 6.03,
+    "end": 8.11
+   },
+   {
+    "text": "inclinadas",
+    "start": 8.32,
+    "end": 8.532
+   },
+   {
+    "text": "para",
+    "start": 8.532,
+    "end": 8.652
+   },
+   {
+    "text": "dentro",
+    "start": 8.652,
+    "end": 8.772
+   },
+   {
+    "text": "—",
+    "start": 8.772,
+    "end": 8.846
+   },
+   {
+    "text": "quando",
+    "start": 8.846,
+    "end": 8.966
+   },
+   {
+    "text": "a",
+    "start": 8.966,
+    "end": 9.04
+   },
+   {
+    "text": "terra",
+    "start": 9.04,
+    "end": 9.16
+   },
+   {
+    "text": "treme,",
+    "start": 9.16,
+    "end": 9.28
+   },
+   {
+    "text": "os",
+    "start": 9.49,
+    "end": 9.682
+   },
+   {
+    "text": "muros",
+    "start": 9.682,
+    "end": 9.993
+   },
+   {
+    "text": "dançam",
+    "start": 9.993,
+    "end": 10.304
+   },
+   {
+    "text": "e",
+    "start": 10.304,
+    "end": 10.496
+   },
+   {
+    "text": "voltam",
+    "start": 10.496,
+    "end": 10.807
+   },
+   {
+    "text": "ao",
+    "start": 10.807,
+    "end": 10.999
+   },
+   {
+    "text": "lugar.",
+    "start": 10.999,
+    "end": 11.31
+   }
+  ]
+ },
+ "s6": {
+  "text": "Da nascente, um canal de setecentos e cinquenta metros: dezesseis fontes em escada, a primeira do imperador. E cento e vinte e nove drenos levam a tormenta embora.",
+  "seconds": 8.831,
+  "words": [
+   {
+    "text": "Da",
+    "start": 0.03,
+    "end": 0.228
+   },
+   {
+    "text": "nascente,",
+    "start": 0.228,
+    "end": 0.674
+   },
+   {
+    "text": "um",
+    "start": 0.674,
+    "end": 0.873
+   },
+   {
+    "text": "canal",
+    "start": 0.873,
+    "end": 1.195
+   },
+   {
+    "text": "de",
+    "start": 1.195,
+    "end": 1.393
+   },
+   {
+    "text": "setecentos",
+    "start": 1.393,
+    "end": 1.963
+   },
+   {
+    "text": "e",
+    "start": 1.963,
+    "end": 2.162
+   },
+   {
+    "text": "cinquenta",
+    "start": 2.162,
+    "end": 2.608
+   },
+   {
+    "text": "metros:",
+    "start": 2.608,
+    "end": 2.93
+   },
+   {
+    "text": "dezesseis",
+    "start": 3.13,
+    "end": 3.601
+   },
+   {
+    "text": "fontes",
+    "start": 3.601,
+    "end": 3.94
+   },
+   {
+    "text": "em",
+    "start": 3.94,
+    "end": 4.149
+   },
+   {
+    "text": "escada,",
+    "start": 4.149,
+    "end": 4.62
+   },
+   {
+    "text": "a",
+    "start": 4.83,
+    "end": 4.984
+   },
+   {
+    "text": "primeira",
+    "start": 4.984,
+    "end": 5.332
+   },
+   {
+    "text": "do",
+    "start": 5.332,
+    "end": 5.486
+   },
+   {
+    "text": "imperador.",
+    "start": 5.486,
+    "end": 5.93
+   },
+   {
+    "text": "E",
+    "start": 6.14,
+    "end": 6.299
+   },
+   {
+    "text": "cento",
+    "start": 6.299,
+    "end": 6.557
+   },
+   {
+    "text": "e",
+    "start": 6.557,
+    "end": 6.716
+   },
+   {
+    "text": "vinte",
+    "start": 6.716,
+    "end": 6.974
+   },
+   {
+    "text": "e",
+    "start": 6.974,
+    "end": 7.132
+   },
+   {
+    "text": "nove",
+    "start": 7.132,
+    "end": 7.391
+   },
+   {
+    "text": "drenos",
+    "start": 7.391,
+    "end": 7.649
+   },
+   {
+    "text": "levam",
+    "start": 7.649,
+    "end": 7.907
+   },
+   {
+    "text": "a",
+    "start": 7.907,
+    "end": 8.065
+   },
+   {
+    "text": "tormenta",
+    "start": 8.065,
+    "end": 8.423
+   },
+   {
+    "text": "embora.",
+    "start": 8.423,
+    "end": 8.78
+   }
+  ]
+ },
+ "s7": {
+  "text": "Por volta de 1550, com o império em guerra, a cidade é esvaziada. A floresta a cobre, e os espanhóis nunca a encontram: nenhum saque, nenhuma reforma.",
+  "seconds": 10.08,
+  "words": [
+   {
+    "text": "Por",
+    "start": 0.02,
+    "end": 0.218
+   },
+   {
+    "text": "volta",
+    "start": 0.218,
+    "end": 0.539
+   },
+   {
+    "text": "de",
+    "start": 0.539,
+    "end": 0.737
+   },
+   {
+    "text": "1550,",
+    "start": 0.737,
+    "end": 1.8
+   },
+   {
+    "text": "com",
+    "start": 1.8,
+    "end": 1.998
+   },
+   {
+    "text": "o",
+    "start": 1.998,
+    "end": 2.196
+   },
+   {
+    "text": "império",
+    "start": 2.196,
+    "end": 2.641
+   },
+   {
+    "text": "em",
+    "start": 2.641,
+    "end": 2.839
+   },
+   {
+    "text": "guerra,",
+    "start": 2.839,
+    "end": 3.16
+   },
+   {
+    "text": "a",
+    "start": 3.37,
+    "end": 3.557
+   },
+   {
+    "text": "cidade",
+    "start": 3.557,
+    "end": 3.977
+   },
+   {
+    "text": "é",
+    "start": 3.977,
+    "end": 4.163
+   },
+   {
+    "text": "esvaziada.",
+    "start": 4.163,
+    "end": 4.7
+   },
+   {
+    "text": "A",
+    "start": 4.91,
+    "end": 5.099
+   },
+   {
+    "text": "floresta",
+    "start": 5.099,
+    "end": 5.524
+   },
+   {
+    "text": "a",
+    "start": 5.524,
+    "end": 5.713
+   },
+   {
+    "text": "cobre,",
+    "start": 5.713,
+    "end": 6.02
+   },
+   {
+    "text": "e",
+    "start": 6.23,
+    "end": 6.416
+   },
+   {
+    "text": "os",
+    "start": 6.416,
+    "end": 6.603
+   },
+   {
+    "text": "espanhóis",
+    "start": 6.603,
+    "end": 7.022
+   },
+   {
+    "text": "nunca",
+    "start": 7.022,
+    "end": 7.325
+   },
+   {
+    "text": "a",
+    "start": 7.325,
+    "end": 7.511
+   },
+   {
+    "text": "encontram:",
+    "start": 7.511,
+    "end": 7.93
+   },
+   {
+    "text": "nenhum",
+    "start": 8.16,
+    "end": 8.55
+   },
+   {
+    "text": "saque,",
+    "start": 8.55,
+    "end": 8.94
+   },
+   {
+    "text": "nenhuma",
+    "start": 9.14,
+    "end": 9.58
+   },
+   {
+    "text": "reforma.",
+    "start": 9.58,
+    "end": 10.02
+   }
+  ]
+ },
+ "s8": {
+  "text": "Revelada ao mundo em 1911, Patrimônio da Humanidade em 1983. O segredo nunca esteve nas pedras: esteve no que há debaixo delas. Agora você sabe.",
+  "seconds": 10.564,
+  "words": [
+   {
+    "text": "Revelada",
+    "start": 0.05,
+    "end": 0.571
+   },
+   {
+    "text": "ao",
+    "start": 0.571,
+    "end": 0.752
+   },
+   {
+    "text": "mundo",
+    "start": 0.752,
+    "end": 1.046
+   },
+   {
+    "text": "em",
+    "start": 1.046,
+    "end": 1.227
+   },
+   {
+    "text": "1911,",
+    "start": 1.227,
+    "end": 2.2
+   },
+   {
+    "text": "Patrimônio",
+    "start": 2.4,
+    "end": 2.945
+   },
+   {
+    "text": "da",
+    "start": 2.945,
+    "end": 3.134
+   },
+   {
+    "text": "Humanidade",
+    "start": 3.134,
+    "end": 3.797
+   },
+   {
+    "text": "em",
+    "start": 3.797,
+    "end": 3.987
+   },
+   {
+    "text": "1983.",
+    "start": 3.987,
+    "end": 5.36
+   },
+   {
+    "text": "O",
+    "start": 5.68,
+    "end": 5.868
+   },
+   {
+    "text": "segredo",
+    "start": 5.868,
+    "end": 6.29
+   },
+   {
+    "text": "nunca",
+    "start": 6.29,
+    "end": 6.595
+   },
+   {
+    "text": "esteve",
+    "start": 6.595,
+    "end": 7.017
+   },
+   {
+    "text": "nas",
+    "start": 7.017,
+    "end": 7.205
+   },
+   {
+    "text": "pedras:",
+    "start": 7.205,
+    "end": 7.51
+   },
+   {
+    "text": "esteve",
+    "start": 7.71,
+    "end": 8.119
+   },
+   {
+    "text": "no",
+    "start": 8.119,
+    "end": 8.301
+   },
+   {
+    "text": "que",
+    "start": 8.301,
+    "end": 8.483
+   },
+   {
+    "text": "há",
+    "start": 8.483,
+    "end": 8.665
+   },
+   {
+    "text": "debaixo",
+    "start": 8.665,
+    "end": 9.074
+   },
+   {
+    "text": "delas.",
+    "start": 9.074,
+    "end": 9.37
+   },
+   {
+    "text": "Agora",
+    "start": 9.56,
+    "end": 9.945
+   },
+   {
+    "text": "você",
+    "start": 9.945,
+    "end": 10.222
+   },
+   {
+    "text": "sabe.",
+    "start": 10.222,
+    "end": 10.5
+   }
+  ]
+ }
+}
