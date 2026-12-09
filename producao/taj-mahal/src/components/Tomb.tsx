@@ -94,7 +94,9 @@ export const Tomb: React.FC = () => {
   const ramp = c01(track("ramp.on", frame, 0));
 
   const geos = useMemo(() => ({
-    core: planGeometry(TOMB.half, H),
+    // topo do núcleo 12 cm ABAIXO do topo do revestimento: com os dois coplanares em
+    // TOMB.roof o telhado ficava em z-fighting ("teto piscando") nos movimentos de câmera
+    core: planGeometry(TOMB.half, H - 0.12),
     veneer: planGeometry(TOMB.half + 0.6, H),
     drum: new THREE.CylinderGeometry(13.5, 13.5, DOME.drumTop - TOMB.roof, 24),
     outer: lathe(onionProfile),
@@ -278,8 +280,12 @@ export const Tomb: React.FC = () => {
         <group position={[TOMB.x, T, TOMB.z]} scale={[1, domeB, 1]}>
           <mesh geometry={geos.drum} position={[0, TOMB.roof - T + (DOME.drumTop - TOMB.roof) / 2, 0]} castShadow material={mats.shell} />
           <mesh geometry={geos.outer} position={[0, DOME.drumTop - T, 0]} castShadow material={mats.shell} />
-          {/* lama de argila sobre o domo (cena 8) */}
-          <mesh geometry={geos.outer} position={[0, DOME.drumTop - T, 0]} scale={[1.015, 1.012, 1.015]} material={mats.mudShell} />
+          {/* lama de argila sobre o domo (cena 8): só existe com mud > 0 — mesmo com
+              opacity 0 um mesh transparente escreve profundidade e recortava a água/
+              transparentes atrás da silhueta do domo */}
+          {mud > 0.002 ? (
+            <mesh geometry={geos.outer} position={[0, DOME.drumTop - T, 0]} scale={[1.015, 1.012, 1.015]} material={mats.mudShell} />
+          ) : null}
           {/* casca interna (visível no raio-x) */}
           <mesh geometry={geos.inner} position={[0, DOME.innerCrown - 8.8 - T, 0]} material={mats.inner} />
           {/* filete no alto do tambor e anel de lótus na base do domo */}

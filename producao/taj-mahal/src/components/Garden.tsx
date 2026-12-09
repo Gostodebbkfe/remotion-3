@@ -145,9 +145,11 @@ export const Garden: React.FC = () => {
             <boxGeometry args={[GARDEN.x1 - GARDEN.x0, 0.16, GARDEN.z1 - GARDEN.z0]} />
             <primitive object={walkMat} attach="material" />
           </mesh>
+          {/* gramados 6 cm acima dos caminhos (topo T+0.22 vs T+0.16): topos coplanares
+              causavam z-fighting — o "pisca"/listras do chão do jardim com câmera em movimento */}
           {[[GARDEN.x0 + 16, -14, 16, CROSS_Z - 10], [14, GARDEN.x1 - 16, 16, CROSS_Z - 10], [GARDEN.x0 + 16, -14, CROSS_Z + 10, GARDEN.z1 - 12], [14, GARDEN.x1 - 16, CROSS_Z + 10, GARDEN.z1 - 12]].map(([x0, x1, z0, z1], i) => (
-            <mesh key={i} position={[(x0 + x1) / 2, T + 0.12, (z0 + z1) / 2]} receiveShadow>
-              <boxGeometry args={[x1 - x0, 0.08, z1 - z0]} />
+            <mesh key={i} position={[(x0 + x1) / 2, T + 0.15, (z0 + z1) / 2]} receiveShadow>
+              <boxGeometry args={[x1 - x0, 0.14, z1 - z0]} />
               <primitive object={lawnMat} attach="material" />
             </mesh>
           ))}

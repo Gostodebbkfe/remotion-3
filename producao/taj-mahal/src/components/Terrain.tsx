@@ -55,9 +55,13 @@ export const Terrain: React.FC = () => {
         const delay = (j / NZ) * 0.75 + ((i + (j % 2) * 0.5) / NX) * 0.25;
         const p = Math.min(1, Math.max(0, (terrace - delay) / 0.25));
         if (p <= 0.002) continue;
+        // micro-degrau determinístico no topo (≤ 2,4 cm): os blocos se sobrepõem 6 cm em
+        // planta para esconder emendas durante a subida; topos exatamente coplanares no
+        // terraço pronto causavam z-fighting no chão visto de cima/grande angular
+        const h = 3 * p - ((i + 2 * j) % 3) * 0.012 * p;
         out.push({
-          p: [TERRACE.x0 + (i + 0.5) * dx, GROUND_Y + 1.5 * p, TERRACE.z0 + (j + 0.5) * dz],
-          s: [dx + 0.06, 3 * p, dz + 0.06],
+          p: [TERRACE.x0 + (i + 0.5) * dx, GROUND_Y + h / 2, TERRACE.z0 + (j + 0.5) * dz],
+          s: [dx + 0.06, h, dz + 0.06],
           c: (i * 7 + j * 3) % 11 === 0 ? PALETTE.sandstoneDark : PALETTE.sandstone,
         });
       }
@@ -150,10 +154,11 @@ export const Terrain: React.FC = () => {
       {/* terraço de arenito vermelho: contém o conjunto; na cena 3 sobe em 8 faixas (do rio para o sul), cada faixa em
           10 blocos que levantam um a um — os trabalhadores (People) pisam nas faixas já erguidas */}
       <Instanced items={terraceItems} geometry={UNIT_BOX} material={terraceMat} color={null} shadow />
-      {/* muro de contenção na face do rio (mais escuro) */}
+      {/* muro de contenção na face do rio (mais escuro): 2 cm acima do topo das faixas e
+          10 cm para fora da face do rio — coplanaridade ali causava z-fighting na borda */}
       {terrace > 0.98 ? (
-        <mesh position={[0, GROUND_Y + 1.5, TERRACE.z0 + 0.6]} castShadow receiveShadow>
-          <boxGeometry args={[TERRACE.x1 - TERRACE.x0, 3, 1.2]} />
+        <mesh position={[0, GROUND_Y + 1.51, TERRACE.z0 + 0.55]} castShadow receiveShadow>
+          <boxGeometry args={[TERRACE.x1 - TERRACE.x0, 3.02, 1.3]} />
           <meshStandardMaterial color={PALETTE.sandstoneDark} {...MATTE} />
         </mesh>
       ) : null}
