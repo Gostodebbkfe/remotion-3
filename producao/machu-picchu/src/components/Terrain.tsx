@@ -158,12 +158,12 @@ const Overlays3D: React.FC = () => {
       {faults > 0.02 ? (
         <group>
           <mesh position={[-60, 3, -40]} rotation={[0, 0.5, 0]}>
-            <boxGeometry args={[520, 0.6, 2.4]} />
-            <meshStandardMaterial color={PALETTE.negative} transparent opacity={0.6 * faults} {...MATTE} />
+            <boxGeometry args={[520, 0.8, 3.4]} />
+            <meshStandardMaterial color={PALETTE.negative} transparent opacity={0.85 * faults} {...MATTE} />
           </mesh>
           <mesh position={[50, 3, 60]} rotation={[0, -0.4, 0]}>
-            <boxGeometry args={[520, 0.6, 2.4]} />
-            <meshStandardMaterial color={PALETTE.negative} transparent opacity={0.6 * faults} {...MATTE} />
+            <boxGeometry args={[520, 0.8, 3.4]} />
+            <meshStandardMaterial color={PALETTE.negative} transparent opacity={0.85 * faults} {...MATTE} />
           </mesh>
         </group>
       ) : null}

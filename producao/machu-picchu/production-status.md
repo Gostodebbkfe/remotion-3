@@ -10,3 +10,11 @@
 - [ ] Motor 3D (`src/components/`) e overlays (`src/scenes/`)
 - [ ] Storyboard para aprovação
 - [ ] Render + QC + folha + capa + commit de entrega
+
+## Fase 1b — motor 3D v1 (concluído)
+- Componentes: Terrain (crista, terraços N/S, pedreira, floresta, falhas/rota), City (muro, praça,
+  30 edifícios c/ palha, Templo do Sol, Intihuatana, muro-demo), Water (nascente, canal 749 m,
+  16 fontes em vala, drenos), Underground (testemunho de camadas + drenos + vista explodida no s8),
+  People (construtores/turistas), Effects (névoa, chuva, poeira sísmica, fantasma de deslizamento).
+- Trilhas convertidas p/ alvo único (faults, route, rain, cut) após bug de semântica on/off.
+-Storyboard: storyboard/sheet-v1.png (16 quadros, 8 cenas) — aguardando aprovação.

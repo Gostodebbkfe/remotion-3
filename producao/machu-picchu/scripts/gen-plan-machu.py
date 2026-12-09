@@ -87,7 +87,7 @@ const P = {
   fountClose: orbit([-25, 2, -10], 80, 15, 9),    // a escadaria de fontes em close
   cityFull: orbit([0, 30, -20], 640, 215, 19),    // a cidade completa com telhados, do noroeste
   todayWide: orbit([0, 40, 0], 950, 190, 17),     // o cartão final de hoje
-  ghostCut: orbit([60, -14, -20], 460, 62, 12),     // corte fantasmas: o que há debaixo das pedras
+  ghostCut: orbit([95, 2, -20], 400, 62, 12),     // corte fantasmas: o que há debaixo das pedras
 };
 '''
 
