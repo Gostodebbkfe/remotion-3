@@ -94,7 +94,7 @@ def narr(k):
 # ---------------------------------------------------------------- cabeçalho (tipos + utilitários) do plano do vídeo 4
 header = OLD[:OLD.index("/** Poses de câmera em comum")]
 header = header.replace('import { CENOTE_CENTER, CENOTE_INNER, PYRAMID_HALF, QUARRY_TARGET } from "./src/components/siteConstants";',
-                        'import { QUARRY, TOMB } from "./src/components/siteConstants";')
+                        'import { QUARRY, SHAH, TOMB } from "./src/components/siteConstants";')
 assert "siteConstants" in header
 header = re.sub(r"// scene-plan\.ts — Fase 1 \(roteiro, 2026-12-05\)\..*?câmera/áudio são LOCAIS à cena; startFrame é global\.",
                 "// scene-plan.ts — Fase 1 (roteiro de 2026-12-08, vídeo 8). Contrato de dados; src/data/scenes.ts é a cópia em\n"
@@ -120,10 +120,14 @@ const P = {
   riverFront: orbit([0, 36, TOMB.z], 330, 180, 2), // na margem norte (Mehtab Bagh), ao nível do rio: o Taj inteiro, o rio em primeiro plano
   ganchoHigh: orbit([0, 25, 40], 520, 180, 18), // grua sobre o rio: o conjunto inteiro, o jardim e a cidade atrás
   siteWide: orbit([0, 30, 150], 700, 0, 26), // do sul, sobre a cidade: o terreno vazio, o rio e o forte
+  shahView: orbit([1.5, 2.8, SHAH[2] + 1.3], 27, 268, 10), // de perfil, do oeste: o imperador aponta para a direita, sobre o terreno da obra
+  softClose: orbit([0, 1.8, -60], 30, 318, 20), // close do terreno da obra: a pedra de prova afunda no solo macio
+  terraceTop: orbit([0, 5, -30], 400, 160, 34), // de cima, do nordeste: as faixas do terraço subindo do rio para o sul e o pedestal
+  quarryClose: orbit([QUARRY[0] + 4, 6, QUARRY[2]], 330, 30, 26), // a pedreira de Makrana de perto: blocos, elefantes e pedreiros
   foundationCut: orbit([0, -2, -70], 420, 180, 30), // no rio, olhando a margem de cima: o corte do solo e a grade de poços
   terraceClose: orbit([0, 18, TOMB.z], 280, 180, 6), // do rio: o terraço de arenito em primeiro plano e, sobre ele, o pedestal de mármore
   makranaMap: orbit([QUARRY[0] / 2, 1, QUARRY[2]], 1300, 0, 38), // plano geral do oeste, de cima: a pedreira, a rota e a obra (esquemático)
-  rampView: orbit([0, 20, TOMB.z + 10], 260, 300, 22), // do oeste, de cima: a rampa de terra encostada na face sul
+  rampView: orbit([0, 16, 5], 175, 300, 22), // do oeste, de cima: a rampa de terra encostada na face sul
   coreClose: orbit([-18, 25, TOMB.z], 200, 180, 6), // de norte, no corpo (deslocada para oeste): a seção mostra o núcleo de tijolo e a borda de mármore
   portalClose: orbit([0, 25, TOMB.z], 240, 0, 4), // do jardim, de frente para o portal sul: o arco, a caligrafia e as flores
   minaretsWide: orbit([0, 36, TOMB.z], 420, 20, 8), // do sudeste: os quatro minaretes emoldurando o domo
@@ -170,14 +174,15 @@ cams = [
     # s1: do rio, baixo (o Taj refletido); sobe em grua no "Quatro séculos" (W16) e fica no plano geral até o "Como?"
     'key(0, P.riverFront), key(10, P.riverFront, "linear"), key(%s, P.ganchoHigh, "soft"), key(end(0) - 1, P.ganchoHigh, "linear"),'
     % (W("s1", 16),),
-    # s2: corte para o terreno vazio visto do sul (a cidade, o rio, o palácio); o terreno da obra acende no "margem do Yamuna"
-    'key(0, P.ganchoHigh), key(6, P.siteWide, "soft"), key(end(1) - 1, P.siteWide, "linear"),',
-    # s3: o corte do solo no rio (W8), o terraço de perto (W18) e o pedestal (W26)
-    'key(0, P.siteWide), key(6, P.foundationCut, "soft"), key(%s, P.foundationCut, "linear"), key(%s, P.terraceClose, "soft"), key(end(2) - 1, P.terraceClose, "linear"),'
-    % (W("s3", 17), W("s3", 18)),
-    # s4: Makrana e a rota (W3→W8), a rampa (W13), o núcleo de tijolo e o revestimento (W18)
-    'key(0, P.terraceClose), key(6, P.makranaMap, "soft"), key(%s, P.makranaMap, "linear"), key(%s, P.rampView, "inOut"), key(%s, P.rampView, "linear"), key(%s, P.coreClose, "soft"), key(end(3) - 1, P.coreClose, "linear"),'
-    % (W("s4", 6), W("s4", 12), W("s4", 18), W("s4", 21)),
+    # s2: close do imperador na margem (W0→W16; ele aponta para o terreno em "manda erguer"); recuo para o terreno vazio visto do sul
+    'key(0, P.ganchoHigh), key(6, P.shahView, "soft"), key(%s, P.shahView, "linear"), key(%s, P.siteWide, "inOut"), key(end(1) - 1, P.siteWide, "linear")'
+    % (W("s2", 16), W("s2", 20)),
+    # s3: o solo macio de perto (W0→W6), o corte do solo no rio (W8→W17), o terraço de perto (W18) e o pedestal (W26)
+    'key(0, P.siteWide), key(6, P.softClose, "soft"), key(%s, P.softClose, "linear"), key(%s, P.foundationCut, "inOut"), key(%s, P.foundationCut, "linear"), key(%s, P.terraceTop, "soft"), key(end(2) - 1, P.terraceTop, "linear")'
+    % (W("s3", 6), W("s3", 8), W("s3", 15), W("s3", 18)),
+    # s4: a pedreira de perto (W0→W5), o mapa Makrana → Agra (W5→W11), a rampa (W13→W18), o núcleo de tijolo e o revestimento (W21)
+    'key(0, P.terraceTop), key(6, P.quarryClose, "soft"), key(%s, P.quarryClose, "linear"), key(%s, P.makranaMap, "inOut"), key(%s, P.makranaMap, "linear"), key(%s, P.rampView, "inOut"), key(%s, P.rampView, "linear"), key(%s, P.coreClose, "soft"), key(end(3) - 1, P.coreClose, "linear")'
+    % (W("s4", 5), W("s4", 9), W("s4", 11), W("s4", 13), W("s4", 18), W("s4", 21)),
     # s5: o portal de frente (W0→W8), as flores (W6→W14), a caligrafia (W15) e os minaretes (W22)
     'key(0, P.coreClose), key(6, P.portalClose, "soft"), key(%s, P.portalClose, "linear"), key(%s, P.minaretsWide, "soft"), key(end(4) - 1, P.minaretsWide, "linear"),'
     % (W("s5", 15), W("s5", 17)),
@@ -217,7 +222,8 @@ Z = [("foundation.wells", "1", "1"), ("foundation.fill", "1", "1"), ("terrace.bu
      ("mosque.on", "1", "1"), ("jawab.on", "1", "1"), ("gateway.build", "1", "1"), ("quarry.on", "0", "0"),
      ("dome.xray", "0", "0"), ("minarets.tilt", "0", "0"), ("quake.on", "0", "0"), ("minarets.fall", "0", "0"),
      ("ramp.on", "0", "0"), ("pollution.tint", "0.25", "0.25"), ("mudpack.on", "0", "0"), ("counter.visits", "0", "0"),
-     ("ruler.reveal", "0", "0"), ("today.on", "1", "1"), ("fade", "0", "0")]
+     ("ruler.reveal", "0", "0"), ("today.on", "1", "1"), ("fade", "0", "0"),
+     ("flood.on", "0", "0"), ("dust.on", "0", "0"), ("soft.probe", "0", "0"), ("shah.point", "0", "0"), ("caravan.on", "0", "0"), ("shah.on", "0", "0")]
 
 
 def state(**kw):
@@ -230,21 +236,31 @@ def state(**kw):
 
 anims = [
     # s1 — hoje: a régua 73 m sobe no "setenta e três metros" (W7→W10)
-    state() + [("ruler.reveal", W("s1", 7), W("s1", 10), "0", "1", "inOut")],
+    state() + [("ruler.reveal", W("s1", 7), W("s1", 10), "0", "1", "inOut"),
+     # os três desastres do gancho: a enchente sobe no "enchentes" (W18), o chão treme com poeira no "terremotos" (W20), o mármore
+     # amarela na "poluição" (W21) e volta a ser branco no "e ele continua de pé" (W24)
+     ("flood.on", W("s1", 18), W("s1", 19), "0", "1", "inOut"), ("flood.on", W("s1", 20), W("s1", 21), "1", "0", "inOut"),
+     ("quake.on", W("s1", 20), Wp("s1", 20, 15), "0", "1", "linear"), ("quake.on", W("s1", 21), Wp("s1", 21, 15), "1", "0", "linear"),
+     ("dust.on", W("s1", 20), Wp("s1", 20, 15), "0", "1", "linear"), ("dust.on", Wp("s1", 21, 15), W("s1", 23), "1", "0", "linear"),
+     ("pollution.tint", W("s1", 21), W("s1", 23), "0.25", "0.95", "linear"), ("pollution.tint", W("s1", 24), W("s1", 26), "0.95", "0.25", "linear")],
     # s2 — 1631: o terreno vazio; o selo 1631 (W2) e o terreno da obra acendem no "margem do Yamuna" (W20)
     state(foundation_wells=0, foundation_fill=0, terrace_build=0, plinth_build=0, core_build=0, veneer_build=0, dome_build=0,
           minarets_build=0, decor_flowers=0, decor_calligraphy=0, garden_canals=0, garden_pool=0, mosque_on=0, jawab_on=0,
-          gateway_build=0, pollution_tint=0, today_on=0),
+          gateway_build=0, pollution_tint=0, today_on=0) +
+    [("shah.on", 1, 8, "0", "1", "linear"), ("shah.point", W("s2", 13), W("s2", 15), "0", "1", "inOut")],
     # s3 — os poços (W8→W12), o aterro (W12→W15), a plataforma (W18→W24) e o pedestal (W26→W29)
     state(foundation_wells=0, foundation_fill=0, terrace_build=0, plinth_build=0, core_build=0, veneer_build=0, dome_build=0,
           minarets_build=0, decor_flowers=0, decor_calligraphy=0, garden_canals=0, garden_pool=0, mosque_on=0, jawab_on=0,
           gateway_build=0, pollution_tint=0, today_on=0) +
     [("foundation.wells", W("s3", 8), W("s3", 12), "0", "1", "linear"), ("foundation.fill", W("s3", 12), W("s3", 15), "0", "1", "linear"),
-     ("terrace.build", W("s3", 18), W("s3", 24), "0", "1", "linear"), ("plinth.build", W("s3", 26), W("s3", 29), "0", "1", "inOut")],
+     ("terrace.build", W("s3", 18), W("s3", 24), "0", "1", "linear"), ("plinth.build", W("s3", 26), W("s3", 29), "0", "1", "inOut"),
+     ("soft.probe", W("s3", 1), W("s3", 5), "0", "1", "linear")],
     # s4 — a pedreira (W3→W6), a rampa (W13→W18), o núcleo (W18→W24) e o revestimento (W24→W29)
     state(core_build=0, veneer_build=0, dome_build=0, dome_xray=0, minarets_build=0, decor_flowers=0, decor_calligraphy=0, garden_canals=0,
           garden_pool=0, mosque_on=0, jawab_on=0, gateway_build=0, pollution_tint=0, today_on=0, ramp_on=0) +
-    [("quarry.on", W("s4", 3), W("s4", 6), "0", "1", "inOut"), ("ramp.on", W("s4", 13), W("s4", 17), "0", "1", "linear"),
+    [("quarry.on", 1, W("s4", 4), "0", "1", "linear"), ("quarry.on", W("s4", 12), W("s4", 14), "1", "0", "linear"),
+     ("caravan.on", W("s4", 8), W("s4", 13), "0", "1", "linear"),   # a fila de elefantes cruza o terraço até a rampa
+     ("ramp.on", W("s4", 13), W("s4", 18), "0", "1", "linear"),
      ("core.build", W("s4", 18), W("s4", 24), "0", "1", "linear"), ("veneer.build", W("s4", 24), W("s4", 29), "0", "1", "linear"),
      ("dome.build", W("s4", 29), "end(3) - 1", "0", "1", "linear"),
      # "o mármore é só o revestimento": um corte no corpo mostra o núcleo de tijolo sob a pele de mármore (seção)
@@ -273,8 +289,10 @@ anims = [
 badges = [
     [("TAJ MAHAL · 73 M", "info", "Mausoléu de Mumtaz Mahal · Agra, Índia · 1632–1653", Wp("s1", 2, 1), "end(0) - 4")],
     [("1631", "info", "Mumtaz Mahal morre em Burhanpur", Wp("s2", 2, 1), W("s2", 8)),
+     ("SHAH JAHAN · IMPERADOR", "info", "Manda erguer o túmulo mais caro do império", Wp("s2", 12, 1), W("s2", 19)),
      ("O LOCAL", "info", "Margem sul do Yamuna, em Agra", Wp("s2", 20, 1), "end(1) - 4")],
-    [("POÇOS DE ALVENARIA", "info", "Enchidos de pedra e cal até a camada firme", Wp("s3", 8, 1), W("s3", 17)),
+    [("SOLO MACIO", "negative", "A margem do rio cede: não aguenta o peso", Wp("s3", 1, 1), W("s3", 7)),
+     ("POÇOS DE ALVENARIA", "info", "Enchidos de pedra e cal até a camada firme", Wp("s3", 8, 1), W("s3", 17)),
      ("TERRAÇO DE ARENITO", "positive", "Contém a margem: o conjunto fica em cima", Wp("s3", 18, 1), W("s3", 25)),
      ("PEDESTAL · 95 M", "info", "Mármore, 7 m de altura: a base do edifício", Wp("s3", 26, 1), "end(2) - 4")],
     [("MAKRANA · 400 KM", "info", "Mármore branco levado por elefantes", Wp("s4", 3, 1), W("s4", 12)),

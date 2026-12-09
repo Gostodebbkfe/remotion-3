@@ -58,6 +58,19 @@ const archFrameGeometry = (w: number, hRect: number, apex: number, iw: number, i
   return new THREE.ExtrudeGeometry(outer, { depth: 0.6, bevelEnabled: false });
 };
 
+/** Blocos de mármore espalhados no nível dos andaimes que está sendo revestido (veneer 0–1 → níveis 0–5). */
+const liftBlocks = (veneer: number): Instance[] => {
+  const lvl = Math.min(5, Math.floor(veneer * 6));
+  const y = T + 4 + lvl * 5 + 0.65;
+  const R = TOMB.half + 4.5;
+  const out: Instance[] = [];
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * Math.PI * 2 + lvl * 0.4;
+    out.push({ p: [TOMB.x + Math.cos(a) * R, y, TOMB.z + Math.sin(a) * R], r: [0, a + 0.6, 0], s: [1.3, 1.1, 0.9], c: PALETTE.marble });
+  }
+  return out;
+};
+
 /** Perfil do domo externo (cebola): raio por altura, do tambor ao topo. */
 const onionProfile: [number, number][] = [[13.5, 0], [14.6, 3], [14.2, 7], [12, 11], [8.4, 14.5], [4.4, 17], [1.4, 18.2], [0.25, 18.6]];
 const lathe = (profile: [number, number][], segments = 24) => new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments);
@@ -88,6 +101,7 @@ export const Tomb: React.FC = () => {
     inner: lathe([[DOME.innerRadius, 0], [8.4, 3.5], [7, 6.5], [4.6, 8], [1.5, 8.7], [0.2, 8.8]]),
     shaft: new THREE.CylinderGeometry(1.9, 2.5, MINARET_H, 10).translate(0, MINARET_H / 2, 0),
     balcony: new THREE.CylinderGeometry(3.6, 3.6, 0.7, 12),
+    ring: new THREE.TorusGeometry(2.1, 0.14, 6, 24).rotateX(Math.PI / 2),
     capCore: new THREE.ShapeGeometry(planShape(TOMB.half)),
     // o revestimento em corte é um ANEL (a pele de mármore em volta do núcleo), não um quadrado cheio
     capVeneer: (() => {
@@ -96,6 +110,7 @@ export const Tomb: React.FC = () => {
       return new THREE.ShapeGeometry(ring);
     })(),
     pishtaq: archFrameGeometry(20, 20, 28, 10, 17, 24),
+    pishtaqEdge: archFrameGeometry(20.9, 20.45, 28.9, 19.9, 19.95, 27.9),
     iwan: new THREE.ShapeGeometry(archShape(10.2, 17.1, 24.2)),
   }), []);
   const mats = useMemo(() => ({
@@ -207,12 +222,15 @@ export const Tomb: React.FC = () => {
 
   const rampLen = Math.hypot(TOMB.roof - TERRACE.top, RAMP.z0 - RAMP.z1);
   const rampAngle = Math.atan2(TOMB.roof - TERRACE.top, RAMP.z0 - RAMP.z1);
+  // a rampa cresce do pé (sul, no terraço) para cima: o centro do bloco acompanha o comprimento já construído
+  const rampDz = RAMP.z0 - RAMP.z1;
+  const rampDy = TOMB.roof - TERRACE.top;
 
   return (
     <group>
       {/* rampa de terra (esquemática) encostada na face sul, do pedestal ao telhado */}
       {ramp > 0.002 ? (
-        <mesh position={[0, (TERRACE.top + TOMB.roof) / 2 - 0.6, (RAMP.z0 + RAMP.z1) / 2]} rotation={[rampAngle, 0, 0]} scale={[1, 1, ramp]} castShadow receiveShadow>
+        <mesh position={[0, TERRACE.top + (rampDy / 2) * ramp - 0.3, RAMP.z0 - (rampDz / 2) * ramp]} rotation={[rampAngle, 0, 0]} scale={[1, 1, ramp]} castShadow receiveShadow>
           <boxGeometry args={[RAMP.w, 1.2, rampLen]} />
           <primitive object={mats.earth} attach="material" />
         </mesh>
@@ -225,8 +243,8 @@ export const Tomb: React.FC = () => {
         <mesh geometry={geos.veneer} position={[TOMB.x, T, TOMB.z]} scale={[1, veneer, 1]} castShadow receiveShadow material={mats.body} />
       ) : null}
       {/* seção do corpo no raio-x (cena 7): revestimento de mármore em volta do núcleo de tijolo */}
-      {xray > 0.002 && Math.max(core, veneer) > 0.9 ? (
-        <group position={[TOMB.x, T + (H / 2) * Math.max(core, veneer), TOMB.z + 0.03]} rotation={[0, Math.PI, 0]} scale={[1, (H / TOMB.half / 2) * Math.max(core, veneer), 1]}>
+      {xray > 0.002 && Math.max(core, veneer) > 0.9 && -cutPlane.constant > TOMB.z - TOMB.half - 0.5 ? (
+        <group position={[TOMB.x, T + (H / 2) * Math.max(core, veneer), Math.min(TOMB.z, -cutPlane.constant) + 0.03]} rotation={[0, Math.PI, 0]} scale={[1, (H / TOMB.half / 2) * Math.max(core, veneer), 1]}>
           {veneer > 0.9 ? <mesh geometry={geos.capVeneer} material={mats.capVeneer} /> : null}
           <mesh geometry={geos.capCore} position={[0, 0, 0.02]} material={mats.capCore} />
         </group>
@@ -238,7 +256,9 @@ export const Tomb: React.FC = () => {
             <group key={i} rotation={[0, (i * Math.PI) / 2, 0]} position={[0, 0, 0]}>
               {/* moldura em arco (anel extrudado) com o iwan escuro no fundo do vão */}
               <mesh geometry={geos.pishtaq} position={[0, 0, TOMB.half + 0.3]} castShadow material={mats.frameCut} />
-              <mesh geometry={geos.iwan} position={[0, 0, TOMB.half + 0.62]} material={mats.recessCut} />
+              <mesh geometry={geos.iwan} position={[0, 0, TOMB.half + 0.74]} material={mats.recessCut} />
+              {/* filete escuro em volta da moldura (o contorno do pishtaq) */}
+              <mesh geometry={geos.pishtaqEdge} position={[0, 0, TOMB.half + 0.62]} material={mats.recessCut} />
             </group>
           ))}
           {[1, 3, 5, 7].map((k) => {
@@ -262,6 +282,13 @@ export const Tomb: React.FC = () => {
           <mesh geometry={geos.outer} position={[0, DOME.drumTop - T, 0]} scale={[1.015, 1.012, 1.015]} material={mats.mudShell} />
           {/* casca interna (visível no raio-x) */}
           <mesh geometry={geos.inner} position={[0, DOME.innerCrown - 8.8 - T, 0]} material={mats.inner} />
+          {/* filete no alto do tambor e anel de lótus na base do domo */}
+          <mesh position={[0, DOME.drumTop - T - 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.shade}>
+            <torusGeometry args={[13.6, 0.28, 6, 36]} />
+          </mesh>
+          <mesh position={[0, DOME.drumTop - T + 0.3, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.shade} castShadow>
+            <torusGeometry args={[14.2, 0.5, 6, 36]} />
+          </mesh>
           {/* pináculo dourado */}
           <mesh position={[0, (DOME.crown + DOME.finialTop) / 2 - T, 0]} castShadow material={mats.gold}>
             <cylinderGeometry args={[0.45, 0.6, DOME.finialTop - DOME.crown, 8]} />
@@ -304,7 +331,10 @@ export const Tomb: React.FC = () => {
                 <mesh geometry={geos.shaft} castShadow receiveShadow material={mats.marble} />
                 <mesh geometry={geos.shaft} scale={[1.03, 1, 1.03]} material={mats.mud} />
                 {[MINARET_H / 3, (MINARET_H * 2) / 3, MINARET_H].map((y, j) => (
-                  <mesh key={j} geometry={geos.balcony} position={[0, y, 0]} castShadow material={mats.shade} />
+                  <group key={j}>
+                    <mesh geometry={geos.balcony} position={[0, y, 0]} castShadow material={mats.shade} />
+                    <mesh geometry={geos.ring} position={[0, y - 0.7, 0]} material={mats.recess} />
+                  </group>
                 ))}
                 <group position={[0, MINARET_H + 0.35, 0]}>
                   {[[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]].map(([px, pz], j) => (
@@ -323,6 +353,8 @@ export const Tomb: React.FC = () => {
       {/* decoração */}
       {calligraphy > 0.5 ? <Instanced items={decor.letters} geometry={UNIT_BOX} material={mats.white} color={null} /> : null}
       {flowers > 0.5 ? <Instanced items={decor.gems} geometry={UNIT_BOX} material={mats.white} color={null} /> : null}
+      {/* blocos de mármore recém-chegados sobre os andaimes, no nível que está sendo revestido */}
+      {building && veneer > 0.02 ? <Instanced items={liftBlocks(veneer)} geometry={UNIT_BOX} material={mats.white} color={null} shadow /> : null}
       {/* andaimes */}
       {building ? (
         <>

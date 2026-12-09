@@ -36,6 +36,16 @@ export const WELLS = { nx: 7, nz: 5, dx: 12, dz: 18, r: 3, bottom: -8 } as const
 export const SOIL = { x0: -150, x1: 150, z0: -104, z1: 10, bottom: -8 } as const;
 /** Pedreira de Makrana (esquemática) e a rota dos elefantes até a obra. */
 export const QUARRY: Vec3 = [-240, GROUND_Y, 40];
+/** Shah Jahan em pessoa (cena 2): parado na margem, ao norte do futuro pedestal, apontando para o terreno da obra. */
+export const SHAH: Vec3 = [0, GROUND_Y, -128];
+/** Terraço de arenito construído em faixas (norte → sul), cada faixa em 10 blocos; `terraceLift` dá a altura já erguida
+ *  (0–1) do ponto z do terraço para a trilha terrace.build (0–1). */
+export const TERRACE_STRIPS = 8;
+export const terraceLift = (t: number, z: number): number => {
+  const j = Math.max(0, Math.min(TERRACE_STRIPS - 1, Math.floor(((z - TERRACE.z0) / (TERRACE.z1 - TERRACE.z0)) * TERRACE_STRIPS)));
+  const delay = (j / TERRACE_STRIPS) * 0.75;
+  return Math.max(0, Math.min(1, (t - delay) / 0.25));
+};
 export const ROUTE: Vec3[] = [[-240, GROUND_Y, 40], [-170, GROUND_Y, 40], [-110, GROUND_Y, -10], [-60, GROUND_Y, -20]];
 /** Cidade de Agra (ao sul do portão) e o forte de Agra (a leste, na mesma margem). */
 export const AGRA = { x0: -480, x1: 480, z0: 330, z1: 600 } as const;

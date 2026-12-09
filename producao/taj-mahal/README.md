@@ -51,6 +51,43 @@ diorama com os tempos reais da narração) em `storyboard/storyboard-sheet.png` 
 - flicker-probe: na abertura do raio-x (f2100–2130) diferença média ≤ 3,5 (corte avançando suavemente); no corte da cena 4
   (f1415–1419) só o whip de 6 quadros previsto.
 
+## v2 — ajustes pedidos em 2026-12-09 (sem mexer na narração nem nos cortes)
+
+1. **"Stuttering/texturas bugadas" nas animações** — diagnóstico: as cenas são função pura do quadro (sem `Math.random`,
+   `Date.now` ou relógio), as sombras têm câmera fixa e o SSAA 2× está ativo; o que restava era o **quadro intermediário em
+   JPEG**, cujo ruído de compressão nas linhas finas (gradis, canais, fileiras de casas, contornos) mudava a cada quadro e
+   aparecia como "tremer" durante as câmeras em movimento. Correção: `remotion.config.ts` passa a capturar em **PNG**
+   (`Config.setVideoImageFormat("png")`, ~0,15 s/q a mais); SSAA 2× mantido (3× custaria ~2,3× o render).
+   Segundo round de QC (sonda em hold de câmera parada, cartão final f2660–2696) achou a segunda causa: a **deriva
+   micro da câmera** em `camera.ts` (`azimuth + 0,012·sen(frame/41)`, `elevation + 0,006·sen(frame/33+1,3)`, "a câmera
+   nunca fica parada") — a deriva sub-pixel fazia arestas rasantes (listras do jardim no `todayView`) cruzarem linhas
+   de pixel em período 2: padrão A→B→A medido no MP4 **e nos stills do motor** (média da região 163,2/167,0 alternando).
+   Correção: deriva removida — holds ficam estáticos bit a bit (stills 2686–2689 idênticos; o único diff residual são
+   os visitantes que caminham, animação intencional). Tremor do terremoto (`quake.on`) é intencional e mantido.
+2. **Shah Jahan apontando o terreno (cena 2)** — close de perfil do imperador com o arquiteto na margem do Yamuna
+   (`shahView`, W0→W16); no "manda erguer" (W13→W15) ele ergue o braço e aponta para o terreno da obra
+   (trilhas `shah.on`/`shah.point`, selo "SHAH JAHAN · IMPERADOR"). **Solo macio (cena 3):** no "O solo da margem é
+   macio" a câmera fecha no terreno (`softClose`), uma pedra de prova cai, afunda e abre uma onda de solo
+   (`soft.probe`, `Effects.tsx`), com dois engenheiros observando e o selo "SOLO MACIO".
+3. **Terraço construído (cena 3)** — o terraço de arenito sobe em **8 faixas (do rio para o sul) × 10 blocos**, cada bloco
+   levantando na sua vez (`Terrain.tsx`, `terraceLift`), com 16 operários pisando nas faixas já erguidas; câmera
+   `terraceTop` (de cima, do nordeste) mostra a progressão e o pedestal subindo em 3 camadas de mármore.
+   **Makrana (cena 4):** close da pedreira (`quarryClose`: blocos, pedreiros, 3 elefantes sendo carregados), depois o
+   mapa com a rota desenhada, **acampamentos** ao longo do caminho e a fila de elefantes maior; elefantes com
+   **caparação colorida, franja, olhos, cauda, sela de madeira e cordas** no bloco. **Rampa (0:43):** cresce do pé
+   (`ramp.on` W13→W18) com um elefante subindo atrás da ponta e a fila chegando ao pé (`caravan.on`).
+4. **Monumento e construção** — filete e anel de lótus no tambor do domo, anéis nos balcões dos minaretes, contorno do
+   pishtaq, blocos de mármore sobre os andaimes no nível em obra, 14 pedreiros nos andaimes durante o núcleo/revestimento,
+   operários no pedestal e na rampa.
+5. **Introdução — os desastres (cena 1)** — no "enchentes" a água barrenta com espuma sobe até o pedestal (`flood.on`);
+   no "terremotos" a câmera treme (`quake.on`) e levanta poeira na base do pedestal e dos minaretes (`dust.on`); na
+   "poluição" o mármore amarela (`pollution.tint` 0,25 → 0,95) e volta ao branco no "e ele continua de pé".
+
+**Render v2.1 entregue** — `out/taj.mp4` (2700 q @ 30 fps, captura PNG, ~3,15 s/q em 2 núcleos, 8513 s de render):
+loudness −14 LUFS · pico −1,44 dBFS · 0 amostras ≥ −0,1 dBFS; 35 áudios ready. Flicker-probe nos holds de câmera
+parada: mundo 3D bit a bit estático (diffs só de animações intencionais — visitantes caminhando, entradas de legenda,
+título final e fade de saída). Folha `out/taj-sheet.png` e capa `out/taj-thumbnail.png` regeneradas do v2.1.
+
 ## Mapa
 
 - `roteiro.md` — documento principal (briefing, cena a cena, tempo, áudio, critérios, fontes, declarações)

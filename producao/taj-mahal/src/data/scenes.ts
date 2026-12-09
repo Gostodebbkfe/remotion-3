@@ -2,7 +2,7 @@
 // `python3 scripts/sync-plan.py`). Vídeo 8 ("Taj Mahal: como foi construído — e por que ainda está de pé"). Frames de animações/badges/câmera/
 import { evaluateTrack, orbit, type EaseName, type TrackAnimation, type Vec3 } from "../utils/animation";
 import { FPS, HEIGHT, WIDTH, SCENE_FRAMES, voLocal, wordLocal, type VoKey } from "../utils/timing";
-import { QUARRY, TOMB } from "../components/siteConstants";
+import { QUARRY, SHAH, TOMB } from "../components/siteConstants";
 
 export type VideoConfig = { width: number; height: number; fps: number; durationInFrames: number; theme: string; language: string };
 export const VIDEO: VideoConfig = { width: WIDTH, height: HEIGHT, fps: FPS, durationInFrames: 90 * FPS, theme: "low-poly-3d", language: "pt-BR" };
@@ -53,10 +53,14 @@ const P = {
   riverFront: orbit([0, 36, TOMB.z], 330, 180, 2), // na margem norte (Mehtab Bagh), ao nível do rio: o Taj inteiro, o rio em primeiro plano
   ganchoHigh: orbit([0, 25, 40], 520, 180, 18), // grua sobre o rio: o conjunto inteiro, o jardim e a cidade atrás
   siteWide: orbit([0, 30, 150], 700, 0, 26), // do sul, sobre a cidade: o terreno vazio, o rio e o forte
+  shahView: orbit([1.5, 2.8, SHAH[2] + 1.3], 27, 268, 10), // de perfil, do oeste: o imperador aponta para a direita, sobre o terreno da obra
+  softClose: orbit([0, 1.8, -60], 30, 318, 20), // close do terreno da obra: a pedra de prova afunda no solo macio
+  terraceTop: orbit([0, 5, -30], 400, 160, 34), // de cima, do nordeste: as faixas do terraço subindo do rio para o sul e o pedestal
+  quarryClose: orbit([QUARRY[0] + 4, 6, QUARRY[2]], 330, 30, 26), // a pedreira de Makrana de perto: blocos, elefantes e pedreiros
   foundationCut: orbit([0, -2, -70], 420, 180, 30), // no rio, olhando a margem de cima: o corte do solo e a grade de poços
   terraceClose: orbit([0, 18, TOMB.z], 280, 180, 6), // do rio: o terraço de arenito em primeiro plano e, sobre ele, o pedestal de mármore
   makranaMap: orbit([QUARRY[0] / 2, 1, QUARRY[2]], 1300, 0, 38), // plano geral do oeste, de cima: a pedreira, a rota e a obra (esquemático)
-  rampView: orbit([0, 20, TOMB.z + 10], 260, 300, 22), // do oeste, de cima: a rampa de terra encostada na face sul
+  rampView: orbit([0, 16, 5], 175, 300, 22), // do oeste, de cima: a rampa de terra encostada na face sul
   coreClose: orbit([-18, 25, TOMB.z], 200, 180, 6), // de norte, no corpo (deslocada para oeste): a seção mostra o núcleo de tijolo e a borda de mármore
   portalClose: orbit([0, 25, TOMB.z], 240, 0, 4), // do jardim, de frente para o portal sul: o arco, a caligrafia e as flores
   minaretsWide: orbit([0, 36, TOMB.z], 420, 20, 8), // do sudeste: os quatro minaretes emoldurando o domo
@@ -142,7 +146,21 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 1, 1, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("ruler.reveal", W("s1", 7), W("s1", 10), 0, 1, "inOut"),
+      lin("flood.on", W("s1", 18), W("s1", 19), 0, 1, "inOut"),
+      lin("flood.on", W("s1", 20), W("s1", 21), 1, 0, "inOut"),
+      lin("quake.on", W("s1", 20), W("s1", 20) + 15, 0, 1, "linear"),
+      lin("quake.on", W("s1", 21), W("s1", 21) + 15, 1, 0, "linear"),
+      lin("dust.on", W("s1", 20), W("s1", 20) + 15, 0, 1, "linear"),
+      lin("dust.on", W("s1", 21) + 15, W("s1", 23), 1, 0, "linear"),
+      lin("pollution.tint", W("s1", 21), W("s1", 23), 0.25, 0.95, "linear"),
+      lin("pollution.tint", W("s1", 24), W("s1", 26), 0.95, 0.25, "linear"),
     ],
     badges: [
       { text: "TAJ MAHAL · 73 M", variant: "info", subtitle: "Mausoléu de Mumtaz Mahal · Agra, Índia · 1632–1653", appearAt: W("s1", 2) + 1, disappearAt: end(0) - 4 },
@@ -185,7 +203,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.ganchoHigh), key(6, P.siteWide, "soft"), key(end(1) - 1, P.siteWide, "linear"),
+        key(0, P.ganchoHigh), key(6, P.shahView, "soft"), key(W("s2", 16), P.shahView, "linear"), key(W("s2", 20), P.siteWide, "inOut"), key(end(1) - 1, P.siteWide, "linear")
       ],
     },
     objects: [
@@ -232,9 +250,18 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 1, 8, 0, 1, "linear"),
+      lin("shah.point", W("s2", 13), W("s2", 15), 0, 1, "inOut"),
     ],
     badges: [
       { text: "1631", variant: "info", subtitle: "Mumtaz Mahal morre em Burhanpur", appearAt: W("s2", 2) + 1, disappearAt: W("s2", 8) },
+      { text: "SHAH JAHAN · IMPERADOR", variant: "info", subtitle: "Manda erguer o túmulo mais caro do império", appearAt: W("s2", 12) + 1, disappearAt: W("s2", 19) },
       { text: "O LOCAL", variant: "info", subtitle: "Margem sul do Yamuna, em Agra", appearAt: W("s2", 20) + 1, disappearAt: end(1) - 4 },
     ],
     highlights: ["MUMTAZ", "MAHAL", "SHAH", "JAHAN", "YAMUNA", "IMPÉRIO", "TÚMULO"],
@@ -271,7 +298,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "dolly-in",
       keys: [
-        key(0, P.siteWide), key(6, P.foundationCut, "soft"), key(W("s3", 17), P.foundationCut, "linear"), key(W("s3", 18), P.terraceClose, "soft"), key(end(2) - 1, P.terraceClose, "linear"),
+        key(0, P.siteWide), key(6, P.softClose, "soft"), key(W("s3", 6), P.softClose, "linear"), key(W("s3", 8), P.foundationCut, "inOut"), key(W("s3", 15), P.foundationCut, "linear"), key(W("s3", 18), P.terraceTop, "soft"), key(end(2) - 1, P.terraceTop, "linear")
       ],
     },
     objects: [
@@ -318,12 +345,20 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("foundation.wells", W("s3", 8), W("s3", 12), 0, 1, "linear"),
       lin("foundation.fill", W("s3", 12), W("s3", 15), 0, 1, "linear"),
       lin("terrace.build", W("s3", 18), W("s3", 24), 0, 1, "linear"),
       lin("plinth.build", W("s3", 26), W("s3", 29), 0, 1, "inOut"),
+      lin("soft.probe", W("s3", 1), W("s3", 5), 0, 1, "linear"),
     ],
     badges: [
+      { text: "SOLO MACIO", variant: "negative", subtitle: "A margem do rio cede: não aguenta o peso", appearAt: W("s3", 1) + 1, disappearAt: W("s3", 7) },
       { text: "POÇOS DE ALVENARIA", variant: "info", subtitle: "Enchidos de pedra e cal até a camada firme", appearAt: W("s3", 8) + 1, disappearAt: W("s3", 17) },
       { text: "TERRAÇO DE ARENITO", variant: "positive", subtitle: "Contém a margem: o conjunto fica em cima", appearAt: W("s3", 18) + 1, disappearAt: W("s3", 25) },
       { text: "PEDESTAL · 95 M", variant: "info", subtitle: "Mármore, 7 m de altura: a base do edifício", appearAt: W("s3", 26) + 1, disappearAt: end(2) - 4 },
@@ -372,7 +407,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.terraceClose), key(6, P.makranaMap, "soft"), key(W("s4", 6), P.makranaMap, "linear"), key(W("s4", 12), P.rampView, "inOut"), key(W("s4", 18), P.rampView, "linear"), key(W("s4", 21), P.coreClose, "soft"), key(end(3) - 1, P.coreClose, "linear"),
+        key(0, P.terraceTop), key(6, P.quarryClose, "soft"), key(W("s4", 5), P.quarryClose, "linear"), key(W("s4", 9), P.makranaMap, "inOut"), key(W("s4", 11), P.makranaMap, "linear"), key(W("s4", 13), P.rampView, "inOut"), key(W("s4", 18), P.rampView, "linear"), key(W("s4", 21), P.coreClose, "soft"), key(end(3) - 1, P.coreClose, "linear")
       ],
     },
     objects: [
@@ -419,8 +454,16 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
-      lin("quarry.on", W("s4", 3), W("s4", 6), 0, 1, "inOut"),
-      lin("ramp.on", W("s4", 13), W("s4", 17), 0, 1, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
+      lin("quarry.on", 1, W("s4", 4), 0, 1, "linear"),
+      lin("quarry.on", W("s4", 12), W("s4", 14), 1, 0, "linear"),
+      lin("caravan.on", W("s4", 8), W("s4", 13), 0, 1, "linear"),
+      lin("ramp.on", W("s4", 13), W("s4", 18), 0, 1, "linear"),
       lin("core.build", W("s4", 18), W("s4", 24), 0, 1, "linear"),
       lin("veneer.build", W("s4", 24), W("s4", 29), 0, 1, "linear"),
       lin("dome.build", W("s4", 29), end(3) - 1, 0, 1, "linear"),
@@ -520,6 +563,12 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("decor.flowers", W("s5", 6), W("s5", 14), 0, 1, "linear"),
       lin("decor.calligraphy", W("s5", 15), W("s5", 21), 0, 1, "linear"),
       lin("minarets.build", W("s5", 17), W("s5", 22), 0, 1, "linear"),
@@ -615,6 +664,12 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("garden.canals", W("s6", 4), W("s6", 10), 0, 1, "linear"),
       lin("garden.pool", W("s6", 9), W("s6", 13), 0, 1, "inOut"),
       lin("mosque.on", W("s6", 14), W("s6", 17), 0, 1, "inOut"),
@@ -712,6 +767,12 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 0, 0, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("dome.xray", W("s7", 6), W("s7", 14), 0, 1, "inOut"),
       lin("dome.xray", W("s7", 16), W("s7", 18), 1, 0, "inOut"),
       lin("minarets.tilt", W("s7", 17), W("s7", 23), 0, 1, "inOut"),
@@ -811,6 +872,12 @@ export const scenes: ScenePlan[] = [
       lin("ruler.reveal", 0, 2, 0, 0, "linear"),
       lin("today.on", 0, 2, 1, 1, "linear"),
       lin("fade", 0, 2, 0, 0, "linear"),
+      lin("flood.on", 0, 2, 0, 0, "linear"),
+      lin("dust.on", 0, 2, 0, 0, "linear"),
+      lin("soft.probe", 0, 2, 0, 0, "linear"),
+      lin("shah.point", 0, 2, 0, 0, "linear"),
+      lin("caravan.on", 0, 2, 0, 0, "linear"),
+      lin("shah.on", 0, 2, 0, 0, "linear"),
       lin("pollution.tint", W("s8", 2), W("s8", 8), 0.25, 0.85, "linear"),
       lin("mudpack.on", W("s8", 8), W("s8", 14), 0, 1, "inOut"),
       lin("mudpack.on", W("s8", 14), W("s8", 16), 1, 0, "inOut"),

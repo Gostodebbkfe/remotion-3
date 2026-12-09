@@ -29,8 +29,10 @@ SCENES = ["1 gancho", "2 1631", "3 fundação", "4 mármore", "5 detalhe", "6 ja
 # mapa Makrana · rampa · núcleo de tijolo · seção (revestimento) · portal · pietra dura · caligrafia · minaretes · charbagh ·
 # espelho d'água · mesquita/jawab · simetria · raio-x do domo · duas cascas · inclinação · terremoto · túmulo fica · hoje ·
 # amarelado · lama de argila · 1983 · visitas · AGORA VOCÊ SABE
-KEY = [20, 100, 200, 330, 360, 470, 560, 640, 740, 860, 940, 1050, 1150, 1250, 1330, 1390, 1500, 1560, 1650, 1720, 1800, 1900,
-       2000, 2010, 2060, 2180, 2250, 2330, 2420, 2520, 2600, 2680, 2690]
+# v2: enchente · terremoto/poeira · poluição · Shah Jahan apontando · pedra de prova · faixas do terraço · pedreira · rampa
+# crescendo · elefante na rampa
+KEY = [20, 100, 200, 222, 255, 284, 330, 360, 470, 563, 640, 740, 860, 920, 1012, 1100, 1180, 1250, 1300, 1390, 1500, 1560, 1650,
+       1720, 1800, 1900, 2000, 2010, 2060, 2180, 2250, 2330, 2420, 2520, 2600, 2680, 2690]
 
 
 def scene_of(f: int) -> str:

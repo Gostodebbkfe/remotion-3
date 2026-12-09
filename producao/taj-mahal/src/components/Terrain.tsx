@@ -5,7 +5,7 @@ import { track } from "../data/scenes";
 import { MATTE, PALETTE } from "../theme";
 import { rand, randRange } from "../utils/animation";
 import { Instanced, UNIT_BOX, UNIT_CYLINDER, UNIT_CONE, type Instance } from "./Instanced";
-import { AGRA, FORT, GROUND_Y, RIVER, SOIL, TERRACE, WELLS } from "./siteConstants";
+import { AGRA, FORT, GROUND_Y, RIVER, SOIL, TERRACE, TERRACE_STRIPS, WELLS } from "./siteConstants";
 
 // Terreno do diorama: a planície de Agra, o Yamuna correndo para leste (filetes de água que derivam), o solo da margem em
 // corte (raio-x na cena 3) com os poços de fundação e o aterro de pedra e cal, a cidade de Agra ao sul do portão e o forte
@@ -42,6 +42,28 @@ export const Terrain: React.FC = () => {
     }
     return out;
   }, [fill]);
+
+  // o terraço em faixas e blocos: cada bloco levanta (escala y 0 → 3 m) na sua vez, do rio para o sul e da esquerda para a direita
+  const terraceItems = useMemo<Instance[]>(() => {
+    const out: Instance[] = [];
+    const NZ = TERRACE_STRIPS;
+    const NX = 10;
+    const dz = (TERRACE.z1 - TERRACE.z0) / NZ;
+    const dx = (TERRACE.x1 - TERRACE.x0) / NX;
+    for (let j = 0; j < NZ; j++) {
+      for (let i = 0; i < NX; i++) {
+        const delay = (j / NZ) * 0.75 + ((i + (j % 2) * 0.5) / NX) * 0.25;
+        const p = Math.min(1, Math.max(0, (terrace - delay) / 0.25));
+        if (p <= 0.002) continue;
+        out.push({
+          p: [TERRACE.x0 + (i + 0.5) * dx, GROUND_Y + 1.5 * p, TERRACE.z0 + (j + 0.5) * dz],
+          s: [dx + 0.06, 3 * p, dz + 0.06],
+          c: (i * 7 + j * 3) % 11 === 0 ? PALETTE.sandstoneDark : PALETTE.sandstone,
+        });
+      }
+    }
+    return out;
+  }, [terrace]);
 
   // filetes de água derivando para leste (a corrente do Yamuna): função pura do frame
   const flow = useMemo<Instance[]>(() => {
@@ -91,6 +113,7 @@ export const Terrain: React.FC = () => {
   const wellMat = useMemo(() => new THREE.MeshStandardMaterial({ ...MATTE }), []);
   const flowMat = useMemo(() => new THREE.MeshStandardMaterial({ ...MATTE, roughness: 0.5 }), []);
   const houseMat = useMemo(() => new THREE.MeshStandardMaterial({ ...MATTE }), []);
+  const terraceMat = useMemo(() => new THREE.MeshStandardMaterial({ ...MATTE }), []);
 
   return (
     <group>
@@ -124,13 +147,9 @@ export const Terrain: React.FC = () => {
       </mesh>
       <Instanced items={wellItems} geometry={UNIT_CYLINDER} material={wellMat} color={null} />
       <Instanced items={fillItems} geometry={UNIT_CYLINDER} material={wellMat} color={null} />
-      {/* terraço de arenito vermelho: contém o conjunto; sobe sobre a margem na cena 3 */}
-      {terrace > 0.002 ? (
-        <mesh position={[0, GROUND_Y + 1.5 * terrace, (TERRACE.z0 + TERRACE.z1) / 2]} scale={[1, terrace, 1]} castShadow receiveShadow>
-          <boxGeometry args={[TERRACE.x1 - TERRACE.x0, 3, TERRACE.z1 - TERRACE.z0]} />
-          <meshStandardMaterial color={PALETTE.sandstone} {...MATTE} />
-        </mesh>
-      ) : null}
+      {/* terraço de arenito vermelho: contém o conjunto; na cena 3 sobe em 8 faixas (do rio para o sul), cada faixa em
+          10 blocos que levantam um a um — os trabalhadores (People) pisam nas faixas já erguidas */}
+      <Instanced items={terraceItems} geometry={UNIT_BOX} material={terraceMat} color={null} shadow />
       {/* muro de contenção na face do rio (mais escuro) */}
       {terrace > 0.98 ? (
         <mesh position={[0, GROUND_Y + 1.5, TERRACE.z0 + 0.6]} castShadow receiveShadow>

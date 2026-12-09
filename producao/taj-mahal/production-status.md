@@ -26,6 +26,18 @@
 ## Entregas
 - [x] `out/taj.mp4` (90,00 s · 61,5 MB) · `out/taj-sheet.png` · `out/taj-thumbnail.png` · README/production-status · linha no README raiz · commit
 
+## v2 — ajustes (2026-12-09)
+- [x] Stuttering: quadros intermediários em PNG (JPEG → ruído nas linhas finas de quadro a quadro); SSAA 2× mantido
+- [x] Shah Jahan apontando o terreno (cena 2) + pedra de prova afundando no solo macio (cena 3)
+- [x] Terraço em 8 faixas × 10 blocos com operários; pedestal em 3 camadas; câmera `terraceTop`
+- [x] Makrana: close da pedreira, acampamentos na rota, elefantes com caparação/anela; rampa crescendo do pé com elefante
+- [x] Monumento: anéis no tambor e nos minaretes, contorno do pishtaq, blocos nos andaimes, pedreiros nos andaimes/pedestal/rampa
+- [x] Introdução: enchente (água + espuma), terremoto (tremor + poeira), poluição (amarela) e volta ao branco
+- [x] v2.1: deriva micro da câmera removida (`camera.ts`) — era a 2ª causa do flicker (aliasing sub-pixel em holds)
+- [x] Render v2.1 completo (2700 q, PNG, 8513 s ≈ 3,15 s/q) → loudnorm (−14 LUFS, pico −1,44 dBFS) → QC → folha → capa
+- [x] QC flicker: holds estáticos (listras do jardim constantes 165,129 em f2688–2699; stills 2686–2689 idênticos);
+      diffs residuais = visitantes/legendas/título final (intencionais)
+
 ## Pendências / observações
 - Cortes reais: cena 7 começa em 2024 (67,45 s) e cena 8 em 2350 (78,33 s) — os valores "2072 · 2398" do planejamento nominal
   ficaram obsoletos depois da narração medida.

@@ -39,9 +39,13 @@ export const cameraPoseAt = (frame: number): CameraPose => {
   const t = b.frame > a.frame ? progress(frame, a.frame, b.frame, EASE[b.easing]) : 1;
   const target: Vec3 = [lerp(a.target[0], b.target[0], t), lerp(a.target[1], b.target[1], t), lerp(a.target[2], b.target[2], t)];
   const distance = Math.exp(lerp(Math.log(a.distance), Math.log(b.distance), t));
-  // deriva lenta e contínua: a câmera nunca fica totalmente parada
-  const azimuth = lerp(a.azimuth, b.azimuth, t) + 0.012 * Math.sin(frame / 41);
-  const elevation = lerp(a.elevation, b.elevation, t) + 0.006 * Math.sin(frame / 33 + 1.3);
+  // SEM deriva micro: holds precisam ficar bit-a-bit estáticos. Uma deriva senoidal
+  // sub-pixel (já testada: 0,012 rad az / 0,006 rad elev) fazia arestas rasantes
+  // (listras do jardim, fiações de borda) cruzarem linhas de pixel em holds →
+  // aliasing temporal visível como flicker de período 2 (medido no cartão final).
+  // Movimento de verdade já dá vida; tremor do terremoto é intencional (abaixo).
+  const azimuth = lerp(a.azimuth, b.azimuth, t);
+  const elevation = lerp(a.elevation, b.elevation, t);
   const zoom = lerp(a.zoom, b.zoom, t);
   // terremoto de 363 (trilha quake.on, cena 7): a câmera treme — posição e alvo deslocados juntos, isto é, um tremor
   // de TRANSLAÇÃO (a imagem inteira oscila, sem paralaxe). Aqui na pose pura, e não no grupo do mundo, para que os

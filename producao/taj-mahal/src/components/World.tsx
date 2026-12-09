@@ -3,6 +3,7 @@ import { useLayoutEffect } from "react";
 import { useCurrentFrame } from "remotion";
 import { Garden } from "./Garden";
 import { People } from "./People";
+import { Effects } from "./Effects";
 import { Quarry } from "./Quarry";
 import { Tomb } from "./Tomb";
 import { Terrain } from "./Terrain";
@@ -31,6 +32,7 @@ export const World: React.FC = () => {
       <Tomb />
       <Quarry />
       <People />
+      <Effects />
     </group>
   );
 };

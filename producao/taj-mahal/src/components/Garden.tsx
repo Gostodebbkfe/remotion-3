@@ -104,13 +104,18 @@ export const Garden: React.FC = () => {
 
   return (
     <group>
-      {/* pedestal de mármore (95 m, 7 m de altura) */}
-      {plinth > 0.002 ? (
-        <mesh position={[0, T + 3.5 * plinth, PLINTH.z]} scale={[1, plinth, 1]} castShadow receiveShadow>
-          <boxGeometry args={[PLINTH.half * 2, 7, PLINTH.half * 2]} />
-          <meshStandardMaterial color={PALETTE.marble} {...MATTE} />
-        </mesh>
-      ) : null}
+      {/* pedestal de mármore (95 m, 7 m): sobe em três camadas de mármore (2,33 m cada) na cena 3 */}
+      {[0, 1, 2].map((i) => {
+        const p = Math.min(1, Math.max(0, plinth * 3 - i));
+        if (p <= 0.002) return null;
+        const h = 7 / 3;
+        return (
+          <mesh key={i} position={[0, T + h * i + (h * p) / 2, PLINTH.z]} scale={[1, p, 1]} castShadow receiveShadow>
+            <boxGeometry args={[PLINTH.half * 2, h, PLINTH.half * 2]} />
+            <meshStandardMaterial color={i % 2 ? PALETTE.marble : PALETTE.marbleShade} {...MATTE} />
+          </mesh>
+        );
+      })}
       {/* espelho d'água: tanque elevado de mármore; a água sobe pela trilha garden.pool */}
       {layout > 0.5 ? (
         <>
