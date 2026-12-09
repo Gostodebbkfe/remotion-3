@@ -17,34 +17,33 @@ export const PALETTE = {
   text: "#ffffff",
   outline: "#0a1420",
   accent: "#53d6ff",
-  // Mundo — Taj Mahal: mármore branco-creme (amarela com a poluição), arenito vermelho de Agra no terraço, mesquita e
-  // portão, tijolo do núcleo, cal clara nos poços, solo escuro da margem, jardim verde do charbagh, água do Yamuna
-  // barrenta e azul-clara no espelho d'água, madeira dos andaimes, ouro do pináculo, basalto negro da caligrafia
-  marble: "#efe9dc",
-  marbleShade: "#d9d2c2",
-  marbleYellow: "#cbb98a", // poluição (amarelado)
-  sandstone: "#b9624a",
-  sandstoneDark: "#9a4c38",
-  brick: "#b5654a",
-  brickDark: "#8f4a36",
-  lime: "#cfc6b0", // pedra e cal nos poços
+  // Mundo — Machu Picchu: granito claro da crista, pedra inca trabalhada, palha dos telhados,
+  // verde dos terraços e da selva de nuvem, camadas do subsolo (solo/areia/cascalho/lascas brancas),
+  // água do canal/fontes e do Urubamba lá embaixo, madeira e ouro cerimoniais
+  granite: "#c9c2b4",
+  graniteDark: "#a89f8e",
+  stone: "#b7ae9c",
+  stoneShade: "#948b79",
+  thatch: "#8a6a3a",
+  thatchDark: "#6f5530",
+  terraceGreen: "#6f8a52",
+  terraceGreen2: "#79955b",
+  crop: "#8fae62",
   soil: "#6b5540",
-  soilDark: "#4e3c2c",
-  garden: "#5f9a4a",
-  gardenDark: "#467a36",
+  sand: "#c9b98f",
+  gravel: "#9a9184",
+  chips: "#d8d2c4", // lascas de granito branco (dreno sob a praça)
+  water: "#3f7f8c", // Urubamba
+  pool: "#7fc4d4", // canal e fontes
+  jungle: "#3f6b35",
+  jungleDark: "#2f5426",
   trunk: "#5a4030",
-  wood: "#8a6a45", // andaimes
-  walk: "#d8c9a8", // caminhos do jardim
-  water: "#6b9aa8", // Yamuna
-  pool: "#8fc3d6", // espelho d'água
-  basalt: "#2a2422", // caligrafia
-  town: "#d9c7a8", // Agra
-  townRoof: "#b9a58a",
-  fort: "#a85a42", // forte de Agra
-  metal: "#b9c2cc",
-  moon: "#f3f0dc",
-  cloud: "#f4f1e6",
+  wood: "#8a6a45",
   gold: "#d4a53a",
+  mist: "#eef2f4",
+  cloud: "#f4f1e6",
+  sun: "#f3f0dc",
+  moon: "#f3f0dc",
 } as const;
 
 /** Acabamento levemente fosco para todo o diorama. */

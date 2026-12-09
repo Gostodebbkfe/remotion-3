@@ -63,7 +63,7 @@ const P = {
   hookWide: orbit([0, 30, 0], 880, 185, 15),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
   ridgeHigh: orbit([0, 60, 40], 1250, 205, 24),   // mais alto e afastado: a crista inteira e a curva do Urubamba
   mapTop: orbit([0, 0, 20], 1350, 190, 52),       // quase de topo: mapa da crista (rota Cusco-selva, picos)
-  cutEast: orbit([0, -35, 0], 380, 95, 8),        // do leste, baixo: corte subterrâneo sob a praça
+  cutEast: orbit([80, -6, -20], 320, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
   terrSide: orbit([30, 0, 150], 420, 130, 16),    // sobre os terraços agrícolas do sul
   quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 130, 55, 10),  // dentro da pedreira na encosta leste
   wallClose: orbit([-40, 4, -55], 70, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
@@ -71,7 +71,7 @@ const P = {
   fountClose: orbit([-25, 2, -10], 80, 15, 9),    // a escadaria de fontes em close
   cityFull: orbit([0, 30, -20], 640, 215, 19),    // a cidade completa com telhados, do noroeste
   todayWide: orbit([0, 40, 0], 950, 190, 17),     // o cartão final de hoje
-  ghostCut: orbit([0, -30, 0], 520, 100, 11),     // corte fantasmas: o que há debaixo das pedras
+  ghostCut: orbit([60, -14, -20], 460, 62, 12),     // corte fantasmas: o que há debaixo das pedras
 };
 export const scenes: ScenePlan[] = [
   // ---------------------------------------------------------------- 1 · gancho
@@ -91,19 +91,25 @@ export const scenes: ScenePlan[] = [
       OBJ.ridge,
       OBJ.river,
       { ...OBJ.mist, state: { start: "mist.on", end: "mist.part" } },
-      { ...OBJ.faults, state: { start: "faults.on", end: "faults.off" } },
-      { ...OBJ.city, state: { start: "city.ghost", end: "city.ghost" } },
-      { ...OBJ.rain, state: { start: "rain.soft", end: "rain.off" } },
+      { ...OBJ.faults, state: { start: "faults", end: "faults" } },
+      OBJ.city,
+      { ...OBJ.rain, state: { start: "rain", end: "rain" } },
     ],
     animations: [
       lin("mist.on", 0, W("s1", 4), 1, 0, "inOut"),
-      lin("faults.on", W("s1", 9), W("s1", 12), 0, 1, "inOut"),
-      lin("faults.off", W("s1", 18), W("s1", 20), 1, 0, "linear"),
-      lin("rain.soft", W("s1", 21), W("s1", 23), 0, 1, "linear"),
-      lin("rain.off", W("s1", 27), W("s1", 29), 1, 0, "linear"),
+      lin("faults", W("s1", 9), W("s1", 12), 0, 1, "inOut"),
+      lin("faults", W("s1", 18), W("s1", 20), 1, 0, "linear"),
+      lin("rain", W("s1", 21), W("s1", 23), 0, 0.5, "linear"),
+      lin("rain", W("s1", 27), W("s1", 29), 0.5, 0, "linear"),
       lin("quake.flash", W("s1", 25), W("s1", 26), 0, 1, "linear"),
       lin("quake.flash", W("s1", 26), W("s1", 28), 1, 0, "linear"),
-      lin("city.ghost", 0, end(0) - 1, 0.12, 0.12, "linear"),
+      lin("terraces.on", 0, end(0) - 1, 1, 1, "linear"),
+      lin("city.rise", 0, end(0) - 1, 1, 1, "linear"),
+      lin("roofs.on", 0, end(0) - 1, 1, 1, "linear"),
+      lin("forest.on", 0, end(0) - 1, 1, 1, "linear"),
+      lin("water.on", 0, end(0) - 1, 1, 1, "linear"),
+      lin("people.today", 0, end(0) - 1, 1, 1, "linear"),
+      lin("people.build", 0, end(0) - 1, 0, 0, "linear"),
     ],
     badges: [
       { text: "2.430 M DE ALTITUDE", variant: "info", appearAt: W("s1", 3), subtitle: "entre dois picos", slot: "center" },
@@ -145,16 +151,22 @@ export const scenes: ScenePlan[] = [
     objects: [
       OBJ.ridge,
       OBJ.river,
-      { ...OBJ.route, state: { start: "route.on", end: "route.off" } },
+      { ...OBJ.route, state: { start: "route", end: "route" } },
       { ...OBJ.city, state: { start: "city.rise", end: "city.rise" } },
-      { ...OBJ.terraces, state: { start: "terraces.none", end: "terraces.none" } },
-      { ...OBJ.people, state: { start: "people.few", end: "people.few" } },
+      OBJ.people,
     ],
     animations: [
-      lin("route.on", W("s2", 7), W("s2", 10), 0, 1, "inOut"),
-      lin("route.off", W("s2", 16), W("s2", 18), 1, 0, "linear"),
+      lin("city.rise", 0, 3, 1, 0, "linear"),
+      lin("terraces.on", 0, 2, 1, 0, "linear"),
+      lin("roofs.on", 0, 2, 1, 0, "linear"),
+      lin("water.on", 0, 2, 1, 0, "linear"),
+      lin("people.today", 0, 2, 1, 0, "linear"),
+      lin("forest.on", 0, 4, 1, 0.2, "inOut"),
+      lin("route", W("s2", 7), W("s2", 10), 0, 1, "inOut"),
+      lin("route", W("s2", 16), W("s2", 18), 1, 0, "linear"),
       lin("city.rise", W("s2", 19), W("s2", 28), 0, 1, "inOut"),
-      lin("terraces.none", 0, end(1) - 1, 0, 0, "linear"),
+      lin("roofs.on", W("s2", 21), W("s2", 28), 0, 1, "linear"),
+      lin("people.build", W("s2", 19), W("s2", 28), 0, 0.5, "linear"),
     ],
     badges: [
       { text: "PACHACUTI · NONO INCA", variant: "info", appearAt: W("s2", 0), subtitle: "~1450", slot: "center" },
@@ -195,7 +207,7 @@ export const scenes: ScenePlan[] = [
       OBJ.river,
       OBJ.city,
       { ...OBJ.underground, state: { start: "cut.open", end: "cut.open" } },
-      { ...OBJ.rain, state: { start: "rain.soft", end: "rain.off" } },
+      { ...OBJ.rain, state: { start: "rain", end: "rain" } },
       OBJ.people,
     ],
     animations: [
@@ -204,6 +216,7 @@ export const scenes: ScenePlan[] = [
       lin("cut.layers", W("s3", 16), W("s3", 18), 0, 0.55, "linear"),
       lin("slide.ghost", W("s3", 26), W("s3", 28), 0, 1, "inOut"),
       lin("slide.ghost", W("s3", 28), end(2) - 1, 1, 0, "inOut"),
+      lin("people.build", 0, end(2) - 1, 1, 1, "linear"),
     ],
     badges: [
       { text: "60% DA OBRA: SUBSOLO", variant: "positive", appearAt: W("s3", 16), subtitle: "fundações + drenos (Wright)", slot: "center" },
@@ -244,18 +257,19 @@ export const scenes: ScenePlan[] = [
     objects: [
       OBJ.ridge,
       OBJ.river,
-      { ...OBJ.terraces, state: { start: "terraces.build", end: "terraces.full" } },
+      OBJ.terraces,
       { ...OBJ.underground, state: { start: "cut.layers", end: "cut.off" } },
-      { ...OBJ.rain, state: { start: "rain.soft", end: "rain.off" } },
-      { ...OBJ.city, state: { start: "city.part", end: "city.part" } },
+      { ...OBJ.rain, state: { start: "rain", end: "rain" } },
+      OBJ.city,
       OBJ.people,
     ],
     animations: [
-      lin("terraces.build", 0, W("s4", 4), 0, 1, "inOut"),
+      lin("terraces.on", 0, W("s4", 4), 0, 1, "inOut"),
       lin("cut.layers", W("s4", 6), W("s4", 8), 0.55, 1, "inOut"),
       lin("filter.flow", W("s4", 17), W("s4", 20), 0, 1, "linear"),
       lin("cut.off", W("s4", 20), W("s4", 22), 1, 0, "linear"),
       lin("crops.on", W("s4", 27), W("s4", 29), 0, 1, "linear"),
+      lin("people.build", 0, end(3) - 1, 1, 1, "linear"),
     ],
     badges: [
       { text: "~700 TERRAÇOS", variant: "positive", appearAt: W("s4", 0), subtitle: "seguram a encosta", slot: "center" },
@@ -295,9 +309,9 @@ export const scenes: ScenePlan[] = [
     objects: [
       OBJ.ridge,
       { ...OBJ.quarry, state: { start: "quarry.on", end: "quarry.on" } },
-      { ...OBJ.city, state: { start: "city.part", end: "city.part" } },
+      OBJ.city,
       OBJ.terraces,
-      { ...OBJ.people, state: { start: "people.build", end: "people.build" } },
+      OBJ.people,
     ],
     animations: [
       lin("quarry.on", 0, W("s5", 7), 0, 1, "inOut"),
@@ -305,6 +319,7 @@ export const scenes: ScenePlan[] = [
       lin("quake.on", W("s5", 22), W("s5", 24), 0, 1, "inOut"),
       lin("quake.on", W("s5", 28), W("s5", 31), 1, 0, "inOut"),
       lin("stones.dance", W("s5", 25), W("s5", 29), 0, 1, "linear"),
+      lin("people.build", 0, end(4) - 1, 1, 1, "linear"),
     ],
     badges: [
       { text: "PEDREIRA NA MONTANHA", variant: "info", appearAt: W("s5", 6), subtitle: "granito do próprio sítio", slot: "center" },
@@ -348,7 +363,7 @@ export const scenes: ScenePlan[] = [
       OBJ.city,
       OBJ.terraces,
       { ...OBJ.water, state: { start: "water.on", end: "water.on" } },
-      { ...OBJ.rain, state: { start: "rain.storm", end: "rain.off" } },
+      { ...OBJ.rain, state: { start: "rain", end: "rain" } },
       OBJ.people,
     ],
     animations: [
@@ -356,8 +371,9 @@ export const scenes: ScenePlan[] = [
       lin("canal.draw", W("s6", 3), W("s6", 8), 0, 1, "linear"),
       lin("fountains.on", W("s6", 9), W("s6", 13), 0, 1, "linear"),
       lin("drains.on", W("s6", 18), W("s6", 23), 0, 1, "linear"),
-      lin("rain.storm", W("s6", 25), W("s6", 27), 0, 1, "linear"),
-      lin("rain.off", end(5) - 6, end(5) - 1, 1, 0, "linear"),
+      lin("rain", W("s6", 25), W("s6", 27), 0, 1, "linear"),
+      lin("rain", end(5) - 6, end(5) - 1, 1, 0, "linear"),
+      lin("people.build", 0, end(5) - 1, 1, 1, "linear"),
     ],
     badges: [
       { text: "CANAL: 749 M · 3%", variant: "info", appearAt: W("s6", 3), subtitle: "da nascente, por gravidade", slot: "center" },
@@ -401,13 +417,14 @@ export const scenes: ScenePlan[] = [
       OBJ.city,
       { ...OBJ.roofs, state: { start: "roofs.on", end: "roofs.off" } },
       { ...OBJ.forest, state: { start: "forest.none", end: "forest.full" } },
-      { ...OBJ.people, state: { start: "people.leave", end: "people.none" } },
+      OBJ.people,
       { ...OBJ.mist, state: { start: "mist.low", end: "mist.low" } },
     ],
     animations: [
       lin("people.leave", W("s7", 9), W("s7", 13), 0, 1, "linear"),
-      lin("roofs.off", W("s7", 13), W("s7", 17), 1, 0, "inOut"),
-      lin("forest.full", W("s7", 14), W("s7", 20), 0, 1, "inOut"),
+      lin("people.build", 0, W("s7", 12), 1, 0, "linear"),
+      lin("roofs.on", W("s7", 13), W("s7", 17), 1, 0, "inOut"),
+      lin("forest.on", W("s7", 14), W("s7", 20), 0.2, 1, "inOut"),
       lin("mist.low", W("s7", 16), W("s7", 20), 0, 1, "linear"),
     ],
     badges: [
@@ -440,7 +457,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.ridgeHigh), key(W("s8", 3), P.todayWide, "inOut"), key(W("s8", 16), P.ghostCut, "inOut"), key(W("s8", 22), P.todayWide, "soft"), key(end(7) - 1, P.todayWide, "linear"),
+        key(0, P.ridgeHigh), key(W("s8", 3), P.todayWide, "inOut"), key(W("s8", 15), P.ghostCut, "inOut"), key(W("s8", 21), P.ghostCut, "linear"), key(W("s8", 24), P.todayWide, "soft"), key(end(7) - 1, P.todayWide, "linear"),
       ],
     },
     objects: [
@@ -450,12 +467,13 @@ export const scenes: ScenePlan[] = [
       OBJ.forest,
       { ...OBJ.underground, state: { start: "ghost.on", end: "ghost.on" } },
       { ...OBJ.mist, state: { start: "mist.low", end: "mist.low" } },
-      { ...OBJ.people, state: { start: "people.today", end: "people.today" } },
+      OBJ.people,
     ],
     animations: [
       lin("ghost.on", W("s8", 16), W("s8", 19), 0, 1, "inOut"),
       lin("ghost.on", W("s8", 21), W("s8", 23), 1, 0.35, "inOut"),
-      lin("mist.low", 0, end(7) - 1, 1, 0.6, "linear"),
+      lin("mist.low", 0, end(7) - 1, 1, 0.35, "linear"),
+      lin("people.today", 0, 4, 0, 1, "linear"),
     ],
     badges: [
       { text: "1911: REVELADA AO MUNDO", variant: "info", appearAt: W("s8", 4), slot: "center" },

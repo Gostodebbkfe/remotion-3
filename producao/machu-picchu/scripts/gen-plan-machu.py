@@ -79,7 +79,7 @@ const P = {
   hookWide: orbit([0, 30, 0], 880, 185, 15),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
   ridgeHigh: orbit([0, 60, 40], 1250, 205, 24),   // mais alto e afastado: a crista inteira e a curva do Urubamba
   mapTop: orbit([0, 0, 20], 1350, 190, 52),       // quase de topo: mapa da crista (rota Cusco-selva, picos)
-  cutEast: orbit([0, -35, 0], 380, 95, 8),        // do leste, baixo: corte subterrâneo sob a praça
+  cutEast: orbit([80, -6, -20], 320, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
   terrSide: orbit([30, 0, 150], 420, 130, 16),    // sobre os terraços agrícolas do sul
   quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 130, 55, 10),  // dentro da pedreira na encosta leste
   wallClose: orbit([-40, 4, -55], 70, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
@@ -87,7 +87,7 @@ const P = {
   fountClose: orbit([-25, 2, -10], 80, 15, 9),    // a escadaria de fontes em close
   cityFull: orbit([0, 30, -20], 640, 215, 19),    // a cidade completa com telhados, do noroeste
   todayWide: orbit([0, 40, 0], 950, 190, 17),     // o cartão final de hoje
-  ghostCut: orbit([0, -30, 0], 520, 100, 11),     // corte fantasmas: o que há debaixo das pedras
+  ghostCut: orbit([60, -14, -20], 460, 62, 12),     // corte fantasmas: o que há debaixo das pedras
 };
 '''
 
@@ -118,44 +118,51 @@ cams = [
     'key(0, P.cityFull), key(%s, P.cityFull, "linear"), key(%s, P.ridgeHigh, "inOut"), key(end(6) - 1, P.ridgeHigh, "linear")'
     % ('W("s7", 12)', 'W("s7", 14)'),
     # s8: ridgeHigh -> todayWide em "1911"; ghostCut em "debaixo"; volta a todayWide no fecho
-    'key(0, P.ridgeHigh), key(%s, P.todayWide, "inOut"), key(%s, P.ghostCut, "inOut"), key(%s, P.todayWide, "soft"), key(end(7) - 1, P.todayWide, "linear")'
-    % ('W("s8", 3)', 'W("s8", 16)', 'W("s8", 22)'),
+    'key(0, P.ridgeHigh), key(%s, P.todayWide, "inOut"), key(%s, P.ghostCut, "inOut"), key(%s, P.ghostCut, "linear"), key(%s, P.todayWide, "soft"), key(end(7) - 1, P.todayWide, "linear")'
+    % ('W(\"s8\", 3)', 'W(\"s8\", 15)', 'W(\"s8\", 21)', 'W(\"s8\", 24)'),
 ]
 
 objects = [
-    [("ridge",), ("river",), ("mist", ("mist.on", "mist.part")), ("faults", ("faults.on", "faults.off")), ("city", ("city.ghost", "city.ghost")), ("rain", ("rain.soft", "rain.off"))],
-    [("ridge",), ("river",), ("route", ("route.on", "route.off")), ("city", ("city.rise", "city.rise")), ("terraces", ("terraces.none", "terraces.none")), ("people", ("people.few", "people.few"))],
-    [("ridge",), ("river",), ("city",), ("underground", ("cut.open", "cut.open")), ("rain", ("rain.soft", "rain.off")), ("people",)],
-    [("ridge",), ("river",), ("terraces", ("terraces.build", "terraces.full")), ("underground", ("cut.layers", "cut.off")), ("rain", ("rain.soft", "rain.off")), ("city", ("city.part", "city.part")), ("people",)],
-    [("ridge",), ("quarry", ("quarry.on", "quarry.on")), ("city", ("city.part", "city.part")), ("terraces",), ("people", ("people.build", "people.build"))],
-    [("ridge",), ("river",), ("city",), ("terraces",), ("water", ("water.on", "water.on")), ("rain", ("rain.storm", "rain.off")), ("people",)],
-    [("ridge",), ("river",), ("city",), ("roofs", ("roofs.on", "roofs.off")), ("forest", ("forest.none", "forest.full")), ("people", ("people.leave", "people.none")), ("mist", ("mist.low", "mist.low"))],
-    [("ridge",), ("river",), ("city",), ("forest",), ("underground", ("ghost.on", "ghost.on")), ("mist", ("mist.low", "mist.low")), ("people", ("people.today", "people.today"))],
+    [("ridge",), ("river",), ("mist", ("mist.on", "mist.part")), ("faults", ("faults", "faults")), ("city",), ("rain", ("rain", "rain"))],
+    [("ridge",), ("river",), ("route", ("route", "route")), ("city", ("city.rise", "city.rise")), ("people",)],
+    [("ridge",), ("river",), ("city",), ("underground", ("cut.open", "cut.open")), ("rain", ("rain", "rain")), ("people",)],
+    [("ridge",), ("river",), ("terraces",), ("underground", ("cut.layers", "cut.off")), ("rain", ("rain", "rain")), ("city",), ("people",)],
+    [("ridge",), ("quarry", ("quarry.on", "quarry.on")), ("city",), ("terraces",), ("people",)],
+    [("ridge",), ("river",), ("city",), ("terraces",), ("water", ("water.on", "water.on")), ("rain", ("rain", "rain")), ("people",)],
+    [("ridge",), ("river",), ("city",), ("roofs", ("roofs.on", "roofs.off")), ("forest", ("forest.none", "forest.full")), ("people",), ("mist", ("mist.low", "mist.low"))],
+    [("ridge",), ("river",), ("city",), ("forest",), ("underground", ("ghost.on", "ghost.on")), ("mist", ("mist.low", "mist.low")), ("people",)],
 ]
 
 anims = [
-    [("mist.on", 0, 'W("s1", 4)', 1, 0, "inOut"), ("faults.on", 'W("s1", 9)', 'W("s1", 12)', 0, 1, "inOut"),
-     ("faults.off", 'W("s1", 18)', 'W("s1", 20)', 1, 0), ("rain.soft", 'W("s1", 21)', 'W("s1", 23)', 0, 1),
-     ("rain.off", 'W("s1", 27)', 'W("s1", 29)', 1, 0), ("quake.flash", 'W("s1", 25)', 'W("s1", 26)', 0, 1),
-     ("quake.flash", 'W("s1", 26)', 'W("s1", 28)', 1, 0), ("city.ghost", 0, "end(0) - 1", 0.12, 0.12)],
-    [("route.on", 'W("s2", 7)', 'W("s2", 10)', 0, 1, "inOut"), ("route.off", 'W("s2", 16)', 'W("s2", 18)', 1, 0),
-     ("city.rise", 'W("s2", 19)', 'W("s2", 28)', 0, 1, "inOut"), ("terraces.none", 0, "end(1) - 1", 0, 0)],
-    [("cut.open", 'W("s3", 8)', 'W("s3", 11)', 0, 1, "inOut"), ("drains.build", 'W("s3", 10)', 'W("s3", 16)', 0, 1),
-     ("cut.layers", 'W("s3", 16)', 'W("s3", 18)', 0, 0.55), ("slide.ghost", 'W("s3", 26)', 'W("s3", 28)', 0, 1, "inOut"),
-     ("slide.ghost", 'W("s3", 28)', "end(2) - 1", 1, 0, "inOut")],
-    [("terraces.build", 0, 'W("s4", 4)', 0, 1, "inOut"), ("cut.layers", 'W("s4", 6)', 'W("s4", 8)', 0.55, 1, "inOut"),
-     ("filter.flow", 'W("s4", 17)', 'W("s4", 20)', 0, 1), ("cut.off", 'W("s4", 20)', 'W("s4", 22)', 1, 0),
-     ("crops.on", 'W("s4", 27)', 'W("s4", 29)', 0, 1)],
-    [("quarry.on", 0, 'W("s5", 7)', 0, 1, "inOut"), ("walls.fit", 'W("s5", 12)', 'W("s5", 16)', 0, 1),
-     ("quake.on", 'W("s5", 22)', 'W("s5", 24)', 0, 1, "inOut"), ("quake.on", 'W("s5", 28)', 'W("s5", 31)', 1, 0, "inOut"),
-     ("stones.dance", 'W("s5", 25)', 'W("s5", 29)', 0, 1)],
-    [("water.on", 'W("s6", 1)', 'W("s6", 3)', 0, 1, "inOut"), ("canal.draw", 'W("s6", 3)', 'W("s6", 8)', 0, 1),
-     ("fountains.on", 'W("s6", 9)', 'W("s6", 13)', 0, 1), ("drains.on", 'W("s6", 18)', 'W("s6", 23)', 0, 1),
-     ("rain.storm", 'W("s6", 25)', 'W("s6", 27)', 0, 1), ("rain.off", "end(5) - 6", "end(5) - 1", 1, 0)],
-    [("people.leave", 'W("s7", 9)', 'W("s7", 13)', 0, 1), ("roofs.off", 'W("s7", 13)', 'W("s7", 17)', 1, 0, "inOut"),
-     ("forest.full", 'W("s7", 14)', 'W("s7", 20)', 0, 1, "inOut"), ("mist.low", 'W("s7", 16)', 'W("s7", 20)', 0, 1)],
-    [("ghost.on", 'W("s8", 16)', 'W("s8", 19)', 0, 1, "inOut"), ("ghost.on", 'W("s8", 21)', 'W("s8", 23)', 1, 0.35, "inOut"),
-     ("mist.low", 0, "end(7) - 1", 1, 0.6)],
+    [("mist.on", 0, "W(\"s1\", 4)", 1, 0, "inOut"), ("faults", "W(\"s1\", 9)", "W(\"s1\", 12)", 0, 1, "inOut"),
+     ("faults", "W(\"s1\", 18)", "W(\"s1\", 20)", 1, 0), ("rain", "W(\"s1\", 21)", "W(\"s1\", 23)", 0, 0.5),
+     ("rain", "W(\"s1\", 27)", "W(\"s1\", 29)", 0.5, 0), ("quake.flash", "W(\"s1\", 25)", "W(\"s1\", 26)", 0, 1),
+     ("quake.flash", "W(\"s1\", 26)", "W(\"s1\", 28)", 1, 0),
+     ("terraces.on", 0, "end(0) - 1", 1, 1), ("city.rise", 0, "end(0) - 1", 1, 1), ("roofs.on", 0, "end(0) - 1", 1, 1),
+     ("forest.on", 0, "end(0) - 1", 1, 1), ("water.on", 0, "end(0) - 1", 1, 1), ("people.today", 0, "end(0) - 1", 1, 1),
+     ("people.build", 0, "end(0) - 1", 0, 0)],
+    [("city.rise", 0, 3, 1, 0), ("terraces.on", 0, 2, 1, 0), ("roofs.on", 0, 2, 1, 0), ("water.on", 0, 2, 1, 0), ("people.today", 0, 2, 1, 0),
+     ("forest.on", 0, 4, 1, 0.2, "inOut"), ("route", "W(\"s2\", 7)", "W(\"s2\", 10)", 0, 1, "inOut"),
+     ("route", "W(\"s2\", 16)", "W(\"s2\", 18)", 1, 0), ("city.rise", "W(\"s2\", 19)", "W(\"s2\", 28)", 0, 1, "inOut"),
+     ("roofs.on", "W(\"s2\", 21)", "W(\"s2\", 28)", 0, 1), ("people.build", "W(\"s2\", 19)", "W(\"s2\", 28)", 0, 0.5)],
+    [("cut.open", "W(\"s3\", 8)", "W(\"s3\", 11)", 0, 1, "inOut"), ("drains.build", "W(\"s3\", 10)", "W(\"s3\", 16)", 0, 1),
+     ("cut.layers", "W(\"s3\", 16)", "W(\"s3\", 18)", 0, 0.55), ("slide.ghost", "W(\"s3\", 26)", "W(\"s3\", 28)", 0, 1, "inOut"),
+     ("slide.ghost", "W(\"s3\", 28)", "end(2) - 1", 1, 0, "inOut"), ("people.build", 0, "end(2) - 1", 1, 1)],
+    [("terraces.on", 0, "W(\"s4\", 4)", 0, 1, "inOut"), ("cut.layers", "W(\"s4\", 6)", "W(\"s4\", 8)", 0.55, 1, "inOut"),
+     ("filter.flow", "W(\"s4\", 17)", "W(\"s4\", 20)", 0, 1), ("cut.off", "W(\"s4\", 20)", "W(\"s4\", 22)", 1, 0),
+     ("crops.on", "W(\"s4\", 27)", "W(\"s4\", 29)", 0, 1), ("people.build", 0, "end(3) - 1", 1, 1)],
+    [("quarry.on", 0, "W(\"s5\", 7)", 0, 1, "inOut"), ("walls.fit", "W(\"s5\", 12)", "W(\"s5\", 16)", 0, 1),
+     ("quake.on", "W(\"s5\", 22)", "W(\"s5\", 24)", 0, 1, "inOut"), ("quake.on", "W(\"s5\", 28)", "W(\"s5\", 31)", 1, 0, "inOut"),
+     ("stones.dance", "W(\"s5\", 25)", "W(\"s5\", 29)", 0, 1), ("people.build", 0, "end(4) - 1", 1, 1)],
+    [("water.on", "W(\"s6\", 1)", "W(\"s6\", 3)", 0, 1, "inOut"), ("canal.draw", "W(\"s6\", 3)", "W(\"s6\", 8)", 0, 1),
+     ("fountains.on", "W(\"s6\", 9)", "W(\"s6\", 13)", 0, 1), ("drains.on", "W(\"s6\", 18)", "W(\"s6\", 23)", 0, 1),
+     ("rain", "W(\"s6\", 25)", "W(\"s6\", 27)", 0, 1), ("rain", "end(5) - 6", "end(5) - 1", 1, 0),
+     ("people.build", 0, "end(5) - 1", 1, 1)],
+    [("people.leave", "W(\"s7\", 9)", "W(\"s7\", 13)", 0, 1), ("people.build", 0, "W(\"s7\", 12)", 1, 0),
+     ("roofs.on", "W(\"s7\", 13)", "W(\"s7\", 17)", 1, 0, "inOut"), ("forest.on", "W(\"s7\", 14)", "W(\"s7\", 20)", 0.2, 1, "inOut"),
+     ("mist.low", "W(\"s7\", 16)", "W(\"s7\", 20)", 0, 1)],
+    [("ghost.on", "W(\"s8\", 16)", "W(\"s8\", 19)", 0, 1, "inOut"), ("ghost.on", "W(\"s8\", 21)", "W(\"s8\", 23)", 1, 0.35, "inOut"),
+     ("mist.low", 0, "end(7) - 1", 1, 0.35), ("people.today", 0, 4, 0, 1)],
 ]
 
 badges = [
