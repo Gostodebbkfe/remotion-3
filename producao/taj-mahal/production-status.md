@@ -38,6 +38,14 @@
 - [x] QC flicker: holds estáticos (listras do jardim constantes 165,129 em f2688–2699; stills 2686–2689 idênticos);
       diffs residuais = visitantes/legendas/título final (intencionais)
 
+## v2.2 — z-fighting (2026-12-09)
+- [x] Diagnóstico: faces coplanares (gramado×caminho, topo núcleo×revestimento, faixas do terraço×muro do rio) —
+      estáticas em hold, fervendo em movimento; "listras" do gramado eram o moiré
+- [x] Offsets: gramado +6 cm · micro-degrau ≤ 2,4 cm nas faixas · muro do rio +2 cm/−10 cm · núcleo −12 cm ·
+      mudShell condicional (mud > 0)
+- [x] Render v2.2 (2700 q, 8490 s) → loudnorm (−14 LUFS, pico −1,44 dBFS) → QC → folha → capa
+- [x] QC: grama estática em hold (156,759 em f2670–2684) e uniforme em movimento; terraço/telhado limpos nos stills
+
 ## Pendências / observações
 - Cortes reais: cena 7 começa em 2024 (67,45 s) e cena 8 em 2350 (78,33 s) — os valores "2072 · 2398" do planejamento nominal
   ficaram obsoletos depois da narração medida.

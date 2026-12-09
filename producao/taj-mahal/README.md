@@ -88,6 +88,21 @@ loudness −14 LUFS · pico −1,44 dBFS · 0 amostras ≥ −0,1 dBFS; 35 áudi
 parada: mundo 3D bit a bit estático (diffs só de animações intencionais — visitantes caminhando, entradas de legenda,
 título final e fade de saída). Folha `out/taj-sheet.png` e capa `out/taj-thumbnail.png` regeneradas do v2.1.
 
+## v2.2 — z-fighting ("teto piscando", "chão do jardim piscando")
+
+O pisca que restava não era aliasing: eram **faces coplanares** (z-fighting), estáticas em hold e fervendo em movimento
+de câmera. As "listras" do gramado eram exatamente esse moiré. Pares corrigidos com offsets invisíveis:
+
+1. `Garden.tsx` — gramados 6 cm acima dos caminhos (topos T+0.22 vs T+0.16, antes coplanares em T+0.16);
+2. `Terrain.tsx` — micro-degrau determinístico (≤ 2,4 cm) no topo dos blocos do terraço, que se sobrepõem 6 cm em
+   planta; muro de contenção do rio 2 cm acima do topo das faixas e 10 cm para fora da face (antes coplanar topo e face);
+3. `Tomb.tsx` — topo do núcleo de tijolo 12 cm abaixo do topo do revestimento (antes coplanares em `TOMB.roof`);
+   `mudShell` (lama da cena 8) só monta com `mud > 0` — com opacity 0 ele ainda escrevia profundidade e recortava
+   transparentes atrás da silhueta do domo.
+
+**Render v2.2 entregue** — 2700 q em 8490 s; loudness −14 LUFS · pico −1,44 dBFS · 0 amostras ≥ −0,1; grama do cartão
+final bit a bit estática em hold (média 156,759 em f2670–2684) e uniforme nos movimentos; folha e capa regeneradas.
+
 ## Mapa
 
 - `roteiro.md` — documento principal (briefing, cena a cena, tempo, áudio, critérios, fontes, declarações)
