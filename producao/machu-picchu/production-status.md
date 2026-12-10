@@ -39,3 +39,29 @@
 - Re-render: 2700q em 4965 s (1h22); loudnorm −14 LUFS; pico −1,45 dBFS; 30/30 áudios ready.
 - flicker-probe 20-140: holds limpos; picos = aliasing do crane c/ planos de névoa (aceito,
   mesma classe do QC v1). delivery-sheet 44q regenerada; thumbnail regenerada.
+
+## v3 — passe de closes (re-render concluído)
+- Motivo (user): enquadramentos wide "parecem miniaturas, mal dá pra ver"; gancho devia abrir no
+  monumento JÁ CONSTRUÍDO, como nos vídeos anteriores.
+- v3: 11 poses de close (45–420 m) no gen-plan: hookWide 300 m abrindo em casas+turistas névoa leve,
+  cutEast 260 m no testemunho, terrSide 260 m sobre terraços, quarryClose 95 m, wallClose 48 m,
+  springView 230 m, fountClose 55 m, ghostCut 300 m; névoa do hook 4 → 0,55.
+- Re-render: 2700q em 5158 s (1,91 s/f); loudnorm −14 LUFS (input −18,35 / tp −2,51 / lra 2,30);
+  pico −1,45 dBFS; sheet 44q + thumbnail regenerados.
+- flicker-probe 300–420 (v3): 54 pops >400 px — diagnosticado no v3.1 (abaixo).
+
+## v3.1 — defeitos de perto + flyover s1 (re-render concluído)
+- A sheet v3 vista de perto expôs 4 defeitos invisíveis de longe: (1) falhas como X vermelho gigante
+  (box 520 m) → box [260, 0.8, 2.6] + opacity 0,5·faults; (2) cauda da s3 e abertura da s4 em encosta
+  vazia → cauda s3 em cutEast e s4 abre em cutEast (continuidade) revelando terrSide no meio;
+  (3) springView az 175 colocava a câmera DENTRO do cone do Machu → az 80; (4) névoa 0,55 → 0,35.
+- flicker-probe 300–420 do v3: spike de 1 quadro em f334 (402k px A→B→A) = a varredura ridgeHigh→
+  hookWide (az −90°→+75°, lerp numérico passando por az 0 = sul) MERGULHAVA no cone do Machu
+  (z+420, r210, h620). Corrigido com key intermediária flyOver orbit([0,40,0],740,10,60) em W26:
+  a varredura passa SOBRE o cume (pior margem +111 m verificada em scripts/debug-clear.ts).
+  Transientes restantes na janela = chuva + sweep (conteúdo por design, classe aceita no QC v1/v2).
+- Thumbnail: heredado do Taj (textos/pose do espelho d'água) → convertido: pose do gancho v3,
+  selo "2.430 M · ~1450 / Machu Picchu · Cusco, Peru", título "COMO MACHU PICCHU FOI CONSTRUÍDA".
+- preview-mp4.mjs: carimbo ?v= agora por requisição (mtime em s; antes fixo no boot e com wrap 32-bit).
+- Re-render: 2700q em 5348 s (1,98 s/f); loudnorm −14 LUFS; pico −1,5 dBFS; out/machu.mp4 25.536.380 B;
+  sheet 44q + thumbnail regenerados; preview :3015 servindo o v3.1.

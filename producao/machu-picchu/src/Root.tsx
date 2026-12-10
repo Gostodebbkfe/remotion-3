@@ -7,7 +7,7 @@ import { VIDEO } from "./data/scenes";
 // Troque o id e mantenha durationInFrames = SECONDS × 30 (utils/timing.ts); scenes.ts valida a soma.
 // Capa (thumbnail) do Short: o mundo 3D num quadro escolhido (cena 6: o Taj pelo eixo do espelho d'água, obra concluída)
 // + título. Renderize com scripts/thumbnail.mjs (usa inputProps para trocar o quadro sem editar aqui).
-const THUMB_FRAME = 1900; // cena 6 (conjunto pronto, jardim plantado, água no tanque): o Taj inteiro de frente na câmera fixa da capa
+const THUMB_FRAME = 400; // cena 1 (hold do gancho: cidade construída, turistas, sem chuva): o quadro de fundo da capa
 
 export const RemotionRoot: React.FC = () => {
   return (
