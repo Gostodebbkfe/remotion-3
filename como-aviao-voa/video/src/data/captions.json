@@ -1,0 +1,82 @@
+[
+  {
+    "start": 0.2,
+    "end": 2.97,
+    "text": "Como um avião tão pesado consegue voar?"
+  },
+  {
+    "start": 3.13,
+    "end": 8.15,
+    "text": "A resposta não é que ele fica mais leve: quatro forças atuam nele durante o voo."
+  },
+  {
+    "start": 8.31,
+    "end": 13.64,
+    "text": "O peso puxa o avião para baixo, enquanto a sustentação atua principalmente para cima."
+  },
+  {
+    "start": 13.8,
+    "end": 19.36,
+    "text": "Os motores produzem empuxo para a frente, e a resistência do ar age contra o movimento."
+  },
+  {
+    "start": 19.68,
+    "end": 24.29,
+    "text": "Para decolar, o avião acelera pela pista, impulsionado pelos motores."
+  },
+  {
+    "start": 24.45,
+    "end": 29.65,
+    "text": "Com velocidade suficiente, as asas interagem com o ar e produzem sustentação."
+  },
+  {
+    "start": 29.81,
+    "end": 35.46,
+    "text": "Vamos olhar de perto: a asa tem um formato próprio e encontra o ar com um ângulo de ataque."
+  },
+  {
+    "start": 35.62,
+    "end": 40.46,
+    "text": "Ao passar pela asa, o ar muda de direção e é desviado também para baixo."
+  },
+  {
+    "start": 40.83,
+    "end": 45.94,
+    "text": "Ao mudar o movimento do ar, a asa recebe uma força em sentido oposto: para cima."
+  },
+  {
+    "start": 46.1,
+    "end": 51.68,
+    "text": "Ao mesmo tempo, há diferença de pressão entre as superfícies da asa, contribuindo para a sustentação."
+  },
+  {
+    "start": 51.84,
+    "end": 56.29,
+    "text": "Não é verdade que o ar de cima e o de baixo precise se encontrar ao mesmo tempo."
+  },
+  {
+    "start": 56.45,
+    "end": 62.11,
+    "text": "Formato, ângulo e velocidade influenciam a sustentação; não é apenas o formato da asa."
+  },
+  {
+    "start": 62.48,
+    "end": 67.75,
+    "text": "Na decolagem e no pouso, os flapes alteram a asa para ajudar em velocidades menores."
+  },
+  {
+    "start": 67.91,
+    "end": 73.73,
+    "text": "Durante o voo, o piloto ajusta a trajetória com superfícies móveis e controla a potência dos motores."
+  },
+  {
+    "start": 73.89,
+    "end": 79.94,
+    "text": "Se o ângulo de ataque ficar grande demais, o escoamento pode se separar e a asa perder sustentação: é o estol."
+  },
+  {
+    "start": 80.1,
+    "end": 87.98,
+    "text": "Então o avião voa graças à interação das asas com o ar, enquanto motores e controles ajudam a manter o voo."
+  }
+]
