@@ -84,3 +84,13 @@
   pico −2,0 dBFS; out/machu.mp4 26.998.107 B. flicker-probe: s2 (380–460) limpo; s1 turn limpo;
   s8 2526–2531 = aliasing de movimento do turn c/ pedestres (classe aceita no QC v1/v2).
 - Sheet 44q + thumbnail regenerados; preview :3015 com carimbo por requisição servindo o v4.
+
+## v4.1 — correção visual pós-entrega v4: mostrar cada etapa da subida em 3D (re-render concluído)
+
+Reclamação atendida: "continuo vendo miniaturas, pessoas-palito sem animação, a montanha são só explicações".
+- `People.tsx`: `Figure` articulada (tronco/cabeça/membros com pivô, ciclo de caminhada, inclinação, carga às costas); modos walk/carry/hammer/photo/stand; operários deambulam; lavradores nos terraços.
+- `Ascent.tsx` (novo): trilha de obra em ziguezague SOBRE o chão visível (vale→encosta→pedreira→platô), fitas reveladas por `climb.draw`, fila de 14 carregadores por `climb.walk`, rochas/arbustos de encosta.
+- `Terrain.tsx`: topo da caixa do cânion baixado de y=-30 para y=-140 (a saia leste e a trilha estavam enterradas); tampa do platô reduzida a z -110..70 → terraços em degraus com espelhos de pedra ficam visíveis (corrige também s4).
+- Cena 2 sem diagrama 2D: montagem de closes 3D por etapa falada (trilha 2,5-7,5 s · pedreira · rampas · terraços · cidade no topo), tags 2D projetadas em cada etapa; closes com `zoom` próprio (FOV 28-38°).
+- QC: loudnorm -14 LUFS (input -18,09 / tp -3,85 / lra 2,00), pico -2,0 dBFS; flicker-probe 380-470 e 540-700 sem pops (só movimento/aliasing de arestas aceito); render 4.922 s (1,82 s/f).
+- Entrega: out/machu.mp4 26.296.020 B; sheet 44 q; thumbnail regen; preview :3015 com carimbo mtime.

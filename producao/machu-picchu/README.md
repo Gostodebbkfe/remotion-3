@@ -1,6 +1,6 @@
 # Machu Picchu — como foi construída (e por que ainda está de pé) · Short 90 s (vídeo 9)
 
-**Estado: FASE 1a — roteiro + narração prontos; motor 3D e plano de cenas em seguida.** Mesmo formato e processo
+**Estado: ENTREGUE v4.1 (render + QC + sheet + thumbnail).** Mesmo formato e processo
 dos vídeos 1–8: 90 s · 1080×1920 · 30 fps · pt-BR · diorama low-poly 3D (Remotion + React Three Fiber) · painéis 2D ·
 narração única · fecho "Agora você sabe".
 
@@ -13,8 +13,10 @@ Roteiro completo com fontes (≥ 2 por fato) e simplificações declaradas: **`r
 
 ## Áudio (pronto)
 
-- Narração voice-05 (voz da série): 8 clips brutos em `public/audio/vo-raw/` → `scripts/prepare_vo_local.py`
-  (--seconds 90) → `public/audio/vo/s1..s8.wav` + `src/data/vo.json` · fala total 85,85 s · timeline 89,45 s.
+- Narração voice-06 (v4): 8 clips brutos em `public/audio/vo-raw/` → `scripts/prepare_vo_local.py`
+  (--seconds 90) → `public/audio/vo/s1..s8.wav` + `src/data/vo.json` · fala total 85,82 s · timeline 89,42 s.
+- v4.1: cena 2 mostra a subida em 3D por etapa (trilha com carregadores articulados, pedreira, rampas,
+  terraços com lavradores, cidade no topo); sem diagrama 2D; detalhes em `production-status.md`.
 - Trilha e SFX: pendentes (`scripts/music.py`, `scripts/sfx.py` — pentatônica andina, vento/chuva/água/pedra/tremor).
 
 ## Plano e motor (pendentes, Fase 1b)
