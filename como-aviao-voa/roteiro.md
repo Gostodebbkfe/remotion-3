@@ -1,12 +1,16 @@
 # Como um avião consegue voar?
 
-Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O gancho começa com Téo sentado dentro da cabine, olhando pela janela. Em seguida, uma visão externa destaca as quatro forças; a pista mostra a aceleração e o avião ganha altitude. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
+Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O gancho começa com Téo sentado dentro da cabine, olhando pela janela. Em seguida, a visão externa mostra a aceleração na pista e a decolagem; só então o vídeo destaca as quatro forças. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
 
 ## Narração
 
-Como um avião tão pesado consegue voar? A resposta não é que ele fica mais leve: quatro forças atuam nele durante o voo. O peso puxa o avião para baixo, enquanto a sustentação atua principalmente para cima. Os motores produzem empuxo para a frente, e a resistência do ar age contra o movimento.
+Como um avião tão pesado consegue voar?
 
-Para decolar, o avião acelera pela pista, impulsionado pelos motores. Com velocidade suficiente, as asas interagem com o ar e produzem sustentação. Vamos olhar de perto: a asa tem um formato próprio e encontra o ar com um ângulo de ataque. Ao passar pela asa, o ar muda de direção e é desviado também para baixo.
+Para decolar, o avião acelera pela pista, impulsionado pelos motores. Com velocidade suficiente, as asas interagem com o ar e produzem sustentação.
+
+A resposta não é que ele fica mais leve: quatro forças atuam nele durante o voo. O peso puxa o avião para baixo, enquanto a sustentação atua principalmente para cima. Os motores produzem empuxo para a frente, e a resistência do ar age contra o movimento.
+
+Vamos olhar de perto: a asa tem um formato próprio e encontra o ar com um ângulo de ataque. Ao passar pela asa, o ar muda de direção e é desviado também para baixo.
 
 Ao mudar o movimento do ar, a asa recebe uma força em sentido oposto: para cima. Ao mesmo tempo, há diferença de pressão entre as superfícies da asa, contribuindo para a sustentação. Não é verdade que o ar de cima e o de baixo precise se encontrar ao mesmo tempo. Formato, ângulo e velocidade influenciam a sustentação; não é apenas o formato da asa.
 

@@ -15,6 +15,17 @@ with tempfile.TemporaryDirectory() as d:
   start=int(cursor*sr);n=min(len(a),len(voice)-start);voice[start:start+n]=a[:n]
   for j in range(4):caps.append({'start':round(cursor+bounds[k][j]/speed+.1,2),'end':round(cursor+bounds[k][j+1]/speed-.06,2),'text':texts[k][j]})
   cursor+=len(a)/sr+.20
+# Put the complete takeoff passage directly after the hook, preserving 90 s.
+# All splice points fall in quiet gaps; captions follow the same sample-exact edit.
+cut1, cut2, cut3 = (int(round(frame / 30 * sr)) for frame in (93, 585, 893))
+voice = np.concatenate([voice[:cut1], voice[cut2:cut3], voice[cut1:cut2], voice[cut3:]])
+newcaps=[]
+for i in [0,4,5,1,2,3,*range(6,16)]:
+ c=caps[i].copy()
+ shift = -16.4 if i in (4,5) else 308/30 if i in (1,2,3) else 0
+ c['start']=round(c['start']+shift,3); c['end']=round(c['end']+shift,3)
+ newcaps.append(c)
+caps=newcaps
 print('ends',cursor, caps)
 t=np.arange(len(voice))/sr;music=np.zeros_like(voice)
 notes=[196,246.94,293.66,329.63,220,261.63,293.66,246.94]
