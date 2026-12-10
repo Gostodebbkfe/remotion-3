@@ -1,6 +1,6 @@
 # Como um avião consegue voar?
 
-Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O gancho começa com Téo sentado dentro da cabine, olhando pela janela. Em seguida, a visão externa mostra a aceleração na pista e a decolagem; só então o vídeo destaca as quatro forças. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
+Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O gancho começa com Téo sentado dentro da cabine, olhando pela janela. Em seguida, a visão externa mostra a aceleração na pista, a decolagem e o recolhimento do trem de pouso; só então o vídeo destaca as quatro forças com o avião em voo. Para ilustrar a contribuição de cada força, o peso acompanha uma descida, a sustentação uma subida, o empuxo uma aceleração e o arrasto uma desaceleração. Esses movimentos são ilustrativos: as forças atuam juntas. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
 
 ## Narração
 
