@@ -17,8 +17,9 @@ const rand = (k: string) => {
 
 const Ridge: React.FC = () => (
   <group>
-    <mesh position={[0, -14, 40]} receiveShadow>
-      <boxGeometry args={[300, 28, 420]} />
+    {/* tampa do platô só onde há cidade (z -110..70): fora dela, os terraços em degraus ficam visíveis */}
+    <mesh position={[0, -14, -20]} receiveShadow>
+      <boxGeometry args={[300, 28, 180]} />
       <meshStandardMaterial color={PALETTE.terraceGreen} {...MATTE} />
     </mesh>
     {/* ombros da crista (leste/oeste) caindo no cânion */}
@@ -38,8 +39,8 @@ const Ridge: React.FC = () => (
       <coneGeometry args={[MACHU_MTN.r, MACHU_MTN.y + 20, 7]} />
       <meshStandardMaterial color={PALETTE.jungleDark} {...MATTE} />
     </mesh>
-    {/* paredes do cânion + o Urubamba 450 m abaixo */}
-    <mesh position={[0, -260, 0]}>
+    {/* paredes do cânion + o Urubamba 450 m abaixo; topo a -140 para NÃO enterrar a saia leste */}
+    <mesh position={[0, -370, 0]}>
       <boxGeometry args={[760, 460, 820]} />
       <meshStandardMaterial color={PALETTE.jungleDark} {...MATTE} />
     </mesh>
@@ -56,7 +57,7 @@ const Terraces: React.FC = () => {
   const crops = track("crops.on", frame, 0);
   const rows: Instance[] = [];
   const cropsRows: Instance[] = [];
-  const build = (z0: number, z1: number, n: number, dir: number) => {
+  const build = (z0: number, z1: number, n: number, dir: number, riser: 1 | -1 = -1) => {
     const dz = (z1 - z0) / n;
     for (let i = 0; i < n; i++) {
       const p = Math.min(1, Math.max(0, on * (n + 2) - i * dir));
@@ -65,14 +66,14 @@ const Terraces: React.FC = () => {
       const y = -i * 2.6;
       const w = 250 - i * 14;
       rows.push({ p: [0, y - 1.3, z], s: [w, 2.6 * p, dz * 0.94], c: i % 2 ? PALETTE.terraceGreen : PALETTE.terraceGreen2 });
-      rows.push({ p: [0, y - 1.3, z - dz * 0.49], s: [w, 2.6 * p, 1.4], c: PALETTE.stoneShade });
+      rows.push({ p: [0, y - 1.3, z + riser * dz * 0.49], s: [w, 2.6 * p, 1.4], c: PALETTE.stoneShade });
       if (crops > 0.02 && p > 0.9) {
         for (let c = 0; c < 3; c++)
           cropsRows.push({ p: [-w / 2 + 30 + c * (w - 60) / 2, y + 0.12, z], s: [(w - 80) / 3, 0.24 * crops, dz * 0.5], c: PALETTE.crop });
       }
     }
   };
-  build(TERRACES_S.z0, TERRACES_S.z1, TERRACES_S.n, 1);
+  build(TERRACES_S.z0, TERRACES_S.z1, TERRACES_S.n, 1, 1); // degraus de pedra virados p/ o sul (câmera dos terraços)
   build(TERRACES_N.z1, TERRACES_N.z0, TERRACES_N.n, 1);
   return (
     <group>

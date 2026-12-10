@@ -82,22 +82,26 @@ const P = {
   hookWideT: orbit([0, 14, -15], 300, 45, 13),     // turn do gancho (az 75 -> 45, sem cruzar a pedreira)
   ridgeHighT: orbit([0, 40, 0], 760, 290, 20),    // turn leve do wide da crista (fundo do diagrama de subida da s2)
   ridgeHigh: orbit([0, 40, 0], 760, 270, 20),      // alto e afastado: a crista inteira
-  cityFull: orbit([0, 26, -20], 380, 300, 16),     // a cidade completa, do noroeste
-  cityFullT: orbit([0, 26, -20], 380, 335, 16),    // turn da cidade (NNO)
+  cityFull: orbit([0, 26, -20], 200, 300, 16),     // a cidade completa, do noroeste, CLOSE
+  cityFullT: orbit([0, 26, -20], 200, 335, 16),    // turn da cidade (NNO)
   quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 95, 55, 10),   // dentro da pedreira
   quarryCloseT: orbit([QUARRY[0], 6, QUARRY[1]], 95, 95, 10),  // turn da pedreira
-  cutEast: orbit([80, -6, -20], 260, 60, 10),      // testemunho do subsolo, do leste
-  cutEastT: orbit([80, -6, -20], 260, 95, 10),     // turn do corte
-  terrSide: orbit([0, -4, 150], 260, 130, 22),     // sobre os terraços do sul
-  terrSideT: orbit([0, -4, 150], 260, 165, 22),    // turn dos terraços
+  cutEast: orbit([80, -6, -20], 160, 60, 10),      // testemunho do subsolo, do leste, CLOSE
+  cutEastT: orbit([80, -6, -20], 160, 95, 10),     // turn do corte
+  terrSide: orbit([0, -4, 150], 150, 120, 20),     // CLOSE sobre os terraços do sul
+  terrSideT: orbit([0, -4, 150], 150, 140, 20),    // turn dos terraços
   wallClose: orbit([-40, 4, -55], 48, 25, 6),      // close de um muro urbano
   wallCloseT: orbit([-40, 4, -55], 48, 60, 6),     // turn do muro (durante o sismo)
-  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 80, 12),  // nascente + canal
-  springViewT: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 115, 12),// turn acompanhando o canal
+  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 140, 80, 12),  // CLOSE: nascente + canal
+  springViewT: orbit([SPRING[0], 45, SPRING[2] - 90], 140, 115, 12),// turn acompanhando o canal
   fountClose: orbit([-25, 2, -10], 55, 15, 8),     // a escadaria de fontes em close
-  todayWide: orbit([0, 24, -10], 420, 275, 14),    // cartão final
-  todayWideT: orbit([0, 24, -10], 420, 310, 14),   // turn do crepúsculo
-  ghostCut: orbit([95, 2, -20], 300, 62, 12),      // vista explodida: o que há debaixo das pedras
+  todayWide: orbit([0, 24, -10], 240, 275, 14),    // cartão final, CLOSE
+  todayWideT: orbit([0, 24, -10], 240, 310, 14),   // turn do crepúsculo
+  ghostCut: orbit([95, 2, -20], 190, 62, 12),      // vista explodida CLOSE: o que há debaixo das pedras
+  trailClose: { ...orbit([225, -63, 15], 55, 90, 50), zoom: 0.62 },   // etapa 1: ziguezague da trilha visto de cima, carregadores
+  haulClose: { ...orbit([180, -42, 20], 50, 90, 45), zoom: 0.7 },     // etapa 3: rampas/arrasto encosta acima
+  terrClose: { ...orbit([0, -2, 150], 90, 30, 14), zoom: 0.8 },       // etapa 4: terraços-plataforma do sudeste, degraus + cidade
+  cityClose: { ...orbit([45, 4, -70], 40, 200, 8), zoom: 0.85 },      // etapa 5: a cidade nascendo no topo, eixo do templo
 };
 '''
 
@@ -110,10 +114,10 @@ cams = [
     'key(0, P.hookWide), key(%s, P.hookWide, "linear"), key(%s, P.hookWideT, "linear"), key(end(0) - 1, P.hookWideT, "linear")'
     % ('W("s1", 2)', 'W("s1", 8)'),
     # s2: desce p/ cityFull quando Pachacuti chega; entra na pedreira em "a pedreira fica aqui mesmo" + turn
-    'key(0, P.hookWideT), key(%s, P.ridgeHigh, "inOut"), key(%s, P.ridgeHigh, "linear"), key(end(1) - 1, P.ridgeHighT, "linear")'
-    % ('W("s2", 2)', 'W("s2", 16)'),
+    'key(0, P.hookWideT), key(%s, P.trailClose, "inOut"), key(%s, P.trailClose, "linear"), key(%s, P.quarryClose, "inOut"), key(%s, P.haulClose, "inOut"), key(%s, P.terrClose, "inOut"), key(%s, P.cityClose, "inOut"), key(end(1) - 1, P.cityClose, "linear")'
+    % ('W("s2", 6)', 'W("s2", 16)', 'W("s2", 19)', 'W("s2", 21)', 'W("s2", 23)', 'W("s2", 24)'),
     # s3: sai da pedreira p/ o corte em "enterrada"; turn lento sobre o testemunho
-    'key(0, P.ridgeHighT), key(%s, P.cutEast, "inOut"), key(%s, P.cutEast, "linear"), key(%s, P.cutEastT, "linear"), key(end(2) - 1, P.cutEastT, "linear")'
+    'key(0, P.cityClose), key(%s, P.cutEast, "inOut"), key(%s, P.cutEast, "linear"), key(%s, P.cutEastT, "linear"), key(end(2) - 1, P.cutEastT, "linear")'
     % ('W("s3", 5)', 'W("s3", 10)', 'W("s3", 16)'),
     # s4: sobe p/ os terraços em "alimentam"; turn acompanhando os degraus
     'key(0, P.cutEastT), key(%s, P.terrSide, "inOut"), key(%s, P.terrSideT, "inOut"), key(end(3) - 1, P.terrSideT, "linear")'
@@ -125,10 +129,10 @@ cams = [
     'key(0, P.wallCloseT), key(%s, P.springView, "inOut"), key(%s, P.springViewT, "linear"), key(%s, P.fountClose, "inOut"), key(end(5) - 1, P.fountClose, "linear")'
     % ('W("s6", 5)', 'W("s6", 12)', 'W("s6", 26)'),
     # s7: abre p/ cityFull; turn enquanto a floresta cobre; pull-out p/ ridgeHigh no fecho
-    'key(0, P.fountClose), key(%s, P.cityFull, "inOut"), key(%s, P.cityFull, "linear"), key(%s, P.cityFullT, "inOut"), key(%s, P.ridgeHigh, "inOut"), key(end(6) - 1, P.ridgeHigh, "linear")'
-    % ('W("s7", 6)', 'W("s7", 14)', 'W("s7", 19)', 'W("s7", 26)'),
+    'key(0, P.fountClose), key(%s, P.cityFull, "inOut"), key(%s, P.cityFull, "linear"), key(%s, P.cityFullT, "inOut"), key(end(6) - 1, P.cityFullT, "linear")'
+    % ('W("s7", 6)', 'W("s7", 14)', 'W("s7", 19)'),
     # s8: todayWide + turn de crepúsculo; explodida em "abre o subsolo"; volta p/ o cartão final
-    'key(0, P.ridgeHigh), key(%s, P.todayWide, "inOut"), key(%s, P.todayWideT, "linear"), key(%s, P.ghostCut, "inOut"), key(%s, P.ghostCut, "soft"), key(end(7) - 1, P.todayWideT, "linear")'
+    'key(0, P.cityFullT), key(%s, P.todayWide, "inOut"), key(%s, P.todayWideT, "linear"), key(%s, P.ghostCut, "inOut"), key(%s, P.ghostCut, "soft"), key(end(7) - 1, P.todayWideT, "linear")'
     % ('W("s8", 3)', 'W("s8", 12)', 'W("s8", 18)', 'W("s8", 24)'),
 ]
 
@@ -152,9 +156,10 @@ anims = [
      ("people.build", 0, "end(0) - 1", 0, 0)],
     [("city.rise", 0, 4, 1, 0), ("terraces.on", 0, 3, 1, 0), ("roofs.on", 0, 3, 1, 0), ("water.on", 0, 3, 1, 0),
      ("people.today", 0, 3, 1, 0), ("forest.on", 0, 4, 1, 0.2, "inOut"),
-     ("people.build", 'W("s2", 9)', 'W("s2", 14)', 0, 0.6), ("climb.draw", 'W("s2", 16)', 'W("s2", 25)', 0, 1),
-     ("quarry.on", 'W("s2", 19)', 'W("s2", 22)', 0, 1, "inOut"), ("terraces.on", 'W("s2", 21)', 'W("s2", 24)', 0, 1, "inOut"),
-     ("city.rise", 'W("s2", 24)', "end(1) - 8", 0, 1, "inOut"), ("roofs.on", 'W("s2", 25)', "end(1) - 4", 0, 1)],
+     ("people.build", 'W("s2", 20)', 'W("s2", 24)', 0, 0.6), ("climb.draw", 'W("s2", 1)', 'W("s2", 10)', 0, 1),
+     ("climb.walk", 'W("s2", 1)', "end(1) - 1", 0, 1),
+     ("quarry.on", 'W("s2", 16)', 'W("s2", 19)', 0, 1, "inOut"), ("terraces.on", 'W("s2", 21)', 'W("s2", 23)', 0, 1, "inOut"),
+     ("city.rise", 'W("s2", 24)', "end(1) - 1", 0, 1, "inOut"), ("roofs.on", 'W("s2", 25)', "end(1) - 1", 0, 1)],
     [("cut.open", 'W("s3", 6)', 'W("s3", 9)', 0, 1, "inOut"), ("drains.build", 'W("s3", 9)', 'W("s3", 16)', 0, 1),
      ("cut.layers", 'W("s3", 16)', 'W("s3", 18)', 0, 0.55), ("quarry.on", 0, "end(2) - 1", 1, 1),
      ("people.build", 0, "end(2) - 1", 1, 1)],
@@ -181,8 +186,8 @@ badges = [
      ("5 SÉCULOS DE CHUVA", "warning", 'W("s1", 11)', None, "e sismos · 2.000 mm/ano · nenhum muro caiu", "center"),
      ("A ENGENHARIA EXPLICA", "positive", 'W("s1", 25)', None, None, "center")],
     [("MITO 1: OUTRO MUNDO", "negative", 'W("s2", 0)', None, None, "center"),
-     ("MÃOS HUMANAS · ~1450", "positive", 'W("s2", 9)', None, "Pachacuti, o nono inca", "center"),
-     ("A OBRA SOBE EM ETAPAS", "info", 'W("s2", 16)', None, "trilha · pedreira · rampas · topo", "center")],
+     ("MÃOS HUMANAS · ~1450", "positive", 'W("s2", 6)', None, "Pachacuti, o nono inca", "center"),
+     ("A OBRA SOBE EM ETAPAS", "info", 'W("s2", 12)', None, "trilha · pedreira · rampas · topo", "center")],
     [("MITO 2: MAGIA NOS MUROS", "negative", 'W("s3", 0)', None, None, "center"),
      ("60% DA OBRA: SUBSOLO", "positive", 'W("s3", 10)', None, "fundações + drenos (Wright)", "center"),
      ("129 DRENOS DE CASCALHO", "info", 'W("s3", 23)', None, "129 drenos: a água vai embora", "center")],
@@ -206,7 +211,7 @@ badges = [
 
 captions = [
     [("NENHUM MURO CAIU", 'W("s1", 18)', 'W("s1", 25)'), ("A ENGENHARIA", 'W("s1", 25)', 'W("s1", 27)'), ("EXPLICA", 'W("s1", 27)', "end(0) - 2")],
-    [("MÃOS HUMANAS", 'W("s2", 9)', 'W("s2", 14)'), ("SOBE EM ETAPAS", 'W("s2", 14)', 'W("s2", 24)'), ("CIDADE NO TOPO", 'W("s2", 24)', "end(1) - 2")],
+    [("MÃOS HUMANAS", 'W("s2", 6)', 'W("s2", 12)'), ("SOBE EM ETAPAS", 'W("s2", 12)', 'W("s2", 24)'), ("CIDADE NO TOPO", 'W("s2", 24)', "end(1) - 2")],
     [("A MÁGICA: SUBSOLO", 'W("s3", 6)', 'W("s3", 13)'), ("60% ENTERRADO", 'W("s3", 13)', 'W("s3", 23)'), ("129 DRENOS", 'W("s3", 23)', "end(2) - 2")],
     [("BEBEM A CHUVA", 'W("s4", 13)', 'W("s4", 25)'), ("700 TERRAÇOS", 'W("s4", 25)', "end(3) - 2")],
     [("SEM COLA", 'W("s5", 4)', 'W("s5", 16)'), ("OS MUROS DANÇAM", 'W("s5", 16)', 'W("s5", 21)'), ("E REASSENTAM", 'W("s5", 21)', "end(4) - 2")],
@@ -228,7 +233,7 @@ audios = [
      sfx("rain", 'W("s1", 14)', 0.2), sfx("quake", 'W("s1", 15)', 0.34), sfx("badge", 'Wp("s1", 11, 1)', 0.28),
      sfx("badge", 'Wp("s1", 25, 1)', 0.3)],
     [narration("s2"), sfx("whoosh-soft", 0, 0.25), sfx("badge", 'Wp("s2", 0, 1)', 0.28), sfx("wind", 0, 0.14),
-     sfx("stone-set", 'W("s2", 9)', 0.24), sfx("badge", 'Wp("s2", 9, 1)', 0.28), sfx("badge", 'Wp("s2", 16, 1)', 0.28),
+     sfx("stone-set", 'W("s2", 6)', 0.24), sfx("badge", 'Wp("s2", 6, 1)', 0.28), sfx("badge", 'Wp("s2", 12, 1)', 0.28),
      sfx("dig", 'W("s2", 19)', 0.24), sfx("stone-set", 'W("s2", 21)', 0.22), sfx("shimmer", 'W("s2", 24)', 0.2)],
     [narration("s3"), sfx("whoosh-soft", 0, 0.25), sfx("badge", 'Wp("s3", 0, 1)', 0.28), sfx("dig", 'W("s3", 7)', 0.26),
      sfx("stone-set", 'W("s3", 9)', 0.24), sfx("badge", 'Wp("s3", 10, 1)', 0.28), sfx("shimmer", 'W("s3", 17)', 0.2),

@@ -66,22 +66,26 @@ const P = {
   hookWideT: orbit([0, 14, -15], 300, 45, 13),     // turn do gancho (az 75 -> 45, sem cruzar a pedreira)
   ridgeHighT: orbit([0, 40, 0], 760, 290, 20),    // turn leve do wide da crista (fundo do diagrama de subida da s2)
   ridgeHigh: orbit([0, 40, 0], 760, 270, 20),      // alto e afastado: a crista inteira
-  cityFull: orbit([0, 26, -20], 380, 300, 16),     // a cidade completa, do noroeste
-  cityFullT: orbit([0, 26, -20], 380, 335, 16),    // turn da cidade (NNO)
+  cityFull: orbit([0, 26, -20], 200, 300, 16),     // a cidade completa, do noroeste, CLOSE
+  cityFullT: orbit([0, 26, -20], 200, 335, 16),    // turn da cidade (NNO)
   quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 95, 55, 10),   // dentro da pedreira
   quarryCloseT: orbit([QUARRY[0], 6, QUARRY[1]], 95, 95, 10),  // turn da pedreira
-  cutEast: orbit([80, -6, -20], 260, 60, 10),      // testemunho do subsolo, do leste
-  cutEastT: orbit([80, -6, -20], 260, 95, 10),     // turn do corte
-  terrSide: orbit([0, -4, 150], 260, 130, 22),     // sobre os terraços do sul
-  terrSideT: orbit([0, -4, 150], 260, 165, 22),    // turn dos terraços
+  cutEast: orbit([80, -6, -20], 160, 60, 10),      // testemunho do subsolo, do leste, CLOSE
+  cutEastT: orbit([80, -6, -20], 160, 95, 10),     // turn do corte
+  terrSide: orbit([0, -4, 150], 150, 120, 20),     // CLOSE sobre os terraços do sul
+  terrSideT: orbit([0, -4, 150], 150, 140, 20),    // turn dos terraços
   wallClose: orbit([-40, 4, -55], 48, 25, 6),      // close de um muro urbano
   wallCloseT: orbit([-40, 4, -55], 48, 60, 6),     // turn do muro (durante o sismo)
-  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 80, 12),  // nascente + canal
-  springViewT: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 115, 12),// turn acompanhando o canal
+  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 140, 80, 12),  // CLOSE: nascente + canal
+  springViewT: orbit([SPRING[0], 45, SPRING[2] - 90], 140, 115, 12),// turn acompanhando o canal
   fountClose: orbit([-25, 2, -10], 55, 15, 8),     // a escadaria de fontes em close
-  todayWide: orbit([0, 24, -10], 420, 275, 14),    // cartão final
-  todayWideT: orbit([0, 24, -10], 420, 310, 14),   // turn do crepúsculo
-  ghostCut: orbit([95, 2, -20], 300, 62, 12),      // vista explodida: o que há debaixo das pedras
+  todayWide: orbit([0, 24, -10], 240, 275, 14),    // cartão final, CLOSE
+  todayWideT: orbit([0, 24, -10], 240, 310, 14),   // turn do crepúsculo
+  ghostCut: orbit([95, 2, -20], 190, 62, 12),      // vista explodida CLOSE: o que há debaixo das pedras
+  trailClose: { ...orbit([225, -63, 15], 55, 90, 50), zoom: 0.62 },   // etapa 1: ziguezague da trilha visto de cima, carregadores
+  haulClose: { ...orbit([180, -42, 20], 50, 90, 45), zoom: 0.7 },     // etapa 3: rampas/arrasto encosta acima
+  terrClose: { ...orbit([0, -2, 150], 90, 30, 14), zoom: 0.8 },       // etapa 4: terraços-plataforma do sudeste, degraus + cidade
+  cityClose: { ...orbit([45, 4, -70], 40, 200, 8), zoom: 0.85 },      // etapa 5: a cidade nascendo no topo, eixo do templo
 };
 export const scenes: ScenePlan[] = [
   // ---------------------------------------------------------------- 1 · mitos
@@ -151,7 +155,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "dolly-in",
       keys: [
-        key(0, P.hookWideT), key(W("s2", 2), P.ridgeHigh, "inOut"), key(W("s2", 16), P.ridgeHigh, "linear"), key(end(1) - 1, P.ridgeHighT, "linear"),
+        key(0, P.hookWideT), key(W("s2", 6), P.trailClose, "inOut"), key(W("s2", 16), P.trailClose, "linear"), key(W("s2", 19), P.quarryClose, "inOut"), key(W("s2", 21), P.haulClose, "inOut"), key(W("s2", 23), P.terrClose, "inOut"), key(W("s2", 24), P.cityClose, "inOut"), key(end(1) - 1, P.cityClose, "linear"),
       ],
     },
     objects: [
@@ -169,22 +173,23 @@ export const scenes: ScenePlan[] = [
       lin("water.on", 0, 3, 1, 0, "linear"),
       lin("people.today", 0, 3, 1, 0, "linear"),
       lin("forest.on", 0, 4, 1, 0.2, "inOut"),
-      lin("people.build", W("s2", 9), W("s2", 14), 0, 0.6, "linear"),
-      lin("climb.draw", W("s2", 16), W("s2", 25), 0, 1, "linear"),
-      lin("quarry.on", W("s2", 19), W("s2", 22), 0, 1, "inOut"),
-      lin("terraces.on", W("s2", 21), W("s2", 24), 0, 1, "inOut"),
-      lin("city.rise", W("s2", 24), end(1) - 8, 0, 1, "inOut"),
-      lin("roofs.on", W("s2", 25), end(1) - 4, 0, 1, "linear"),
+      lin("people.build", W("s2", 20), W("s2", 24), 0, 0.6, "linear"),
+      lin("climb.draw", W("s2", 1), W("s2", 10), 0, 1, "linear"),
+      lin("climb.walk", W("s2", 1), end(1) - 1, 0, 1, "linear"),
+      lin("quarry.on", W("s2", 16), W("s2", 19), 0, 1, "inOut"),
+      lin("terraces.on", W("s2", 21), W("s2", 23), 0, 1, "inOut"),
+      lin("city.rise", W("s2", 24), end(1) - 1, 0, 1, "inOut"),
+      lin("roofs.on", W("s2", 25), end(1) - 1, 0, 1, "linear"),
     ],
     badges: [
       { text: "MITO 1: OUTRO MUNDO", variant: "negative", appearAt: W("s2", 0), slot: "center" },
-      { text: "MÃOS HUMANAS · ~1450", variant: "positive", appearAt: W("s2", 9), subtitle: "Pachacuti, o nono inca", slot: "center" },
-      { text: "A OBRA SOBE EM ETAPAS", variant: "info", appearAt: W("s2", 16), subtitle: "trilha · pedreira · rampas · topo", slot: "center" },
+      { text: "MÃOS HUMANAS · ~1450", variant: "positive", appearAt: W("s2", 6), subtitle: "Pachacuti, o nono inca", slot: "center" },
+      { text: "A OBRA SOBE EM ETAPAS", variant: "info", appearAt: W("s2", 12), subtitle: "trilha · pedreira · rampas · topo", slot: "center" },
     ],
     highlights: ["MUNDO", "1450", "MÃOS", "ETAPAS"],
     captions: [
-      { text: "MÃOS HUMANAS", from: W("s2", 9), to: W("s2", 14) },
-      { text: "SOBE EM ETAPAS", from: W("s2", 14), to: W("s2", 24) },
+      { text: "MÃOS HUMANAS", from: W("s2", 6), to: W("s2", 12) },
+      { text: "SOBE EM ETAPAS", from: W("s2", 12), to: W("s2", 24) },
       { text: "CIDADE NO TOPO", from: W("s2", 24), to: end(1) - 2 },
     ],
     audioCues: [
@@ -192,9 +197,9 @@ export const scenes: ScenePlan[] = [
       sfx("whoosh-soft", 0, 0.25),
       sfx("badge", Wp("s2", 0, 1), 0.28),
       sfx("wind", 0, 0.14),
-      sfx("stone-set", W("s2", 9), 0.24),
-      sfx("badge", Wp("s2", 9, 1), 0.28),
-      sfx("badge", Wp("s2", 16, 1), 0.28),
+      sfx("stone-set", W("s2", 6), 0.24),
+      sfx("badge", Wp("s2", 6, 1), 0.28),
+      sfx("badge", Wp("s2", 12, 1), 0.28),
       sfx("dig", W("s2", 19), 0.24),
       sfx("stone-set", W("s2", 21), 0.22),
       sfx("shimmer", W("s2", 24), 0.2),
@@ -210,7 +215,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "tracking",
       keys: [
-        key(0, P.ridgeHighT), key(W("s3", 5), P.cutEast, "inOut"), key(W("s3", 10), P.cutEast, "linear"), key(W("s3", 16), P.cutEastT, "linear"), key(end(2) - 1, P.cutEastT, "linear"),
+        key(0, P.cityClose), key(W("s3", 5), P.cutEast, "inOut"), key(W("s3", 10), P.cutEast, "linear"), key(W("s3", 16), P.cutEastT, "linear"), key(end(2) - 1, P.cutEastT, "linear"),
       ],
     },
     objects: [
@@ -411,7 +416,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "dolly-out",
       keys: [
-        key(0, P.fountClose), key(W("s7", 6), P.cityFull, "inOut"), key(W("s7", 14), P.cityFull, "linear"), key(W("s7", 19), P.cityFullT, "inOut"), key(W("s7", 26), P.ridgeHigh, "inOut"), key(end(6) - 1, P.ridgeHigh, "linear"),
+        key(0, P.fountClose), key(W("s7", 6), P.cityFull, "inOut"), key(W("s7", 14), P.cityFull, "linear"), key(W("s7", 19), P.cityFullT, "inOut"), key(end(6) - 1, P.cityFullT, "linear"),
       ],
     },
     objects: [
@@ -467,7 +472,7 @@ export const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.ridgeHigh), key(W("s8", 3), P.todayWide, "inOut"), key(W("s8", 12), P.todayWideT, "linear"), key(W("s8", 18), P.ghostCut, "inOut"), key(W("s8", 24), P.ghostCut, "soft"), key(end(7) - 1, P.todayWideT, "linear"),
+        key(0, P.cityFullT), key(W("s8", 3), P.todayWide, "inOut"), key(W("s8", 12), P.todayWideT, "linear"), key(W("s8", 18), P.ghostCut, "inOut"), key(W("s8", 24), P.ghostCut, "soft"), key(end(7) - 1, P.todayWideT, "linear"),
       ],
     },
     objects: [

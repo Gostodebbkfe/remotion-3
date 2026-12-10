@@ -2,6 +2,7 @@
 // (track) e a troca de cena é só movimento de câmera (+ o tremor do sismo, em utils/camera).
 import { City } from "./City";
 import { Effects } from "./Effects";
+import { Ascent } from "./Ascent";
 import { People } from "./People";
 import { Terrain } from "./Terrain";
 import { Underground } from "./Underground";
@@ -14,6 +15,7 @@ export const World: React.FC = () => (
     <Water />
     <City />
     <People />
+    <Ascent />
     <Effects />
   </group>
 );
