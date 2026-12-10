@@ -60,8 +60,8 @@ const OBJ = {
 
 /** Poses compartilhadas (a última chave de uma cena = primeira da seguinte). DIA claro com névoa de crista. */
 const P = {
-  hookWide: orbit([0, 30, 0], 880, 185, 15),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
-  ridgeHigh: orbit([0, 60, 40], 1250, 205, 24),   // mais alto e afastado: a crista inteira e a curva do Urubamba
+  hookWide: orbit([0, 30, 0], 900, 90, 18),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
+  ridgeHigh: orbit([0, 60, 0], 1300, 270, 22),   // mais alto e afastado: a crista inteira e a curva do Urubamba
   mapTop: orbit([0, 0, 20], 1350, 190, 52),       // quase de topo: mapa da crista (rota Cusco-selva, picos)
   cutEast: orbit([80, -6, -20], 320, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
   terrSide: orbit([30, 0, 150], 420, 130, 16),    // sobre os terraços agrícolas do sul
@@ -69,8 +69,8 @@ const P = {
   wallClose: orbit([-40, 4, -55], 70, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
   springView: orbit([SPRING[0], 45, SPRING[2] - 90], 340, 175, 14),// a nascente e o canal descendo a encosta
   fountClose: orbit([-25, 2, -10], 80, 15, 9),    // a escadaria de fontes em close
-  cityFull: orbit([0, 30, -20], 640, 215, 19),    // a cidade completa com telhados, do noroeste
-  todayWide: orbit([0, 40, 0], 950, 190, 17),     // o cartão final de hoje
+  cityFull: orbit([0, 30, -20], 640, 300, 19),    // a cidade completa com telhados, do noroeste
+  todayWide: orbit([0, 40, 0], 950, 275, 17),     // o cartão final de hoje
   ghostCut: orbit([95, 2, -20], 400, 62, 12),     // corte fantasmas: o que há debaixo das pedras
 };
 export const scenes: ScenePlan[] = [
