@@ -28,3 +28,14 @@
 - delivery-sheet: out/delivery-sheet.png (44 quadros) — sequência contínua, sem quadros pretos/quebrados.
 - Thumbnail: out/machu-thumbnail.png (1080×1920).
 - Áudio: 30 arquivos citados como ready (8 VO + 21 SFX + trilha).
+
+## v2 — overlays 2D + câmeras (re-render concluído)
+- Motivo: v1 foi renderizado com Scene01-08 vazios (sem overlays 2D) e com câmeras wide
+  ocluídas pelos cones dos picos (gancho abrindo em "parede verde", s7/s8 idem).
+- v2: overlays 2D nas 8 cenas (InfoPanel por cena, Tags projetadas em falha/rota/dreno/fonte
+  imperial/muro, DimLines de cota, ScaleBar de altitude, ScreenTitles de abertura/fecho);
+  câmeras wide movidas para o eixo L-O (hookWide az 90, ridgeHigh az 270, todayWide az 275,
+  cityFull az 300) — crista abre sem oclusão.
+- Re-render: 2700q em 4965 s (1h22); loudnorm −14 LUFS; pico −1,45 dBFS; 30/30 áudios ready.
+- flicker-probe 20-140: holds limpos; picos = aliasing do crane c/ planos de névoa (aceito,
+  mesma classe do QC v1). delivery-sheet 44q regenerada; thumbnail regenerada.
