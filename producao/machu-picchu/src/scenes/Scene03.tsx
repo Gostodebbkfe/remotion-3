@@ -1,34 +1,32 @@
 import { PALETTE } from "../theme";
-import { DimLine, InfoPanel, Tag, project, useSceneClock, type SceneProps } from "./common";
+import { InfoPanel, Tag, project, useSceneClock, type SceneProps } from "./common";
 import type { SceneModule } from "./types";
 
-// Cena 3 · subsolo: ficha com as quatro camadas do testemunho (acendem junto com cut.layers),
-// cota vertical de 10 m ao lado do corte e o dreno de cascalho nomeado.
-
-const X = 150;
-const Z = -20;
+// Cena 3 · subsolo: o mito "magia segurando os muros" respondido com o testemunho do corte —
+// painel das camadas-filtro no momento em que a narração abre o subsolo, e a contagem de drenos.
 
 export const SubsoloScene: SceneModule = {
   Overlay: ({ scene }: SceneProps) => {
     const { pose, at, vis } = useSceneClock(scene);
-    const dreno = project([X + 22, -4.6, Z + 40], pose);
+    const corte = project([80, 0, -20], pose);
+    const dreno = project([-40, -4, -20], pose);
     return (
       <>
+        {corte.visible ? <Tag x={corte.x} y={corte.y} text="60% DA OBRA" appear={vis(at(10), at(20))} accent={PALETTE.positive} size={36} /> : null}
         <InfoPanel
-          x={90}
+          x={60}
           y={860}
-          width={420}
+          width={430}
           title="O QUE NINGUÉM VÊ"
-          opacity={vis(at(8))}
+          opacity={vis(at(9), at(26))}
           rows={[
             { label: "solo fértil · 1,4 m", on: vis(at(16)) > 0.5, accent: PALETTE.soil },
-            { label: "areia · 2,0 m", on: vis(at(17)) > 0.5, accent: PALETTE.sand },
-            { label: "cascalho · 2,6 m", on: vis(at(18)) > 0.5, accent: PALETTE.gravel },
-            { label: "lascas de granito · 4 m", on: vis(at(19)) > 0.5, accent: PALETTE.chips },
+            { label: "areia · 2,0 m", on: vis(at(18)) > 0.5, accent: PALETTE.sand },
+            { label: "cascalho · 2,6 m", on: vis(at(19)) > 0.5, accent: PALETTE.gravel },
+            { label: "lascas de granito · 4 m", on: vis(at(20)) > 0.5, accent: PALETTE.chips },
           ]}
         />
-        <DimLine pose={pose} a={[X + 22, 0, Z]} b={[X + 22, -10, Z]} text="10 m" appear={vis(at(10), at(24))} color={PALETTE.warning} />
-        {dreno.visible ? <Tag x={dreno.x} y={dreno.y} text="DRENO DE CASCALHO" appear={vis(at(10), at(22))} accent={PALETTE.accent} size={26} /> : null}
+        {dreno.visible ? <Tag x={dreno.x} y={dreno.y} text="129 DRENOS" appear={vis(at(23))} accent={PALETTE.info} size={32} /> : null}
       </>
     );
   },

@@ -1,29 +1,21 @@
 import { PALETTE } from "../theme";
-import { InfoPanel, Tag, useSceneClock, type SceneProps } from "./common";
+import { Tag, project, useSceneClock, type SceneProps } from "./common";
 import type { SceneModule } from "./types";
 
-// Cena 7 · abandono: ficha do esquecimento (esvaziada, guerra, floresta, névoa) e a pergunta
-// "ATÉ QUANDO?" abrindo para o século XX.
+// Cena 7 · floresta: o mito "perdida por acaso" respondido com a decisão de ~1550 — esvaziada
+// de propósito; a floresta cobre e, ainda assim, encontra os muros de pé.
 
 export const AbandonoScene: SceneModule = {
   Overlay: ({ scene }: SceneProps) => {
-    const { at, vis } = useSceneClock(scene);
+    const { pose, at, vis } = useSceneClock(scene);
+    const cidade = project([0, 20, -20], pose);
+    const mata = project([0, 30, 120], pose);
+    const muros = project([0, 12, -60], pose);
     return (
       <>
-        <InfoPanel
-          x={90}
-          y={860}
-          width={420}
-          title="O ESQUECIMENTO"
-          opacity={vis(at(1))}
-          rows={[
-            { label: "~1550: cidade esvaziada", on: vis(at(2)) > 0.5, accent: PALETTE.warning },
-            { label: "o império em guerra", on: vis(at(6)) > 0.5, accent: PALETTE.negative },
-            { label: "a floresta retoma", on: vis(at(14)) > 0.5, accent: PALETTE.positive },
-            { label: "a névoa esconde", on: vis(at(16)) > 0.5, accent: PALETTE.mist },
-          ]}
-        />
-        <Tag x={540} y={980} text="ATÉ QUANDO?" appear={vis(at(21))} accent={PALETTE.info} size={54} />
+        {cidade.visible ? <Tag x={cidade.x} y={cidade.y} text="~1550: ADEUS" appear={vis(at(7), at(14))} accent={PALETTE.warning} size={34} /> : null}
+        {mata.visible ? <Tag x={mata.x} y={mata.y} text="A FLORESTA COBRE" appear={vis(at(19), at(26))} accent={PALETTE.info} size={30} /> : null}
+        {muros.visible ? <Tag x={muros.x} y={muros.y} text="MUROS DE PÉ" appear={vis(at(26))} accent={PALETTE.positive} size={38} /> : null}
       </>
     );
   },

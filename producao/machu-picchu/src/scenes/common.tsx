@@ -111,6 +111,31 @@ export const Tag: React.FC<{ x: number; y: number; text: string; appear: number;
   );
 };
 
+/** Trilha de subida desenhada sobre o corte transversal (cena 2): polilinha projetada pelos
+    pontos 3D da encosta, revelada pela trilha "climb.draw" (0→1), com um marco por etapa. */
+export const ClimbPath: React.FC<{ pose: CameraPose; pts: Vec3[]; progress: number; color?: string }> = ({ pose, pts, progress, color = PALETTE.warning }) => {
+  const pr = clamp(progress, 0, 1);
+  const pp = pts.map((p) => project(p, pose));
+  if (pp.length < 2 || pr <= 0.002 || !pp.every((q) => q.visible)) return null;
+  const segs = [0];
+  let total = 0;
+  for (let i = 1; i < pp.length; i++) {
+    total += Math.hypot(pp[i].x - pp[i - 1].x, pp[i].y - pp[i - 1].y);
+    segs.push(total);
+  }
+  const drawn = total * pr;
+  const d = pp.map((q, i) => `${i ? "L" : "M"}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
+  return (
+    <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <path d={d} fill="none" stroke={PALETTE.outline} strokeWidth={12} strokeDasharray={`${drawn} ${total + 20}`} strokeLinecap="round" opacity={0.55} />
+      <path d={d} fill="none" stroke={color} strokeWidth={6} strokeDasharray={`${drawn} ${total + 20}`} strokeLinecap="round" opacity={0.95} />
+      {pp.map((q, i) =>
+        segs[i] <= drawn ? <circle key={i} cx={q.x} cy={q.y} r={10} fill={color} stroke={PALETTE.outline} strokeWidth={4} /> : null,
+      )}
+    </svg>
+  );
+};
+
 // ------------------------------------------------------------------ relógio da cena
 /** Tudo que uma camada de cena precisa: frame global, limites, pose da câmera e frame global de cada palavra. */
 export const useSceneClock = (scene: ScenePlan) => {
