@@ -59,18 +59,18 @@ const OBJ = {
 
 /** Poses compartilhadas (a última chave de uma cena = primeira da seguinte). DIA claro com névoa de crista. */
 const P = {
-  hookWide: orbit([0, 30, 0], 900, 90, 18),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
-  ridgeHigh: orbit([0, 60, 0], 1300, 270, 22),   // mais alto e afastado: a crista inteira e a curva do Urubamba
+  hookWide: orbit([0, 14, -15], 300, 75, 13),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
+  ridgeHigh: orbit([0, 40, 0], 760, 270, 20),   // mais alto e afastado: a crista inteira e a curva do Urubamba
   mapTop: orbit([0, 0, 20], 1350, 190, 52),       // quase de topo: mapa da crista (rota Cusco-selva, picos)
-  cutEast: orbit([80, -6, -20], 320, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
-  terrSide: orbit([30, 0, 150], 420, 130, 16),    // sobre os terraços agrícolas do sul
-  quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 130, 55, 10),  // dentro da pedreira na encosta leste
-  wallClose: orbit([-40, 4, -55], 70, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
-  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 340, 175, 14),// a nascente e o canal descendo a encosta
-  fountClose: orbit([-25, 2, -10], 80, 15, 9),    // a escadaria de fontes em close
-  cityFull: orbit([0, 30, -20], 640, 300, 19),    // a cidade completa com telhados, do noroeste
-  todayWide: orbit([0, 40, 0], 950, 275, 17),     // o cartão final de hoje
-  ghostCut: orbit([95, 2, -20], 400, 62, 12),     // corte fantasmas: o que há debaixo das pedras
+  cutEast: orbit([80, -6, -20], 260, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
+  terrSide: orbit([30, 0, 150], 300, 130, 14),    // sobre os terraços agrícolas do sul
+  quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 95, 55, 10),  // dentro da pedreira na encosta leste
+  wallClose: orbit([-40, 4, -55], 48, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
+  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 175, 12),// a nascente e o canal descendo a encosta
+  fountClose: orbit([-25, 2, -10], 55, 15, 8),    // a escadaria de fontes em close
+  cityFull: orbit([0, 26, -20], 380, 300, 16),    // a cidade completa com telhados, do noroeste
+  todayWide: orbit([0, 24, -10], 420, 275, 14),     // o cartão final de hoje
+  ghostCut: orbit([95, 2, -20], 300, 62, 12),     // corte fantasmas: o que há debaixo das pedras
 };
 const scenes: ScenePlan[] = [
   // ---------------------------------------------------------------- 1 · gancho
@@ -95,7 +95,7 @@ const scenes: ScenePlan[] = [
       { ...OBJ.rain, state: { start: "rain", end: "rain" } },
     ],
     animations: [
-      lin("mist.on", 0, W("s1", 4), 1, 0, "inOut"),
+      lin("mist.on", 0, W("s1", 4), 0.55, 0, "inOut"),
       lin("faults", W("s1", 9), W("s1", 12), 0, 1, "inOut"),
       lin("faults", W("s1", 18), W("s1", 20), 1, 0, "linear"),
       lin("rain", W("s1", 21), W("s1", 23), 0, 0.5, "linear"),
