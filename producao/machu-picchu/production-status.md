@@ -65,3 +65,22 @@
 - preview-mp4.mjs: carimbo ?v= agora por requisição (mtime em s; antes fixo no boot e com wrap 32-bit).
 - Re-render: 2700q em 5348 s (1,98 s/f); loudnorm −14 LUFS; pico −1,5 dBFS; out/machu.mp4 25.536.380 B;
   sheet 44q + thumbnail regenerados; preview :3015 servindo o v3.1.
+
+## v4 — roteiro novo (mitos vs. engenharia) + animações novas (re-render concluído)
+- User pediu "refaça tudo: roteiro novo e animações novas" (tema e formato da série mantidos:
+  90 s · 8 cenas · 9:16). Voz nova auditionada (voice-06); VO novo processado (85,8 s de fala).
+- Roteiro: cada cena abre um mito (badge negativo) e a engenharia responde (badge positivo/info):
+  1 lendas (deuses/gigantes/aliens) · 2 mãos humanas + A SUBIDA · 3 subsolo · 4 terraços ·
+  5 encaixe/sismo · 6 água · 7 abandono · 8 verdade (1911 guias locais, UNESCO, "não foi magia").
+- Cena 2 nova (pedido do user): CORTE TRANSVERSAL da montanha com TODAS as etapas da subida —
+  diagrama 2D animado (maciço em corte + estratos + rio) sobre o wide da crista: trilha desenhada
+  rio→topo com ponto-operário (trilha climb.draw) e 5 etapas etiquetadas (trilha do rio, pedreira,
+  rampas, terraços-plataforma, cidade no topo) + cotas RIO ~2.000 M / TOPO 2.430 M.
+  (Tentativas 3D literal falharam: az 90 baixo = face sem detalhes; sul = cone do Machu oclui.)
+- Animações novas: linguagem de MAQUETE GIRANDO (cada cena fecha com turn de azimuto, poses "T")
+  + ARCO DE LUZ: amanhecer dourado (sun.low) no gancho → dia → tempestade (storm.amount) no
+  abandono → crepúsculo no fecho. Overlays 2D reescritos na gramática mito→realidade.
+- Render: 2700q em 5288 s (1,96 s/f); loudnorm −14 LUFS (input −18,09 / tp −3,85 / lra 2,00);
+  pico −2,0 dBFS; out/machu.mp4 26.998.107 B. flicker-probe: s2 (380–460) limpo; s1 turn limpo;
+  s8 2526–2531 = aliasing de movimento do turn c/ pedestres (classe aceita no QC v1/v2).
+- Sheet 44q + thumbnail regenerados; preview :3015 com carimbo por requisição servindo o v4.
