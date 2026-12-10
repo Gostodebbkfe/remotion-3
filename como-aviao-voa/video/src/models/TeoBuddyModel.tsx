@@ -32,6 +32,7 @@ interface Props {
   wind?: boolean;
   sniffing?: boolean;
   walking?: boolean;
+  seated?: boolean;
 }
 
 /**
@@ -50,7 +51,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
   mood = "rubHands",
   warmth = 0.5,
   sparkIntensity = 0,
-  gesture = 0, wind = false, sniffing = false, walking = false,
+  gesture = 0, wind = false, sniffing = false, walking = false, seated = false,
 }) => {
   const frame = useCurrentFrame();
 
@@ -173,7 +174,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
 
       <group position={[0, shockJump, 0]}>
         {/* === PERNAS JEANS + TÊNIS AZUL & MOSTARDA === */}
-        {([-1, 1] as const).map((s) => (
+        {!seated && ([-1, 1] as const).map((s) => (
           <group key={s} position={[s * 0.105, 0.078, walking ? Math.sin(frame*.18+s*1.57)*.07 : 0]} rotation={[walking ? Math.sin(frame*.18+s*1.57)*.14 : 0,0,0]}>
             <mesh geometry={a.legGeo} castShadow>
               <meshStandardMaterial map={a.jeansTex} bumpMap={a.denimBump} bumpScale={0.01} roughness={0.86} />
@@ -218,6 +219,11 @@ export const TeoBuddyModel: React.FC<Props> = ({
           </group>
         ))}
 
+        {seated && ([-1,1] as const).map(s=><group key={s} position={[s*.105,0,0]}>
+          <mesh position={[0,.61,.19]} rotation={[Math.PI/2,0,0]}><capsuleGeometry args={[.079,.26,8,16]}/><meshStandardMaterial map={a.jeansTex} roughness={.86}/></mesh>
+          <mesh position={[0,.40,.35]}><capsuleGeometry args={[.074,.27,8,16]}/><meshStandardMaterial map={a.jeansTex} roughness={.86}/></mesh>
+          <mesh position={[0,.19,.41]} scale={[1,.52,1.5]}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color="#2185b6"/></mesh><mesh position={[0,.16,.43]} scale={[1,.2,1.55]}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color="#f7fafc"/></mesh>
+        </group>)}
         {/* === TRONCO + MOLETOM CANELADO AZUL-PETRÓLEO + FONE NO PESCOÇO === */}
         <group position={[0, 0.645, 0]} rotation={[0, 0, shockLean]}>
           <mesh geometry={a.torsoGeo} scale={[1 + breath, 1 + breath * 0.6, 0.96 + breath]} castShadow>

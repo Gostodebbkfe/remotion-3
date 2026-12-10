@@ -1,6 +1,6 @@
 # Como um avião consegue voar?
 
-Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O Téo apresenta o avião no aeroporto, a pista mostra a aceleração e o avião ganha altitude. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
+Vídeo vertical 1080 × 1920, 30 fps, 90 segundos, narração em português e legendas. O gancho começa com Téo sentado dentro da cabine, olhando pela janela. Em seguida, uma visão externa destaca as quatro forças; a pista mostra a aceleração e o avião ganha altitude. A câmera apresenta uma representação simplificada do perfil da asa, com escoamento animado, e depois volta ao avião e às suas superfícies móveis.
 
 ## Narração
 
