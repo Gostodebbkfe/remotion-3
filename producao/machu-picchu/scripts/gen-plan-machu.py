@@ -78,12 +78,13 @@ poses = '''
 const P = {
   hookWide: orbit([0, 14, -15], 300, 75, 13),      // do N (lado do Huayna): a cidade na crista, os dois picos, o cânion
   ridgeHigh: orbit([0, 40, 0], 760, 270, 20),   // mais alto e afastado: a crista inteira e a curva do Urubamba
+  flyOver: orbit([0, 40, 0], 740, 10, 60),      // v3.1: varredura s1 PASSA SOBRE o cume (az -90->75 linear mergulhava no cone do Machu em f~334)
   mapTop: orbit([0, 0, 20], 1350, 190, 52),       // quase de topo: mapa da crista (rota Cusco-selva, picos)
   cutEast: orbit([80, -6, -20], 260, 60, 10),     // do leste: o testemunho do subsolo ao lado da cidade
-  terrSide: orbit([30, 0, 150], 300, 130, 14),    // sobre os terraços agrícolas do sul
+  terrSide: orbit([0, -4, 150], 260, 130, 22),    // sobre os terraços agrícolas do sul
   quarryClose: orbit([QUARRY[0], 6, QUARRY[1]], 95, 55, 10),  // dentro da pedreira na encosta leste
   wallClose: orbit([-40, 4, -55], 48, 25, 6),     // close de um muro do setor urbano (pedras trapezoidais)
-  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 175, 12),// a nascente e o canal descendo a encosta
+  springView: orbit([SPRING[0], 45, SPRING[2] - 90], 230, 80, 12),// a nascente e o canal descendo a encosta
   fountClose: orbit([-25, 2, -10], 55, 15, 8),    // a escadaria de fontes em close
   cityFull: orbit([0, 26, -20], 380, 300, 16),    // a cidade completa com telhados, do noroeste
   todayWide: orbit([0, 24, -10], 420, 275, 14),     // o cartão final de hoje
@@ -97,17 +98,17 @@ movements = ["orbit", "orbit", "dolly-in", "tracking", "orbit", "tracking", "dol
 
 cams = [
     # s1: névoa abre no hookWide; sobe p/ ridgeHigh em "falhas"; volta a hookWide no "Como?"
-    'key(0, P.hookWide), key(%s, P.hookWide, "linear"), key(%s, P.ridgeHigh, "inOut"), key(%s, P.ridgeHigh, "linear"), key(%s, P.hookWide, "soft"), key(end(0) - 1, P.hookWide, "linear")'
-    % ('W("s1", 2)', 'W("s1", 9)', 'W("s1", 20)', 'W("s1", 30)'),
+    'key(0, P.hookWide), key(%s, P.hookWide, "linear"), key(%s, P.ridgeHigh, "inOut"), key(%s, P.ridgeHigh, "linear"), key(%s, P.flyOver, "inOut"), key(%s, P.hookWide, "soft"), key(end(0) - 1, P.hookWide, "linear")'
+    % ('W("s1", 2)', 'W("s1", 9)', 'W("s1", 20)', 'W("s1", 26)', 'W("s1", 30)'),
     # s2: mapTop (rota/picos) desce p/ cityFull quando a cidade "nasce"
     'key(0, P.hookWide), key(4, P.mapTop, "inOut"), key(%s, P.mapTop, "linear"), key(%s, P.cityFull, "inOut"), key(end(1) - 1, P.cityFull, "linear")'
     % ('W("s2", 16)', 'W("s2", 19)'),
     # s3: cityFull -> cutEast (corte) em "por baixo"; segura no corte; sobe p/ terrSide no fim
-    'key(0, P.cityFull), key(%s, P.cutEast, "inOut"), key(%s, P.cutEast, "linear"), key(%s, P.terrSide, "soft"), key(end(2) - 1, P.terrSide, "linear")'
+    'key(0, P.cityFull), key(%s, P.cutEast, "inOut"), key(%s, P.cutEast, "linear"), key(%s, P.cutEast, "soft"), key(end(2) - 1, P.cutEast, "linear")'
     % ('W("s3", 8)', 'W("s3", 23)', 'W("s3", 26)'),
     # s4: terrSide acompanha os terraços subindo; close no corte em "por dentro"; abre em "seguram"
-    'key(0, P.terrSide), key(%s, P.terrSide, "linear"), key(%s, P.cutEast, "inOut"), key(%s, P.terrSide, "inOut"), key(end(3) - 1, P.terrSide, "linear")'
-    % ('W("s4", 5)', 'W("s4", 6)', 'W("s4", 21)'),
+    'key(0, P.cutEast), key(%s, P.cutEast, "linear"), key(%s, P.terrSide, "inOut"), key(end(3) - 1, P.terrSide, "linear")'
+    % ('W("s4", 12)', 'W("s4", 21)'),
     # s5: terrSide -> quarryClose em "pedreira"; wallClose em "sem argamassa"; segura p/ o sismo
     'key(0, P.terrSide), key(%s, P.quarryClose, "inOut"), key(%s, P.wallClose, "inOut"), key(end(4) - 1, P.wallClose, "linear")'
     % ('W("s5", 6)', 'W("s5", 13)'),
@@ -134,7 +135,7 @@ objects = [
 ]
 
 anims = [
-    [("mist.on", 0, "W(\"s1\", 4)", 0.55, 0, "inOut"), ("faults", "W(\"s1\", 9)", "W(\"s1\", 12)", 0, 1, "inOut"),
+    [("mist.on", 0, "W(\"s1\", 4)", 0.35, 0, "inOut"), ("faults", "W(\"s1\", 9)", "W(\"s1\", 12)", 0, 1, "inOut"),
      ("faults", "W(\"s1\", 18)", "W(\"s1\", 20)", 1, 0), ("rain", "W(\"s1\", 21)", "W(\"s1\", 23)", 0, 0.5),
      ("rain", "W(\"s1\", 27)", "W(\"s1\", 29)", 0.5, 0), ("quake.flash", "W(\"s1\", 25)", "W(\"s1\", 26)", 0, 1),
      ("quake.flash", "W(\"s1\", 26)", "W(\"s1\", 28)", 1, 0),
