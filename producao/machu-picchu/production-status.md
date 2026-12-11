@@ -94,3 +94,22 @@ Reclamação atendida: "continuo vendo miniaturas, pessoas-palito sem animação
 - Cena 2 sem diagrama 2D: montagem de closes 3D por etapa falada (trilha 2,5-7,5 s · pedreira · rampas · terraços · cidade no topo), tags 2D projetadas em cada etapa; closes com `zoom` próprio (FOV 28-38°).
 - QC: loudnorm -14 LUFS (input -18,09 / tp -3,85 / lra 2,00), pico -2,0 dBFS; flicker-probe 380-470 e 540-700 sem pops (só movimento/aliasing de arestas aceito); render 4.922 s (1,82 s/f).
 - Entrega: out/machu.mp4 26.296.020 B; sheet 44 q; thumbnail regen; preview :3015 com carimbo mtime.
+
+## v5 — virada de estilo + roteiro/VO novos (entrega 2026-12-11)
+- Motivo: v4.1 rejeitada ("muito ruim"); usuário escolheu manter o 3D com outro estilo + regravar VO.
+- Estilo: texturas canvas (grama/pedra/trilha/modulação de cursos) em terreno/cidade/trilha; luz key
+  quente 2.1 #ffdf9e, ambient/hemi reforçados; SceneFog #c9d8ea 300-1100 + 4 nuvens derivando;
+  Grade 2D (vinheta quente + soft-light); figuras 1,85x com chapéu e alça de carga; FOV 30 (closes
+  preenchem o quadro).
+- Roteiro v5 (8 cenas, gancho "2.430 m / duas falhas / 5 séculos" + 6 mitos + fecho "foi engenharia");
+  VO regravada voice-06: 85,88 s de fala / 89,48 s de timeline; cues recasados pelos word-starts reais
+  (72 cues; cena 2 = 4 etapas casadas com trilha→pedreira→rampas→terraços).
+- Poses corrigidas por probe numérico de projeção (trailClose/trailMid/haulClose/quarryClose/
+  terrClose/terrSide/springView): closes anteriores apontavam para encosta vazia.
+- Render: preset x264 medium era o gargalo com conteúdo texturizado (35 s/f + crash do browser por
+  ENOSPC em /tmp); render.mjs ganhou --preset (veryfast) e --disable-dev-shm-usage; render fatiado em
+  7 chunks foreground (sessões curtas) + concat -c copy: 2700q / 90,05 s, emendas de áudio limpas.
+- QC: loudnorm −14 LUFS (offset −0,06); pico −1,5 dBFS; flicker-probe 600/602 = só movimento
+  (cargueiros + sombra), hold 1100/1102 limpo (1 px); delivery-sheet 44 quadros; thumbnail v5;
+  preview :3015 servindo out/machu.mp4 novo.
+- Commits: 766673f (estilo+roteiro+poses), 2a50333 (preset render), + docs/entrega.
