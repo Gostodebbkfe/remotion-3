@@ -36,6 +36,7 @@ interface Props {
   speech?: number;
   pointBlend?: number;
   hideRightArm?: boolean;
+  hideBothArms?: boolean;
 }
 
 /**
@@ -54,7 +55,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
   mood = "rubHands",
   warmth = 0.5,
   sparkIntensity = 0,
-  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0, hideRightArm = false,
+  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0, hideRightArm = false, hideBothArms = false,
 }) => {
   const frame = useCurrentFrame();
 
@@ -312,7 +313,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
           {/* === BRAÇOS === */}
           <group>
             {([-1,1] as const).map((side)=>{
-              if(gesture===14 && side===1 && hideRightArm)return null;
+              if(hideBothArms || (gesture===14 && side===1 && hideRightArm))return null;
               const point=(gesture===1 && side===1)||(gesture===11 && side===-1)||(gesture===12 && side===1); const sniff=gesture===2 && side===-1; const wave=gesture===3 && side===1; const dig=gesture===4 && side===1; const catchDrop=gesture===5 && side===1; const door=gesture===6 && side===-1; const tummy=(gesture===7||gesture===10)&&side===1; const bite=gesture===8&&side===1; const drink=gesture===9&&side===1;
               const pointingWeight=gesture===13 ? (side===-1 ? 1-pointBlend : pointBlend) : 0;
               const z= gesture===14 && side===1 ? .28+pointBlend*.93 : gesture===13 ? side*(.2+.75*pointingWeight)+Math.sin(frame*.07)*.035 : bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?(gesture>=11?side*(.95+Math.sin(frame*.08)*.10):1.45+Math.sin(frame*.06)*.09):sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;

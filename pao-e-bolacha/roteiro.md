@@ -35,3 +35,5 @@ A demonstração do creque mostra as mãos de Téo partindo uma bolacha crocante
 A água é representada por marcadores que se deslocam no miolo e atravessam a casca; no creque, as mãos pegam e levantam a bolacha antes de parti-la. O modelo de Téo recebeu refinamentos no cabelo, rosto, tecido e acessórios.
 
 Na comparação do creque, as mãos descem sobre a bolacha antes de erguê-la e parti-la. Na dica de aquecimento, Téo coloca o pão no micro-ondas, que é fechado antes de ligar; o aviso sobre mofo aparece em seguida.
+
+As cenas da quebra da bolacha e do micro-ondas foram refeitas com o Téo visível e braços conectados aos ombros, com cotovelos e proporções ajustadas.
