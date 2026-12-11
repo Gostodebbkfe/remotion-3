@@ -33,6 +33,8 @@ interface Props {
   sniffing?: boolean;
   walking?: boolean;
   seated?: boolean;
+  speech?: number;
+  pointBlend?: number;
 }
 
 /**
@@ -51,7 +53,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
   mood = "rubHands",
   warmth = 0.5,
   sparkIntensity = 0,
-  gesture = 0, wind = false, sniffing = false, walking = false, seated = false,
+  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0,
 }) => {
   const frame = useCurrentFrame();
 
@@ -301,9 +303,10 @@ export const TeoBuddyModel: React.FC<Props> = ({
           {/* === BRAÇOS === */}
           <group>
             {([-1,1] as const).map((side)=>{
-              const point=gesture===1 && side===1; const sniff=gesture===2 && side===-1; const wave=gesture===3 && side===1; const dig=gesture===4 && side===1; const catchDrop=gesture===5 && side===1; const door=gesture===6 && side===-1; const tummy=(gesture===7||gesture===10)&&side===1; const bite=gesture===8&&side===1; const drink=gesture===9&&side===1;
-              const z= bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?1.45+Math.sin(frame*.06)*.09:sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;
-              const rx= bite||drink ? .65 : tummy ? -1.05 : door?-.36:dig?-.62:catchDrop?-.64:sniff?-.20:point?-.58:wave?-.4:-.20;
+              const point=(gesture===1 && side===1)||(gesture===11 && side===-1)||(gesture===12 && side===1); const sniff=gesture===2 && side===-1; const wave=gesture===3 && side===1; const dig=gesture===4 && side===1; const catchDrop=gesture===5 && side===1; const door=gesture===6 && side===-1; const tummy=(gesture===7||gesture===10)&&side===1; const bite=gesture===8&&side===1; const drink=gesture===9&&side===1;
+              const pointingWeight=gesture===13 ? (side===-1 ? 1-pointBlend : pointBlend) : 0;
+              const z= gesture===13 ? side*(.2+.75*pointingWeight)+Math.sin(frame*.07)*.035 : bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?(gesture>=11?side*(.95+Math.sin(frame*.08)*.10):1.45+Math.sin(frame*.06)*.09):sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;
+              const rx= gesture===13 ? -.2-.18*pointingWeight : bite||drink ? .65 : tummy ? -1.05 : door?-.36:dig?-.62:catchDrop?-.64:sniff?-.20:point?(gesture>=11?-.38:-.58):wave?-.4:-.20;
               return <group key={side} position={[side*.22,.48,.025]} rotation={[rx,0,z]}>
                 <mesh position={[0,-.4,0]} geometry={a.sleeveGeo} castShadow><meshStandardMaterial map={a.hoodieTex} roughness={.8}/></mesh>
                 <mesh position={[0,-.39,0]}><cylinderGeometry args={[.056,.052,.042,14]}/><meshStandardMaterial color="#115e59"/></mesh>
@@ -409,7 +412,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
             {sniffing&&[-1,1].map(side=><mesh key={side} position={[side*.011,-.043,.268]} rotation={[.5,0,side*.16]} scale={[.8,.5,1]}><sphereGeometry args={[.0045,8,6]}/><meshStandardMaterial color="#a86150"/></mesh>)}
             {/* Boca v5 (à frente da cabeça -> zero corte!) */}
             <group position={[0, -0.108, 0.232]}>
-              {gesture===10 ? <mesh position={[0,-.01,0]}><torusGeometry args={[.036,.005,8,24,Math.PI]}/><meshStandardMaterial color="#a75855"/></mesh> : sniffing ? <group><mesh rotation={[0,0,Math.PI/2-.08]}><capsuleGeometry args={[.005,.046,5,10]}/><meshStandardMaterial color="#a75855"/></mesh></group> : mood === "shocked" ? (
+              {speech>0 ? <group scale={[1.05,.18+speech*1.35,1]}><mesh><circleGeometry args={[.043,24]}/><meshBasicMaterial color="#4c1020"/></mesh><mesh position={[0,.025,.003]}><boxGeometry args={[.054,.012,.005]}/><meshBasicMaterial color="#fff"/></mesh><mesh position={[0,-.022,.004]} scale={[1,.55,1]}><circleGeometry args={[.022,16]}/><meshBasicMaterial color="#ef8a91"/></mesh><mesh position={[0,0,.003]}><torusGeometry args={[.043,.006,8,24]}/><meshStandardMaterial color="#b85d63"/></mesh></group> : gesture===10 ? <mesh position={[0,-.01,0]}><torusGeometry args={[.036,.005,8,24,Math.PI]}/><meshStandardMaterial color="#a75855"/></mesh> : sniffing ? <group><mesh rotation={[0,0,Math.PI/2-.08]}><capsuleGeometry args={[.005,.046,5,10]}/><meshStandardMaterial color="#a75855"/></mesh></group> : mood === "shocked" ? (
                 /* "O" de susto com dentinhos! */
                 <group scale={[1.15, 1.12 + sparkIntensity * 0.35, 1]}>
                   <mesh>

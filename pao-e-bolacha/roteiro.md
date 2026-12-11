@@ -26,3 +26,6 @@ Então é isso: no pão, o amido se reorganiza; na bolacha crocante, a umidade d
 - [Bread staling: experimental study](https://ui.adsabs.harvard.edu/abs/1971JSFA...22..176W/abstract) — retrogradação e redistribuição de umidade no envelhecimento.
 - [Why Freshly Baked Bread Gets Hard While Cookies Get Soft](https://laughingsquid.com/stale-bread-stale-cookies/) — comparação entre alterações de amido e migração de umidade.
 - [USDA: Molds on Food](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/molds-food-are-they-dangerous) — pães e produtos assados com mofo devem ser descartados.
+
+## Revisão visual
+Téo fica atrás da bancada, em escala com os alimentos, aponta para eles e movimenta a boca conforme a intensidade da fala. A revisão acrescenta textura de assado ao pão e à bolacha, um corte do miolo com poros, visualização de vapor e movimento na comparação das texturas. O amido e as moléculas são ilustrativos, não estão na mesma escala dos alimentos.
