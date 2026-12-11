@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hook",
+    "src": "audio/vo/clips/hook.wav",
+    "startFrame": 2,
+    "durationInFrames": 155,
+    "text": "Responda certo se for capaz! Quatro perguntas fáceis, três segundos cada."
+  },
+  {
+    "id": "q1",
+    "src": "audio/vo/clips/q1.wav",
+    "startFrame": 167,
+    "durationInFrames": 49,
+    "text": "Quanto é dois mais dois?"
+  },
+  {
+    "id": "a1",
+    "src": "audio/vo/clips/a1.wav",
+    "startFrame": 313,
+    "durationInFrames": 54,
+    "text": "Quatro! Mais um ponto."
+  },
+  {
+    "id": "q2",
+    "src": "audio/vo/clips/q2.wav",
+    "startFrame": 377,
+    "durationInFrames": 48,
+    "text": "Qual animal faz mia?"
+  },
+  {
+    "id": "a2",
+    "src": "audio/vo/clips/a2.wav",
+    "startFrame": 523,
+    "durationInFrames": 62,
+    "text": "O gato! Mais um ponto."
+  },
+  {
+    "id": "q3",
+    "src": "audio/vo/clips/q3.wav",
+    "startFrame": 587,
+    "durationInFrames": 55,
+    "text": "Quantos lados tem um triângulo?"
+  },
+  {
+    "id": "a3",
+    "src": "audio/vo/clips/a3.wav",
+    "startFrame": 733,
+    "durationInFrames": 54,
+    "text": "Três! Mais um ponto."
+  },
+  {
+    "id": "q4",
+    "src": "audio/vo/clips/q4.wav",
+    "startFrame": 797,
+    "durationInFrames": 48,
+    "text": "Qual é a capital do Brasil?"
+  },
+  {
+    "id": "a4",
+    "src": "audio/vo/clips/a4.wav",
+    "startFrame": 943,
+    "durationInFrames": 61,
+    "text": "Brasília! Mais um ponto."
+  },
+  {
+    "id": "finale",
+    "src": "audio/vo/clips/finale.wav",
+    "startFrame": 1010,
+    "durationInFrames": 219,
+    "text": "Fechou o gabarito! Se você acertou tudo, são quatro pontos. Comenta sua pontuação e me segue pra revanche."
+  }
+]
