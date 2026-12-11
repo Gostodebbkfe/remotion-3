@@ -52,8 +52,9 @@ export const Figure: React.FC<{
   sc?: number;
   moving?: number;
   hat?: string;
-}> = ({ p, yaw, color, skin, mode, ph, frame, sc = 1, moving = 1, hat = "#4a2f1f" }) => {
-  const step = frame * 0.32 + ph * 6.28;
+  rate?: number;
+}> = ({ p, yaw, color, skin, mode, ph, frame, sc = 1, moving = 1, hat = "#4a2f1f", rate = 1 }) => {
+  const step = frame * 0.32 * rate + ph * 6.28;
   const swing = Math.sin(step) * 0.55 * moving;
   const bob = Math.abs(Math.sin(step)) * 0.05 * moving;
   const lean = mode === "carry" ? 0.42 : 0;
@@ -113,10 +114,11 @@ export const People: React.FC = () => {
   for (let i = 0; i < nWorkers; i++) {
     const s = spots[i];
     const ph = rand(`p${i}`);
-    // deambula num vai-e-vem de 22 m na direção do yaw (caminhada de verdade, não estática)
-    const off = ((frame * 0.055 + ph * 22) % 22) - 11;
-    const dx = leave * 60 * (s.x > 0 ? 1 : -1) + Math.sin(s.yaw) * off;
-    const dz = leave * 140 + Math.cos(s.yaw) * off;
+    // deambula num vai-e-vem de 22 m (ping-pong: SEM teleport de wrap do modulo)
+    const cyc = (frame * 0.04 + ph * 44) % 44;
+    const off = cyc < 22 ? cyc - 11 : 33 - cyc;
+    const dx = leave * 30 * (s.x > 0 ? 1 : -1) + Math.sin(s.yaw) * off;
+    const dz = leave * 70 + Math.cos(s.yaw) * off;
     const sc = 1 - leave * 0.6;
     if (sc <= 0.05) continue;
     const mode: FigureMode = leave > 0.05 ? "walk" : i % 4 === 0 ? "carry" : i % 4 === 1 ? "hammer" : "walk";
@@ -130,7 +132,8 @@ export const People: React.FC = () => {
     const base: [number, number] = [-14 + rand(`t${i}`) * 28, -80 + rand(`u${i}`) * 110];
     const yaw = rand(`v${i}`) * 6.28;
     const mode: FigureMode = i % 3 === 0 ? "photo" : "walk";
-    const off = mode === "walk" ? (((frame * 0.035 + ph * 16) % 16) - 8) : 0;
+    const cycT = (frame * 0.035 + ph * 32) % 32;
+    const off = mode === "walk" ? (cycT < 16 ? cycT - 8 : 24 - cycT) : 0;
     figs.push(
       <Figure key={`t${i}`} p={[base[0] + Math.sin(yaw) * off, 0, base[1] + Math.cos(yaw) * off]} yaw={yaw} color={SHIRTS[i % SHIRTS.length]} skin="#c99b76" mode={mode} ph={ph} frame={frame} moving={mode === "walk" ? 1 : 0} hat="#e6d7b2" />,
     );

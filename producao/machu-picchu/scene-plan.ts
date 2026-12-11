@@ -70,19 +70,20 @@ const P = {
   quarryClose: { ...orbit([QUARRY[0], 6, QUARRY[1]], 110, 40, 22), zoom: 0.85 },   // a pedreira inteira, do sudeste
   quarryCloseT: { ...orbit([QUARRY[0], 6, QUARRY[1]], 110, 75, 22), zoom: 0.85 },  // turn da pedreira
   cutEast: orbit([80, -6, -20], 160, 60, 10),      // testemunho do subsolo, do leste, CLOSE
-  cutEastT: orbit([80, -6, -20], 160, 95, 10),     // turn do corte
+  cutEastT: orbit([80, -6, -20], 160, 55, 10),     // turn do corte (mantém o corte no quadro)
   terrSide: { ...orbit([0, -10, 160], 165, 350, 24), zoom: 0.72 },   // escadaria de terraços + cidade ao fundo
   terrSideT: { ...orbit([0, -10, 160], 170, 6, 22), zoom: 0.72 },     // turn dos terraços
-  wallClose: orbit([-40, 4, -55], 48, 25, 6),      // close de um muro urbano
-  wallCloseT: orbit([-40, 4, -55], 48, 60, 6),     // turn do muro (durante o sismo)
+  wallClose: orbit([-40, 4, -55], 42, 25, 10),     // close de um muro urbano
+  wallCloseT: orbit([-40, 4, -55], 42, 45, 10),    // turn do muro (DEPOIS do sismo)
   springView: { ...orbit([SPRING[0] - 6, 48, SPRING[2] - 65], 130, 15, 16), zoom: 0.8 },   // CLOSE: nascente + canal descendo
   springViewT: { ...orbit([SPRING[0] - 6, 48, SPRING[2] - 65], 130, 340, 16), zoom: 0.8 }, // turn acompanhando o canal
-  fountClose: orbit([-25, 2, -10], 55, 15, 8),     // a escadaria de fontes em close
+  fountClose: { ...orbit([-25, 1, -10], 40, 5, 16), zoom: 0.75 },  // a escadaria de fontes em close
   todayWide: orbit([0, 24, -10], 240, 275, 14),    // cartão final, CLOSE
   todayWideT: orbit([0, 24, -10], 240, 310, 14),   // turn do crepúsculo
   ghostCut: orbit([95, 2, -20], 190, 62, 12),      // vista explodida CLOSE: o que há debaixo das pedras
-  trailClose: { ...orbit([220, -60, 20], 110, 345, 30), zoom: 0.85 }, // etapa 1: ziguezague baixo da trilha, carregadores
-  trailMid: { ...orbit([215, -57, 20], 115, 340, 30), zoom: 0.9 },    // deriva subindo a trilha com os carregadores
+  trailClose: { ...orbit([262, -86, 25], 85, 340, 30), zoom: 0.85 },  // etapa 1: vão do rio: a coluna de cargueiros na trilha
+  trailMid: { ...orbit([248, -76, 15], 90, 340, 30), zoom: 0.9 },      // deriva subindo com a coluna
+  slopeHigh: { ...orbit([40, -20, 60], 150, 350, 32), zoom: 0.8 },    // ponte haul->terraços: encosta + terraços, sem quadro vazio
   haulClose: { ...orbit([150, -20, 10], 110, 355, 26), zoom: 0.85 },  // etapa 3: arrasto/rampa no terço alto da encosta
   terrClose: { ...orbit([0, -10, 160], 170, 6, 22), zoom: 0.72 },     // etapa 4: escadaria de terraços + cidade no topo
   cityClose: { ...orbit([45, 4, -70], 40, 200, 8), zoom: 0.85 },      // etapa 5: a cidade nascendo no topo, eixo do templo
@@ -154,7 +155,7 @@ const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "dolly-in",
       keys: [
-        key(0, P.hookWideT), key(W("s2", 6), P.trailClose, "inOut"), key(W("s2", 16), P.trailMid, "inOut"), key(W("s2", 22), P.trailMid, "linear"), key(W("s2", 29), P.quarryClose, "inOut"), key(W("s2", 39), P.haulClose, "inOut"), key(W("s2", 49), P.terrClose, "inOut"), key(end(1) - 1, P.terrClose, "linear"),
+        key(0, P.hookWideT), key(W("s2", 6), P.trailClose, "inOut"), key(W("s2", 16), P.trailMid, "inOut"), key(W("s2", 22), P.trailMid, "linear"), key(W("s2", 29), P.quarryClose, "inOut"), key(W("s2", 39), P.haulClose, "inOut"), key(W("s2", 44), P.slopeHigh, "inOut"), key(W("s2", 49), P.terrClose, "inOut"), key(end(1) - 1, P.terrClose, "linear"),
       ],
     },
     objects: [
@@ -174,7 +175,7 @@ const scenes: ScenePlan[] = [
       lin("forest.on", 0, 4, 1, 0.2, "inOut"),
       lin("people.build", W("s2", 39), W("s2", 45), 0, 0.6, "linear"),
       lin("climb.draw", W("s2", 1), W("s2", 8), 0, 1, "linear"),
-      lin("climb.walk", W("s2", 1), end(1) - 1, 0, 1, "linear"),
+      lin("climb.walk", W("s2", 1), end(1) - 1, 0, 0.16, "linear"),
       lin("quarry.on", W("s2", 27), W("s2", 31), 0, 1, "inOut"),
       lin("terraces.on", W("s2", 47), W("s2", 51), 0, 1, "inOut"),
       lin("city.rise", W("s2", 51), end(1) - 1, 0, 1, "inOut"),
@@ -317,7 +318,7 @@ const scenes: ScenePlan[] = [
     camera: {
       projection: "perspective", movement: "orbit",
       keys: [
-        key(0, P.terrSideT), key(W("s5", 4), P.wallClose, "inOut"), key(W("s5", 14), P.wallCloseT, "linear"), key(end(4) - 1, P.wallCloseT, "linear"),
+        key(0, P.terrSideT), key(W("s5", 4), P.wallClose, "inOut"), key(W("s5", 21), P.wallClose, "linear"), key(end(4) - 1, P.wallCloseT, "inOut"),
       ],
     },
     objects: [
@@ -432,7 +433,7 @@ const scenes: ScenePlan[] = [
     animations: [
       lin("storm.amount", W("s7", 3), W("s7", 7), 0, 1, "inOut"),
       lin("rain", W("s7", 3), W("s7", 7), 0, 1, "linear"),
-      lin("people.leave", W("s7", 9), W("s7", 13), 0, 1, "linear"),
+      lin("people.leave", W("s7", 9), W("s7", 17), 0, 1, "linear"),
       lin("people.build", 0, W("s7", 13), 1, 0, "linear"),
       lin("roofs.on", W("s7", 13), W("s7", 16), 1, 0, "inOut"),
       lin("forest.on", W("s7", 14), W("s7", 19), 0.2, 1, "inOut"),

@@ -8,6 +8,7 @@ import { track } from "../data/scenes";
 import { MATTE } from "../theme";
 import { Figure } from "./People";
 import { pathTex } from "./textures";
+import { yawTilt } from "./Instanced";
 
 // pontos 3D da trilha: vale (rio) -> encosta leste -> pedreira -> borda do platô
 // Rota SOBRE o chão visível: saia do rebordo leste (topo y = 4.1 - 0.5456*(x-99.6)),
@@ -73,10 +74,10 @@ export const Ascent: React.FC = () => {
   const haulers: React.ReactNode[] = [];
   if (walk > 0.002) {
     for (let i = 0; i < 14; i++) {
-      const t = walk * 1.35 - i * 0.045;
+      const t = 0.06 + walk - i * 0.011;
       if (t <= 0.001 || t >= 0.999) continue;
       const s = sample(t);
-      haulers.push(<Figure key={i} p={s.p} yaw={s.yaw} color={"#8f3b2c"} skin="#8a6248" mode="carry" ph={i * 0.37} frame={frame} moving={1} />);
+      haulers.push(<Figure key={i} p={s.p} yaw={s.yaw} color={"#8f3b2c"} skin="#8a6248" mode="carry" ph={i * 0.37} frame={frame} moving={1} rate={2.6} />);
     }
   }
 
@@ -91,7 +92,7 @@ export const Ascent: React.FC = () => {
             geometry={RIBBON}
             material={new THREE.MeshStandardMaterial({ ...MATTE, color: "#ffffff", map: pathTex() ?? undefined })}
             position={s.p}
-            rotation={[s.pitch, s.yaw, 0]}
+            quaternion={yawTilt(s.yaw, s.pitch)}
             scale={[5.5, 1, s.len * k]}
             receiveShadow
           />

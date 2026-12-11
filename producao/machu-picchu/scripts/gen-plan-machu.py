@@ -87,19 +87,20 @@ const P = {
   quarryClose: { ...orbit([QUARRY[0], 6, QUARRY[1]], 110, 40, 22), zoom: 0.85 },   // a pedreira inteira, do sudeste
   quarryCloseT: { ...orbit([QUARRY[0], 6, QUARRY[1]], 110, 75, 22), zoom: 0.85 },  // turn da pedreira
   cutEast: orbit([80, -6, -20], 160, 60, 10),      // testemunho do subsolo, do leste, CLOSE
-  cutEastT: orbit([80, -6, -20], 160, 95, 10),     // turn do corte
+  cutEastT: orbit([80, -6, -20], 160, 55, 10),     // turn do corte (mantém o corte no quadro)
   terrSide: { ...orbit([0, -10, 160], 165, 350, 24), zoom: 0.72 },   // escadaria de terraços + cidade ao fundo
   terrSideT: { ...orbit([0, -10, 160], 170, 6, 22), zoom: 0.72 },     // turn dos terraços
-  wallClose: orbit([-40, 4, -55], 48, 25, 6),      // close de um muro urbano
-  wallCloseT: orbit([-40, 4, -55], 48, 60, 6),     // turn do muro (durante o sismo)
+  wallClose: orbit([-40, 4, -55], 42, 25, 10),     // close de um muro urbano
+  wallCloseT: orbit([-40, 4, -55], 42, 45, 10),    // turn do muro (DEPOIS do sismo)
   springView: { ...orbit([SPRING[0] - 6, 48, SPRING[2] - 65], 130, 15, 16), zoom: 0.8 },   // CLOSE: nascente + canal descendo
   springViewT: { ...orbit([SPRING[0] - 6, 48, SPRING[2] - 65], 130, 340, 16), zoom: 0.8 }, // turn acompanhando o canal
-  fountClose: orbit([-25, 2, -10], 55, 15, 8),     // a escadaria de fontes em close
+  fountClose: { ...orbit([-25, 1, -10], 40, 5, 16), zoom: 0.75 },  // a escadaria de fontes em close
   todayWide: orbit([0, 24, -10], 240, 275, 14),    // cartão final, CLOSE
   todayWideT: orbit([0, 24, -10], 240, 310, 14),   // turn do crepúsculo
   ghostCut: orbit([95, 2, -20], 190, 62, 12),      // vista explodida CLOSE: o que há debaixo das pedras
-  trailClose: { ...orbit([220, -60, 20], 110, 345, 30), zoom: 0.85 }, // etapa 1: ziguezague baixo da trilha, carregadores
-  trailMid: { ...orbit([215, -57, 20], 115, 340, 30), zoom: 0.9 },    // deriva subindo a trilha com os carregadores
+  trailClose: { ...orbit([262, -86, 25], 85, 340, 30), zoom: 0.85 },  // etapa 1: vão do rio: a coluna de cargueiros na trilha
+  trailMid: { ...orbit([248, -76, 15], 90, 340, 30), zoom: 0.9 },      // deriva subindo com a coluna
+  slopeHigh: { ...orbit([40, -20, 60], 150, 350, 32), zoom: 0.8 },    // ponte haul->terraços: encosta + terraços, sem quadro vazio
   haulClose: { ...orbit([150, -20, 10], 110, 355, 26), zoom: 0.85 },  // etapa 3: arrasto/rampa no terço alto da encosta
   terrClose: { ...orbit([0, -10, 160], 170, 6, 22), zoom: 0.72 },     // etapa 4: escadaria de terraços + cidade no topo
   cityClose: { ...orbit([45, 4, -70], 40, 200, 8), zoom: 0.85 },      // etapa 5: a cidade nascendo no topo, eixo do templo
@@ -115,8 +116,8 @@ cams = [
     'key(0, P.hookWide), key(%s, P.hookWide, "linear"), key(%s, P.hookWideT, "linear"), key(end(0) - 1, P.hookWideT, "linear")'
     % ('W("s1", 4)', 'W("s1", 14)'),
     # s2: desce p/ cityFull quando Pachacuti chega; entra na pedreira em "a pedreira fica aqui mesmo" + turn
-    'key(0, P.hookWideT), key(%s, P.trailClose, "inOut"), key(%s, P.trailMid, "inOut"), key(%s, P.trailMid, "linear"), key(%s, P.quarryClose, "inOut"), key(%s, P.haulClose, "inOut"), key(%s, P.terrClose, "inOut"), key(end(1) - 1, P.terrClose, "linear")'
-    % ('W("s2", 6)', 'W("s2", 16)', 'W("s2", 22)', 'W("s2", 29)', 'W("s2", 39)', 'W("s2", 49)'),
+    'key(0, P.hookWideT), key(%s, P.trailClose, "inOut"), key(%s, P.trailMid, "inOut"), key(%s, P.trailMid, "linear"), key(%s, P.quarryClose, "inOut"), key(%s, P.haulClose, "inOut"), key(%s, P.slopeHigh, "inOut"), key(%s, P.terrClose, "inOut"), key(end(1) - 1, P.terrClose, "linear")'
+    % ('W("s2", 6)', 'W("s2", 16)', 'W("s2", 22)', 'W("s2", 29)', 'W("s2", 39)', 'W("s2", 44)', 'W("s2", 49)'),
     # s3: sai da pedreira p/ o corte em "enterrada"; turn lento sobre o testemunho
     'key(0, P.terrClose), key(%s, P.cutEast, "inOut"), key(%s, P.cutEast, "linear"), key(%s, P.cutEastT, "linear"), key(end(2) - 1, P.cutEastT, "linear")'
     % ('W("s3", 4)', 'W("s3", 5)', 'W("s3", 13)'),
@@ -124,8 +125,8 @@ cams = [
     'key(0, P.cutEastT), key(%s, P.terrSide, "inOut"), key(%s, P.terrSideT, "inOut"), key(end(3) - 1, P.terrSideT, "linear")'
     % ('W("s4", 4)', 'W("s4", 9)'),
     # s5: close no muro em "não há cola"; turn durante o sismo (muros dançam)
-    'key(0, P.terrSideT), key(%s, P.wallClose, "inOut"), key(%s, P.wallCloseT, "linear"), key(end(4) - 1, P.wallCloseT, "linear")'
-    % ('W("s5", 4)', 'W("s5", 14)'),
+    'key(0, P.terrSideT), key(%s, P.wallClose, "inOut"), key(%s, P.wallClose, "linear"), key(end(4) - 1, P.wallCloseT, "inOut")'
+    % ('W("s5", 4)', 'W("s5", 21)'),
     # s6: nascente em "hidráulica"; turn seguindo o canal; desce à escadaria em "fontes"
     'key(0, P.wallCloseT), key(%s, P.springView, "inOut"), key(%s, P.springViewT, "linear"), key(%s, P.fountClose, "inOut"), key(end(5) - 1, P.fountClose, "linear")'
     % ('W("s6", 5)', 'W("s6", 12)', 'W("s6", 18)'),
@@ -158,7 +159,7 @@ anims = [
     [("city.rise", 0, 4, 1, 0), ("terraces.on", 0, 3, 1, 0), ("roofs.on", 0, 3, 1, 0), ("water.on", 0, 3, 1, 0),
      ("people.today", 0, 3, 1, 0), ("forest.on", 0, 4, 1, 0.2, "inOut"),
      ("people.build", 'W("s2", 39)', 'W("s2", 45)', 0, 0.6), ("climb.draw", 'W("s2", 1)', 'W("s2", 8)', 0, 1),
-     ("climb.walk", 'W("s2", 1)', "end(1) - 1", 0, 1),
+     ("climb.walk", 'W("s2", 1)', "end(1) - 1", 0, 0.16),
      ("quarry.on", 'W("s2", 27)', 'W("s2", 31)', 0, 1, "inOut"), ("terraces.on", 'W("s2", 47)', 'W("s2", 51)', 0, 1, "inOut"),
      ("city.rise", 'W("s2", 51)', "end(1) - 1", 0, 1, "inOut"), ("roofs.on", 'W("s2", 53)', "end(1) - 1", 0, 1)],
     [("cut.open", 'W("s3", 11)', 'W("s3", 14)', 0, 1, "inOut"), ("drains.build", 'W("s3", 15)', 'W("s3", 21)', 0, 1),
@@ -173,7 +174,7 @@ anims = [
     [("water.on", 'W("s6", 5)', 'W("s6", 6)', 0, 1, "inOut"), ("canal.draw", 'W("s6", 5)', 'W("s6", 12)', 0, 1),
      ("fountains.on", 'W("s6", 18)', 'W("s6", 20)', 0, 1), ("people.build", 0, "end(5) - 1", 1, 1)],
     [("storm.amount", 'W("s7", 3)', 'W("s7", 7)', 0, 1, "inOut"), ("rain", 'W("s7", 3)', 'W("s7", 7)', 0, 1),
-     ("people.leave", 'W("s7", 9)', 'W("s7", 13)', 0, 1), ("people.build", 0, 'W("s7", 13)', 1, 0),
+     ("people.leave", 'W("s7", 9)', 'W("s7", 17)', 0, 1), ("people.build", 0, 'W("s7", 13)', 1, 0),
      ("roofs.on", 'W("s7", 13)', 'W("s7", 16)', 1, 0, "inOut"), ("forest.on", 'W("s7", 14)', 'W("s7", 19)', 0.2, 1, "inOut"),
      ("mist.low", 'W("s7", 16)', 'W("s7", 19)', 0, 1)],
     [("storm.amount", 0, 'W("s8", 2)', 1, 0, "inOut"), ("rain", 0, 'W("s8", 2)', 1, 0),

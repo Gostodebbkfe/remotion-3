@@ -19,7 +19,7 @@ export const Water: React.FC = () => {
     const out: Instance[] = [];
     for (let i = 0; i < FOUNTAINS.n; i++) {
       const z = FOUNTAINS.z0 - (i * (FOUNTAINS.z0 - FOUNTAINS.z1)) / (FOUNTAINS.n - 1);
-      out.push({ p: [FOUNTAINS.x, -i * 0.55, z], s: [7, 1.4, 5], c: PALETTE.stoneShade });
+      out.push({ p: [FOUNTAINS.x, -i * 0.55 + 0.3, z], s: [7, 1.8, 5], c: PALETTE.stone });
     }
     return out;
   }, []);

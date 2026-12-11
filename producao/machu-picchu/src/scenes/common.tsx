@@ -86,9 +86,12 @@ export type PanelRow = { label: string; value?: string; on: boolean; accent?: st
 /** Painel escuro semitransparente com título e linhas (as apagadas ficam com 35 % de opacidade). */
 export const InfoPanel: React.FC<{ x: number; y: number; width: number; title: string; rows: PanelRow[]; opacity: number; accent?: string; titleSize?: number }> = ({ x, y, width, title, rows, opacity, accent = PALETTE.accent, titleSize = 30 }) => {
   if (opacity <= 0.002) return null;
+  // clamp p/ painel nunca vazar da tela (review v5: painel do s4 cortado na borda direita)
+  const cx = Math.min(Math.max(x, 24), 1080 - width - 24);
+  const cy = Math.min(Math.max(y, 130), 1920 - 460);
   const stroke = { WebkitTextStroke: `6px ${PALETTE.outline}`, paintOrder: "stroke fill" as const };
   return (
-    <div style={{ position: "absolute", left: x, top: y, width, opacity: Math.min(1, opacity), translate: `${(1 - Math.min(1, opacity)) * 24}px 0px`, padding: "18px 22px 16px", borderRadius: 22, background: "rgba(10, 20, 32, 0.84)", border: `3px solid ${accent}`, boxShadow: "0 10px 22px rgba(0,0,0,0.35)", pointerEvents: "none" }}>
+    <div style={{ position: "absolute", left: cx, top: cy, width, opacity: Math.min(1, opacity), translate: `${(1 - Math.min(1, opacity)) * 24}px 0px`, padding: "18px 22px 16px", borderRadius: 22, background: "rgba(10, 20, 32, 0.84)", border: `3px solid ${accent}`, boxShadow: "0 10px 22px rgba(0,0,0,0.35)", pointerEvents: "none" }}>
       <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: titleSize, color: accent, letterSpacing: 0.5, marginBottom: 10, whiteSpace: "pre" }}>{title}</div>
       {rows.map((r, i) => (
         <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, padding: "7px 0", borderTop: i ? "2px solid rgba(255,255,255,0.10)" : "none", opacity: r.on ? 1 : 0.32, fontFamily: "Montserrat", fontWeight: 800, fontSize: 32, color: "#ffffff", whiteSpace: "pre", ...stroke }}>
@@ -103,6 +106,8 @@ export const InfoPanel: React.FC<{ x: number; y: number; width: number; title: s
 /** Pílula 2D (etiqueta solta na tela). */
 export const Tag: React.FC<{ x: number; y: number; text: string; appear: number; accent?: string; size?: number }> = ({ x, y, text, appear, accent = PALETTE.accent, size = 34 }) => {
   if (appear <= 0.002) return null;
+  // pins ancorados no mundo: some quando o anchor sai da área segura (review v5: pins cortados na borda)
+  if (x < 90 || x > 990 || y < 120 || y > 1830) return null;
   const a = Math.min(1, appear);
   return (
     <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", scale: String(0.8 + 0.2 * a), opacity: a, padding: `${size * 0.3}px ${size * 0.6}px`, borderRadius: size * 0.5, background: "rgba(10, 20, 32, 0.86)", border: `3px solid ${accent}`, fontFamily: "Montserrat", fontWeight: 800, fontSize: size, color: "#ffffff", whiteSpace: "pre", boxShadow: "0 10px 22px rgba(0,0,0,0.35)", pointerEvents: "none" }}>
