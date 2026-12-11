@@ -29,6 +29,7 @@ await renderMedia({
   scale: Number(opt("scale", "1")),
   concurrency: Number(opt("concurrency", "1")),
   crf: Number(opt("crf", "18")),
+  x264Preset: opt("preset", "veryfast"),
   pixelFormat: "yuv420p",
   ...(frameRange ? { frameRange: frameRange.split("-").map(Number) } : {}),
   onProgress: ({ renderedFrames, encodedFrames }) => {
