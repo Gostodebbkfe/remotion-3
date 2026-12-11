@@ -7,7 +7,9 @@
     "studio": "remotion studio",
     "render": "remotion render Quiz out/quiz-responda-errado.mp4",
     "still": "node scripts/still.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preview": "node scripts/preview-server.mjs 35829",
+    "preview:build": "esbuild preview/main.tsx --bundle --minify --target=es2020 --jsx=automatic --define:process.env.NODE_ENV=\"production\" --outfile=preview/dist/app.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,7 @@
   "dependencies": {
     "@remotion/bundler": "^4.0.549",
     "@remotion/cli": "^4.0.549",
+    "@remotion/player": "^4.0.549",
     "@remotion/renderer": "^4.0.549",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

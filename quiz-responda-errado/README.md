@@ -46,14 +46,31 @@ Perguntas: 2+2 · animal que mia · lados do triângulo · capital do Brasil.
   sino da resposta certa, stamp do selo, riser e sting do placar.
 - Mix final normalizado para −14 LUFS / −1,5 dBTP em `scripts/loudnorm` (ffmpeg).
 
+## Preview
+
+`npm run preview` sobe um servidor estático na porta **35829** com o **@remotion/player**
+(`preview/main.tsx`): a composição `Quiz` roda de verdade, com play/pause, timeline, som e
+tela cheia, ocupando 9:16 em qualquer largura de janela.
+
+O `remotion studio` **não** é usado como preview por aqui: ele abre um webpack-dev-server com
+HMR/SSE em uma segunda porta aleatória e um bundle de vários MB. Dentro do proxy/iframe do
+preview isso quebra (página em branco, `EventSource` bloqueado, layout de desktop espremido).
+O servidor do player tem um único processo, uma única porta e nenhuma conexão persistente.
+
+O bundle é refeito automaticamente no start quando algum arquivo de `src/` muda — o preview
+nunca fica mostrando versão velha. Para editar com timeline completa, `npm run studio` em uma
+máquina local.
+
 ## Comandos
 
 ```bash
 npm install
+npm run preview              # preview em http://localhost:35829
+npm run preview:build        # força a reconstrução do bundle do player
 python3 scripts/music.py       # public/audio/music.wav
 python3 scripts/sfx.py         # public/audio/sfx/*.wav
 python3 scripts/prepare_vo.py  # public/audio/vo/clips + src/data/narration.json
-npx remotion studio           # preview
+npm run studio                # Remotion Studio completo (edição)
 npx remotion render Quiz out/quiz-responda-errado-raw.mp4 \
   --concurrency=2 --gl=swangle --crf=17
 python3 scripts/mix.py out/mix.wav          # música + sfx + voz com ducking
