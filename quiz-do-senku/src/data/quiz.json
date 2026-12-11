@@ -1,0 +1,129 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "intro": {
+    "frames": 120,
+    "vo": "Doze perguntas. Três níveis. Prepare o cérebro. Vamos!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 150,
+      "cardIn": 26,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "accent": "#E2231A",
+      "questions": [
+        {
+          "category": "MATEMÁTICA",
+          "text": "QUANTO É 6 + 7?",
+          "answer": "13",
+          "vo": "Quanto é seis mais sete?"
+        },
+        {
+          "category": "BIOLOGIA",
+          "text": "QUANTAS PATAS TEM UMA ARANHA?",
+          "answer": "8",
+          "vo": "Quantas patas tem uma aranha?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL É A FÓRMULA DA ÁGUA?",
+          "answer": "H₂O",
+          "vo": "Qual é a fórmula da água?"
+        }
+      ],
+      "vo": "Quanto é seis mais sete? Quantas patas tem uma aranha? Qual é a fórmula da água?"
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 2 SEGUNDOS",
+      "questionFrames": 135,
+      "cardIn": 20,
+      "timerFrames": 60,
+      "timerSeconds": 2.0,
+      "tickEvery": 30,
+      "accent": "#E2231A",
+      "questions": [
+        {
+          "category": "FÍSICA",
+          "text": "QUAL É A UNIDADE DE FORÇA?",
+          "answer": "NEWTON",
+          "vo": "Qual é a unidade de força?"
+        },
+        {
+          "category": "ASTRONOMIA",
+          "text": "QUAL PLANETA É O MAIS QUENTE?",
+          "answer": "VÊNUS",
+          "vo": "Qual planeta é o mais quente?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL GÁS A PLANTA ABSORVE?",
+          "answer": "GÁS CARBÔNICO",
+          "vo": "Qual gás a planta absorve?"
+        },
+        {
+          "category": "MATEMÁTICA",
+          "text": "QUAL É A RAIZ DE 81?",
+          "answer": "9",
+          "vo": "Qual é a raiz quadrada de oitenta e um?"
+        }
+      ],
+      "vo": "Qual é a unidade de força? Qual planeta é o mais quente? Qual gás a planta absorve? Qual é a raiz quadrada de oitenta e um?"
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 1,5 SEGUNDOS",
+      "questionFrames": 108,
+      "cardIn": 24,
+      "timerFrames": 45,
+      "timerSeconds": 1.5,
+      "tickEvery": 15,
+      "accent": "#E2231A",
+      "questions": [
+        {
+          "category": "FÍSICA",
+          "text": "QUEM CRIOU A RELATIVIDADE?",
+          "answer": "EINSTEIN",
+          "vo": "Quem criou a relatividade?"
+        },
+        {
+          "category": "BIOLOGIA",
+          "text": "QUAL ÓRGÃO PRODUZ INSULINA?",
+          "answer": "PÂNCREAS",
+          "vo": "Qual órgão produz insulina?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUE ELEMENTO TEM SÍMBOLO Fe?",
+          "answer": "FERRO",
+          "vo": "Que elemento tem símbolo F e?"
+        },
+        {
+          "category": "ASTRONOMIA",
+          "text": "QUANTOS PLANETAS NO SISTEMA SOLAR?",
+          "answer": "8",
+          "vo": "Quantos planetas no Sistema Solar?"
+        },
+        {
+          "category": "MATEMÁTICA",
+          "text": "QUANTO É 15% DE 200?",
+          "answer": "30",
+          "vo": "Quanto é quinze por cento de duzentos?"
+        }
+      ],
+      "vo": "Quem criou a relatividade? Qual órgão produz insulina? Que elemento tem símbolo F e? Quantos planetas no Sistema Solar? Quanto é quinze por cento de duzentos?"
+    }
+  ],
+  "finale": {
+    "frames": 150,
+    "vo": "Doze de doze. Comenta sua pontuação e segue pra revanche!"
+  }
+}

@@ -1,0 +1,87 @@
+# Quiz do Senku — Desafio Científico
+
+Vídeo de quiz vertical para YouTube Shorts, **60 segundos exatos**, 1080×1920, 30 fps, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
+
+Referência de linguagem visual: um mockup de app de quiz em estilo anime *cel shading* (raios radiais, meio-tom de quadrinhos, cartão branco com contorno preto grosso, cronômetro circular, mascote no canto inferior esquerdo).
+
+## Especificação entregue
+
+| Item | Valor |
+| --- | --- |
+| Duração | 1800 frames = **60,000 s** (exato) |
+| Formato | 1080 × 1920 (9:16), 30 fps |
+| Vídeo | H.264, CRF 21, yuv420p, +faststart |
+| Áudio | AAC 192 kbps, 48 kHz, estéreo, −14 LUFS, TP −1,5 dBFS |
+| Conteúdo | 12 perguntas, 3 níveis, 12 respostas reveladas |
+| Narração | voz masculina pt-BR, 14 falas (abertura + 12 perguntas + final) |
+
+### Estrutura de tempo
+
+| Bloco | Frames | Tempo | Conteúdo |
+| --- | --- | --- | --- |
+| Abertura | 0–120 | 0–4 s | logo na pancada, Senku entra gritando, "VAMOS!" |
+| Nível 1 | 120–570 | 4–19 s | 3 perguntas, cronômetro de **3 s**, fundo amarelo/laranja |
+| Nível 2 | 570–1110 | 19–37 s | 4 perguntas, cronômetro de **2 s**, fundo laranja/vermelho |
+| Nível 3 | 1110–1650 | 37–55 s | 5 perguntas, cronômetro de **1,5 s**, fundo rosa/roxo |
+| Final | 1650–1800 | 55–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
+
+Cada pergunta segue o mesmo ciclo: cartão entra → etiqueta de categoria → cronômetro de verdade (o número desce e o arco se esvazia) → selo de resposta + acerto → bolinha de progresso acende → próxima.
+
+## Personagem
+
+Cabeça flutuante estilo fantasma, cel shading 2D, contorno preto grosso: cabelo branco com pontas verde-limão, olhos vermelhos, marcas de pedra no rosto. **5 expressões** (`base`, `shout`, `laugh`, `shock`, `grin`) geradas a partir de uma única arte-base e mantidas idênticas durante todo o vídeo.
+
+As artes nascem sobre fundo magenta chapado e são recortadas por código (`scripts/prep_mascot.py`): alpha por `min(R,B) − G`, *unmix* da cor de fundo nas bordas e *despill*, preservando o contorno branco do sticker.
+
+## Como rodar
+
+```bash
+# dependências (o node_modules é compartilhado com o projeto anterior)
+ln -sfn ../quiz-responda-errado/node_modules node_modules
+node scripts/setup-browser.mjs          # baixa o Chromium em /tmp/chromium
+
+npm run preview        # preview no painel (porta 35829) — bundle + servidor estático
+npm run studio         # Remotion Studio completo (edição local, não usar no iframe)
+npm run typecheck
+
+# áudio
+python3 scripts/music.py       # trilha 60 s, 140 BPM, competição
+python3 scripts/sfx.py         # 10 efeitos (tick, acerto, tempo esgotado, subida de nível...)
+python3 scripts/prepare_vo.py  # corta a narração por pergunta e normaliza
+python3 scripts/mix.py         # mix + ducking + loudness -> public/audio/final-mix.mp3
+
+# vídeo
+LD_LIBRARY_PATH=/tmp/albase/lib:/tmp REMOTION_CHROME=/tmp/chromium \
+  npx remotion render Quiz out/quiz-do-senku.mp4 --concurrency=2 --crf=21 --audio-bitrate=192k
+```
+
+## Pipeline de áudio
+
+O TTS foi gerado em blocos (um por nível) com pausas longas entre as perguntas. `prepare_vo.py` detecta essas pausas por envelope, corta os 14 clipes (`intro`, `q01`…`q12`, `finale`), aplica high-pass 90 Hz, compressão 4:1 suave e normalização de RMS (−18 dBFS, pico −1,5 dB).
+
+`mix.py` posiciona tudo na timeline lida de `src/data/quiz.json` (mesma fonte do vídeo), faz **ducking** da trilha sob a voz (−9 dB, ataque 60 ms), soma os barramentos, limita e masteriza com `loudnorm` de duas passagens para −14 LUFS.
+
+Resultado medido: voz ~7 dB acima do leito musical; a narração nunca é encoberta.
+
+## Estrutura de arquivos
+
+```
+src/data/quiz.json      fonte única: perguntas, categorias, respostas, tempos, textos de VO
+src/data/timeline.ts    agenda absoluta (frames) derivada do JSON
+src/Quiz.tsx            composição: orquestra HUD, cartão, cronômetro, mascote, transições
+src/components/         Background, Header (logo/pills), QuestionCard, Timer, AnswerPlate,
+                        Mascot, Progress, LevelBurst, Intro, Finale, Common (StrokedText, ícones)
+src/layout.ts           coordenadas do HUD em 1080×1920
+src/theme.ts            paletas por nível, contorno de texto, tipografia
+preview/                Player 9:16 + servidor estático (o preview do painel)
+public/fonts            Lilita One, Archivo Black, Anton, Nunito (variável)
+public/mascot           5 expressões recortadas (PNG com alpha)
+public/audio            trilha, efeitos, narração e o mix final embutido no render
+```
+
+## Notas técnicas
+
+- **Texto com contorno**: `-webkit-text-stroke` centrado "come" a letra; o componente `StrokedText` empilha duas camadas (contorno atrás, preenchimento na frente) para contorno nítido.
+- **Quebra de linha do cartão**: calculada em código (partição balanceada com DP, 1 a 3 linhas) escolhendo o arranjo que permite a maior fonte — nada de `text-wrap: balance` dependente de versão do Chrome.
+- **Preview**: o Remotion Studio (webpack + HMR numa segunda porta) não funciona dentro do iframe do painel; por isso existe `scripts/preview-server.mjs`, um servidor estático com `@remotion/player` numa porta só, que reconstrói o bundle quando o código muda.
+- **Render neste sandbox**: Chromium do `@sparticuz/chromium` em `/tmp/chromium`, `--gl=swangle`, concorrência 2. ~1,9 s por frame (≈57 min para 1800 frames).
