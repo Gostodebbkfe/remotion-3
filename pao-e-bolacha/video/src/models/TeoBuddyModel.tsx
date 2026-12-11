@@ -35,6 +35,7 @@ interface Props {
   seated?: boolean;
   speech?: number;
   pointBlend?: number;
+  hideRightArm?: boolean;
 }
 
 /**
@@ -53,7 +54,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
   mood = "rubHands",
   warmth = 0.5,
   sparkIntensity = 0,
-  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0,
+  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0, hideRightArm = false,
 }) => {
   const frame = useCurrentFrame();
 
@@ -311,10 +312,11 @@ export const TeoBuddyModel: React.FC<Props> = ({
           {/* === BRAÇOS === */}
           <group>
             {([-1,1] as const).map((side)=>{
+              if(gesture===14 && side===1 && hideRightArm)return null;
               const point=(gesture===1 && side===1)||(gesture===11 && side===-1)||(gesture===12 && side===1); const sniff=gesture===2 && side===-1; const wave=gesture===3 && side===1; const dig=gesture===4 && side===1; const catchDrop=gesture===5 && side===1; const door=gesture===6 && side===-1; const tummy=(gesture===7||gesture===10)&&side===1; const bite=gesture===8&&side===1; const drink=gesture===9&&side===1;
               const pointingWeight=gesture===13 ? (side===-1 ? 1-pointBlend : pointBlend) : 0;
-              const z= gesture===13 ? side*(.2+.75*pointingWeight)+Math.sin(frame*.07)*.035 : bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?(gesture>=11?side*(.95+Math.sin(frame*.08)*.10):1.45+Math.sin(frame*.06)*.09):sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;
-              const rx= gesture===13 ? -.2-.18*pointingWeight : bite||drink ? .65 : tummy ? -1.05 : door?-.36:dig?-.62:catchDrop?-.64:sniff?-.20:point?(gesture>=11?-.38:-.58):wave?-.4:-.20;
+              const z= gesture===14 && side===1 ? .28+pointBlend*.93 : gesture===13 ? side*(.2+.75*pointingWeight)+Math.sin(frame*.07)*.035 : bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?(gesture>=11?side*(.95+Math.sin(frame*.08)*.10):1.45+Math.sin(frame*.06)*.09):sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;
+              const rx= gesture===14 && side===1 ? -.25-pointBlend*.90 : gesture===13 ? -.2-.18*pointingWeight : bite||drink ? .65 : tummy ? -1.05 : door?-.36:dig?-.62:catchDrop?-.64:sniff?-.20:point?(gesture>=11?-.38:-.58):wave?-.4:-.20;
               return <group key={side} position={[side*.22,.48,.025]} rotation={[rx,0,z]}>
                 <mesh position={[0,-.4,0]} geometry={a.sleeveGeo} castShadow><meshStandardMaterial map={a.hoodieTex} bumpMap={a.ribBump} bumpScale={.008} roughness={.8}/></mesh>
                 <mesh position={[0,-.39,0]}><cylinderGeometry args={[.056,.052,.042,14]}/><meshStandardMaterial color="#115e59"/></mesh>
