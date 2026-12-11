@@ -9,6 +9,7 @@ import { track } from "../data/scenes";
 import { MATTE, PALETTE } from "../theme";
 import { CITY, INTIHUATANA, PLAZA, ROYAL, TEMPLE_SUN, WALL_H } from "./siteConstants";
 import { Instanced, type Instance } from "./Instanced";
+import { courseModTex, modTex } from "./textures";
 
 const rand = (k: string) => {
   let h = 2166136261;
@@ -67,7 +68,7 @@ export const City: React.FC = () => {
           <boxGeometry args={[PLAZA.x1 - PLAZA.x0, 0.3, PLAZA.z1 - PLAZA.z0]} />
           <meshStandardMaterial color={PALETTE.terraceGreen2} {...MATTE} />
         </mesh>
-        <Instanced items={blocks} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE })} color={null} shadow />
+        <Instanced items={blocks} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE, map: courseModTex(2) ?? undefined })} color={null} shadow />
         {/* Templo do Sol: parede curva */}
         <mesh position={[TEMPLE_SUN[0], 2.6, TEMPLE_SUN[1]]} castShadow>
           <cylinderGeometry args={[9, 10, 5.2, 12, 1, true, 0, Math.PI * 1.2]} />
@@ -91,7 +92,7 @@ export const City: React.FC = () => {
       </group>
       {roofs > 0.02 ? (
         <group scale={[1, Math.max(0.01, Math.min(1, rise * 1.2)) * roofs, 1]}>
-          <Instanced items={thatch} geometry={new THREE.ConeGeometry(1, 1, 4)} material={new THREE.MeshStandardMaterial({ ...MATTE })} color={null} shadow />
+          <Instanced items={thatch} geometry={new THREE.ConeGeometry(1, 1, 4)} material={new THREE.MeshStandardMaterial({ ...MATTE, map: modTex(13, 3) ?? undefined })} color={null} shadow />
         </group>
       ) : null}
       <DemoWall />
@@ -121,7 +122,7 @@ const DemoWall: React.FC = () => {
   if (fit <= 0.02) return null;
   return (
     <group scale={[1, Math.max(0.01, fit), 1]}>
-      <Instanced items={stones} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE })} color={null} shadow />
+      <Instanced items={stones} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE, map: modTex(15, 4) ?? undefined })} color={null} shadow />
     </group>
   );
 };

@@ -1,0 +1,149 @@
+// v5 — texturas procedurais leves (canvas 256², repeat) para tirar o aspecto "plástico liso" da maquete.
+// Roda no browser do render (document disponível); fora dele, devolve null e os materiais ficam só com a cor.
+import * as THREE from "three";
+
+const cache = new Map<string, THREE.CanvasTexture | null>();
+
+const canvas = (s: number) => {
+  if (typeof document === "undefined") return null;
+  const c = document.createElement("canvas");
+  c.width = c.height = s;
+  return c;
+};
+
+const noise = (ctx: CanvasRenderingContext2D, s: number, n: number, colors: string[], r0: number, r1: number, seed = 1) => {
+  let h = seed;
+  const rnd = () => ((h = (h * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) {
+    ctx.fillStyle = colors[Math.floor(rnd() * colors.length)];
+    ctx.globalAlpha = 0.10 + rnd() * 0.22;
+    const r = r0 + rnd() * (r1 - r0);
+    ctx.beginPath();
+    ctx.arc(rnd() * s, rnd() * s, r, 0, 6.283);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+};
+
+const finish = (c: HTMLCanvasElement, repeat: number) => {
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeat, repeat);
+  t.anisotropy = 4;
+  return t;
+};
+
+/** Relva: base + manchas + pontinhos claros/escuros. */
+export const grassTex = (base: string, repeat = 6): THREE.CanvasTexture | null => {
+  const key = `grass${base}${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 90, ["#00000022", "#ffffff18", base, "#3d5a2c", "#8fae72"], 2, 9, 7);
+  noise(ctx, 256, 260, ["#5d7a48", "#93b179", "#48663a"], 0.6, 1.8, 13);
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};
+
+/** Pedra: base + speckle + fiadas horizontais sutis (muros/espelhos). */
+export const stoneTex = (base: string, courses = true, repeat = 4): THREE.CanvasTexture | null => {
+  const key = `stone${base}${courses}${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 120, ["#00000020", "#ffffff14", "#8d8577", "#6e675c"], 1.5, 7, 21);
+  if (courses) {
+    ctx.strokeStyle = "#00000030";
+    ctx.lineWidth = 2;
+    for (let y = 16; y < 256; y += 32) {
+      ctx.beginPath();
+      ctx.moveTo(0, y + ((y / 32) % 2 ? 3 : -2));
+      ctx.lineTo(256, y + ((y / 32) % 2 ? -2 : 3));
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "#00000022";
+    for (let y = 0; y < 256; y += 32) {
+      for (let x = (y / 32) % 2 ? 32 : 64; x < 256; x += 64) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + 32);
+        ctx.stroke();
+      }
+    }
+  }
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};
+
+/** Trilha/terra batida: ocre + cascalho. */
+export const pathTex = (base = "#b08954", repeat = 3): THREE.CanvasTexture | null => {
+  const key = `path${base}${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 150, ["#00000024", "#ffffff16", "#96703f", "#c9a06b"], 1, 5, 31);
+  noise(ctx, 256, 90, ["#7c7466", "#a49a86"], 0.7, 1.6, 41);
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};
+
+/** Modulação neutra (multiplica a cor da instância/material sem matizar). */
+export const modTex = (seed = 5, repeat = 4): THREE.CanvasTexture | null => {
+  const key = `mod${seed}${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#d8d8d8";
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 130, ["#ffffff", "#bdbdbd", "#a8a8a8", "#e6e6e6"], 2, 10, seed);
+  noise(ctx, 256, 300, ["#c4c4c4", "#efefef"], 0.6, 1.7, seed + 2);
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};
+
+/** Fiadas de pedra em modulação (para muros/casas instanciadas). */
+export const courseModTex = (repeat = 3): THREE.CanvasTexture | null => {
+  const key = `course${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#e2e2e2";
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 110, ["#ffffff", "#c9c9c9", "#d5d5d5"], 2, 8, 55);
+  ctx.strokeStyle = "#9a9a9a";
+  ctx.lineWidth = 3;
+  for (let y = 21; y < 256; y += 42) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(256, y + 2);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = "#b0b0b0";
+  ctx.lineWidth = 2;
+  for (let y = 0; y < 256; y += 42) {
+    for (let x = (y / 42) % 2 ? 42 : 84; x < 256; x += 84) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 2, y + 42);
+      ctx.stroke();
+    }
+  }
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};

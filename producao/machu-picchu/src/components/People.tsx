@@ -17,12 +17,16 @@ const PONCHOS = ["#8f3b2c", "#a3562b", "#7a4a22", "#5d3a2a", "#96492f"];
 const SHIRTS = ["#d84343", "#3f7df6", "#e8b23a", "#37a862", "#8a4fb8", "#e07a2f"];
 
 // geometrias/materiais compartilhados (um draw setup, muitos meshes)
+// v5: maquete com gente LEGÍVEL — figuras 1,85x a escala real (personagens de maquete, não pontos)
+const FIGS = 1.85;
 const G = {
   torso: new THREE.BoxGeometry(0.5, 0.62, 0.3),
   head: new THREE.SphereGeometry(0.21, 8, 6),
   limb: new THREE.BoxGeometry(0.15, 0.8, 0.17),
   arm: new THREE.BoxGeometry(0.12, 0.66, 0.14),
   load: new THREE.BoxGeometry(0.52, 0.44, 0.4),
+  hat: new THREE.ConeGeometry(0.26, 0.3, 8),
+  strap: new THREE.BoxGeometry(0.42, 0.09, 0.34),
 };
 const matCache = new Map<string, THREE.MeshStandardMaterial>();
 const mat = (c: string) => {
@@ -47,7 +51,8 @@ export const Figure: React.FC<{
   frame: number;
   sc?: number;
   moving?: number;
-}> = ({ p, yaw, color, skin, mode, ph, frame, sc = 1, moving = 1 }) => {
+  hat?: string;
+}> = ({ p, yaw, color, skin, mode, ph, frame, sc = 1, moving = 1, hat = "#4a2f1f" }) => {
   const step = frame * 0.32 + ph * 6.28;
   const swing = Math.sin(step) * 0.55 * moving;
   const bob = Math.abs(Math.sin(step)) * 0.05 * moving;
@@ -55,7 +60,7 @@ export const Figure: React.FC<{
   const armL = mode === "carry" ? -1.15 : mode === "hammer" ? -0.5 : mode === "photo" ? -0.2 : -swing * 0.75;
   const armR = mode === "carry" ? -1.15 : mode === "hammer" ? -1.7 + Math.sin(frame * 0.5 + ph * 6) * 0.75 : mode === "photo" ? -2.5 : swing * 0.75;
   return (
-    <group position={[p[0], p[1] + bob, p[2]]} rotation={[0, yaw, 0]} scale={sc}>
+    <group position={[p[0], p[1] + bob, p[2]]} rotation={[0, yaw, 0]} scale={sc * FIGS}>
       {/* pernas (pivô no quadril) */}
       <group position={[-0.13, 0.92, 0]} rotation={[swing, 0, 0]}>
         <mesh geometry={G.limb} material={mat("#4a3527")} position={[0, -0.4, 0]} castShadow />
@@ -67,6 +72,7 @@ export const Figure: React.FC<{
       <group rotation={[lean, 0, 0]}>
         <mesh geometry={G.torso} material={mat(color)} position={[0, 1.24, 0]} castShadow />
         <mesh geometry={G.head} material={mat(skin)} position={[0, 1.72, 0]} />
+        <mesh geometry={G.hat} material={mat(hat)} position={[0, 1.93, 0]} castShadow />
         {/* braços (pivô no ombro) */}
         <group position={[-0.32, 1.5, 0]} rotation={[armL, 0, 0.12]}>
           <mesh geometry={G.arm} material={mat(color)} position={[0, -0.33, 0]} />
@@ -74,7 +80,12 @@ export const Figure: React.FC<{
         <group position={[0.32, 1.5, 0]} rotation={[armR, 0, -0.12]}>
           <mesh geometry={G.arm} material={mat(color)} position={[0, -0.33, 0]} />
         </group>
-        {mode === "carry" ? <mesh geometry={G.load} material={mat("#9aa0a6")} position={[0, 1.42, -0.42]} rotation={[0.42, 0, 0]} castShadow /> : null}
+        {mode === "carry" ? (
+          <>
+            <mesh geometry={G.load} material={mat("#9aa0a6")} position={[0, 1.42, -0.42]} rotation={[0.42, 0, 0]} castShadow />
+            <mesh geometry={G.strap} material={mat("#5a4632")} position={[0, 1.52, 0.14]} rotation={[0.35, 0, 0]} />
+          </>
+        ) : null}
       </group>
     </group>
   );
@@ -110,7 +121,7 @@ export const People: React.FC = () => {
     if (sc <= 0.05) continue;
     const mode: FigureMode = leave > 0.05 ? "walk" : i % 4 === 0 ? "carry" : i % 4 === 1 ? "hammer" : "walk";
     figs.push(
-      <Figure key={`w${i}`} p={[s.x + dx, 0, s.z + dz]} yaw={s.yaw + (mode === "hammer" ? 1.2 : 0)} color={PONCHOS[i % PONCHOS.length]} skin="#8a6248" mode={mode} ph={ph} frame={frame} sc={sc} moving={mode === "hammer" ? 0.25 : 1} />,
+      <Figure key={`w${i}`} p={[s.x + dx, 0, s.z + dz]} yaw={s.yaw + (mode === "hammer" ? 1.2 : 0)} color={PONCHOS[i % PONCHOS.length]} skin="#8a6248" mode={mode} ph={ph} frame={frame} sc={sc} moving={mode === "hammer" ? 0.25 : 1} hat="#3d2a1c" />,
     );
   }
   const nToday = Math.round(today * 16);
@@ -121,7 +132,7 @@ export const People: React.FC = () => {
     const mode: FigureMode = i % 3 === 0 ? "photo" : "walk";
     const off = mode === "walk" ? (((frame * 0.035 + ph * 16) % 16) - 8) : 0;
     figs.push(
-      <Figure key={`t${i}`} p={[base[0] + Math.sin(yaw) * off, 0, base[1] + Math.cos(yaw) * off]} yaw={yaw} color={SHIRTS[i % SHIRTS.length]} skin="#c99b76" mode={mode} ph={ph} frame={frame} moving={mode === "walk" ? 1 : 0} />,
+      <Figure key={`t${i}`} p={[base[0] + Math.sin(yaw) * off, 0, base[1] + Math.cos(yaw) * off]} yaw={yaw} color={SHIRTS[i % SHIRTS.length]} skin="#c99b76" mode={mode} ph={ph} frame={frame} moving={mode === "walk" ? 1 : 0} hat="#e6d7b2" />,
     );
   }
   // lavradores nos terraços-plataforma (sobem junto com terraces.on): a etapa 4 tem gente dentro

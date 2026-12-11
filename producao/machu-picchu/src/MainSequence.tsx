@@ -34,6 +34,14 @@ const MODULES: Record<string, SceneModule> = {
   "08-hoje": HojeScene,
 };
 
+// v5: grade de cor cinematográfica por cima do 3D (abaixo de badges/legendas, que permanecem nítidos)
+const Grade: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 130% 95% at 50% 44%, rgba(0,0,0,0) 52%, rgba(24,16,8,0.34) 100%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,186,105,0.12) 0%, rgba(0,0,0,0) 34%, rgba(26,44,84,0.12) 100%)", mixBlendMode: "soft-light" }} />
+  </AbsoluteFill>
+);
+
 const FadeOut: React.FC = () => {
   const frame = useCurrentFrame();
   const fade = track("fade", frame);
@@ -51,6 +59,7 @@ export const MainSequence: React.FC = () => {
         <World />
       </SsaaCanvas>
       <Atmosphere />
+      <Grade />
       {scenes.map((sc) => {
         const Overlay = MODULES[sc.id]?.Overlay;
         return (

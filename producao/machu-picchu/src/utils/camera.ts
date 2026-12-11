@@ -1,7 +1,7 @@
 import { scenes, track } from "../data/scenes";
 import { EASE, lerp, progress, type EaseName, type Vec3 } from "./animation";
 
-const CAMERA = { fov: 24 } as const;
+const CAMERA = { fov: 30 } as const;
 
 // Parte PURA da câmera (sem React/three): pose no frame global a partir das chaves de scenes.ts.
 // Usada pelo CameraController e por scripts de depuração (tsx) — não importe CSS aqui.

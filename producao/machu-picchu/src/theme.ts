@@ -51,17 +51,17 @@ export const MATTE = { roughness: 0.92, metalness: 0, flatShading: true } as con
 export const METAL = { roughness: 0.42, metalness: 0.5, flatShading: true } as const;
 
 export const LIGHTING = {
-  ambient: 0.5,
-  hemisphere: { sky: "#eaf1fb", ground: "#7a7a5a", intensity: 0.66 },
+  ambient: 0.42,
+  hemisphere: { sky: "#eaf1fb", ground: "#7a7a5a", intensity: 0.54 },
   // sol da manhã vindo do sudeste, alto: ilumina a face sul (o portal visto do jardim) e a face leste do mármore
-  key: { position: [520, 620, 380] as [number, number, number], intensity: 2.0, color: "#fff6e6" },
+  key: { position: [430, 420, 320] as [number, number, number], intensity: 2.1, color: "#ffdf9e" },
   fill: { position: [-300, 160, -200] as [number, number, number], intensity: 0.65, color: "#d6e6ff" },
   rim: { position: [-60, 120, -420] as [number, number, number], intensity: 0.45, color: "#ffffff" },
   shadowMapSize: 2048,
 } as const;
 
 /** Perspectiva suave: FOV baixo e câmera afastada preservam a leitura do esquema. O diorama tem ~1,5 km (pedreira a oeste): far longo. */
-export const CAMERA = { fov: 24, near: 0.5, far: 6000 } as const;
+export const CAMERA = { fov: 30, near: 0.5, far: 6000 } as const;
 
 /** Faixas seguras para Shorts/Reels (px numa tela 1080x1920). */
 export const SAFE = {

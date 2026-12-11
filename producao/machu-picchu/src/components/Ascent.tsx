@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { track } from "../data/scenes";
 import { MATTE } from "../theme";
 import { Figure } from "./People";
+import { pathTex } from "./textures";
 
 // pontos 3D da trilha: vale (rio) -> encosta leste -> pedreira -> borda do platô
 // Rota SOBRE o chão visível: saia do rebordo leste (topo y = 4.1 - 0.5456*(x-99.6)),
@@ -88,7 +89,7 @@ export const Ascent: React.FC = () => {
           <mesh
             key={i}
             geometry={RIBBON}
-            material={new THREE.MeshStandardMaterial({ ...MATTE, color: "#b08954" })}
+            material={new THREE.MeshStandardMaterial({ ...MATTE, color: "#ffffff", map: pathTex() ?? undefined })}
             position={s.p}
             rotation={[s.pitch, s.yaw, 0]}
             scale={[5.5, 1, s.len * k]}

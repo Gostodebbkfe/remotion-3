@@ -8,6 +8,7 @@ import { track } from "../data/scenes";
 import { MATTE, PALETTE } from "../theme";
 import { CITY, HUAYNA, MACHU_MTN, QUARRY, QUARRY_R, RIVER_Y, TERRACES_N, TERRACES_S } from "./siteConstants";
 import { Instanced, type Instance } from "./Instanced";
+import { modTex } from "./textures";
 
 const rand = (k: string) => {
   let h = 2166136261;
@@ -16,20 +17,21 @@ const rand = (k: string) => {
 };
 
 const Ridge: React.FC = () => (
+  // v5: texturas procedurais (modTex) tiram o aspecto de plástico liso
   <group>
     {/* tampa do platô só onde há cidade (z -110..70): fora dela, os terraços em degraus ficam visíveis */}
     <mesh position={[0, -14, -20]} receiveShadow>
       <boxGeometry args={[300, 28, 180]} />
-      <meshStandardMaterial color={PALETTE.terraceGreen} {...MATTE} />
+      <meshStandardMaterial color={PALETTE.terraceGreen} {...MATTE} map={modTex(3, 10) ?? undefined} />
     </mesh>
     {/* ombros da crista (leste/oeste) caindo no cânion */}
     <mesh position={[190, -60, 0]} rotation={[0, 0, -0.5]}>
       <boxGeometry args={[220, 26, 400]} />
-      <meshStandardMaterial color={PALETTE.jungle} {...MATTE} />
+      <meshStandardMaterial color={PALETTE.jungle} {...MATTE} map={modTex(7, 12) ?? undefined} />
     </mesh>
     <mesh position={[-190, -60, 0]} rotation={[0, 0, 0.5]}>
       <boxGeometry args={[220, 26, 400]} />
-      <meshStandardMaterial color={PALETTE.jungle} {...MATTE} />
+      <meshStandardMaterial color={PALETTE.jungle} {...MATTE} map={modTex(7, 12) ?? undefined} />
     </mesh>
     <mesh position={[HUAYNA.x, HUAYNA.y / 2 - 20, HUAYNA.z]} castShadow>
       <coneGeometry args={[HUAYNA.r, HUAYNA.y + 20, 7]} />
@@ -42,7 +44,7 @@ const Ridge: React.FC = () => (
     {/* paredes do cânion + o Urubamba 450 m abaixo; topo a -140 para NÃO enterrar a saia leste */}
     <mesh position={[0, -370, 0]}>
       <boxGeometry args={[760, 460, 820]} />
-      <meshStandardMaterial color={PALETTE.jungleDark} {...MATTE} />
+      <meshStandardMaterial color={PALETTE.jungleDark} {...MATTE} map={modTex(9, 16) ?? undefined} />
     </mesh>
     <mesh position={[0, RIVER_Y + 2, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[1400, 1400]} />
@@ -77,7 +79,7 @@ const Terraces: React.FC = () => {
   build(TERRACES_N.z1, TERRACES_N.z0, TERRACES_N.n, 1);
   return (
     <group>
-      <Instanced items={rows} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE })} color={null} shadow />
+      <Instanced items={rows} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE, map: modTex(5, 6) ?? undefined })} color={null} shadow />
       {cropsRows.length ? (
         <Instanced items={cropsRows} geometry={new THREE.BoxGeometry(1, 1, 1)} material={new THREE.MeshStandardMaterial({ ...MATTE })} color={null} />
       ) : null}

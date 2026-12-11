@@ -2,6 +2,7 @@
 // poeira do sismo e o "fantasma" do deslizamento que os terraços evitam (slide.ghost).
 import { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { track } from "../data/scenes";
 import { PALETTE } from "../theme";
@@ -80,8 +81,43 @@ const SlideGhost: React.FC = () => {
   );
 };
 
+// v5: névoa de profundidade (fog de cena) + nuvens baixas derivando — leitura de escala e ar de montanha
+const SceneFog: React.FC = () => {
+  const { scene } = useThree();
+  useMemo(() => {
+    scene.fog = new THREE.Fog("#c9d8ea", 300, 1100);
+    return () => {
+      scene.fog = null;
+    };
+  }, [scene]);
+  return null;
+};
+
+const CLOUDS: { p: [number, number, number]; s: [number, number, number]; v: number }[] = [
+  { p: [-260, 300, 260], s: [150, 26, 70], v: 0.05 },
+  { p: [180, 340, -140], s: [190, 30, 80], v: 0.035 },
+  { p: [-60, 380, -420], s: [220, 34, 90], v: 0.045 },
+  { p: [320, 280, 320], s: [130, 22, 60], v: 0.06 },
+];
+
+const Clouds: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <group>
+      {CLOUDS.map((c, i) => (
+        <mesh key={i} position={[c.p[0] + ((frame * c.v) % 900) - 450, c.p[1], c.p[2]]} scale={c.s}>
+          <sphereGeometry args={[1, 8, 6]} />
+          <meshStandardMaterial color="#ffffff" transparent opacity={0.82} roughness={1} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 export const Effects: React.FC = () => (
   <group>
+    <SceneFog />
+    <Clouds />
     <Mist />
     <Rain />
     <QuakeDust />
