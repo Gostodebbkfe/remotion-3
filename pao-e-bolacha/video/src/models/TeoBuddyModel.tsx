@@ -126,6 +126,10 @@ export const TeoBuddyModel: React.FC<Props> = ({
       { geo: getHairStrandGeo("tv5-q4", [[0.03, 0.265, 0.04], [0.12, 0.325, 0.09], [0.21, 0.245, 0.135]], 0.045, true), hi: true },
       { geo: getHairStrandGeo("tv5-q5", [[-0.1, 0.265, 0.02], [-0.01, 0.345, 0.06], [0.09, 0.325, 0.08]], 0.05, true), hi: true },
       { geo: getHairStrandGeo("tv5-q6", [[0.11, 0.23, 0.14], [0.185, 0.205, 0.18], [0.225, 0.125, 0.16]], 0.038, true), hi: false },
+      // Fios finos sobre as mechas, mantendo o desenho original do topete.
+      { geo: getHairStrandGeo("tv6-fio1", [[-.115,.245,.153],[-.04,.325,.222],[.085,.302,.254]], .0035, true), hi: true },
+      { geo: getHairStrandGeo("tv6-fio2", [[-.10,.247,.16],[-.025,.33,.224],[.095,.30,.25]], .0025, true), hi: true },
+      { geo: getHairStrandGeo("tv6-fio3", [[-.16,.22,.168],[-.105,.286,.23],[-.025,.26,.259]], .003, true), hi: true },
       // Laterais repicadas
       { geo: getHairStrandGeo("tv5-s1", [[-0.185, 0.205, 0.09], [-0.238, 0.11, 0.105], [-0.222, 0.02, 0.09]], 0.042, true), hi: false },
       { geo: getHairStrandGeo("tv5-s2", [[-0.205, 0.17, 0.01], [-0.248, 0.07, 0.015], [-0.225, -0.02, 0.0]], 0.044, true), hi: true },
@@ -246,6 +250,9 @@ export const TeoBuddyModel: React.FC<Props> = ({
             <boxGeometry args={[0.218, 0.009, 0.005]} />
             <meshStandardMaterial color="#5eead4" roughness={0.6} />
           </mesh>
+          {/* Pespontos discretos e reforços têxteis no bolso do moletom. */}
+          {[-1,1].map(side=><group key={side} position={[side*.108,.172,.239]}>{Array.from({length:8},(_,i)=><mesh key={i} position={[0,-.045+i*.012,0]} rotation={[0,0,side*.15]}><capsuleGeometry args={[.0015,.004,3,6]}/><meshStandardMaterial color="#6fbdad" roughness={.9}/></mesh>)}</group>)}
+          <mesh position={[0,.112,.238]}><boxGeometry args={[.202,.004,.003]}/><meshStandardMaterial color="#278f82" roughness={.9}/></mesh>
           {/* Patch bordado de foguete no peito esquerdo (+X) */}
           <mesh position={[0.098, 0.395, 0.216]} rotation={[0, 0.36, 0]}>
             <circleGeometry args={[0.044, 24]} />
@@ -292,6 +299,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
                   <cylinderGeometry args={[0.052, 0.048, 0.04, 16]} />
                   <meshStandardMaterial color="#f97316" roughness={0.28} metalness={0.22} />
                 </mesh>
+                <mesh position={[s * .021,0,0]} rotation={[0,0,Math.PI/2]}><torusGeometry args={[.032,.003,6,20]}/><meshStandardMaterial color="#ffbd77" metalness={.3} roughness={.4}/></mesh>
                 <mesh position={[s * -0.022, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
                   <cylinderGeometry args={[0.054, 0.054, 0.02, 16]} />
                   <meshStandardMaterial color="#0f172a" roughness={0.78} />
@@ -308,7 +316,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
               const z= gesture===13 ? side*(.2+.75*pointingWeight)+Math.sin(frame*.07)*.035 : bite||drink ? 3.5+Math.sin(frame*.11)*.06 : tummy ? -.48 : door?.08:dig?.18+Math.sin(frame*.13)*.08:catchDrop?1.05+Math.sin(frame*.05)*.06:point?(gesture>=11?side*(.95+Math.sin(frame*.08)*.10):1.45+Math.sin(frame*.06)*.09):sniff?-.18+Math.sin(frame*.08)*.04:wave?1.8+Math.sin(frame*.16)*.18:side*.20+Math.sin(frame*.07+side)*.04;
               const rx= gesture===13 ? -.2-.18*pointingWeight : bite||drink ? .65 : tummy ? -1.05 : door?-.36:dig?-.62:catchDrop?-.64:sniff?-.20:point?(gesture>=11?-.38:-.58):wave?-.4:-.20;
               return <group key={side} position={[side*.22,.48,.025]} rotation={[rx,0,z]}>
-                <mesh position={[0,-.4,0]} geometry={a.sleeveGeo} castShadow><meshStandardMaterial map={a.hoodieTex} roughness={.8}/></mesh>
+                <mesh position={[0,-.4,0]} geometry={a.sleeveGeo} castShadow><meshStandardMaterial map={a.hoodieTex} bumpMap={a.ribBump} bumpScale={.008} roughness={.8}/></mesh>
                 <mesh position={[0,-.39,0]}><cylinderGeometry args={[.056,.052,.042,14]}/><meshStandardMaterial color="#115e59"/></mesh>
                 <group position={[0,-.46,.01]}><mesh scale={[1.1,.9,.7]}><sphereGeometry args={[.05,14,12]}/><meshStandardMaterial map={a.skinTex}/></mesh>{[-.028,-.01,.01,.028].map((x,i)=><mesh key={i} position={[x,-.055,0]} rotation={[0,0,x*4]}><capsuleGeometry args={[.009,.035,4,8]}/><meshStandardMaterial map={a.skinTex}/></mesh>)}
                   {dig&&<group position={[0,-.03,.02]} rotation={[-rx,0,-z+.44]}><mesh position={[0,-.065,0]}><cylinderGeometry args={[.019,.019,.13,10]}/><meshStandardMaterial color="#986238"/></mesh><mesh position={[0,-.175,0]} scale={[1.0,1.5,.30]}><sphereGeometry args={[.055,14,10]}/><meshStandardMaterial color="#c4d4d6" metalness={.45} roughness={.3}/></mesh></group>}
@@ -330,7 +338,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
             position={[0, 0.885, 0.015]}
             rotation={[
               mood === "rain" ? (gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? -.08 : gesture===2 ? -.10 : .035) : mood === "rubHands" ? 0.06 : -0.05 - sparkIntensity * 0.08,
-              mood === "shocked" ? 0.28 : mood === "rain" ? (gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? .15 : gesture===1 ? .13 : Math.sin(frame*.035)*.04) : Math.sin(frame * 0.12) * 0.08,
+              mood === "shocked" ? 0.28 : mood === "rain" ? (gesture===13 ? -.10+.20*pointBlend : gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? .15 : gesture===1 ? .13 : Math.sin(frame*.035)*.04) : Math.sin(frame * 0.12) * 0.08,
               mood === "rain" ? (gesture===10 ? .16 : sniffing ? -.08+Math.sin(frame*.04)*.025 : Math.sin(frame*.04)*.025) : mood === "rubHands" ? rub * 0.035 : -0.08,
             ]}
           >
@@ -359,6 +367,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
                   <planeGeometry args={[0.112, 0.072]} />
                   <meshBasicMaterial map={a.freckleTex} transparent depthWrite={false} />
                 </mesh>
+                {Array.from({length:9},(_,i)=><mesh key={i} position={[(i%3-.9)*.022,(Math.floor(i/3)-1)*.012,.002]} scale={[1,.7,1]}><circleGeometry args={[.0016+(i%3)*.00045,8]}/><meshBasicMaterial color="#b97960" transparent opacity={.55}/></mesh>)}
                 {mood === "rubHands" && warmth > 0.1 ? (
                   <mesh position={[0, 0, 0.003]}>
                     <planeGeometry args={[0.12, 0.078]} />
@@ -383,6 +392,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
                     <circleGeometry args={[0.0395, 28]} />
                     <meshBasicMaterial map={a.irisTex} />
                   </mesh>
+                  <mesh position={[-.014,-.012,.0505]}><circleGeometry args={[.0035,12]}/><meshBasicMaterial color="#c9f4ff"/></mesh>
                   <mesh position={[mood === "shocked" ? 0.022 : 0.012, 0.014, 0.05]}>
                     <circleGeometry args={[0.0085, 12]} />
                     <meshBasicMaterial color="#ffffff" />
@@ -409,6 +419,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
               <meshStandardMaterial color="#e5a687" roughness={0.55} />
             </mesh>
 
+            {[-1,1].map(side=><mesh key={side} position={[side*.011,-.047,.268]} scale={[.65,.38,1]}><sphereGeometry args={[.0042,8,6]}/><meshStandardMaterial color="#bf795f" roughness={.7}/></mesh>)}
             {sniffing&&[-1,1].map(side=><mesh key={side} position={[side*.011,-.043,.268]} rotation={[.5,0,side*.16]} scale={[.8,.5,1]}><sphereGeometry args={[.0045,8,6]}/><meshStandardMaterial color="#a86150"/></mesh>)}
             {/* Boca v5 (à frente da cabeça -> zero corte!) */}
             <group position={[0, -0.108, 0.232]}>
