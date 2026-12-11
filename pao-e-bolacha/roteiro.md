@@ -29,3 +29,5 @@ Então é isso: no pão, o amido se reorganiza; na bolacha crocante, a umidade d
 
 ## Revisão visual
 Téo fica atrás da bancada, em escala com os alimentos, aponta para eles e movimenta a boca conforme a intensidade da fala. A revisão acrescenta textura de assado ao pão e à bolacha, um corte do miolo com poros, visualização de vapor e movimento na comparação das texturas. O amido e as moléculas são ilustrativos, não estão na mesma escala dos alimentos.
+
+A demonstração do creque mostra as mãos de Téo partindo uma bolacha crocante como comparação; a bolacha úmida permanece apoiada no prato.
