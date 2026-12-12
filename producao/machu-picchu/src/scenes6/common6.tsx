@@ -121,6 +121,16 @@ export const Background6: React.FC = () => {
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, ${cols[0]} 0%, ${cols[1]} 52%, ${cols[2]} 100%)` }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 60% at 50% 46%, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0) 55%, rgba(4,10,22,0.22) 100%)" }} />
+      {/* nuvens lentas em DOM: detalhe de céu em todas as cenas; escurecem com a tempestade */}
+      {[0, 1, 2].map((i) => {
+        const x = ((frame * (0.45 + i * 0.12) + i * 520) % 1560) - 260;
+        return (
+          <div
+            key={i}
+            style={{ position: "absolute", left: x, top: 110 + i * 150, width: 320 + i * 90, height: 74 + i * 16, background: "rgba(255,255,255,0.9)", opacity: (0.42 - i * 0.1) * (1 - storm * 0.85), borderRadius: "50%", filter: "blur(24px)", pointerEvents: "none" }}
+          />
+        );
+      })}
     </AbsoluteFill>
   );
 };

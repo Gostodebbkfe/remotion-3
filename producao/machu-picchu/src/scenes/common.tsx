@@ -119,6 +119,27 @@ export const Tag: React.FC<{ x: number; y: number; text: string; appear: number;
   );
 };
 
+/** Pássaros distantes cruzando o céu (asas batendo) — vida extra no hook e no fecho (review v6.4). */
+export const Birds: React.FC<{ appear: number; y?: number; speed?: number }> = ({ appear, y = 260, speed = 1.6 }) => {
+  const frame = useCurrentFrame();
+  if (appear <= 0.02) return null;
+  return (
+    <>
+      {[0, 1, 2].map((i) => {
+        const x = ((frame * (speed + i * 0.3) + i * 420) % 1400) - 140;
+        const yy = y + i * 64 + Math.sin((frame + i * 40) * 0.045) * 16;
+        const fl = Math.sin((frame + i * 13) * 0.32) * 16;
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: yy, opacity: appear * 0.75, pointerEvents: "none" }}>
+            <div style={{ width: 24, height: 4, background: "#26303e", borderRadius: 2, rotate: `${-16 - fl}deg` }} />
+            <div style={{ width: 24, height: 4, background: "#26303e", borderRadius: 2, rotate: `${16 + fl}deg`, translate: "10px -3px" }} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 /** Trilha de subida desenhada sobre o corte transversal (cena 2): polilinha projetada pelos
     pontos 3D da encosta, revelada pela trilha "climb.draw" (0→1), com um marco por etapa. */
 export const ClimbPath: React.FC<{ pose: CameraPose; pts: Vec3[]; progress: number; color?: string }> = ({ pose, pts, progress, color = PALETTE.warning }) => {

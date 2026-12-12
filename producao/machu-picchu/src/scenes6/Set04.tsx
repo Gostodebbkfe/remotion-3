@@ -27,7 +27,8 @@ export const Set04: React.FC = () => {
       Array.from({ length: N }, (_, i) => ({
         p: [0, i * STEP_H + STEP_H / 2, 12 - i * STEP_D],
         s: [30, STEP_H, 1.1],
-        c: i % 2 ? PALETTE.stone : PALETTE.stoneShade,
+        r: [0, (i % 3 - 1) * 0.006, 0],
+        c: [PALETTE.stone, PALETTE.stoneShade, "#a89e8c"][i % 3],
       })),
     [],
   );

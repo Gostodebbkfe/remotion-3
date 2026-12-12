@@ -1,5 +1,5 @@
 import { PALETTE } from "../theme";
-import { DimLine, ScaleBar, ScreenTitle, Tag } from "../scenes/common";
+import { Birds, DimLine, ScaleBar, ScreenTitle, Tag } from "../scenes/common";
 import { Set01 } from "./Set01";
 import { project6, useSceneClock6 } from "./common6";
 import type { SceneModule6, SceneProps6 } from "./types6";
@@ -15,6 +15,7 @@ const Overlay: React.FC<SceneProps6> = ({ scene }) => {
   const f2 = project6(pose, [9, 0.4, -10]);
   return (
     <>
+      <Birds appear={vis(at(3), at(20))} y={240} />
       <ScreenTitle appear={vis(at(0), at(6))} text="MACHU PICCHU" sub="2.430 m · Andes do Peru" y={300} />
       <ScaleBar appear={vis(at(2), at(12))} topLabel="2.430 M" bottomLabel="RIO −450 M" color={PALETTE.warning} top={620} height={460} />
       <Tag x={300} y={700} text="DEUSES?" appear={vis(at(4), at(7))} accent={PALETTE.negative} size={36} />

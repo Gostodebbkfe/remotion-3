@@ -39,7 +39,7 @@ const useBlocks = (dance: number) =>
         out.push({
           p: [x + w / 2 + dx, yBase + h / 2 + dy, rand(`dz${k}`) * 0.5 - 0.25],
           s: [w - 0.04, h - 0.04, 2.6 + rand(`dd${k}`) * 0.7],
-          r: [0, 0, rot],
+          r: [0, (rand(`ry2${k}`) - 0.5) * 0.02, rot + (rand(`rz2${k}`) - 0.5) * 0.012],
           c: [PALETTE.granite, PALETTE.stone, PALETTE.stoneShade, PALETTE.granite][k % 4],
         });
         x += w;

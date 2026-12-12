@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { PALETTE } from "../theme";
 import { clamp, rand, type Vec3 } from "../utils/animation";
-import { Instanced, UNIT_BOX, UNIT_CYLINDER, segment, type Instance } from "../components/Instanced";
+import { Instanced, UNIT_BOX, UNIT_CYLINDER, UNIT_SPHERE, segment, type Instance } from "../components/Instanced";
 import { track6 } from "../data/scenesV6";
 import { MAT, RidgeBackdrop, Trees, WaterSegment, mat, useGFrame } from "./setlib";
 
@@ -82,6 +82,8 @@ export const Set06: React.FC = () => {
         color={null}
         shadow
       />
+      {/* brilho animado sobre as bacias (review v6.4) */}
+      <Instanced items={pools.map((q) => ({ ...q, p: [q.p[0], q.p[1] + 0.05, q.p[2]] as [number, number, number] }))} geometry={UNIT_BOX} material={mat("#cfeef6", { transparent: true, opacity: 0.13 + 0.08 * Math.sin(frame * 0.21), roughness: 0.08 })} color={null} />
       {/* água nas bacias */}
       <Instanced items={pools} geometry={UNIT_BOX} material={mat("#2f7f8f", { transparent: true, opacity: 0.7 * clamp(fount * 1.3, 0, 1), roughness: 0.12 })} color={null} />
       {/* jorros em cascata */}
@@ -93,6 +95,11 @@ export const Set06: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, 1.1, 0]} scale={[4.4, 2.2, 3.6]} castShadow receiveShadow />
         <mesh geometry={UNIT_BOX} material={MAT.thatch} position={[0, 2.7, 0]} scale={[5, 1.1, 4.2]} rotation={[0, 0.4, 0]} castShadow />
         <mesh geometry={UNIT_BOX} material={mat("#3d362c")} position={[0, 0.75, 1.85]} scale={[1.1, 1.5, 0.2]} />
+        {/* fumaça da cozinha da nascente (review v6.4) */}
+        {[0, 1, 2, 3].map((i) => {
+          const cyc = ((frame * 0.35 + i * 37) % 150) / 150;
+          return <mesh key={i} geometry={UNIT_SPHERE} material={mat("#d8d8d2", { transparent: true, opacity: (1 - cyc) * 0.28 })} position={[Math.sin(cyc * 6 + i) * 0.5, 3.6 + cyc * 4.5, 0]} scale={0.5 + cyc * 1.4} />;
+        })}
         {draw > 0.02 ? <mesh geometry={UNIT_CYLINDER} material={MAT.water} position={[0.9, 0.4, 2.4]} rotation={[Math.PI / 2, 0, 0]} scale={[0.2, 1.2 * draw, 0.2]} /> : null}
       </group>
       {/* canal desenhado no chão */}
