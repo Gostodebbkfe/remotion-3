@@ -1,0 +1,138 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "intro": {
+    "frames": 126,
+    "vo": "Você acha que consegue me vencer nesse duelo de quiz? Vamos ver!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 117,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "HISTÓRIA",
+          "text": "EM QUE ANO O BRASIL FOI DESCOBERTO?",
+          "answer": "1500",
+          "vo": "Em que ano o Brasil foi descoberto?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL O MAIOR PAÍS DA AMÉRICA DO SUL?",
+          "answer": "BRASIL",
+          "vo": "Qual o maior país da América do Sul?"
+        },
+        {
+          "category": "ARTES",
+          "text": "QUEM PINTOU O QUADRO ABAPORU?",
+          "answer": "TARSILA",
+          "vo": "Quem pintou o quadro Abaporu?"
+        }
+      ],
+      "vo": "Quanto é seis mais sete? Quantas patas tem uma aranha? Qual é a fórmula da água?"
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 117,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      },
+      "questions": [
+        {
+          "category": "HISTÓRIA",
+          "text": "QUEM FOI O 1º PRESIDENTE DO BRASIL?",
+          "answer": "DEODORO",
+          "vo": "Quem foi o primeiro presidente do Brasil?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL É O DESERTO MAIS SECO DO MUNDO?",
+          "answer": "ATACAMA",
+          "vo": "Qual é o deserto mais seco do mundo?"
+        },
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUAL EMPRESA CRIOU O WINDOWS?",
+          "answer": "MICROSOFT",
+          "vo": "Qual empresa criou o Windows?"
+        },
+        {
+          "category": "ESPORTES",
+          "text": "QUANTOS JOGADORES TEM NO VÔLEI?",
+          "answer": "6",
+          "vo": "Quantos jogadores tem no vôlei?"
+        }
+      ],
+      "vo": "Qual é a unidade de força? Qual planeta é o mais quente? Qual gás a planta absorve? Qual é a raiz quadrada de oitenta e um?"
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 117,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      },
+      "questions": [
+        {
+          "category": "HISTÓRIA",
+          "text": "EM QUE ANO CAIU O MURO DE BERLIM?",
+          "answer": "1989",
+          "vo": "Em que ano caiu o Muro de Berlim?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL PAÍS TEM MAIS FUSOS HORÁRIOS?",
+          "answer": "FRANÇA",
+          "vo": "Qual país tem mais fusos horários?"
+        },
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUAL FOI O 1º COMPUTADOR ELETRÔNICO?",
+          "answer": "ENIAC",
+          "vo": "Qual foi o primeiro computador eletrônico?"
+        },
+        {
+          "category": "ARTES",
+          "text": "QUEM COMPÔS A NONA SINFONIA?",
+          "answer": "BEETHOVEN",
+          "vo": "Quem compôs a Nona Sinfonia?"
+        },
+        {
+          "category": "ESPORTES",
+          "text": "QUANTAS COPAS O BRASIL GANHOU?",
+          "answer": "5",
+          "vo": "Quantas Copas o Brasil ganhou?"
+        }
+      ],
+      "vo": "Quem criou a relatividade? Qual órgão produz insulina? Que elemento tem símbolo F e? Quantos planetas no Sistema Solar? Quanto é quinze por cento de duzentos?"
+    }
+  ],
+  "finale": {
+    "frames": 114,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
