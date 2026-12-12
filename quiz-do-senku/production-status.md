@@ -9,7 +9,7 @@
 | Trilha 140 BPM (60 s) + 10 efeitos | ✅ |
 | Narração (14 falas, cortadas por pergunta) | ✅ |
 | Mix + ducking + masterização | ✅ |
-| Render H.264 + AAC | ✅ 68,0 MB · 60,00 s |
+| Render H.264 + AAC | ✅ 68,0 MB · 60,00 s (áudio remixado: gancho +6,4 dB sobre a trilha, final novo) |
 | Revisão de frames (stills + contact sheet do mp4) | ✅ 22 frames conferidos |
 
 ## Números conferidos

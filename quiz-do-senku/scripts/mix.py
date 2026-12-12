@@ -15,7 +15,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import FINALE_START, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS, sec
+from quiz_timeline import FINALE_START, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS, sec
 
 SR = 48000
 DUR = TOTAL_FRAMES / 30
@@ -27,6 +27,7 @@ SFX = AUDIO / "sfx"
 OUT_WAV = ROOT / "out" / "mix.wav"
 
 MUSIC_GAIN = 0.82
+HOOK_MUSIC = 0.62  # trilha mais baixa sob o gancho (a voz precisa mandar)
 VO_GAIN = 1.45
 SFX_GAIN = 0.72
 DUCK = 0.35  # multiplicador da trilha sob a voz
@@ -74,20 +75,20 @@ def main() -> None:
             return
         place(bus, load(path), at, gain, pan)
 
-    def voice(name: str, at: float) -> None:
+    def voice(name: str, at: float, gain: float = 1.0) -> None:
         path = VO / f"{name}.wav"
         if not path.exists():
             print(f"  ! falta {name}.wav")
             return
         sig = load(path)
-        place(vo_bus, sig, at, 1.0)
+        place(vo_bus, sig, at, gain)
         i = int(round(at / 30 * SR))
         j = min(N, i + len(sig) + int(0.10 * SR))
         duck_mask[max(0, i - int(0.02 * SR)) : j] = True
 
     # ---------------- abertura
     cue("whoosh", 0, 0.55)
-    cue("stamp", 2, 0.85)
+    cue("stamp", 2, 0.5)
     cue("pop", 22, 0.55)
     cue("pop", 28, 0.55)
     cue("pop", 34, 0.55)
@@ -95,7 +96,7 @@ def main() -> None:
     cue("stamp", 62, 0.8)
     cue("stinger", 62, 0.35)
     cue("whoosh", 106, 0.5)
-    voice("intro", 2)
+    voice("intro", 2, 1.3)
 
     # ---------------- perguntas
     for q in QUESTIONS:
@@ -144,7 +145,10 @@ def main() -> None:
     env = np.clip(env * 1.6, 0, 1)
     duck = 1 - env * (1 - DUCK)
 
-    mix = music * (MUSIC_GAIN * duck[:, None]) + vo_bus * VO_GAIN + sfx_bus * SFX_GAIN
+    # sob o gancho a trilha desce um degrau para a narração abrir o vídeo com clareza
+    hook = np.ones(N)
+    hook[: int(sec(INTRO_FRAMES) * SR) + int(0.15 * SR)] = HOOK_MUSIC
+    mix = music * (MUSIC_GAIN * hook * duck)[:, None] + vo_bus * VO_GAIN + sfx_bus * SFX_GAIN
 
     # limita suavemente
     peak = np.max(np.abs(mix)) + 1e-9

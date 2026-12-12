@@ -31,7 +31,7 @@ Entregável: [`video/quiz-do-senku.mp4`](./video/quiz-do-senku.mp4).
 
 Todas as 12 perguntas usam o **mesmo cronômetro de 3 segundos** (90 frames): 7 frames para o cartão entrar, 90 de contagem e 20 de resposta na tela.
 
-O **gancho** abre com Senku provocando em uma bolha de quadrinho: a voz diz "Você acha que consegue me vencer nesse duelo de quiz?" e, exatamente quando fala "Vamos ver!", estoura a estrela **VAMOS VER!** (frame 94, medido no clipe).
+A voz do gancho abre com 1,3x de ganho e a trilha 0,62 (a narração manda nos 4 primeiros segundos). O **gancho** abre com Senku provocando em uma bolha de quadrinho: a voz diz "Você acha que consegue me vencer nesse duelo de quiz?" e, exatamente quando fala "Vamos ver!", estoura a estrela **VAMOS VER!** (frame 94, medido no clipe).
 
 Antes de cada virada existe uma **tela de chamada**: o mascote grita, um cartão branco pergunta "ESTÁ PREPARADO PRO NÍVEL 2?" e o selo amarelo responde "ENTÃO VAMOS LÁ!" — só então o fundo e o nível mudam.
 

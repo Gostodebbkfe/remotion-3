@@ -57,7 +57,7 @@ O cronômetro fica vermelho no fim do tempo e o Senku entra em pânico.
 - Troféu cai com molas, "VOCÊ CONSEGUIU!" entra palavra por palavra, pílula azul **12/12**.
 - Botão verde **JOGAR NOVAMENTE** + cartaz "COMENTA SUA PONTUAÇÃO E SEGUE PRA REVANCHE".
 - Confete, Senku rindo, fanfarra.
-- **VO:** "Doze de doze! Comenta sua pontuação!"
+- **VO:** "Acha que ganhou? Comenta sua pontuação e segue pra revanche!" (sem a fala do 12/12 — o 12/12 fica só no selo)
 
 ## HUD constante
 

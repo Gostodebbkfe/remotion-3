@@ -18,7 +18,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import QUESTIONS, ROOT, TRANSITIONS
+from quiz_timeline import FINALE_START, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS
 
 SR = 48000
 VO = ROOT / "public" / "audio" / "vo"
@@ -160,7 +160,8 @@ def main() -> None:
 
     # as chamadas de nível precisam caber dentro da tela (2,6 s): acelera sem
     # mudar o tom (atempo) em vez de cortar a última palavra
-    TARGET = {"t2": 2.42, "t3": 2.42}
+    janela_final = (TOTAL_FRAMES - FINALE_START - 5) / 30
+    TARGET = {"t2": 2.42, "t3": 2.42, "finale": round(janela_final, 2)}
 
     durations: dict[str, float] = {}
     for name, y in ordered.items():
