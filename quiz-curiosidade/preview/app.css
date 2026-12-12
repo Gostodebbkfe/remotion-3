@@ -1,0 +1,56 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #120803;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  color: #fff;
+}
+
+.wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #3a1c05 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% 100%, #4a2000 0%, transparent 55%),
+    #120803;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc((100dvh - 24px) * 9 / 16));
+  max-height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: #1a0d04;
+}
+
+.stage > div {
+  height: 100%;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.5);
+}

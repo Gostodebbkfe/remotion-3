@@ -1,0 +1,307 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "POR NATUREZA"
+  },
+  "intro": {
+    "frames": 100,
+    "vo": "Você acha que conhece a natureza? Vamos ver!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 119,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "OCEANOS",
+          "text": "QUAL É O MAIOR OCEANO DO PLANETA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ATLÂNTICO"
+            },
+            {
+              "key": "B",
+              "text": "ÍNDICO"
+            },
+            {
+              "key": "C",
+              "text": "PACÍFICO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o maior oceano do planeta?"
+        },
+        {
+          "category": "ANIMAIS",
+          "text": "QUAL É O ANIMAL TERRESTRE MAIS RÁPIDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEÃO"
+            },
+            {
+              "key": "B",
+              "text": "GUEPARDO"
+            },
+            {
+              "key": "C",
+              "text": "CAVALO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o animal terrestre mais rápido?"
+        },
+        {
+          "category": "ANIMAIS",
+          "text": "QUANTAS PATAS TEM UMA ARANHA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "6"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "10"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas patas tem uma aranha?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 119,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ANIMAIS",
+          "text": "QUAL É O MAIOR ANIMAL DO PLANETA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ELEFANTE"
+            },
+            {
+              "key": "B",
+              "text": "TUBARÃO BRANCO"
+            },
+            {
+              "key": "C",
+              "text": "BALEIA-AZUL"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o maior animal do planeta?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL PLANETA É O MAIS QUENTE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MERCÚRIO"
+            },
+            {
+              "key": "B",
+              "text": "VÊNUS"
+            },
+            {
+              "key": "C",
+              "text": "MARTE"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual planeta é o mais quente do sistema solar?"
+        },
+        {
+          "category": "PLANTAS",
+          "text": "O QUE A PLANTA ABSORVE NA FOTOSSÍNTESE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "OXIGÊNIO"
+            },
+            {
+              "key": "B",
+              "text": "NITROGÊNIO"
+            },
+            {
+              "key": "C",
+              "text": "GÁS CARBÔNICO"
+            }
+          ],
+          "answer": "C",
+          "vo": "O que a planta absorve para fazer fotossíntese?"
+        },
+        {
+          "category": "CORPO HUMANO",
+          "text": "QUAL É O MAIOR ÓRGÃO DO CORPO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "FÍGADO"
+            },
+            {
+              "key": "B",
+              "text": "PELE"
+            },
+            {
+              "key": "C",
+              "text": "PULMÃO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o maior órgão do corpo humano?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 119,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL GÁS É O MAIS ABUNDANTE NO AR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "OXIGÊNIO"
+            },
+            {
+              "key": "B",
+              "text": "NITROGÊNIO"
+            },
+            {
+              "key": "C",
+              "text": "GÁS CARBÔNICO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual gás é o mais abundante no ar?"
+        },
+        {
+          "category": "CORPO HUMANO",
+          "text": "QUANTOS OSSOS TEM UM ADULTO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "106"
+            },
+            {
+              "key": "B",
+              "text": "206"
+            },
+            {
+              "key": "C",
+              "text": "306"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos ossos tem o corpo humano adulto?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUANTO A LUZ DO SOL LEVA ATÉ A TERRA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "8 SEGUNDOS"
+            },
+            {
+              "key": "B",
+              "text": "8 MINUTOS"
+            },
+            {
+              "key": "C",
+              "text": "8 HORAS"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quanto tempo a luz do sol leva até a Terra?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL METAL É LÍQUIDO À TEMPERATURA AMBIENTE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MERCÚRIO"
+            },
+            {
+              "key": "B",
+              "text": "FERRO"
+            },
+            {
+              "key": "C",
+              "text": "ALUMÍNIO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual metal é líquido à temperatura ambiente?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL É O MAIOR DESERTO QUENTE DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SAARA"
+            },
+            {
+              "key": "B",
+              "text": "GOBI"
+            },
+            {
+              "key": "C",
+              "text": "ATACAMA"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o maior deserto quente do mundo?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
