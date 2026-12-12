@@ -15,12 +15,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TS = (ROOT / "scene-plan.ts").read_text(encoding="utf-8")
+PLAN = next((a for a in sys.argv[1:] if a.endswith(".ts")), "scene-plan.ts")
+TS = (ROOT / PLAN).read_text(encoding="utf-8")
 NARRATION = json.loads((ROOT / "scripts" / "narration.json").read_text(encoding="utf-8"))
 
 FPS = 30
 LEAD = 0.25
-WPM = float(sys.argv[1]) if len(sys.argv) > 1 else 155.0  # só usado antes do TTS (sem vo.json)
+_args = [a for a in sys.argv[1:] if not a.endswith(".ts")]
+WPM = float(_args[0]) if _args else 155.0  # só usado antes do TTS (sem vo.json)
 planned = [11.5, 10, 13, 11.5, 11, 10, 12, 11]
 assert abs(sum(planned) - 90) < 1e-9, sum(planned)
 keys = list(NARRATION.keys())
@@ -118,6 +120,9 @@ def balanced_calls(text: str, head: str) -> list[str]:
 
 errors: list[str] = []
 notes: list[str] = []
+prev_last_pose = None
+# v6 (sets fechados + crossfade) não exige pose contínua entre cenas; v5 e anteriores, sim
+CONTINUITY = "v6" not in PLAN
 
 # ---- cenas
 scene_blocks = re.split(r"\n  // -+ \d+ · ", TS)[1:]
@@ -178,11 +183,16 @@ for si, block in enumerate(scene_blocks):
     ats = [eval_expr(split_args(args)[0], si) for args in balanced_calls(cam_part, "key(")]
     if ats != sorted(ats) or len(set(ats)) != len(ats):
         errors.append(f"{sid}: chaves de câmera fora de ordem: {ats}")
-    last_pose = re.findall(r"key\([^,]+,\s*P\.(\w+)", cam_part)[-1]
-    first_pose = re.findall(r"key\([^,]+,\s*P\.(\w+)", cam_part)[0]
-    if si > 0 and first_pose != prev_last_pose:
-        errors.append(f"{sid}: começa em P.{first_pose} mas a cena anterior terminou em P.{prev_last_pose}")
-    prev_last_pose = last_pose
+    pose_names = re.findall(r"key\([^,]+,\s*P\.(\w+)", cam_part)
+    if pose_names:
+        last_pose, first_pose = pose_names[-1], pose_names[0]
+        if si > 0 and prev_last_pose is not None and CONTINUITY and first_pose != prev_last_pose:
+            errors.append(f"{sid}: começa em P.{first_pose} mas a cena anterior terminou em P.{prev_last_pose}")
+        prev_last_pose = last_pose
+    else:
+        # v6: sets fechados — as cenas se ligam por crossfade, não por pose contínua
+        first_pose, last_pose = cam_part.split("key(")[1][:18], cam_part.rsplit("key(")[1][:18]
+        prev_last_pose = None
     notes.append(f"{sid}: ok — {frames[si]} frames, {len(tracks)} trilhas, câmera {first_pose}→{last_pose}")
 
 print("cortes reais (vo.json):", cuts if VO_JSON.exists() else f"— sem vo.json; estimativa a {WPM:g} palavras/min")

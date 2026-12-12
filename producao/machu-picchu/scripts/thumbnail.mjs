@@ -8,7 +8,7 @@ import { getCompositions, renderStill } from "@remotion/renderer";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 
-const COMP = process.env.COMP ?? "Thumbnail";
+const COMP = process.env.COMP ?? "Thumbnail6";
 const SCALE = Number(process.env.SCALE ?? 1);
 const output = path.resolve(process.env.OUT ?? "out/machu-thumbnail.png");
 mkdirSync(path.dirname(output), { recursive: true });

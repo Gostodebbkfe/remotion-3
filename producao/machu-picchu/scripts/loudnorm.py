@@ -12,10 +12,15 @@ import subprocess
 import sys
 import shutil
 
-import imageio_ffmpeg
+try:
+    import imageio_ffmpeg
+except ModuleNotFoundError:  # ambiente com ffmpeg de sistema não precisa do wheel
+    imageio_ffmpeg = None
 
 # binário do ffmpeg: o do PATH ou o empacotado pelo imageio-ffmpeg (ambiente sem ffmpeg de sistema)
-FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+FFMPEG = shutil.which("ffmpeg") or (imageio_ffmpeg.get_ffmpeg_exe() if imageio_ffmpeg else None)
+if not FFMPEG:
+    raise SystemExit("ffmpeg não encontrado no PATH e imageio-ffmpeg indisponível")
 
 
 TARGET = "I=-14:TP=-1.5:LRA=11"
