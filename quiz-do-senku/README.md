@@ -4,13 +4,15 @@ Vídeo de quiz vertical para YouTube Shorts, **60 segundos exatos**, 1080×1920,
 
 Referência de linguagem visual: um mockup de app de quiz em estilo anime *cel shading* (raios radiais, meio-tom de quadrinhos, cartão branco com contorno preto grosso, cronômetro circular, mascote no canto inferior esquerdo).
 
+Entregável: [`video/quiz-do-senku.mp4`](./video/quiz-do-senku.mp4).
+
 ## Especificação entregue
 
 | Item | Valor |
 | --- | --- |
 | Duração | 1800 frames = **60,000 s** (exato) |
 | Formato | 1080 × 1920 (9:16), 30 fps |
-| Vídeo | H.264, CRF 21, yuv420p, +faststart |
+| Vídeo | H.264, CRF 21, +faststart (67,7 MB) |
 | Áudio | AAC 192 kbps, 48 kHz, estéreo, −14 LUFS, TP −1,5 dBFS |
 | Conteúdo | 12 perguntas, 3 níveis, 12 respostas reveladas |
 | Narração | voz masculina pt-BR, 14 falas (abertura + 12 perguntas + final) |
