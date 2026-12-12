@@ -47,7 +47,7 @@ export const Finale: React.FC<{frame: number}> = ({frame}) => {
   const score = snap(frame, 18, 9);
   const button = snap(frame, 24, 9);
   const cta = snap(frame, 36, 9);
-  const zoom = 1 + Math.max(0, (frame - 96) / 24) * 0.035;
+  const zoom = 1 + Math.max(0, (frame - 90) / 24) * 0.04;
 
   return (
     <AbsoluteFill style={{transform: `scale(${zoom})`}}>

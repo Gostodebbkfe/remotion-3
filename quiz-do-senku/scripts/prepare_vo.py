@@ -122,10 +122,14 @@ def main() -> None:
 
     for fname, (kind, count) in BLOBS.items():
         path = VO / fname
-        # os brutos vêm em mp3; converte para wav 48 kHz mono uma vez
-        if not path.exists() and path.suffix == ".wav" and path.with_suffix(".mp3").exists():
+        # os brutos vêm em mp3; converte para wav 48 kHz mono (e reconverte se o mp3 for mais novo)
+        mp3 = path.with_suffix(".mp3")
+        preciso = path.suffix == ".wav" and mp3.exists() and (
+            not path.exists() or mp3.stat().st_mtime > path.stat().st_mtime
+        )
+        if preciso:
             subprocess.run(
-                [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-i", str(path.with_suffix(".mp3")),
+                [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-i", str(mp3),
                  "-ar", str(SR), "-ac", "1", str(path)],
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )

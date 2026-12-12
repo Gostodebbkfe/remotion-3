@@ -12,7 +12,7 @@ Entregável: [`video/quiz-do-senku.mp4`](./video/quiz-do-senku.mp4).
 | --- | --- |
 | Duração | 1800 frames = **60,000 s** (exato) |
 | Formato | 1080 × 1920 (9:16), 30 fps |
-| Vídeo | H.264, CRF 21, +faststart (68,5 MB) |
+| Vídeo | H.264, CRF 21, +faststart (68,0 MB) |
 | Áudio | AAC 192 kbps, 48 kHz, estéreo, −14 LUFS, TP −1,5 dBFS |
 | Conteúdo | 12 perguntas, 3 níveis, 2 chamadas de nível, 12 respostas reveladas |
 | Narração | voz masculina pt-BR, 16 falas (abertura + 12 perguntas + 2 chamadas + final) |
@@ -21,15 +21,17 @@ Entregável: [`video/quiz-do-senku.mp4`](./video/quiz-do-senku.mp4).
 
 | Bloco | Frames | Tempo | Conteúdo |
 | --- | --- | --- | --- |
-| Abertura | 0–96 | 0–3,2 s | logo na pancada, Senku entra gritando, "VAMOS!" |
-| Nível 1 | 96–453 | 3,2–15,1 s | 3 perguntas, cronômetro de **3 s**, fundo amarelo/laranja |
-| Chamada 2 | 453–531 | 15,1–17,7 s | "**Está preparado pro nível 2?** Então vamos lá!" |
-| Nível 2 | 531–1007 | 17,7–33,6 s | 4 perguntas, cronômetro de **3 s**, fundo laranja/vermelho |
-| Chamada 3 | 1007–1085 | 33,6–36,2 s | "**Está preparado pro nível 3?** Então vamos lá!" |
-| Nível 3 | 1085–1680 | 36,2–56 s | 5 perguntas, cronômetro de **3 s**, fundo rosa/roxo |
-| Final | 1680–1800 | 56–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
+| Gancho | 0–126 | 0–4,2 s | Senku provoca: "Você acha que consegue me vencer nesse duelo de quiz?" → **VAMOS VER!** |
+| Nível 1 | 126–477 | 4,2–15,9 s | 3 perguntas, cronômetro de **3 s**, fundo amarelo/laranja |
+| Chamada 2 | 477–555 | 15,9–18,5 s | "**Está preparado pro nível 2?** Então vamos lá!" |
+| Nível 2 | 555–1023 | 18,5–34,1 s | 4 perguntas, cronômetro de **3 s**, fundo laranja/vermelho |
+| Chamada 3 | 1023–1101 | 34,1–36,7 s | "**Está preparado pro nível 3?** Então vamos lá!" |
+| Nível 3 | 1101–1686 | 36,7–56,2 s | 5 perguntas, cronômetro de **3 s**, fundo rosa/roxo |
+| Final | 1686–1800 | 56,2–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
 
-Todas as 12 perguntas usam o **mesmo cronômetro de 3 segundos** (90 frames): 7 frames para o cartão entrar, 90 de contagem e 22 de resposta na tela.
+Todas as 12 perguntas usam o **mesmo cronômetro de 3 segundos** (90 frames): 7 frames para o cartão entrar, 90 de contagem e 20 de resposta na tela.
+
+O **gancho** abre com Senku provocando em uma bolha de quadrinho: a voz diz "Você acha que consegue me vencer nesse duelo de quiz?" e, exatamente quando fala "Vamos ver!", estoura a estrela **VAMOS VER!** (frame 94, medido no clipe).
 
 Antes de cada virada existe uma **tela de chamada**: o mascote grita, um cartão branco pergunta "ESTÁ PREPARADO PRO NÍVEL 2?" e o selo amarelo responde "ENTÃO VAMOS LÁ!" — só então o fundo e o nível mudam.
 

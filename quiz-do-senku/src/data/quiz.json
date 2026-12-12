@@ -3,15 +3,15 @@
   "width": 1080,
   "height": 1920,
   "intro": {
-    "frames": 96,
-    "vo": "Doze perguntas. Três níveis. Vamos!"
+    "frames": 126,
+    "vo": "Você acha que consegue me vencer nesse duelo de quiz? Vamos ver!"
   },
   "levels": [
     {
       "id": 1,
       "label": "NÍVEL 1",
       "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 117,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
@@ -42,7 +42,7 @@
       "id": 2,
       "label": "NÍVEL 2",
       "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 117,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
@@ -85,7 +85,7 @@
       "id": 3,
       "label": "NÍVEL 3",
       "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 117,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
@@ -132,7 +132,7 @@
     }
   ],
   "finale": {
-    "frames": 120,
+    "frames": 114,
     "vo": "Doze de doze! Comenta sua pontuação!"
   }
 }

@@ -39,7 +39,8 @@ export const Quiz: React.FC = () => {
   const lastAnswered = answered > 0 ? QUESTIONS[answered - 1].revealStart : -999;
 
   const level = q.level;
-  const levelForPalette = inFinale ? 4 : transition ? transition.levelId : level;
+  // abertura usa a paleta roxa de capa; o amarelo do nível 1 bate forte na virada
+  const levelForPalette = inIntro ? 3 : inFinale ? 4 : transition ? transition.levelId : level;
   const palette = paletteFor(levelForPalette);
 
   const showHud = !inIntro && !inFinale && !transition && !current ? false : !inIntro && !inFinale && !transition;
