@@ -13,7 +13,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
 
-from quiz_timeline import DURATION, FINALE_START, QUESTIONS, sec
+from quiz_timeline import DURATION, FINALE_START, QUESTIONS, TRANSITIONS, sec
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "audio" / "music.wav"
 
@@ -235,6 +235,16 @@ place(drums, kick(0.9), 0.0)
 place(drums, kick(0.9), 1.0)
 place(drums, kick(0.9), 2.0)
 place(music, riser(0.5, 1.8), INTRO_END - 2.0)
+
+# ---- chamadas de nível: prato + riser + rolo de caixa
+for tr in TRANSITIONS:
+    at = sec(tr["start"])
+    place(drums, crash(0.40, 2.2), at)
+    place(drums, kick(1.0, 0.5), at)
+    place(music, riser(0.45, 1.3), at - 0.75)
+    for i in range(8):
+        t_roll = at + i * (tr["frames"] / 30 - 0.4) / 8
+        place(drums, snare(0.16 + i * 0.045), t_roll, pan=0.12)
 
 # ---- fanfarra do final
 fin_notes = [57, 60, 64, 69, 72, 76]

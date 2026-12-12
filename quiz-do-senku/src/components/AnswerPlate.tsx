@@ -20,7 +20,7 @@ export const AnswerPlate: React.FC<{q: ScheduledQuestion; frame: number}> = ({q,
   const local = frame - q.revealStart;
   const box = LAYOUT.answer;
 
-  const enter = spring({frame: local, fps, config: {damping: 9, mass: 0.35, stiffness: 220}});
+  const enter = spring({frame: local, fps, config: {damping: 15, mass: 0.3, stiffness: 420}});
   const scale = 0.55 + 0.45 * enter;
   const rot = -3 - (1 - enter) * 9;
 

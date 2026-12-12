@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, random, spring, useVideoConfig} from 'remotion';
 import {FONT_LABEL} from '../fonts';
 import {COLORS, INK, snap} from '../theme';
-import {CheckIcon, makeBurst, Pill, RefreshIcon, StrokedText, TrophyIcon} from './Common';
+import {CheckIcon, Pill, RefreshIcon, StrokedText, TrophyIcon} from './Common';
 import {Mascot} from './Mascot';
 
 const CONFETTI_COLORS = [COLORS.yellow, COLORS.green, COLORS.red, COLORS.blue, '#FFFFFF', '#FF6BC0'];
@@ -44,10 +44,10 @@ export const Finale: React.FC<{frame: number}> = ({frame}) => {
   const flash = interpolate(frame, [0, 8], [1, 0], {extrapolateRight: 'clamp'});
   const trophy = spring({frame: frame - 3, fps, config: {damping: 9, mass: 0.7, stiffness: 90}});
   const title = snap(frame, 8, 10);
-  const score = snap(frame, 24, 9);
-  const button = snap(frame, 32, 10);
-  const cta = snap(frame, 46, 10);
-  const zoom = 1 + Math.max(0, (frame - 120) / 30) * 0.03;
+  const score = snap(frame, 18, 9);
+  const button = snap(frame, 24, 9);
+  const cta = snap(frame, 36, 9);
+  const zoom = 1 + Math.max(0, (frame - 96) / 24) * 0.035;
 
   return (
     <AbsoluteFill style={{transform: `scale(${zoom})`}}>
@@ -65,11 +65,15 @@ export const Finale: React.FC<{frame: number}> = ({frame}) => {
           opacity: 0.55,
         }}
       >
-        <svg width={760} height={760} viewBox="-380 -380 760 760">
-          <g transform={`scale(${0.7 + 0.3 * trophy}) rotate(${frame * 1.6})`}>
-            <polygon points={makeBurst(22, 360, 250, 1)} fill="rgba(255,255,255,0.35)" stroke={INK} strokeWidth={10} />
-          </g>
-        </svg>
+        <div
+          style={{
+            width: 720,
+            height: 720,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 50% 45%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0) 70%)',
+            transform: `scale(${0.8 + 0.2 * trophy})`,
+          }}
+        />
       </div>
 
       <div

@@ -63,14 +63,14 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
   const local = frame - q.start;
   const card = LAYOUT.card;
 
-  const enter = spring({frame: local, fps, config: {damping: 12, mass: 0.42, stiffness: 170}});
+  const enter = spring({frame: local, fps, config: {damping: 14, mass: 0.35, stiffness: 330}});
   const exit = interpolate(frame, [q.end - 6, q.end], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   const scale = 0.82 + 0.18 * enter + exit * 0.06;
-  const y = (1 - enter) * 90;
+  const y = (1 - enter) * 70;
   const rot = (1 - enter) * -3 + exit * 2;
 
   const catEnter = pop(frame, q.start + 3, fps, {damping: 10, mass: 0.4, stiffness: 190});

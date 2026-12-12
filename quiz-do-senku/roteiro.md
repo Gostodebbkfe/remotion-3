@@ -2,14 +2,14 @@
 
 Voz: masculina, jovem, confiante e provocadora, pt-BR. A narração lê a pergunta; a resposta aparece no selo verde junto com o som de acerto. Os efeitos marcam cada batida do cronômetro.
 
-## Abertura — 0 a 4 s
+## Abertura — 0 a 3,2 s
 
 - Logo "QUIZ DO SENKU" entra na pancada (impacto + flash).
 - Etiquetas: **12 PERGUNTAS** · **3 NÍVEIS** · ⚡ **O TEMPO CORRE**.
 - Senku (expressão de grito) entra pela esquerda; estrela amarela "VAMOS!".
-- **VO:** "Doze perguntas. Três níveis. Prepare o cérebro. Vamos!"
+- **VO:** "Doze perguntas. Três níveis. Vamos!"
 
-## Nível 1 — 4 a 19 s · 3 s por pergunta · fundo amarelo e laranja
+## Nível 1 — 3,2 a 15,1 s · 3 s por pergunta · fundo amarelo e laranja
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
@@ -17,9 +17,14 @@ Voz: masculina, jovem, confiante e provocadora, pt-BR. A narração lê a pergun
 | 02 | BIOLOGIA | Quantas patas tem uma aranha? | **8** | "Quantas patas tem uma aranha?" |
 | 03 | QUÍMICA | Qual é a fórmula da água? | **H₂O** | "Qual é a fórmula da água?" |
 
-## Nível 2 — 19 a 37 s · 2 s por pergunta · fundo laranja e vermelho
+## Chamada do nível 2 — 15,1 a 17,7 s
 
-Transição: explosão de quadrinhos "NÍVEL 2 — 4 PERGUNTAS • 2 SEGUNDOS" (com riser + impacto).
+Tela cheia sobre explosão de quadrinhos: pílula **NÍVEL 2**, cartão branco perguntando
+"**ESTÁ PREPARADO PRO NÍVEL 2?**", selo amarelo "**ENTÃO VAMOS LÁ!**", "4 PERGUNTAS • 3 SEGUNDOS"
+e o mascote gritando.
+**VO:** "Está preparado pro nível dois? Então vamos lá!"
+
+## Nível 2 — 17,7 a 33,6 s · 3 s por pergunta · fundo laranja e vermelho
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
@@ -28,9 +33,14 @@ Transição: explosão de quadrinhos "NÍVEL 2 — 4 PERGUNTAS • 2 SEGUNDOS" (
 | 06 | QUÍMICA | Qual gás a planta absorve? | **GÁS CARBÔNICO** | "Qual gás a planta absorve?" |
 | 07 | MATEMÁTICA | Qual é a raiz de 81? | **9** | "Qual é a raiz quadrada de oitenta e um?" |
 
-## Nível 3 — 37 a 55 s · 1,5 s por pergunta · fundo rosa e roxo
+## Chamada do nível 3 — 33,6 a 36,2 s
 
-Transição: "NÍVEL 3 — 5 PERGUNTAS • 1,5 SEGUNDO". O cronômetro fica vermelho no fim e o Senku entra em pânico.
+Mesmo formato: "**ESTÁ PREPARADO PRO NÍVEL 3?**" · "**ENTÃO VAMOS LÁ!**" · "5 PERGUNTAS • 3 SEGUNDOS".
+**VO:** "Está preparado pro nível três? Então vamos lá!"
+
+## Nível 3 — 36,2 a 56 s · 3 s por pergunta · fundo rosa e roxo
+
+O cronômetro fica vermelho no fim do tempo e o Senku entra em pânico.
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
@@ -40,12 +50,12 @@ Transição: "NÍVEL 3 — 5 PERGUNTAS • 1,5 SEGUNDO". O cronômetro fica verm
 | 11 | ASTRONOMIA | Quantos planetas no Sistema Solar? | **8** | "Quantos planetas no Sistema Solar?" |
 | 12 | MATEMÁTICA | Quanto é 15% de 200? | **30** | "Quanto é quinze por cento de duzentos?" |
 
-## Final — 55 a 60 s
+## Final — 56 a 60 s
 
 - Troféu cai com molas, "VOCÊ CONSEGUIU!" entra palavra por palavra, pílula azul **12/12**.
 - Botão verde **JOGAR NOVAMENTE** + cartaz "COMENTA SUA PONTUAÇÃO E SEGUE PRA REVANCHE".
 - Confete, Senku rindo, fanfarra.
-- **VO:** "Doze de doze! Comenta sua pontuação e segue pra revanche!"
+- **VO:** "Doze de doze! Comenta sua pontuação!"
 
 ## HUD constante
 

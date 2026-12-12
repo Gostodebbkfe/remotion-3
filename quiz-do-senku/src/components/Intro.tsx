@@ -7,7 +7,7 @@ import {Flash} from './Header';
 import {Logo} from './Header';
 import {Mascot} from './Mascot';
 
-const OUT = 108;
+const OUT = 84;
 
 /** Abertura de 4s: logo entra na pancada, Senku se apresenta, "VAMOS!". */
 export const Intro: React.FC<{frame: number}> = ({frame}) => {
@@ -15,15 +15,15 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
   const pal = paletteFor(1);
   const flash = interpolate(frame, [0, 7], [1, 0], {extrapolateRight: 'clamp'});
 
-  const logoSlam = spring({frame: frame - 2, fps, config: {damping: 14, mass: 0.6, stiffness: 120}});
+  const logoSlam = spring({frame: frame - 2, fps, config: {damping: 14, mass: 0.5, stiffness: 190}});
   const logoScale = 1.9 - 0.9 * logoSlam;
 
   const exit = interpolate(frame, [OUT, OUT + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const whip = 1 + exit * 0.18;
 
-  const pill = (i: number) => snap(frame, 22 + i * 6, 10);
-  const vamos = snap(frame, 62, 10);
-  const mascotIn = spring({frame: frame - 30, fps, config: {damping: 12, mass: 0.5, stiffness: 140}});
+  const pill = (i: number) => snap(frame, 14 + i * 5, 9);
+  const vamos = snap(frame, 42, 9);
+  const mascotIn = spring({frame: frame - 20, fps, config: {damping: 12, mass: 0.5, stiffness: 170}});
 
   return (
     <AbsoluteFill style={{opacity: 1 - exit, transform: `scale(${whip})`}}>
@@ -96,7 +96,7 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
 
       {/* mascote */}
       <div style={{transform: `translateX(${(1 - mascotIn) * -520}px)`, opacity: Math.min(1, mascotIn * 2)}}>
-        <Mascot expr="shout" exprSince={30} frame={frame} left={-70} top={1000} width={540} rotate={-4} />
+        <Mascot expr="shout" exprSince={20} frame={frame} left={-70} top={1000} width={540} rotate={-4} />
       </div>
 
       {/* VAMOS */}

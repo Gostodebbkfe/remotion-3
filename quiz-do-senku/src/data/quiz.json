@@ -3,20 +3,19 @@
   "width": 1080,
   "height": 1920,
   "intro": {
-    "frames": 120,
-    "vo": "Doze perguntas. Três níveis. Prepare o cérebro. Vamos!"
+    "frames": 96,
+    "vo": "Doze perguntas. Três níveis. Vamos!"
   },
   "levels": [
     {
       "id": 1,
       "label": "NÍVEL 1",
       "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 150,
-      "cardIn": 26,
+      "questionFrames": 119,
+      "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
       "tickEvery": 30,
-      "accent": "#E2231A",
       "questions": [
         {
           "category": "MATEMÁTICA",
@@ -42,13 +41,18 @@
     {
       "id": 2,
       "label": "NÍVEL 2",
-      "subtitle": "4 PERGUNTAS • 2 SEGUNDOS",
-      "questionFrames": 135,
-      "cardIn": 20,
-      "timerFrames": 60,
-      "timerSeconds": 2.0,
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 119,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
       "tickEvery": 30,
-      "accent": "#E2231A",
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      },
       "questions": [
         {
           "category": "FÍSICA",
@@ -80,13 +84,18 @@
     {
       "id": 3,
       "label": "NÍVEL 3",
-      "subtitle": "5 PERGUNTAS • 1,5 SEGUNDOS",
-      "questionFrames": 108,
-      "cardIn": 24,
-      "timerFrames": 45,
-      "timerSeconds": 1.5,
-      "tickEvery": 15,
-      "accent": "#E2231A",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 119,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      },
       "questions": [
         {
           "category": "FÍSICA",
@@ -123,7 +132,7 @@
     }
   ],
   "finale": {
-    "frames": 150,
-    "vo": "Doze de doze. Comenta sua pontuação e segue pra revanche!"
+    "frames": 120,
+    "vo": "Doze de doze! Comenta sua pontuação!"
   }
 }

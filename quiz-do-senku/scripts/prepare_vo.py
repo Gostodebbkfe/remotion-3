@@ -18,7 +18,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import QUESTIONS, ROOT
+from quiz_timeline import QUESTIONS, ROOT, TRANSITIONS
 
 SR = 48000
 VO = ROOT / "public" / "audio" / "vo"
@@ -28,7 +28,9 @@ CLIPS = VO / "clips"
 BLOBS = {
     "raw-intro.wav": ("intro", 1),
     "raw-l1.wav": ("l", 3),
+    "raw-t2.wav": ("t2", 1),
     "raw-l2.wav": ("l", 4),
+    "raw-t3.wav": ("t3", 1),
     "raw-l3.wav": ("l", 5),
     "raw-finale.wav": ("finale", 1),
 }
@@ -135,7 +137,7 @@ def main() -> None:
         y = trim(y)
 
         if count == 1:
-            ordered["intro" if kind == "intro" else "finale"] = y
+            ordered[kind] = y
             continue
 
         total = len(y) / SR
@@ -152,21 +154,45 @@ def main() -> None:
             q_index += 1
             ordered[f"q{q_index:02d}"] = y[int(bounds[i] * SR) : int(bounds[i + 1] * SR)]
 
+    # as chamadas de nível precisam caber dentro da tela (2,6 s): acelera sem
+    # mudar o tom (atempo) em vez de cortar a última palavra
+    TARGET = {"t2": 2.42, "t3": 2.42}
+
     durations: dict[str, float] = {}
     for name, y in ordered.items():
         y = clean(y)
-        sf.write(CLIPS / f"{name}.wav", y.astype(np.float32), SR, subtype="PCM_16")
-        durations[name] = round(len(y) / SR, 3)
+        path = CLIPS / f"{name}.wav"
+        sf.write(path, y.astype(np.float32), SR, subtype="PCM_16")
+        dur = len(y) / SR
+        if name in TARGET and dur > TARGET[name]:
+            tempo = dur / TARGET[name]
+            subprocess.run(
+                [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-i", str(path),
+                 "-filter:a", f"atempo={tempo:.4f}", "-ar", str(SR), "-ac", "1",
+                 str(path.with_suffix(".tmp.wav"))],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            path.with_suffix(".tmp.wav").replace(path)
+            y, _ = sf.read(path)
+            dur = len(y) / SR
+            print(f"  {name}: acelerado {tempo:.2f}x (mantendo o tom)")
+        durations[name] = round(dur, 3)
         print(f"{name:8s} {durations[name]:5.2f}s  peak {20*np.log10(np.max(np.abs(y))+1e-9):5.1f} dB")
 
     # validação: cada fala precisa caber antes do próximo reveal
     slots = {f"q{q['index']:02d}": q for q in QUESTIONS}
     for name, q in slots.items():
-        start = q["start"] + 4
-        end = start + durations[name] * 30
-        limit = q["revealStart"] - start
-        flag = "ok " if end <= q["end"] else "ESTOURA"
-        print(f"  {name} vo {durations[name]:4.2f}s / {limit/30:4.2f}s ate o reveal  {flag}")
+        start = q["start"] + 3
+        limit = (q["revealStart"] - start) / 30
+        flag = "ok " if durations[name] <= limit else "passa do reveal"
+        print(f"  {name} vo {durations[name]:4.2f}s / {limit:4.2f}s ate o reveal  {flag}")
+
+    for t in TRANSITIONS:
+        name = f"t{t['levelId']}"
+        if name in durations:
+            limit = (t["frames"] - 2) / 30
+            flag = "ok " if durations[name] <= limit else "passa da chamada"
+            print(f"  {name} vo {durations[name]:4.2f}s / {limit:4.2f}s da chamada  {flag}")
 
     (VO / "durations.json").write_text(json.dumps(durations, indent=2))
     print("\nok ->", CLIPS)

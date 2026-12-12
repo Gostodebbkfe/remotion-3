@@ -17,14 +17,34 @@ FINALE_FRAMES = QUIZ["finale"]["frames"]
 LEVELS = QUIZ["levels"]
 
 
-def schedule() -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
+def _build() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    questions: list[dict[str, Any]] = []
+    transitions: list[dict[str, Any]] = []
     cursor = INTRO_FRAMES
     index = 0
+
     for level in LEVELS:
+        tr = level.get("transition")
+        if tr:
+            transitions.append(
+                {
+                    "levelId": level["id"],
+                    "levelLabel": level["label"],
+                    "subtitle": level["subtitle"],
+                    "title": tr["title"],
+                    "button": tr["button"],
+                    "vo": tr["vo"],
+                    "start": cursor,
+                    "frames": tr["frames"],
+                    "end": cursor + tr["frames"],
+                }
+            )
+            cursor += tr["frames"]
+
+        level_start = cursor
         for q in level["questions"]:
             index += 1
-            out.append(
+            questions.append(
                 {
                     "index": index,
                     "level": level["id"],
@@ -42,21 +62,15 @@ def schedule() -> list[dict[str, Any]]:
                     "timerEnd": cursor + level["cardIn"] + level["timerFrames"],
                     "revealStart": cursor + level["cardIn"] + level["timerFrames"],
                     "end": cursor + level["questionFrames"],
-                    "levelStart": None,  # preenchido abaixo
+                    "levelStart": level_start,
                 }
             )
             cursor += level["questionFrames"]
 
-    # início de cada nível
-    for level in LEVELS:
-        rows = [r for r in out if r["level"] == level["id"]]
-        for r in rows:
-            r["levelStart"] = rows[0]["start"]
-
-    return out
+    return questions, transitions
 
 
-QUESTIONS = schedule()
+QUESTIONS, TRANSITIONS = _build()
 QUIZ_END = QUESTIONS[-1]["end"] if QUESTIONS else INTRO_FRAMES
 FINALE_START = QUIZ_END
 TOTAL_FRAMES = QUIZ_END + FINALE_FRAMES
@@ -68,15 +82,17 @@ def sec(frame: float) -> float:
 
 
 def level_start(level_id: int) -> int:
-    rows = [r for r in QUESTIONS if r["level"] == level_id]
+    rows = [q for q in QUESTIONS if q["level"] == level_id]
     return rows[0]["start"]
 
 
 if __name__ == "__main__":
     print(f"total {TOTAL_FRAMES}f = {DURATION:.3f}s @ {FPS}fps")
     print(f"intro 0..{INTRO_FRAMES}, finale {FINALE_START}..{TOTAL_FRAMES}")
-    for r in QUESTIONS:
+    for t in TRANSITIONS:
+        print(f"  >> chamada {t['levelLabel']}: {t['start']}..{t['end']}  \"{t['title']}\"")
+    for q in QUESTIONS:
         print(
-            f"  #{r['index']:02d} L{r['level']} start {r['start']:4d} timer {r['timerStart']:4d}"
-            f" reveal {r['revealStart']:4d} end {r['end']:4d} | {r['text']}"
+            f"  #{q['index']:02d} L{q['level']} start {q['start']:4d} timer {q['timerStart']:4d}"
+            f" reveal {q['revealStart']:4d} end {q['end']:4d} | {q['text']}"
         )

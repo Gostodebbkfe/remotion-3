@@ -12,20 +12,26 @@ Entregável: [`video/quiz-do-senku.mp4`](./video/quiz-do-senku.mp4).
 | --- | --- |
 | Duração | 1800 frames = **60,000 s** (exato) |
 | Formato | 1080 × 1920 (9:16), 30 fps |
-| Vídeo | H.264, CRF 21, +faststart (67,7 MB) |
+| Vídeo | H.264, CRF 21, +faststart (68,5 MB) |
 | Áudio | AAC 192 kbps, 48 kHz, estéreo, −14 LUFS, TP −1,5 dBFS |
-| Conteúdo | 12 perguntas, 3 níveis, 12 respostas reveladas |
-| Narração | voz masculina pt-BR, 14 falas (abertura + 12 perguntas + final) |
+| Conteúdo | 12 perguntas, 3 níveis, 2 chamadas de nível, 12 respostas reveladas |
+| Narração | voz masculina pt-BR, 16 falas (abertura + 12 perguntas + 2 chamadas + final) |
 
 ### Estrutura de tempo
 
 | Bloco | Frames | Tempo | Conteúdo |
 | --- | --- | --- | --- |
-| Abertura | 0–120 | 0–4 s | logo na pancada, Senku entra gritando, "VAMOS!" |
-| Nível 1 | 120–570 | 4–19 s | 3 perguntas, cronômetro de **3 s**, fundo amarelo/laranja |
-| Nível 2 | 570–1110 | 19–37 s | 4 perguntas, cronômetro de **2 s**, fundo laranja/vermelho |
-| Nível 3 | 1110–1650 | 37–55 s | 5 perguntas, cronômetro de **1,5 s**, fundo rosa/roxo |
-| Final | 1650–1800 | 55–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
+| Abertura | 0–96 | 0–3,2 s | logo na pancada, Senku entra gritando, "VAMOS!" |
+| Nível 1 | 96–453 | 3,2–15,1 s | 3 perguntas, cronômetro de **3 s**, fundo amarelo/laranja |
+| Chamada 2 | 453–531 | 15,1–17,7 s | "**Está preparado pro nível 2?** Então vamos lá!" |
+| Nível 2 | 531–1007 | 17,7–33,6 s | 4 perguntas, cronômetro de **3 s**, fundo laranja/vermelho |
+| Chamada 3 | 1007–1085 | 33,6–36,2 s | "**Está preparado pro nível 3?** Então vamos lá!" |
+| Nível 3 | 1085–1680 | 36,2–56 s | 5 perguntas, cronômetro de **3 s**, fundo rosa/roxo |
+| Final | 1680–1800 | 56–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
+
+Todas as 12 perguntas usam o **mesmo cronômetro de 3 segundos** (90 frames): 7 frames para o cartão entrar, 90 de contagem e 22 de resposta na tela.
+
+Antes de cada virada existe uma **tela de chamada**: o mascote grita, um cartão branco pergunta "ESTÁ PREPARADO PRO NÍVEL 2?" e o selo amarelo responde "ENTÃO VAMOS LÁ!" — só então o fundo e o nível mudam.
 
 Cada pergunta segue o mesmo ciclo: cartão entra → etiqueta de categoria → cronômetro de verdade (o número desce e o arco se esvazia) → selo de resposta + acerto → bolinha de progresso acende → próxima.
 
@@ -59,9 +65,11 @@ LD_LIBRARY_PATH=/tmp/albase/lib:/tmp REMOTION_CHROME=/tmp/chromium \
 
 ## Pipeline de áudio
 
-O TTS foi gerado em blocos (um por nível) com pausas longas entre as perguntas. `prepare_vo.py` detecta essas pausas por envelope, corta os 14 clipes (`intro`, `q01`…`q12`, `finale`), aplica high-pass 90 Hz, compressão 4:1 suave e normalização de RMS (−18 dBFS, pico −1,5 dB).
+O TTS foi gerado em blocos (um por nível) com pausas longas entre as perguntas. `prepare_vo.py` detecta essas pausas por envelope, corta os 16 clipes (`intro`, `q01`…`q12`, `t2`, `t3`, `finale`), aplica high-pass 90 Hz, compressão 4:1 suave e normalização de RMS (−18 dBFS, pico −1,5 dB).
 
 `mix.py` posiciona tudo na timeline lida de `src/data/quiz.json` (mesma fonte do vídeo), faz **ducking** da trilha sob a voz (−9 dB, ataque 60 ms), soma os barramentos, limita e masteriza com `loudnorm` de duas passagens para −14 LUFS.
+
+As chamadas de nível são aceleradas em ~1,17× com `atempo` (sem mudar o tom) para caberem nos 2,6 s da tela.
 
 Resultado medido: voz ~7 dB acima do leito musical; a narração nunca é encoberta.
 
@@ -72,7 +80,8 @@ src/data/quiz.json      fonte única: perguntas, categorias, respostas, tempos, 
 src/data/timeline.ts    agenda absoluta (frames) derivada do JSON
 src/Quiz.tsx            composição: orquestra HUD, cartão, cronômetro, mascote, transições
 src/components/         Background, Header (logo/pills), QuestionCard, Timer, AnswerPlate,
-                        Mascot, Progress, LevelBurst, Intro, Finale, Common (StrokedText, ícones)
+                        Mascot, Progress, LevelIntro (chamada de nível), Intro, Finale,
+                        Common (StrokedText, ícones)
 src/layout.ts           coordenadas do HUD em 1080×1920
 src/theme.ts            paletas por nível, contorno de texto, tipografia
 preview/                Player 9:16 + servidor estático (o preview do painel)

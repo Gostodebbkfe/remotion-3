@@ -15,7 +15,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import FINALE_START, QUESTIONS, ROOT, TOTAL_FRAMES, sec
+from quiz_timeline import FINALE_START, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS, sec
 
 SR = 48000
 DUR = TOTAL_FRAMES / 30
@@ -112,20 +112,26 @@ def main() -> None:
         cue("dot", q["revealStart"] + 5, 0.35)
         voice(f"q{q['index']:02d}", s + 3)
 
-    # ---------------- trocas de nível
-    for level_id in (2, 3):
-        start = [q for q in QUESTIONS if q["level"] == level_id][0]["start"]
-        cue("stinger", start - 45, 0.55)
-        cue("whoosh", start - 6, 0.5)
+    # ---------------- chamadas de nível ("está preparado?")
+    for tr in TRANSITIONS:
+        s0 = tr["start"]
+        cue("stinger", s0 - 45, 0.5)
+        cue("stamp", s0, 0.7)
+        cue("pop", s0 + 4, 0.55)
+        cue("pop", s0 + 10, 0.5)
+        cue("stamp", s0 + 30, 0.55)
+        cue("dot", s0 + 40, 0.4)
+        cue("whoosh", s0 + tr["frames"] - 8, 0.45)
+        voice(f"t{tr['levelId']}", s0 + 2)
 
     # ---------------- final
     cue("victory", FINALE_START + 1, 0.8)
     cue("whoosh", FINALE_START, 0.45)
     cue("pop", FINALE_START + 8, 0.6)
+    cue("pop", FINALE_START + 18, 0.6)
     cue("pop", FINALE_START + 24, 0.6)
-    cue("pop", FINALE_START + 32, 0.6)
-    cue("pop", FINALE_START + 46, 0.6)
-    voice("finale", FINALE_START + 6)
+    cue("pop", FINALE_START + 36, 0.6)
+    voice("finale", FINALE_START + 4)
 
     # ---------------- ducking da trilha
     mask = np.zeros(N)

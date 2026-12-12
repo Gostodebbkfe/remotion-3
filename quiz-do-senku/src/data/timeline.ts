@@ -12,17 +12,24 @@ export type Question = {
   vo: string;
 };
 
+export type LevelTransitionSpec = {
+  frames: number;
+  title: string;
+  button: string;
+  vo: string;
+};
+
 export type Level = {
   id: number;
   label: string;
   subtitle: string;
-  accent: string;
   questionFrames: number;
   cardIn: number;
   timerFrames: number;
   timerSeconds: number;
   tickEvery: number;
   questions: Question[];
+  transition?: LevelTransitionSpec;
 };
 
 export type ScheduledQuestion = Question & {
@@ -40,15 +47,34 @@ export type ScheduledQuestion = Question & {
   levelLabel: string;
 };
 
+export type ScheduledTransition = LevelTransitionSpec & {
+  levelId: number;
+  levelLabel: string;
+  subtitle: string;
+  start: number;
+  end: number;
+};
+
 export const INTRO_FRAMES = quiz.intro.frames;
 export const FINALE_FRAMES = quiz.finale.frames;
-export const FINALE_START = 0; // preenchido abaixo (const circular evitada)
-
 export const LEVELS = quiz.levels as Level[];
 
 const schedule: ScheduledQuestion[] = [];
+const transitions: ScheduledTransition[] = [];
 let cursor = INTRO_FRAMES;
+
 for (const level of LEVELS) {
+  if (level.transition) {
+    transitions.push({
+      ...level.transition,
+      levelId: level.id,
+      levelLabel: level.label,
+      subtitle: level.subtitle,
+      start: cursor,
+      end: cursor + level.transition.frames,
+    });
+    cursor += level.transition.frames;
+  }
   for (const q of level.questions) {
     schedule.push({
       ...q,
@@ -70,17 +96,14 @@ for (const level of LEVELS) {
 }
 
 export const QUESTIONS = schedule;
+export const TRANSITIONS = transitions;
 export const QUIZ_END = cursor;
 export const FINALE_START_FRAME = cursor;
+export const TOTAL_FRAMES = QUIZ_END + FINALE_FRAMES;
 
 export const AUDIO_SRC = staticFile('audio/final-mix.mp3');
 
-/** Início absoluto de cada nível (para as transições em starburst). */
-export const LEVEL_STARTS = LEVELS.map((_, i) => {
-  const before = QUESTIONS.filter((q) => q.level <= i + 1);
-  return i === 0 ? INTRO_FRAMES : before[before.length - LEVELS[i].questions.length].start;
-});
+export const QUESTIONS_BY_LEVEL = LEVELS.map((level) => QUESTIONS.filter((q) => q.level === level.id));
 
-export const QUESTIONS_BY_LEVEL = LEVELS.map((level) =>
-  QUESTIONS.filter((q) => q.level === level.id),
-);
+/** Início absoluto de cada nível (primeira pergunta). */
+export const LEVEL_STARTS = QUESTIONS_BY_LEVEL.map((rows) => rows[0].start);
