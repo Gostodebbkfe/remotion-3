@@ -38,6 +38,8 @@ interface Props {
   hideRightArm?: boolean;
   hideBothArms?: boolean;
   socks?: boolean;
+  serious?: boolean;
+  lookX?: number;
 }
 
 /**
@@ -56,7 +58,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
   mood = "rubHands",
   warmth = 0.5,
   sparkIntensity = 0,
-  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0, hideRightArm = false, hideBothArms = false, socks = false,
+  gesture = 0, wind = false, sniffing = false, walking = false, seated = false, speech = 0, pointBlend = 0, hideRightArm = false, hideBothArms = false, socks = false, serious = false, lookX = 0,
 }) => {
   const frame = useCurrentFrame();
 
@@ -184,7 +186,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
       <group position={[0, shockJump, 0]}>
         {/* === PERNAS JEANS + TÊNIS AZUL & MOSTARDA === */}
         {!seated && ([-1, 1] as const).map((s) => (
-          <group key={s} position={[s * 0.105, 0.078, walking ? Math.sin(frame*.18+s*1.57)*.07 : 0]} rotation={[walking ? Math.sin(frame*.18+s*1.57)*.14 : 0,0,0]}>
+          <group key={s} position={[s * 0.105, 0.078+(walking?Math.max(0,Math.sin(frame*.18+s*1.57))*.035:0), walking ? Math.sin(frame*.18+s*1.57)*.08 : 0]} rotation={[walking ? Math.sin(frame*.18+s*1.57)*.14 : 0,0,0]}>
             <mesh geometry={a.legGeo} castShadow>
               <meshStandardMaterial map={a.jeansTex} bumpMap={a.denimBump} bumpScale={0.01} roughness={0.86} />
             </mesh>
@@ -342,7 +344,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
             position={[0, 0.885, 0.015]}
             rotation={[
               mood === "rain" ? (gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? -.08 : gesture===2 ? -.10 : .035) : mood === "rubHands" ? 0.06 : -0.05 - sparkIntensity * 0.08,
-              mood === "shocked" ? 0.28 : mood === "rain" ? (gesture===13 ? -.10+.20*pointBlend : gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? .15 : gesture===1 ? .13 : Math.sin(frame*.035)*.04) : Math.sin(frame * 0.12) * 0.08,
+              lookX + (mood === "shocked" ? 0.20 : mood === "rain" ? (gesture===13 ? -.10+.20*pointBlend : gesture===10 ? .16 : sniffing ? -.08 + Math.sin(frame*.12)*.035 : gesture===4 ? .22 : gesture===5 ? .15 : gesture===1 ? .13 : Math.sin(frame*.035)*.04) : Math.sin(frame * 0.12) * 0.08),
               mood === "rain" ? (gesture===10 ? .16 : sniffing ? -.08+Math.sin(frame*.04)*.025 : Math.sin(frame*.04)*.025) : mood === "rubHands" ? rub * 0.035 : -0.08,
             ]}
           >
@@ -386,7 +388,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
               <group key={s} position={[s * 0.085, 0.02, 0.202]} rotation={[0, s * 0.18, 0]}>
                 <group scale={[mood === "shocked" ? 1.12 : 1, blink, 1]}>
                   <mesh scale={[1.04, 1.08, 0.76]}>
-                    <sphereGeometry args={[0.058, 20, 16]} />
+                    <sphereGeometry args={[0.058, 32, 24]} />
                     <meshStandardMaterial color="#ffffff" roughness={0.18} />
                   </mesh>
                   <mesh
@@ -396,6 +398,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
                     <circleGeometry args={[0.0395, 28]} />
                     <meshBasicMaterial map={a.irisTex} />
                   </mesh>
+                  <mesh position={[.019,.018,.0507]}><circleGeometry args={[.003,10]}/><meshBasicMaterial color="#ffffff"/></mesh>
                   <mesh position={[-.014,-.012,.0505]}><circleGeometry args={[.0035,12]}/><meshBasicMaterial color="#c9f4ff"/></mesh>
                   <mesh position={[mood === "shocked" ? 0.022 : 0.012, 0.014, 0.05]}>
                     <circleGeometry args={[0.0085, 12]} />
@@ -419,7 +422,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
 
             {/* Nariz arredondado */}
             <mesh position={[0, -0.032, 0.246]} scale={sniffing ? [1.0+Math.sin(frame*.12)*.07, .86+Math.sin(frame*.12)*.05, 1.0] : [0.98, 0.82, 0.96]}>
-              <sphereGeometry args={[0.028, 14, 12]} />
+              <sphereGeometry args={[0.028, 24, 18]} />
               <meshStandardMaterial color="#e5a687" roughness={0.55} />
             </mesh>
 
@@ -427,7 +430,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
             {sniffing&&[-1,1].map(side=><mesh key={side} position={[side*.011,-.043,.268]} rotation={[.5,0,side*.16]} scale={[.8,.5,1]}><sphereGeometry args={[.0045,8,6]}/><meshStandardMaterial color="#a86150"/></mesh>)}
             {/* Boca v5 (à frente da cabeça -> zero corte!) */}
             <group position={[0, -0.108, 0.232]}>
-              {speech>0 ? <group scale={[1.05,.18+speech*1.35,1]}><mesh><circleGeometry args={[.043,24]}/><meshBasicMaterial color="#4c1020"/></mesh><mesh position={[0,.025,.003]}><boxGeometry args={[.054,.012,.005]}/><meshBasicMaterial color="#fff"/></mesh><mesh position={[0,-.022,.004]} scale={[1,.55,1]}><circleGeometry args={[.022,16]}/><meshBasicMaterial color="#ef8a91"/></mesh><mesh position={[0,0,.003]}><torusGeometry args={[.043,.006,8,24]}/><meshStandardMaterial color="#b85d63"/></mesh></group> : gesture===10 ? <mesh position={[0,-.01,0]}><torusGeometry args={[.036,.005,8,24,Math.PI]}/><meshStandardMaterial color="#a75855"/></mesh> : sniffing ? <group><mesh rotation={[0,0,Math.PI/2-.08]}><capsuleGeometry args={[.005,.046,5,10]}/><meshStandardMaterial color="#a75855"/></mesh></group> : mood === "shocked" ? (
+              {serious ? <group position={[0,-.006,.003]} rotation={[0,0,Math.PI]}><mesh><torusGeometry args={[.033,.004,8,24,Math.PI]}/><meshStandardMaterial color="#a55b55" roughness={.55}/></mesh></group> : speech>0 ? <group scale={[1.05,.18+speech*1.35,1]}><mesh><circleGeometry args={[.043,24]}/><meshBasicMaterial color="#4c1020"/></mesh><mesh position={[0,.025,.003]}><boxGeometry args={[.054,.012,.005]}/><meshBasicMaterial color="#fff"/></mesh><mesh position={[0,-.022,.004]} scale={[1,.55,1]}><circleGeometry args={[.022,16]}/><meshBasicMaterial color="#ef8a91"/></mesh><mesh position={[0,0,.003]}><torusGeometry args={[.043,.006,8,24]}/><meshStandardMaterial color="#b85d63"/></mesh></group> : gesture===10 ? <mesh position={[0,-.01,0]}><torusGeometry args={[.036,.005,8,24,Math.PI]}/><meshStandardMaterial color="#a75855"/></mesh> : sniffing ? <group><mesh rotation={[0,0,Math.PI/2-.08]}><capsuleGeometry args={[.005,.046,5,10]}/><meshStandardMaterial color="#a75855"/></mesh></group> : mood === "shocked" ? (
                 /* "O" de susto com dentinhos! */
                 <group scale={[1.15, 1.12 + sparkIntensity * 0.35, 1]}>
                   <mesh>
@@ -472,7 +475,7 @@ export const TeoBuddyModel: React.FC<Props> = ({
 
             {/* Cabelo repicado volumoso + 17 mechas (testa e sobrancelhas livres!) */}
             <mesh position={[0, 0.092, -0.028]} rotation={[-0.22, 0, 0]} scale={[1.07, 1.03, 1.06]}>
-              <sphereGeometry args={[0.232, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.53]} />
+              <sphereGeometry args={[0.232, 40, 28, 0, Math.PI * 2, 0, Math.PI * 0.53]} />
               <meshStandardMaterial map={a.hairTex} roughness={0.5} />
             </mesh>
             <group position={[0, 0.032, -0.01]} rotation={[0,0,wind? Math.sin(frame*.18)*.045:0]} scale={[1.05, 1.03, 1.05]}>

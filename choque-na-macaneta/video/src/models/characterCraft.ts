@@ -334,12 +334,12 @@ export function getHeadLatheGeometry(key: string, kind: "boy" | "girl"): THREE.B
 
   const v2 = pts.map(([r, y]) => new THREE.Vector2(r, y));
   const curve = new THREE.SplineCurve(v2);
-  const sampled = curve.getPoints(28);
+  const sampled = curve.getPoints(48);
   // Garantir polos exatamente em r=0
   sampled[0].x = 0;
   sampled[sampled.length - 1].x = 0;
 
-  const geo = new THREE.LatheGeometry(sampled, 32);
+  const geo = new THREE.LatheGeometry(sampled, 48);
   geo.computeVertexNormals();
   geoCache.set(id, geo);
   return geo;
