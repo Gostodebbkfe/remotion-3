@@ -103,7 +103,7 @@ poses = '''/** Poses de câmera — UMA POR SET (ou por parada dentro do set). O
 const P = {
   // set 1 · maquete da cidade sobre a crista (set ~52 m de largura: câmera a 130–170 m)
   hookWide: orbit([0, 2, 1], 105, 18, 22),
-  hookPush: orbit([0, 2, 0], 84, 18, 18),
+  hookPush: orbit([0, 2, 0], 84, 25, 18),
   // set 2 · quatro zonas lado a lado; uma parada por etapa (cada zona ~14–18 m de largura)
   trailPose: orbit([-13, 2, 0], 58, -14, 11),
   quarryPose: orbit([2, 2, -4], 44, 18, 13),
@@ -117,10 +117,10 @@ const P = {
   terrHigh: orbit([0, 8, 0], 95, 0, 20),
   // set 5 · painel de muro poligonal (17 m de largura)
   wallWide: orbit([0, 3.5, 0], 52, 0, 9),
-  wallPush: orbit([0, 3.5, 0], 40, 0, 8),
+  wallPush: orbit([0, 4.3, 0], 46, 0, 10),
   // set 6 · escadaria das 16 fontes (34 m de comprimento no eixo z)
-  fountWide: orbit([0, 1.5, -2], 60, 0, 14),
-  fountClose: orbit([0, 0.5, 2], 22, 0, 6),
+  fountWide: orbit([0, 2.2, -4], 50, 0, 12),
+  fountClose: orbit([0, 1.0, 3], 26, 0, 8),
   // set 7/8 · ruínas + floresta (60 m de diâmetro com as árvores)
   ruinWide: orbit([0, 2, 1], 100, 14, 18),
   ruinHigh: orbit([0, 2.5, 0], 115, 14, 24),
@@ -145,8 +145,7 @@ cams = [
     'key(0, P.terrWide), key(end(3) - 1, P.terrHigh, "linear")',
     'key(0, P.wallWide), key(%s, P.wallWide, "linear"), key(%s, P.wallPush, "inOut"), key(end(4) - 1, P.wallPush, "linear")'
     % ('W("s5", 14)', 'W("s5", 17)'),
-    'key(0, P.fountWide), key(%s, P.fountWide, "linear"), key(%s, P.fountClose, "inOut"), key(end(5) - 1, P.fountClose, "linear")'
-    % ('W("s6", 13)', 'W("s6", 18)'),
+    'key(0, P.fountWide), key(end(5) - 1, P.fountClose, "linear")',
     'key(0, P.ruinWide), key(end(6) - 1, P.ruinHigh, "linear")',
     'key(0, P.todayWide), key(%s, P.todayWide, "linear"), key(%s, P.todayPush, "inOut"), key(%s, P.todayPush, "linear"), key(end(7) - 1, P.todayEnd, "linear")'
     % ('W("s8", 12)', 'W("s8", 15)', 'W("s8", 18)'),

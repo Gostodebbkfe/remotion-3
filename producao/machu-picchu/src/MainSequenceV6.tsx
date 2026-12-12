@@ -4,7 +4,7 @@ import { AnimatedCaptions } from "./components/AnimatedCaptions";
 import { BadgeLayer } from "./components/TechnicalBadge";
 import { scenes6 } from "./data/scenesV6";
 import { DURATION } from "./utils/timing";
-import { Background6, FadeOut6, FADE6, Grade6, SceneSet6, SceneWeather6 } from "./scenes6/common6";
+import { Background6, FadeOut6, FADE6, Grade6, HudTail6, SceneSet6, SceneWeather6 } from "./scenes6/common6";
 import type { SceneModule6 } from "./scenes6/types6";
 import { Gancho6 } from "./scenes6/Scene01";
 import { Pachacuti6 } from "./scenes6/Scene02";
@@ -45,9 +45,11 @@ export const MainSequenceV6: React.FC = () => {
             <Sequence name={`${sc.id} · clima`} from={i === 0 ? 0 : FADE6} durationInFrames={sc.durationInFrames} layout="none">
               <SceneWeather6 scene={sc} />
             </Sequence>
-            <Sequence name={`${sc.id} · 2D`} from={i === 0 ? 0 : FADE6} durationInFrames={sc.durationInFrames} layout="none">
-              {Overlay ? <Overlay scene={sc} /> : null}
-              <BadgeLayer badges={sc.badges} />
+            <Sequence name={`${sc.id} · 2D`} from={i === 0 ? 0 : FADE6} durationInFrames={sc.durationInFrames + tail} layout="none">
+              <HudTail6 tail={tail} dur={sc.durationInFrames}>
+                {Overlay ? <Overlay scene={sc} /> : null}
+                <BadgeLayer badges={sc.badges} />
+              </HudTail6>
             </Sequence>
           </Sequence>
         );

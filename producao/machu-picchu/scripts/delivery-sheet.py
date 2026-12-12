@@ -13,10 +13,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-import imageio_ffmpeg
+try:
+    import imageio_ffmpeg
+except ModuleNotFoundError:  # ambiente com ffmpeg de sistema não precisa do wheel
+    imageio_ffmpeg = None
 from PIL import Image, ImageDraw
 
-FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+FFMPEG = shutil.which("ffmpeg") or (imageio_ffmpeg.get_ffmpeg_exe() if imageio_ffmpeg else None)
+if not FFMPEG:
+    raise SystemExit("ffmpeg não encontrado no PATH e imageio-ffmpeg indisponível")
 ROOT = Path(__file__).resolve().parent.parent
 mp4, out = Path(sys.argv[1]), Path(sys.argv[2])
 SHEET = ROOT / "out" / "sheet"

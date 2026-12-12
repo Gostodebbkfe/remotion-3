@@ -48,7 +48,14 @@ export const project6 = (pose: { position: Vec3; target: Vec3; fov: number }, po
 /** Câmera do canvas v6 (dentro do <Sequence> da cena: useCurrentFrame é LOCAL, some o startFrame). */
 export const SceneCamera6: React.FC<{ i: number }> = ({ i }) => {
   const frame = useCurrentFrame();
-  usePose(cameraPoseAt6(frame + scenes6[i].startFrame));
+  // o set vive FADE6 quadros ALEM do corte (tail do crossfade): nesse rabo a câmera SEGURA a
+  // última pose da própria cena (antes consultava o trilho da cena seguinte = teleport no corte)
+  const sc = scenes6[i];
+  // no 1º frame de um render por faixa (chunks), useCurrentFrame pode vir GLOBAL antes do
+  // contexto do Sequence assentar: detecta (valor > dur+FADE só acontece nesse caso) e converte
+  const local = frame > sc.durationInFrames + FADE6 ? frame - sc.startFrame : frame;
+  const global = Math.min(sc.startFrame + local, sc.startFrame + sc.durationInFrames - 1);
+  usePose(cameraPoseAt6(global));
   return null;
 };
 
@@ -96,6 +103,13 @@ export const SceneSet6: React.FC<{ i: number; children: React.ReactNode }> = ({ 
       </SsaaCanvas>
     </AbsoluteFill>
   );
+};
+
+/** HUD da cena: durante o rabo do crossfade some em fade (sem pop de badges no corte). */
+export const HudTail6: React.FC<{ tail: number; dur: number; children: React.ReactNode }> = ({ tail, dur, children }) => {
+  const local = useCurrentFrame();
+  const op = tail > 0 ? 1 - clamp((local - dur) / tail, 0, 1) : 1;
+  return <AbsoluteFill style={{ opacity: op, pointerEvents: "none" }}>{children}</AbsoluteFill>;
 };
 
 /** Céu (DOM, atrás dos canvases): dia claro; escurece com a trilha storm (set 7). */
@@ -150,7 +164,7 @@ export const FadeOut6: React.FC = () => {
   const frame = useCurrentFrame();
   const fade = track6("fade", frame, 0);
   if (fade <= 0.001) return null;
-  return <AbsoluteFill style={{ background: "#0a0604", opacity: fade }} />;
+  return <AbsoluteFill style={{ background: "#0a0604", opacity: Math.min(1, fade * 1.15) }} />;
 };
 
 /** Grade de cor quente (mesma receita do v5). */

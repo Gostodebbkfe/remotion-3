@@ -20,7 +20,7 @@ const Overlay: React.FC<SceneProps6> = ({ scene }) => {
         x={620}
         y={880}
         width={400}
-        title="O QUE NINGUÉM VÊ"
+        title="CORTE DO SUBSOLO"
         opacity={vis(at(12), at(26))}
         rows={[
           { label: "solo fértil · 1,4 m", on: vis(at(16)) > 0.5, accent: PALETTE.soil },

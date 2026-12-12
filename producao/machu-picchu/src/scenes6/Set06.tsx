@@ -55,7 +55,7 @@ export const Set06: React.FC = () => {
     () =>
       Array.from({ length: NF }, (_, i) => {
         const o = clamp(fount * NF - i * 0.55, 0, 1);
-        return { p: [0, yOf(i) + 0.02 * o, zOf(i) + 0.1], s: [5.2, 0.02 + 0.16 * o, 1.15] };
+        return { p: [0, yOf(i) + 0.3 * o, zOf(i) + 0.1], s: [5.2, 0.02 + 0.16 * o, 1.5] };
       }),
     [],
   );
@@ -86,7 +86,7 @@ export const Set06: React.FC = () => {
       <Instanced items={pools} geometry={UNIT_BOX} material={mat(PALETTE.pool, { transparent: true, opacity: 0.85 * clamp(fount * 1.3, 0, 1), roughness: 0.25 })} color={null} />
       {/* jorros em cascata */}
       {jets.map((j, i) => (
-        <WaterSegment key={i} a={j.a} b={j.b} r={0.09} opacity={j.o * 0.9} />
+        <WaterSegment key={i} a={j.a} b={j.b} r={0.13} opacity={j.o * 0.9} />
       ))}
       {/* casa da nascente (norte) */}
       <group position={[-6, 0, -20]}>

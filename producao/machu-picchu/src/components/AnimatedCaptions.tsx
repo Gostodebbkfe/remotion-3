@@ -66,8 +66,8 @@ export const AnimatedCaptions: React.FC = () => {
   const page = PAGES.find((p) => frame >= p.from - 1 && frame < p.to);
   if (!page) return null;
   const t = frame - (page.from - 1);
-  const enter = interpolate(t, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const exit = clamp((frame - (page.to - 4)) / 4, 0, 1);
+  const enter = interpolate(t, [0, 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = clamp((frame - (page.to - 3)) / 3, 0, 1);
   return (
     <div
       style={{
@@ -100,7 +100,7 @@ export const AnimatedCaptions: React.FC = () => {
               color: w.key ? w.color : spoken ? "#ffffff" : "rgba(255,255,255,0.82)",
               WebkitTextStroke: `11px ${PALETTE.outline}`,
               paintOrder: "stroke fill",
-              textShadow: "0 7px 14px rgba(0,0,0,0.45)",
+              textShadow: "0 7px 14px rgba(0,0,0,0.5), 0 0 26px rgba(0,0,0,0.55)",
               display: "inline-block",
               scale: String(pop),
               translate: active ? "0px -4px" : "0px 0px",

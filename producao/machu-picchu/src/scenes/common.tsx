@@ -53,7 +53,7 @@ export const DimLine: React.FC<{ pose: CameraPose; a: Vec3; b: Vec3; text: strin
 };
 
 /** Régua vertical na lateral da tela (escala esquemática). */
-export const ScaleBar: React.FC<{ appear: number; topLabel: string; bottomLabel: string; color?: string; x?: number; height?: number; top?: number }> = ({ appear, topLabel, bottomLabel, color = PALETTE.accent, x = SAFE.side + 10, height = 520, top = 420 }) => {
+export const ScaleBar: React.FC<{ appear: number; topLabel: string; bottomLabel: string; color?: string; x?: number; height?: number; top?: number }> = ({ appear, topLabel, bottomLabel, color = PALETTE.accent, x = SAFE.side + 26, height = 520, top = 420 }) => {
   if (appear <= 0.002) return null;
   const stroke = { WebkitTextStroke: `6px ${PALETTE.outline}`, paintOrder: "stroke fill" as const };
   return (
@@ -62,8 +62,8 @@ export const ScaleBar: React.FC<{ appear: number; topLabel: string; bottomLabel:
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
         <div key={t} style={{ position: "absolute", left: 14, top: t * height - 2, width: 32, height: 4, background: color, boxShadow: "0 0 0 2px rgba(10,20,32,0.55)" }} />
       ))}
-      <div style={{ position: "absolute", left: 54, top: -18, fontFamily: "Montserrat", fontWeight: 800, fontSize: 28, color, whiteSpace: "pre", ...stroke }}>{topLabel}</div>
-      <div style={{ position: "absolute", left: 54, top: height - 18, fontFamily: "Montserrat", fontWeight: 800, fontSize: 28, color, whiteSpace: "pre", ...stroke }}>{bottomLabel}</div>
+      <div style={{ position: "absolute", left: 54, top: -18, fontFamily: "Montserrat", fontWeight: 800, fontSize: 34, color, whiteSpace: "pre", ...stroke }}>{topLabel}</div>
+      <div style={{ position: "absolute", left: 54, top: height - 18, fontFamily: "Montserrat", fontWeight: 800, fontSize: 34, color, whiteSpace: "pre", ...stroke }}>{bottomLabel}</div>
     </div>
   );
 };
@@ -94,7 +94,7 @@ export const InfoPanel: React.FC<{ x: number; y: number; width: number; title: s
     <div style={{ position: "absolute", left: cx, top: cy, width, opacity: Math.min(1, opacity), translate: `${(1 - Math.min(1, opacity)) * 24}px 0px`, padding: "18px 22px 16px", borderRadius: 22, background: "rgba(10, 20, 32, 0.84)", border: `3px solid ${accent}`, boxShadow: "0 10px 22px rgba(0,0,0,0.35)", pointerEvents: "none" }}>
       <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: titleSize, color: accent, letterSpacing: 0.5, marginBottom: 10, whiteSpace: "pre" }}>{title}</div>
       {rows.map((r, i) => (
-        <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, padding: "7px 0", borderTop: i ? "2px solid rgba(255,255,255,0.10)" : "none", opacity: r.on ? 1 : 0.32, fontFamily: "Montserrat", fontWeight: 800, fontSize: 32, color: "#ffffff", whiteSpace: "pre", ...stroke }}>
+        <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, padding: "7px 0", borderTop: i ? "2px solid rgba(255,255,255,0.10)" : "none", opacity: r.on ? 1 : 0.32, fontFamily: "Montserrat", fontWeight: 800, fontSize: 34, color: "#ffffff", whiteSpace: "pre", ...stroke }}>
           <span>{r.label}</span>
           {r.value ? <span style={{ color: r.accent ?? PALETTE.warning }}>{r.value}</span> : null}
         </div>
@@ -108,6 +108,9 @@ export const Tag: React.FC<{ x: number; y: number; text: string; appear: number;
   if (appear <= 0.002) return null;
   // pins ancorados no mundo: some quando o anchor sai da área segura (review v5: pins cortados na borda)
   if (x < 90 || x > 990 || y < 120 || y > 1830) return null;
+  // clamp horizontal pela largura estimada do texto (review v6.1: chip meio fora da tela)
+  const half = (text.length * size * 0.62) / 2 + size * 0.6;
+  x = Math.min(Math.max(x, half + 12), 1080 - half - 12);
   const a = Math.min(1, appear);
   return (
     <div style={{ position: "absolute", left: x, top: y, translate: "-50% -50%", scale: String(0.8 + 0.2 * a), opacity: a, padding: `${size * 0.3}px ${size * 0.6}px`, borderRadius: size * 0.5, background: "rgba(10, 20, 32, 0.86)", border: `3px solid ${accent}`, fontFamily: "Montserrat", fontWeight: 800, fontSize: size, color: "#ffffff", whiteSpace: "pre", boxShadow: "0 10px 22px rgba(0,0,0,0.35)", pointerEvents: "none" }}>

@@ -12,11 +12,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-import imageio_ffmpeg
+try:
+    import imageio_ffmpeg
+except ModuleNotFoundError:  # ambiente com ffmpeg de sistema não precisa do wheel
+    imageio_ffmpeg = None
 import numpy as np
 from PIL import Image, ImageDraw
 
-FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+FFMPEG = shutil.which("ffmpeg") or (imageio_ffmpeg.get_ffmpeg_exe() if imageio_ffmpeg else None)
+if not FFMPEG:
+    raise SystemExit("ffmpeg não encontrado no PATH e imageio-ffmpeg indisponível")
 ROOT = Path(__file__).resolve().parent.parent
 mp4, f0, f1 = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 crop = tuple(int(v) for v in sys.argv[4:8]) if len(sys.argv) >= 8 else (0, 350, 1080, 1300)  # x0 y0 x1 y1

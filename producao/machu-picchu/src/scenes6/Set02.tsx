@@ -98,7 +98,7 @@ export const Set02: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={MAT.path} position={[-13.5, 0.03, 1]} scale={[5.6, 0.1, 24]} rotation={[0, 0.32, 0]} receiveShadow />
         {/* rochas da beira */}
         <Instanced
-          items={Array.from({ length: 12 }, (_, i) => ({ p: [-21 + rand(`r${i}`) * 5, 0.18, 13 - rand(`rz${i}`) * 26], s: [0.8, 0.36, 0.7], r: [0, rand(`ry${i}`) * 3, 0] }))}
+          items={Array.from({ length: 12 }, (_, i) => ({ p: [-21 + rand(`r${i}`) * 5, 0.18, 13 - rand(`rz${i}`) * 26], s: [0.62 + rand(`rs${i}`) * 0.5, 0.3, 0.55 + rand(`rt${i}`) * 0.4], r: [0, rand(`ry${i}`) * 3, 0], c: PALETTE.stoneShade }))}
           geometry={UNIT_BOX}
           material={MAT.rock}
           color={null}
@@ -113,15 +113,15 @@ export const Set02: React.FC = () => {
       {/* ---- zona 2: pedreira ---- */}
       <group>
         {/* paredão escalonado */}
-        <mesh geometry={UNIT_BOX} material={MAT.rock} position={[1, 3.2, -6]} scale={[14, 6.4, 3.5]} castShadow receiveShadow />
-        <mesh geometry={UNIT_BOX} material={MAT.granite} position={[1, 1.1, -4.4]} scale={[14, 2.2, 2.6]} castShadow receiveShadow />
-        <mesh geometry={UNIT_BOX} material={MAT.rock} position={[1, 0.5, -2.6]} scale={[14.6, 1.0, 2.2]} receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.rock} position={[-3, 3.2, -6]} scale={[22, 6.4, 3.5]} castShadow receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.granite} position={[-3, 1.1, -4.4]} scale={[22, 2.2, 2.6]} castShadow receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.rock} position={[-3, 0.5, -2.6]} scale={[22.6, 1.0, 2.2]} receiveShadow />
         <Instanced items={blocks} geometry={UNIT_BOX} material={MAT.granite} color={null} shadow />
         <Walker pts={[[3.4, 0, 1.6], [3.4, 0, 1.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={blockOut > 0.02 && blockOut < 0.99 ? 1 : 0.15} rate={1.6} />
         <Walker pts={[[5.6, 0, 2.4], [5.6, 0, 2.4]]} u={0} color="#7a4a22" mode="hammer" ph={0.6} moving={blockOut > 0.02 && blockOut < 0.99 ? 1 : 0.15} rate={1.6} />
         {/* lascas no chão */}
         <Instanced
-          items={Array.from({ length: 14 }, (_, i) => ({ p: [rand(`q${i}`) * 9 - 2, 0.12, rand(`qz${i}`) * 6 - 1], s: [0.5, 0.24, 0.4], r: [0, rand(`qr${i}`) * 3, 0], c: PALETTE.chips }))}
+          items={Array.from({ length: 14 }, (_, i) => ({ p: [rand(`q${i}`) * 9 - 2, 0.12, rand(`qz${i}`) * 6 - 1], s: [0.5, 0.24, 0.4], r: [0, rand(`qr${i}`) * 3, 0], c: "#a89e8c" }))}
           geometry={UNIT_BOX}
           material={mat("#ffffff")}
           color={null}

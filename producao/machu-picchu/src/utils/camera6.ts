@@ -56,7 +56,13 @@ export const cameraPoseAt6 = (frame: number): CameraPose => {
   const quake = Math.min(1, Math.max(0, track6("quake.on", frame, 0)));
   const amp = quake > 0 ? quake * Math.min(0.5, Math.max(0.08, distance * 0.012)) : 0;
   const sh: Vec3 = [amp * Math.sin(frame * 1.3), amp * 0.7 * Math.sin(frame * 1.7 + 1), amp * 0.5 * Math.sin(frame * 1.1 + 2)];
-  const position = sphericalToPosition(target, distance, azimuth, elevation);
+  // deriva viva contínua (review v6.1): push-in linear lento + balanço senoidal mínimo — nenhum
+  // hold fica 100% parado; amplitude pequena o bastante para não virar "câmera bêbada"
+  const lt = local / (rail.end - rail.start);
+  const driftAz = 0.032 * Math.sin((2 * Math.PI * local) / (6.8 * 30) + rail.start * 0.13);
+  const driftEl = 0.01 * Math.sin((2 * Math.PI * local) / (8.9 * 30) + rail.start * 0.07 + 1.1);
+  const push = 1 - 0.055 * lt + 0.004 * Math.sin((2 * Math.PI * local) / (5.9 * 30) + 0.5);
+  const position = sphericalToPosition(target, distance * push, azimuth + driftAz, elevation + driftEl);
   return {
     position: [position[0] + sh[0], position[1] + sh[1], position[2] + sh[2]],
     target: [target[0] + sh[0], target[1] + sh[1], target[2] + sh[2]],
