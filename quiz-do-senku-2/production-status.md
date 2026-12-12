@@ -9,7 +9,7 @@
 | Trilha 140 BPM (60 s) + 10 efeitos | ✅ |
 | Narração (14 falas, cortadas por pergunta) | ✅ |
 | Mix + ducking + masterização | ✅ |
-| Render H.264 + AAC | ✅ 57 MB · 60,00 s · CRF 22 |
+| Render H.264 + AAC | ✅ 57 MB · 60,00 s · CRF 22 (v3: perguntas bobas 1–9, degrau na 10–12) |
 | Revisão de frames (stills + contact sheet do mp4) | ✅ 22 frames conferidos |
 
 ## Números conferidos

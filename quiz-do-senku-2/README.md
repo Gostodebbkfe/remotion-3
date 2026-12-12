@@ -4,7 +4,7 @@ Vídeo de quiz vertical para YouTube Shorts, **60 segundos exatos**, 1080×1920,
 
 Referência de linguagem visual: um mockup de app de quiz em estilo anime *cel shading* (raios radiais, meio-tom de quadrinhos, cartão branco com contorno preto grosso, cronômetro circular, mascote no canto inferior esquerdo).
 
-Mesma linguagem do vol. 1 (Desafio Científico), **outros temas**: história, geografia, artes, tecnologia e esportes.
+Mesma linguagem do vol. 1, mas com **perguntas bobas** ("quantos dias tem uma semana?", "qual animal faz miau?") até a 9ª — e um degrau de dificuldade da 10ª em diante.
 
 Entregável: [`video/quiz-do-senku-2.mp4`](./video/quiz-do-senku-2.mp4).
 
@@ -43,20 +43,22 @@ Cada pergunta segue o mesmo ciclo: cartão entra → etiqueta de categoria → c
 
 | # | Nível | Categoria | Pergunta | Resposta |
 | --- | --- | --- | --- | --- |
-| 01 | 1 | HISTÓRIA | Em que ano o Brasil foi descoberto? | 1500 |
-| 02 | 1 | GEOGRAFIA | Qual o maior país da América do Sul? | BRASIL |
-| 03 | 1 | ARTES | Quem pintou o quadro Abaporu? | TARSILA |
-| 04 | 2 | HISTÓRIA | Quem foi o 1º presidente do Brasil? | DEODORO |
-| 05 | 2 | GEOGRAFIA | Qual é o deserto mais seco do mundo? | ATACAMA |
-| 06 | 2 | TECNOLOGIA | Qual empresa criou o Windows? | MICROSOFT |
-| 07 | 2 | ESPORTES | Quantos jogadores tem no vôlei? | 6 |
-| 08 | 3 | HISTÓRIA | Em que ano caiu o Muro de Berlim? | 1989 |
-| 09 | 3 | GEOGRAFIA | Qual país tem mais fusos horários? | FRANÇA |
-| 10 | 3 | TECNOLOGIA | Qual foi o 1º computador eletrônico? | ENIAC |
-| 11 | 3 | ARTES | Quem compôs a Nona Sinfonia? | BEETHOVEN |
-| 12 | 3 | ESPORTES | Quantas Copas o Brasil ganhou? | 5 |
+| 01 | 1 | CURIOSIDADES | Quantos dias tem uma semana? | 7 |
+| 02 | 1 | ANIMAIS | Qual animal faz miau? | GATO |
+| 03 | 1 | CURIOSIDADES | Qual é a cor do céu em um dia limpo? | AZUL |
+| 04 | 2 | CORPO HUMANO | Quantos dedos tem uma mão? | 5 |
+| 05 | 2 | CARROS | Quantas rodas tem um carro? | 4 |
+| 06 | 2 | CURIOSIDADES | Qual é a cor da banana madura? | AMARELA |
+| 07 | 2 | PORTUGUÊS | Quantas letras tem a palavra sol? | 3 |
+| 08 | 3 | ANIMAIS | Qual é o animal mais alto do mundo? | GIRAFA |
+| 09 | 3 | GEOMETRIA | Quantos lados tem um triângulo? | 3 |
+| 10 | 3 | MATEMÁTICA | Quanto é 12 vezes 12? | 144 |
+| 11 | 3 | ASTRONOMIA | Qual planeta é o mais perto do Sol? | MERCÚRIO |
+| 12 | 3 | BIOLOGIA | Quantos cromossomos tem o ser humano? | 46 |
 
-Cores das categorias: HISTÓRIA `#8C3D0E` · GEOGRAFIA `#0F7B6C` · ARTES `#C2185B` · TECNOLOGIA `#1B5FD9` · ESPORTES `#1565C0`.
+Da 1ª à 9ª a pergunta é boba de propósito (resposta imediata); da 10ª em diante ela sobe um degrau — ainda dentro dos 3 segundos, mas exigindo pensar.
+
+Cores das categorias: CURIOSIDADES `#E2231A` · ANIMAIS `#15A64A` · CORPO HUMANO `#C2185B` · CARROS `#1565C0` · PORTUGUÊS `#7A1BB8` · GEOMETRIA `#0F7B6C` · MATEMÁTICA `#1B5FD9` · ASTRONOMIA `#F07C00` · BIOLOGIA `#0E7A2E`.
 
 ## Personagem
 

@@ -15,9 +15,9 @@ Voz: masculina, jovem, confiante e provocadora, pt-BR. A narração lê a pergun
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
-| 01 | HISTÓRIA | Em que ano o Brasil foi descoberto? | **1500** | "Em que ano o Brasil foi descoberto?" |
-| 02 | GEOGRAFIA | Qual o maior país da América do Sul? | **BRASIL** | "Qual o maior país da América do Sul?" |
-| 03 | ARTES | Quem pintou o quadro Abaporu? | **TARSILA** | "Quem pintou o quadro Abaporu?" |
+| 01 | CURIOSIDADES | Quantos dias tem uma semana? | **7** | "Quantos dias tem uma semana?" |
+| 02 | ANIMAIS | Qual animal faz miau? | **GATO** | "Qual animal faz miau?" |
+| 03 | CURIOSIDADES | Qual é a cor do céu em um dia limpo? | **AZUL** | "Qual é a cor do céu em um dia limpo?" |
 
 ## Chamada do nível 2 — 15,9 a 18,5 s
 
@@ -30,10 +30,10 @@ e o mascote gritando.
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
-| 04 | HISTÓRIA | Quem foi o 1º presidente do Brasil? | **DEODORO** | "Quem foi o primeiro presidente do Brasil?" |
-| 05 | GEOGRAFIA | Qual é o deserto mais seco do mundo? | **ATACAMA** | "Qual é o deserto mais seco do mundo?" |
-| 06 | TECNOLOGIA | Qual empresa criou o Windows? | **MICROSOFT** | "Qual empresa criou o Windows?" |
-| 07 | ESPORTES | Quantos jogadores tem no vôlei? | **6** | "Quantos jogadores tem no vôlei?" |
+| 04 | CORPO HUMANO | Quantos dedos tem uma mão? | **5** | "Quantos dedos tem uma mão?" |
+| 05 | CARROS | Quantas rodas tem um carro? | **4** | "Quantas rodas tem um carro?" |
+| 06 | CURIOSIDADES | Qual é a cor da banana madura? | **AMARELA** | "Qual é a cor da banana madura?" |
+| 07 | PORTUGUÊS | Quantas letras tem a palavra sol? | **3** | "Quantas letras tem a palavra sol?" |
 
 ## Chamada do nível 3 — 34,1 a 36,7 s
 
@@ -42,15 +42,15 @@ Mesmo formato: "**ESTÁ PREPARADO PRO NÍVEL 3?**" · "**ENTÃO VAMOS LÁ!**" ·
 
 ## Nível 3 — 36,7 a 56,2 s · 3 s por pergunta · fundo rosa e roxo
 
-O cronômetro fica vermelho no fim do tempo e o Senku entra em pânico.
+O nível abre ainda com duas perguntas bobas (8 e 9) e **sobe o degrau nas três últimas**: 12×12, planeta mais perto do Sol e cromossomos humanos. O cronômetro fica vermelho no fim do tempo e o Senku entra em pânico.
 
 | # | Categoria | Pergunta | Resposta | VO |
 | --- | --- | --- | --- | --- |
-| 08 | HISTÓRIA | Em que ano caiu o Muro de Berlim? | **1989** | "Em que ano caiu o Muro de Berlim?" |
-| 09 | GEOGRAFIA | Qual país tem mais fusos horários? | **FRANÇA** | "Qual país tem mais fusos horários?" |
-| 10 | TECNOLOGIA | Qual foi o 1º computador eletrônico? | **ENIAC** | "Qual foi o primeiro computador eletrônico?" |
-| 11 | ARTES | Quem compôs a Nona Sinfonia? | **BEETHOVEN** | "Quem compôs a Nona Sinfonia?" |
-| 12 | ESPORTES | Quantas Copas o Brasil ganhou? | **5** | "Quantas Copas o Brasil ganhou?" |
+| 08 | ANIMAIS | Qual é o animal mais alto do mundo? | **GIRAFA** | "Qual é o animal mais alto do mundo?" |
+| 09 | GEOMETRIA | Quantos lados tem um triângulo? | **3** | "Quantos lados tem um triângulo?" |
+| 10 | MATEMÁTICA | Quanto é 12 vezes 12? | **144** | "Quanto é doze vezes doze?" |
+| 11 | ASTRONOMIA | Qual planeta é o mais perto do Sol? | **MERCÚRIO** | "Qual planeta é o mais perto do Sol?" |
+| 12 | BIOLOGIA | Quantos cromossomos tem o ser humano? | **46** | "Quantos cromossomos tem o ser humano?" |
 
 ## Final — 56,2 a 60 s
 

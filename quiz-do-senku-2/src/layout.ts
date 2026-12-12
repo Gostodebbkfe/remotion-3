@@ -16,11 +16,15 @@ export const LAYOUT = {
 };
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  'HISTÓRIA': '#8C3D0E',
-  'GEOGRAFIA': '#0F7B6C',
-  'ARTES': '#C2185B',
-  'TECNOLOGIA': '#1B5FD9',
-  'ESPORTES': '#1565C0',
+  'CURIOSIDADES': '#E2231A',
+  'ANIMAIS': '#15A64A',
+  'CORPO HUMANO': '#C2185B',
+  'CARROS': '#1565C0',
+  'PORTUGUÊS': '#7A1BB8',
+  'GEOMETRIA': '#0F7B6C',
+  'MATEMÁTICA': '#1B5FD9',
+  'ASTRONOMIA': '#F07C00',
+  'BIOLOGIA': '#0E7A2E',
 };
 
 export const categoryColor = (c: string) => CATEGORY_COLORS[c] ?? '#1B5FD9';

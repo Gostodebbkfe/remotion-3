@@ -18,22 +18,22 @@
       "tickEvery": 30,
       "questions": [
         {
-          "category": "HISTÓRIA",
-          "text": "EM QUE ANO O BRASIL FOI DESCOBERTO?",
-          "answer": "1500",
-          "vo": "Em que ano o Brasil foi descoberto?"
+          "category": "CURIOSIDADES",
+          "text": "QUANTOS DIAS TEM UMA SEMANA?",
+          "answer": "7",
+          "vo": "Quantos dias tem uma semana?"
         },
         {
-          "category": "GEOGRAFIA",
-          "text": "QUAL O MAIOR PAÍS DA AMÉRICA DO SUL?",
-          "answer": "BRASIL",
-          "vo": "Qual o maior país da América do Sul?"
+          "category": "ANIMAIS",
+          "text": "QUAL ANIMAL FAZ MIAU?",
+          "answer": "GATO",
+          "vo": "Qual animal faz miau?"
         },
         {
-          "category": "ARTES",
-          "text": "QUEM PINTOU O QUADRO ABAPORU?",
-          "answer": "TARSILA",
-          "vo": "Quem pintou o quadro Abaporu?"
+          "category": "CURIOSIDADES",
+          "text": "QUAL É A COR DO CÉU EM UM DIA LIMPO?",
+          "answer": "AZUL",
+          "vo": "Qual é a cor do céu em um dia limpo?"
         }
       ],
       "vo": "Quanto é seis mais sete? Quantas patas tem uma aranha? Qual é a fórmula da água?"
@@ -55,28 +55,28 @@
       },
       "questions": [
         {
-          "category": "HISTÓRIA",
-          "text": "QUEM FOI O 1º PRESIDENTE DO BRASIL?",
-          "answer": "DEODORO",
-          "vo": "Quem foi o primeiro presidente do Brasil?"
+          "category": "CORPO HUMANO",
+          "text": "QUANTOS DEDOS TEM UMA MÃO?",
+          "answer": "5",
+          "vo": "Quantos dedos tem uma mão?"
         },
         {
-          "category": "GEOGRAFIA",
-          "text": "QUAL É O DESERTO MAIS SECO DO MUNDO?",
-          "answer": "ATACAMA",
-          "vo": "Qual é o deserto mais seco do mundo?"
+          "category": "CARROS",
+          "text": "QUANTAS RODAS TEM UM CARRO?",
+          "answer": "4",
+          "vo": "Quantas rodas tem um carro?"
         },
         {
-          "category": "TECNOLOGIA",
-          "text": "QUAL EMPRESA CRIOU O WINDOWS?",
-          "answer": "MICROSOFT",
-          "vo": "Qual empresa criou o Windows?"
+          "category": "CURIOSIDADES",
+          "text": "QUAL É A COR DA BANANA MADURA?",
+          "answer": "AMARELA",
+          "vo": "Qual é a cor da banana madura?"
         },
         {
-          "category": "ESPORTES",
-          "text": "QUANTOS JOGADORES TEM NO VÔLEI?",
-          "answer": "6",
-          "vo": "Quantos jogadores tem no vôlei?"
+          "category": "PORTUGUÊS",
+          "text": "QUANTAS LETRAS TEM A PALAVRA SOL?",
+          "answer": "3",
+          "vo": "Quantas letras tem a palavra sol?"
         }
       ],
       "vo": "Qual é a unidade de força? Qual planeta é o mais quente? Qual gás a planta absorve? Qual é a raiz quadrada de oitenta e um?"
@@ -98,34 +98,34 @@
       },
       "questions": [
         {
-          "category": "HISTÓRIA",
-          "text": "EM QUE ANO CAIU O MURO DE BERLIM?",
-          "answer": "1989",
-          "vo": "Em que ano caiu o Muro de Berlim?"
+          "category": "ANIMAIS",
+          "text": "QUAL É O ANIMAL MAIS ALTO DO MUNDO?",
+          "answer": "GIRAFA",
+          "vo": "Qual é o animal mais alto do mundo?"
         },
         {
-          "category": "GEOGRAFIA",
-          "text": "QUAL PAÍS TEM MAIS FUSOS HORÁRIOS?",
-          "answer": "FRANÇA",
-          "vo": "Qual país tem mais fusos horários?"
+          "category": "GEOMETRIA",
+          "text": "QUANTOS LADOS TEM UM TRIÂNGULO?",
+          "answer": "3",
+          "vo": "Quantos lados tem um triângulo?"
         },
         {
-          "category": "TECNOLOGIA",
-          "text": "QUAL FOI O 1º COMPUTADOR ELETRÔNICO?",
-          "answer": "ENIAC",
-          "vo": "Qual foi o primeiro computador eletrônico?"
+          "category": "MATEMÁTICA",
+          "text": "QUANTO É 12 VEZES 12?",
+          "answer": "144",
+          "vo": "Quanto é doze vezes doze?"
         },
         {
-          "category": "ARTES",
-          "text": "QUEM COMPÔS A NONA SINFONIA?",
-          "answer": "BEETHOVEN",
-          "vo": "Quem compôs a Nona Sinfonia?"
+          "category": "ASTRONOMIA",
+          "text": "QUAL PLANETA É O MAIS PERTO DO SOL?",
+          "answer": "MERCÚRIO",
+          "vo": "Qual planeta é o mais perto do Sol?"
         },
         {
-          "category": "ESPORTES",
-          "text": "QUANTAS COPAS O BRASIL GANHOU?",
-          "answer": "5",
-          "vo": "Quantas Copas o Brasil ganhou?"
+          "category": "BIOLOGIA",
+          "text": "QUANTOS CROMOSSOMOS TEM O SER HUMANO?",
+          "answer": "46",
+          "vo": "Quantos cromossomos tem o ser humano?"
         }
       ],
       "vo": "Quem criou a relatividade? Qual órgão produz insulina? Que elemento tem símbolo F e? Quantos planetas no Sistema Solar? Quanto é quinze por cento de duzentos?"
