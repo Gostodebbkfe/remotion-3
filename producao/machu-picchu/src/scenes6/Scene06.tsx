@@ -16,7 +16,7 @@ const Overlay: React.FC<SceneProps6> = ({ scene }) => {
   return (
     <>
       {nascente.visible ? <Tag x={nascente.x} y={nascente.y} text="NASCENTE" appear={vis(at(8), at(14))} accent={PALETTE.info} size={30} /> : null}
-      <DimLine pose={pose} a={[-6, 0.6, -18]} b={[0, 0.5, 15]} text="749 M · 3%" appear={vis(at(12), at(26))} color={PALETTE.accent} />
+      <DimLine pose={pose} a={[-6, 0.6, -18]} b={[0, 0.5, 4]} text="749 M · 3%" appear={vis(at(12), at(26))} color={PALETTE.accent} />
       {pe.visible ? <Tag x={pe.x} y={pe.y} text="16 FONTES" appear={vis(at(23))} accent={PALETTE.positive} size={34} /> : null}
     </>
   );

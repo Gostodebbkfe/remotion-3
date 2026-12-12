@@ -145,7 +145,7 @@ export const CropTufts: React.FC<{ spots: Array<[number, number, number]>; t: nu
 export const WaterSegment: React.FC<{ a: Vec3; b: Vec3; r?: number; opacity?: number }> = ({ a, b, r = 0.16, opacity = 1 }) => {
   const s = useMemo(() => segment(a as Vec3, b as Vec3, r), [a, b, r]);
   if (opacity <= 0.02) return null;
-  return <Instanced items={[s]} geometry={UNIT_CYLINDER} material={opacity < 1 ? mat(PALETTE.pool, { transparent: true, opacity, roughness: 0.3 }) : MAT.water} color={null} />;
+  return <Instanced items={[s]} geometry={UNIT_CYLINDER} material={opacity < 1 ? mat("#2f7f8f", { transparent: true, opacity: opacity * 0.8, roughness: 0.12 }) : MAT.water} color={null} />;
 };
 
 /** Pessoa que anda ao longo de um caminho: posição interpolada + yaw do trecho, passo na cadência real. */

@@ -11,14 +11,12 @@ const Set = Set03;
 
 const Overlay: React.FC<SceneProps6> = ({ scene }) => {
   const { pose, at, vis } = useSceneClock6(scene);
-  const corte = project6(pose, [0, -3, 6.6]);
   const dreno = project6(pose, [3, -7.4, 2.6]);
   return (
     <>
-      {corte.visible ? <Tag x={corte.x} y={corte.y - 220} text="60% DA OBRA" appear={vis(at(10), at(20))} accent={PALETTE.positive} size={36} /> : null}
       <InfoPanel
-        x={620}
-        y={880}
+        x={660}
+        y={660}
         width={400}
         title="CORTE DO SUBSOLO"
         opacity={vis(at(12), at(26))}

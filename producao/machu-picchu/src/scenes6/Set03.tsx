@@ -54,7 +54,7 @@ export const Set03: React.FC = () => {
       const x = X0 + 2 + rand(`dx${i}`) * (W - 4);
       const cycle = ((frame * 0.9 + rand(`dp${i}`) * 240) % 240) / 240; // 8 s por travessia
       const y = 2.5 - cycle * (2.5 + 8.4);
-      if (y > -9) out.push({ p: [x, y, 6.8], s: [0.22, 0.42, 0.22], c: PALETTE.pool });
+      if (y > -9) out.push({ p: [x, y, 6.25], s: [0.16, 0.34, 0.16], c: PALETTE.pool });
     }
     return out;
   }, [flow, frame]);

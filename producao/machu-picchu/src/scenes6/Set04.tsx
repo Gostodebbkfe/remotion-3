@@ -69,7 +69,7 @@ export const Set04: React.FC = () => {
       const cyc = ((frame * 1.1 + i * 24) % 120) / 120;
       const x = -12.4 + rand(`fx${i}`) * 3.6;
       const y = 2.6 - cyc * 3.2;
-      out.push({ p: [x, y, 12.9 + rand(`fz${i}`) * 1.2 - 0.6], s: [0.2, 0.34, 0.2], c: cyc > 0.85 ? PALETTE.pool : "#9fd4e8" });
+      out.push({ p: [x, y, 13.2 + rand(`fz${i}`) * 0.2], s: [0.16, 0.3, 0.16], c: cyc > 0.85 ? PALETTE.pool : "#9fd4e8" });
     }
     return out;
   }, [flow, frame]);

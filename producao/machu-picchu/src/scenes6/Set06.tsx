@@ -83,7 +83,7 @@ export const Set06: React.FC = () => {
         shadow
       />
       {/* água nas bacias */}
-      <Instanced items={pools} geometry={UNIT_BOX} material={mat(PALETTE.pool, { transparent: true, opacity: 0.85 * clamp(fount * 1.3, 0, 1), roughness: 0.25 })} color={null} />
+      <Instanced items={pools} geometry={UNIT_BOX} material={mat("#2f7f8f", { transparent: true, opacity: 0.7 * clamp(fount * 1.3, 0, 1), roughness: 0.12 })} color={null} />
       {/* jorros em cascata */}
       {jets.map((j, i) => (
         <WaterSegment key={i} a={j.a} b={j.b} r={0.13} opacity={j.o * 0.9} />

@@ -37,7 +37,7 @@ export const Instanced: React.FC<{
     m.count = items.length;
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  }, [items, colors]);
+  }); // sem deps: reaplica matrizes/cores a cada frame (stale de mount no renderMedia — review v6.3)
   return <instancedMesh ref={ref} args={[geometry, material, n]} castShadow={shadow} receiveShadow={shadow} frustumCulled={false} />;
 };
 
