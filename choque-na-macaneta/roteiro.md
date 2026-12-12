@@ -1,27 +1,23 @@
-# Por que a maçaneta dá choque?
+# Por que a maçaneta dá choque? — versão curta
 
-Vídeo vertical em português, com gancho protagonizado por Téo, narração e legendas. A cena do tapete é um exemplo: o sinal da carga e o sentido de transferência dependem dos materiais e das condições. As cargas e os campos na animação são representações ilustrativas, fora de escala.
+Vídeo vertical em português, com Téo no gancho, explicação direta e legendas sincronizadas. Duração aproximada: 50 segundos. O tapete é um exemplo: o sinal da carga e o sentido da transferência dependem dos materiais e das condições. As cargas e a faísca são ilustrações fora de escala.
 
 ## Narração
-Ai! Por que eu levei um choque só de encostar na maçaneta?
+Ai! Por que eu levei choque na maçaneta?
 
-Isso pode acontecer quando cargas elétricas se acumulam no seu corpo. E uma pista pode estar bem debaixo dos seus pés.
+Parece mágica, mas a resposta pode estar debaixo dos seus pés!
 
-Ao caminhar de meias sobre um tapete, os materiais entram em contato e se separam várias vezes. Nesse processo, elétrons podem passar de um material para o outro.
+Ao andar pelo tapete, o contato com seus pés pode transferir elétrons, pequenas partículas com carga elétrica.
 
-Elétrons têm carga negativa. Se você recebe elétrons extras, seu corpo fica com excesso de carga negativa. Se perde elétrons, fica com carga positiva.
+Aí seu corpo acumula eletricidade estática. Quando o ar está seco, essa carga pode ficar ali por mais tempo.
 
-Essa carga pode permanecer por um tempo, especialmente quando o ar está seco e você está isolado do chão por certos materiais.
+Mas quando seu dedo chega perto da maçaneta de metal, acontece isto!
 
-Quando seu dedo chega perto da maçaneta metálica, as cargas se reorganizam. O campo elétrico no pequeno espaço entre os dois fica intenso.
+Uma faísca minúscula pode pular pelo ar e redistribuir a carga. É esse estalinho que você sente!
 
-Às vezes, antes mesmo do toque, uma faísca atravessa o ar. A carga se redistribui rapidamente: é a descarga eletrostática que você sente como um estalinho.
+Quer diminuir os sustos? Evite arrastar os pés e mantenha a umidade do ambiente moderada.
 
-Em dias secos, esse choque pode acontecer mais. A umidade facilita a dissipação gradual das cargas, dificultando seu acúmulo.
-
-Para reduzir os sustos, umidifique o ambiente quando estiver muito seco e experimente trocar o calçado ou evitar arrastar os pés no tapete.
-
-Esse pequeno choque estático é diferente de um choque causado pela rede elétrica. Nunca toque em fios expostos ou aparelhos danificados!
+Mas atenção! Esse choque estático não é igual ao da tomada. Nunca toque em fios expostos!
 
 ## Fontes e segurança
 - [Oregon State University — eletrização e indução](https://boxsand.physics.oregonstate.edu/sites/boxsand.physics.oregonstate.edu/files/Media-2/ph203_su17/labs/ph203_su17_lab3_Electric%20Force.pdf).

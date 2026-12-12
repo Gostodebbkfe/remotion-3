@@ -2,148 +2,130 @@
   "scenes": [
     {
       "start": 0,
-      "end": 4.032
+      "end": 3.495
     },
     {
-      "start": 4.032,
-      "end": 11.994
+      "start": 3.495,
+      "end": 8.342
     },
     {
-      "start": 11.994,
-      "end": 22.357
+      "start": 8.342,
+      "end": 16.248
     },
     {
-      "start": 22.357,
-      "end": 32.901
+      "start": 16.248,
+      "end": 23.616
     },
     {
-      "start": 32.901,
-      "end": 40.862
+      "start": 23.616,
+      "end": 28.9
     },
     {
-      "start": 40.862,
-      "end": 50.062
+      "start": 28.9,
+      "end": 36.355
     },
     {
-      "start": 50.062,
-      "end": 62.568
+      "start": 36.355,
+      "end": 43.083
     },
     {
-      "start": 62.568,
-      "end": 71.031
-    },
-    {
-      "start": 71.031,
-      "end": 79.93
-    },
-    {
-      "start": 79.93,
-      "end": 88.328
+      "start": 43.083,
+      "end": 50.15
     }
   ],
   "caps": [
     {
-      "start": 0.2,
-      "end": 0.65,
+      "start": 0.22,
+      "end": 0.74,
       "text": "Ai!"
     },
     {
-      "start": 0.97,
-      "end": 3.55,
-      "text": "Por que eu levei um choque só de encostar na maçaneta?"
+      "start": 1.16,
+      "end": 3.05,
+      "text": "Por que eu levei choque na maçaneta?"
     },
     {
-      "start": 4.24,
-      "end": 8.12,
-      "text": "Isso pode acontecer quando cargas elétricas se acumulam no seu corpo."
+      "start": 3.73,
+      "end": 4.87,
+      "text": "Parece mágica,"
     },
     {
-      "start": 8.62,
-      "end": 11.54,
-      "text": "E uma pista pode estar bem debaixo dos seus pés."
+      "start": 5.14,
+      "end": 7.98,
+      "text": "mas a resposta pode estar debaixo dos seus pés!"
     },
     {
-      "start": 12.21,
-      "end": 17.87,
-      "text": "Ao caminhar de meias sobre um tapete, os materiais entram em contato e se separam várias vezes."
+      "start": 8.55,
+      "end": 9.94,
+      "text": "Ao andar pelo tapete,"
     },
     {
-      "start": 18.3,
-      "end": 21.9,
-      "text": "Nesse processo, elétrons podem passar de um material para o outro."
+      "start": 10.17,
+      "end": 13.16,
+      "text": "o contato com seus pés pode transferir elétrons,"
     },
     {
-      "start": 22.58,
-      "end": 24.42,
-      "text": "Elétrons têm carga negativa."
+      "start": 13.44,
+      "end": 15.8,
+      "text": "pequenas partículas com carga elétrica."
     },
     {
-      "start": 24.9,
-      "end": 29.34,
-      "text": "Se você recebe elétrons extras, seu corpo fica com excesso de carga negativa."
+      "start": 16.49,
+      "end": 19.32,
+      "text": "Aí seu corpo acumula eletricidade estática."
     },
     {
-      "start": 29.78,
-      "end": 32.42,
-      "text": "Se perde elétrons, fica com carga positiva."
+      "start": 19.77,
+      "end": 23.2,
+      "text": "Quando o ar está seco, essa carga pode ficar ali por mais tempo."
     },
     {
-      "start": 33.13,
-      "end": 40.42,
-      "text": "Essa carga pode permanecer por um tempo, especialmente quando o ar está seco e você está isolado do chão por certos materiais."
+      "start": 23.87,
+      "end": 27.1,
+      "text": "Mas quando seu dedo chega perto da maçaneta de metal,"
     },
     {
-      "start": 41.08,
-      "end": 45.49,
-      "text": "Quando seu dedo chega perto da maçaneta metálica, as cargas se reorganizam."
+      "start": 27.37,
+      "end": 28.47,
+      "text": "acontece isto!"
     },
     {
-      "start": 45.94,
-      "end": 49.6,
-      "text": "O campo elétrico no pequeno espaço entre os dois fica intenso."
+      "start": 29.16,
+      "end": 33.9,
+      "text": "Uma faísca minúscula pode pular pelo ar e redistribuir a carga."
     },
     {
-      "start": 50.34,
-      "end": 54.66,
-      "text": "Às vezes, antes mesmo do toque, uma faísca atravessa o ar."
+      "start": 34.23,
+      "end": 36.0,
+      "text": "É esse estalinho que você sente!"
     },
     {
-      "start": 55.35,
-      "end": 62.08,
-      "text": "A carga se redistribui rapidamente: é a descarga eletrostática que você sente como um estalinho."
+      "start": 36.57,
+      "end": 38.0,
+      "text": "Quer diminuir os sustos?"
     },
     {
-      "start": 62.79,
-      "end": 65.55,
-      "text": "Em dias secos, esse choque pode acontecer mais."
+      "start": 38.3,
+      "end": 42.7,
+      "text": "Evite arrastar os pés e mantenha a umidade do ambiente moderada."
     },
     {
-      "start": 65.95,
-      "end": 70.56,
-      "text": "A umidade facilita a dissipação gradual das cargas, dificultando seu acúmulo."
+      "start": 43.3,
+      "end": 44.21,
+      "text": "Mas atenção!"
     },
     {
-      "start": 71.25,
-      "end": 75.32,
-      "text": "Para reduzir os sustos, umidifique o ambiente quando estiver muito seco"
+      "start": 44.58,
+      "end": 47.36,
+      "text": "Esse choque estático não é igual ao da tomada."
     },
     {
-      "start": 75.64,
-      "end": 79.46,
-      "text": "e experimente trocar o calçado ou evitar arrastar os pés no tapete."
-    },
-    {
-      "start": 80.17,
-      "end": 84.34,
-      "text": "Esse pequeno choque estático é diferente de um choque causado pela rede elétrica."
-    },
-    {
-      "start": 84.75,
-      "end": 87.9,
-      "text": "Nunca toque em fios expostos ou aparelhos danificados!"
+      "start": 47.72,
+      "end": 49.8,
+      "text": "Nunca toque em fios expostos!"
     }
   ],
-  "frames": 2650,
+  "frames": 1505,
   "speech": [
     0.0,
     0.0,
@@ -152,17 +134,20 @@
     0.0,
     0.0,
     0.0,
-    0.391,
-    0.71,
-    0.716,
-    0.843,
+    0.0,
+    0.0,
+    0.684,
+    0.724,
+    0.766,
+    0.877,
+    0.736,
+    0.99,
     1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.614,
-    0.157,
-    0.007,
+    0.718,
+    0.329,
+    0.052,
+    0.028,
+    0.005,
     0.0,
     0.0,
     0.0,
@@ -175,82 +160,63 @@
     0.0,
     0.0,
     0.0,
-    0.91,
-    1.0,
-    0.555,
     0.0,
     0.0,
-    0.113,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.909,
-    0.068,
-    0.227,
-    0.967,
-    0.905,
-    1.0,
-    0.7,
-    0.781,
-    0.481,
-    0.2,
-    0.29,
-    0.311,
-    0.326,
-    0.28,
-    0.241,
-    1.0,
-    1.0,
-    0.599,
+    0.003,
+    0.871,
+    0.497,
+    0.101,
     0.0,
+    0.013,
+    0.188,
+    0.412,
+    1.0,
+    0.892,
+    0.658,
+    0.888,
+    0.807,
+    0.367,
+    0.004,
+    1.0,
+    0.996,
+    1.0,
+    0.295,
+    0.92,
+    1.0,
+    1.0,
+    0.657,
+    0.658,
+    0.513,
+    0.867,
+    1.0,
+    0.567,
+    0.26,
+    0.056,
+    0.094,
+    0.124,
+    0.545,
+    0.815,
+    0.975,
+    0.805,
+    0.544,
+    1.0,
+    0.75,
+    0.765,
+    0.829,
+    0.518,
+    0.698,
+    1.0,
+    0.561,
+    0.797,
+    1.0,
+    1.0,
+    0.97,
+    0.33,
     0.0,
-    0.037,
-    0.216,
-    0.578,
-    0.321,
-    0.269,
-    0.299,
-    0.309,
-    0.23,
-    1.0,
-    1.0,
-    1.0,
-    0.37,
-    0.22,
-    0.41,
-    1.0,
-    1.0,
-    0.536,
-    0.035,
-    1.0,
-    1.0,
-    0.353,
-    0.289,
-    0.0,
-    0.83,
-    1.0,
-    0.674,
-    0.98,
-    0.777,
-    0.771,
-    1.0,
-    0.535,
-    0.418,
-    0.341,
-    0.76,
-    1.0,
-    0.845,
-    1.0,
-    1.0,
-    0.804,
-    0.289,
-    0.0,
-    0.147,
-    0.303,
-    0.038,
-    0.0,
+    0.022,
+    0.379,
+    0.262,
+    0.087,
     0.0,
     0.0,
     0.0,
