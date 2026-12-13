@@ -1,0 +1,23 @@
+from pathlib import Path
+import json,subprocess,tempfile,soundfile as sf,numpy as np
+p=Path(__file__).resolve().parents[2];ff=str(p/'video/node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg');sr=24000
+chunks=[['Ai! Por que esse gelo','grudou no meu dedo?'],['O segredo está numa camada fininha','de umidade que existe na superfície da pele.'],['Quando um gelo bem frio encosta no dedo,','ele retira calor dessa umidade.','Uma parte dela pode congelar rapidinho.'],['Forma-se uma pequena ponte de gelo','entre a pele e o cubo.','É ela que faz os dois ficarem presos','por um momento!'],['Mas o calor do dedo ajuda','a derreter essa ponte,','e o cubo acaba se soltando.'],['Se algo congelado grudar na sua pele,','não puxe à força:','use água morna para soltar com cuidado.','Comenta aí se isso já aconteceu com você!']]
+audio=[];scenes=[];caps=[];cursor=0
+with tempfile.TemporaryDirectory() as d:
+ for i,parts in enumerate(chunks):
+  dst=Path(d)/'a.wav';subprocess.run([ff,'-v','error','-y','-i',str(p/'audio'/f'{i+1:02}.wav'),'-ar',str(sr),'-ac','1',str(dst)],check=True)
+  a,_=sf.read(dst,dtype='float32');dur=len(a)/sr;scenes.append({'start':round(cursor,3),'end':round(cursor+dur+.15,3)})
+  # Locate natural short pauses around proportional speech positions.
+  energy=np.array([np.sqrt(np.mean(a[j:j+480]**2)) for j in range(0,len(a),480)])
+  weights=[len(x) for x in parts];bounds=[.10];acc=0
+  for w in weights[:-1]:
+   acc+=w; target=dur*acc/sum(weights);lo=max(int((target-.38)*50),int(bounds[-1]*50)+12);hi=min(len(energy)-1,int((target+.38)*50));b=(lo+int(np.argmin(energy[lo:hi]))) /50 if hi>lo else target;bounds.append(b)
+  bounds.append(dur-.05)
+  for j,part in enumerate(parts):caps.append({'start':round(cursor+bounds[j],2),'end':round(cursor+bounds[j+1]-.025,2),'text':part})
+  audio.extend([a,np.zeros(int(.15*sr),np.float32)]);cursor+=dur+.15
+mix=np.concatenate(audio)
+mix=np.clip(mix,-.98,.98);frames=int(np.ceil(len(mix)/sr*30));mix=np.pad(mix,(0,int(frames/30*sr)-len(mix)));sf.write(p/'video/public/audio/master.wav',mix,sr,subtype='PCM_16')
+speech=[]
+for i in range(frames):
+ x=mix[i*800:(i+1)*800];r=np.sqrt(np.mean(x*x)) if len(x) else 0;speech.append(round(float(np.clip((r-.013)*7,0,1)),3))
+(p/'video/src/data.json').write_text(json.dumps({'scenes':scenes,'caps':caps,'frames':frames,'speech':speech},ensure_ascii=False,indent=2));print('frames',frames,'scenes',scenes)

@@ -1,0 +1,33 @@
+{
+  "name": "como-aviao-voa-video",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Vídeo 3D vertical sobre como os aviões voam",
+  "scripts": {
+    "dev": "remotion studio --host 0.0.0.0 --port 3000 --no-open",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/stills.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.2.5",
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.1.0",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "@sparticuz/chromium": "158.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.8.0"
+  }
+}
