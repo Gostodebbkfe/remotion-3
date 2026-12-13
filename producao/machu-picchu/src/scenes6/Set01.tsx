@@ -25,13 +25,14 @@ export const CITY_HOUSES: HouseSpec[] = [
   // templo do sol e residência real, maiores, ao norte da praça
   { p: [-1.5, 0, -2.5], w: 7.4, d: 5.6, h: 3.4, yaw: 0 },
   { p: [7, 0, -2.5], w: 6.2, d: 5.0, h: 3.0, yaw: 0 },
-  // setor externo: miolo mais denso, como na foto clássica (ajuste do usuário v6.7)
-  { p: [-16, 0, -6], w: 4.4, d: 3.6, h: 2.2, yaw: 0.15 },
-  { p: [16, 0, -10], w: 4.6, d: 3.6, h: 2.3, yaw: -0.1 },
-  { p: [-9, 0, -13], w: 5.0, d: 3.8, h: 2.4, yaw: 0.05 },
-  { p: [0, 0, 15], w: 5.2, d: 4.0, h: 2.5, yaw: 0 },
-  { p: [-16, 0, 4], w: 4.4, d: 3.4, h: 2.2, yaw: -0.12 },
-  { p: [16, 0, 3], w: 4.8, d: 3.6, h: 2.4, yaw: 0.08 },
+  // setor externo: miolo mais denso (foto clássica) em LOTES LIVRES — nenhum casa dentro de
+  // muros/perímetro (ajuste do usuário v6.8): todos |x|<=15.3, |z|<=13.8, folga >=0.3 m
+  { p: [-13, 0, -9], w: 4.6, d: 3.6, h: 2.2, yaw: 0.15 },
+  { p: [13, 0, -12], w: 4.4, d: 3.4, h: 2.3, yaw: -0.1 },
+  { p: [-3.5, 0, -14], w: 4.6, d: 3.4, h: 2.4, yaw: 0.05 },
+  { p: [12, 0, 12], w: 4.6, d: 3.6, h: 2.5, yaw: 0 },
+  { p: [-12, 0, 12], w: 4.6, d: 3.6, h: 2.2, yaw: -0.12 },
+  { p: [8, 0, -13.5], w: 4.4, d: 3.2, h: 2.4, yaw: 0.08 },
 ];
 
 /** Muros baixos do setor urbano (cercam a praça) — reusado pelo set 7/8 como ruínas. */
@@ -41,7 +42,7 @@ export const lowWalls = (seed: string, h = 1.1): Instance[] => {
     [-17, -14, -17, 14],
     [17, -14, 17, 14],
     [-17, 15, 17, 15],
-    [-5, -5, 5, -5], // mureta da praça
+    [-5, -6.4, 5, -6.4], // mureta da praça (norte do templo, sem invadir a casa)
   ];
   return runs.map(([x0, z0, x1, z1], i) => {
     const dx = x1 - x0;

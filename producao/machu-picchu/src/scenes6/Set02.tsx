@@ -13,10 +13,12 @@ import { CropTufts, Ground, MAT, Walker, mat, useGFrame, walkPoint } from "./set
 //   zona rampas   x 6..20    (bloco vence a ladeira degrau por degrau, equipe puxando)
 //   zona topo     x 12..26   (terraços-plataforma prontos, com cultivos)
 
-// trilha RETA do rio até desaparecer atrás do paredão da pedreira (ajuste do usuário v6.7)
+// trilha RETA: a coluna sobe da PLANÍCIE do rio (sul) até o pátio da pedreira — para ANTES do
+// paredão, sem atravessar a rocha (ajustes do usuário v6.7/v6.8)
 const PORTER_PATH: Vec3[] = [
+  [-6, 0, 28],
   [-6, 0, 16],
-  [-6, 0, -14],
+  [-6, 0, -11],
 ];
 
 const LLAMA_PATH: Vec3[] = PORTER_PATH.map(([x, y, z]) => [x + 1.8, y, z + 0.9] as Vec3);
@@ -98,7 +100,16 @@ export const Set02: React.FC = () => {
       <Ground r={40} skirt={24} />
       {/* ---- zona 1: trilha do rio ---- */}
       <group>
-        <mesh geometry={UNIT_BOX} material={MAT.path} position={[-6, 0.03, 1]} scale={[5.6, 0.1, 32]} receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.path} position={[-6, 0.03, 8.5]} scale={[5.6, 0.1, 40]} receiveShadow />
+        {/* planície do rio ao sul: várzea + curso d'água de onde a coluna parte */}
+        <mesh geometry={UNIT_BOX} material={MAT.grass} position={[-6, 0.05, 26]} scale={[40, 0.12, 12]} receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.water} position={[-6, 0.14, 31]} scale={[40, 0.1, 3.4]} receiveShadow />
+        <Instanced
+          items={Array.from({ length: 8 }, (_, i) => ({ p: [-22 + i * 5.4 + rand(`vv${i}`) * 2, 0.3, 29.2 + rand(`vw${i}`) * 3.4], s: [0.3, 0.7 + rand(`vh${i}`) * 0.5, 0.3], c: "#6f8f57" }))}
+          geometry={UNIT_BOX}
+          material={MAT.crop}
+          color={null}
+        />
         {/* rochas da beira */}
         <Instanced
           items={Array.from({ length: 12 }, (_, i) => ({ p: [-9.4 + rand(`r${i}`) * 0.9, 0.18, 14 - i * 2.4], s: [0.62 + rand(`rs${i}`) * 0.5, 0.3, 0.55 + rand(`rt${i}`) * 0.4], r: [0, rand(`ry${i}`) * 3, 0], c: PALETTE.stoneShade }))}
@@ -124,10 +135,11 @@ export const Set02: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={MAT.rock} position={[5, 6.6, -10.4]} scale={[11, 2.2, 2.6]} castShadow />
         <mesh geometry={UNIT_BOX} material={MAT.rock} position={[2, 0.5, -6.6]} scale={[18.6, 1.0, 2.2]} receiveShadow />
         <Instanced items={blocks} geometry={UNIT_BOX} material={MAT.granite} color={null} shadow />
-        <Walker pts={[[3.4, 0, -2.4], [3.4, 0, -2.4]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={blockOut > 0.02 && blockOut < 0.99 ? 1 : 0.15} rate={1.6} />
-        {/* operários buscando as pedras: vai-e-vem face->canteiro com bloco nas costas */}
-        <Walker pts={[[1.5, 0, -5.5], [5.5, 0, 0.5]]} u={shuttle} color="#7a4a22" mode="carry" ph={0.4} rate={2.4} opacity={clamp(blockOut * 2, 0, 1)} />
-        <Walker pts={[[4.5, 0, -5.8], [7.5, 0, -0.5]]} u={1 - shuttle} color="#96492f" mode="carry" ph={0.9} rate={2.2} opacity={clamp(blockOut * 2 - 0.2, 0, 1)} />
+        <Walker pts={[[3.4, 0, -2.4], [3.4, 0, -2.4]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={blockOut > 0.02 && blockOut < 0.96 ? 1 : 0} rate={1.6} opacity={1 - clamp((blockOut - 0.94) * 12, 0, 1)} />
+        {/* operários buscando as pedras: vai-e-vem face->canteiro com bloco nas costas;
+            vivem só na janela da pedreira — depois param e saem de cena (ajuste v6.8) */}
+        <Walker pts={[[1.5, 0, -5.5], [5.5, 0, 0.5]]} u={shuttle} color="#7a4a22" mode="carry" ph={0.4} rate={2.4} opacity={clamp(blockOut * 4, 0, 1) * (1 - clamp((blockOut - 0.94) * 12, 0, 1))} />
+        <Walker pts={[[4.5, 0, -5.8], [7.5, 0, -0.5]]} u={1 - shuttle} color="#96492f" mode="carry" ph={0.9} rate={2.2} opacity={clamp(blockOut * 4 - 0.2, 0, 1) * (1 - clamp((blockOut - 0.94) * 12, 0, 1))} />
         {/* lascas no chão */}
         <Instanced
           items={Array.from({ length: 14 }, (_, i) => ({ p: [rand(`q${i}`) * 9 - 2, 0.12, rand(`qz${i}`) * 6 - 1], s: [0.5, 0.24, 0.4], r: [0, rand(`qr${i}`) * 3, 0], c: "#a89e8c" }))}
