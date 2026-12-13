@@ -2,123 +2,213 @@
   "scenes": [
     {
       "start": 0,
-      "end": 3.83
+      "end": 6.83
     },
     {
-      "start": 3.83,
-      "end": 9.94
+      "start": 6.83,
+      "end": 12.94
     },
     {
-      "start": 9.94,
-      "end": 18.61
+      "start": 12.94,
+      "end": 21.61
     },
     {
-      "start": 18.61,
-      "end": 26.84
+      "start": 21.61,
+      "end": 29.84
     },
     {
-      "start": 26.84,
-      "end": 32.51
+      "start": 29.84,
+      "end": 35.51
     },
     {
-      "start": 32.51,
-      "end": 42.18
+      "start": 35.51,
+      "end": 45.18
     }
   ],
   "caps": [
     {
-      "start": 0.1,
-      "end": 1.54,
+      "start": 3.1,
+      "end": 4.54,
       "text": "Ai! Por que esse gelo"
     },
     {
-      "start": 1.56,
-      "end": 3.61,
+      "start": 4.56,
+      "end": 6.61,
       "text": "grudou no meu dedo?"
     },
     {
-      "start": 3.93,
-      "end": 6.0,
+      "start": 6.93,
+      "end": 9.0,
       "text": "O segredo está numa camada fininha"
     },
     {
-      "start": 6.03,
-      "end": 9.71,
+      "start": 9.03,
+      "end": 12.71,
       "text": "de umidade que existe na superfície da pele."
     },
     {
-      "start": 10.04,
-      "end": 13.1,
+      "start": 13.04,
+      "end": 16.1,
       "text": "Quando um gelo bem frio encosta no dedo,"
     },
     {
-      "start": 13.12,
-      "end": 15.5,
+      "start": 16.12,
+      "end": 18.5,
       "text": "ele retira calor dessa umidade."
     },
     {
-      "start": 15.52,
-      "end": 18.39,
+      "start": 18.52,
+      "end": 21.39,
       "text": "Uma parte dela pode congelar rapidinho."
     },
     {
-      "start": 18.71,
-      "end": 21.33,
+      "start": 21.71,
+      "end": 24.33,
       "text": "Forma-se uma pequena ponte de gelo"
     },
     {
-      "start": 21.35,
-      "end": 22.95,
+      "start": 24.35,
+      "end": 25.95,
       "text": "entre a pele e o cubo."
     },
     {
-      "start": 22.97,
-      "end": 25.61,
+      "start": 25.97,
+      "end": 28.61,
       "text": "É ela que faz os dois ficarem presos"
     },
     {
-      "start": 25.63,
-      "end": 26.62,
+      "start": 28.63,
+      "end": 29.62,
       "text": "por um momento!"
     },
     {
-      "start": 26.94,
-      "end": 28.32,
+      "start": 29.94,
+      "end": 31.32,
       "text": "Mas o calor do dedo ajuda"
     },
     {
-      "start": 28.34,
-      "end": 30.44,
+      "start": 31.34,
+      "end": 33.44,
       "text": "a derreter essa ponte,"
     },
     {
-      "start": 30.46,
-      "end": 32.29,
+      "start": 33.46,
+      "end": 35.29,
       "text": "e o cubo acaba se soltando."
     },
     {
-      "start": 32.61,
-      "end": 35.28,
+      "start": 35.61,
+      "end": 38.28,
       "text": "Se algo congelado grudar na sua pele,"
     },
     {
-      "start": 35.31,
-      "end": 36.52,
+      "start": 38.31,
+      "end": 39.52,
       "text": "não puxe à força:"
     },
     {
-      "start": 36.55,
-      "end": 39.45,
+      "start": 39.55,
+      "end": 42.45,
       "text": "use água morna para soltar com cuidado."
     },
     {
-      "start": 39.47,
-      "end": 41.95,
+      "start": 42.47,
+      "end": 44.95,
       "text": "Comenta aí se isso já aconteceu com você!"
     }
   ],
-  "frames": 1266,
+  "frames": 1356,
   "speech": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0.0,
     0.0,
     0.0,
