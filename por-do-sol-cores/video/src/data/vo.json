@@ -1,0 +1,1219 @@
+{
+  "s1": {
+    "file": "audio/vo/s1.wav",
+    "seconds": 1.455,
+    "text": "Por que a Lua me segue?",
+    "words": [
+      {
+        "text": "Por",
+        "start": 0.03,
+        "end": 0.228
+      },
+      {
+        "text": "que",
+        "start": 0.24,
+        "end": 0.438
+      },
+      {
+        "text": "a",
+        "start": 0.451,
+        "end": 0.563
+      },
+      {
+        "text": "Lua",
+        "start": 0.57,
+        "end": 0.768
+      },
+      {
+        "text": "me",
+        "start": 0.781,
+        "end": 0.936
+      },
+      {
+        "text": "segue?",
+        "start": 0.946,
+        "end": 1.392
+      }
+    ]
+  },
+  "s2": {
+    "file": "audio/vo/s2.wav",
+    "seconds": 3.87,
+    "text": "Quer deixá-la para trás? Parece que basta andar rápido ou acelerar.",
+    "words": [
+      {
+        "text": "Quer",
+        "start": 0.03,
+        "end": 0.218
+      },
+      {
+        "text": "deixá-la",
+        "start": 0.229,
+        "end": 0.626
+      },
+      {
+        "text": "para",
+        "start": 0.651,
+        "end": 0.893
+      },
+      {
+        "text": "trás?",
+        "start": 0.908,
+        "end": 1.168
+      },
+      {
+        "text": "Parece",
+        "start": 1.425,
+        "end": 1.814
+      },
+      {
+        "text": "que",
+        "start": 1.839,
+        "end": 2.004
+      },
+      {
+        "text": "basta",
+        "start": 2.015,
+        "end": 2.31
+      },
+      {
+        "text": "andar",
+        "start": 2.329,
+        "end": 2.624
+      },
+      {
+        "text": "rápido",
+        "start": 2.643,
+        "end": 3.032
+      },
+      {
+        "text": "ou",
+        "start": 3.057,
+        "end": 3.187
+      },
+      {
+        "text": "acelerar.",
+        "start": 3.195,
+        "end": 3.792
+      }
+    ]
+  },
+  "s3": {
+    "file": "audio/vo/s3.wav",
+    "seconds": 5.166,
+    "text": "Só que postes e árvores passam voando, mas a Lua segue parada na janela.",
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.03,
+        "end": 0.198
+      },
+      {
+        "text": "que",
+        "start": 0.208,
+        "end": 0.422
+      },
+      {
+        "text": "postes",
+        "start": 0.436,
+        "end": 0.863
+      },
+      {
+        "text": "e",
+        "start": 0.891,
+        "end": 1.012
+      },
+      {
+        "text": "árvores",
+        "start": 1.02,
+        "end": 1.569
+      },
+      {
+        "text": "passam",
+        "start": 1.604,
+        "end": 2.032
+      },
+      {
+        "text": "voando,",
+        "start": 2.059,
+        "end": 2.553
+      },
+      {
+        "text": "mas",
+        "start": 2.835,
+        "end": 3.045
+      },
+      {
+        "text": "a",
+        "start": 3.058,
+        "end": 3.178
+      },
+      {
+        "text": "Lua",
+        "start": 3.186,
+        "end": 3.396
+      },
+      {
+        "text": "segue",
+        "start": 3.409,
+        "end": 3.784
+      },
+      {
+        "text": "parada",
+        "start": 3.808,
+        "end": 4.302
+      },
+      {
+        "text": "na",
+        "start": 4.334,
+        "end": 4.498
+      },
+      {
+        "text": "janela.",
+        "start": 4.509,
+        "end": 5.102
+      }
+    ]
+  },
+  "s4": {
+    "file": "audio/vo/s4.wav",
+    "seconds": 4.7,
+    "text": "Será que te persegue? Duas pessoas em sentidos opostos veem o mesmo efeito.",
+    "words": [
+      {
+        "text": "Será",
+        "start": 0.03,
+        "end": 0.28
+      },
+      {
+        "text": "que",
+        "start": 0.296,
+        "end": 0.455
+      },
+      {
+        "text": "te",
+        "start": 0.465,
+        "end": 0.59
+      },
+      {
+        "text": "persegue?",
+        "start": 0.598,
+        "end": 1.117
+      },
+      {
+        "text": "Duas",
+        "start": 1.395,
+        "end": 1.629
+      },
+      {
+        "text": "pessoas",
+        "start": 1.644,
+        "end": 2.072
+      },
+      {
+        "text": "em",
+        "start": 2.099,
+        "end": 2.25
+      },
+      {
+        "text": "sentidos",
+        "start": 2.26,
+        "end": 2.797
+      },
+      {
+        "text": "opostos",
+        "start": 2.831,
+        "end": 3.327
+      },
+      {
+        "text": "veem",
+        "start": 3.358,
+        "end": 3.593
+      },
+      {
+        "text": "o",
+        "start": 3.608,
+        "end": 3.718
+      },
+      {
+        "text": "mesmo",
+        "start": 3.725,
+        "end": 4.069
+      },
+      {
+        "text": "efeito.",
+        "start": 4.091,
+        "end": 4.635
+      }
+    ]
+  },
+  "s5": {
+    "file": "audio/vo/s5.wav",
+    "seconds": 4.795,
+    "text": "Teste num poste a dez metros. Ande dez metros: gira quarenta e cinco graus.",
+    "words": [
+      {
+        "text": "Teste",
+        "start": 0.02,
+        "end": 0.362
+      },
+      {
+        "text": "num",
+        "start": 0.384,
+        "end": 0.575
+      },
+      {
+        "text": "poste",
+        "start": 0.588,
+        "end": 0.93
+      },
+      {
+        "text": "a",
+        "start": 0.951,
+        "end": 1.06
+      },
+      {
+        "text": "dez",
+        "start": 1.067,
+        "end": 1.259
+      },
+      {
+        "text": "metros.",
+        "start": 1.271,
+        "end": 1.745
+      },
+      {
+        "text": "Ande",
+        "start": 2.005,
+        "end": 2.318
+      },
+      {
+        "text": "dez",
+        "start": 2.338,
+        "end": 2.537
+      },
+      {
+        "text": "metros:",
+        "start": 2.55,
+        "end": 3.011
+      },
+      {
+        "text": "gira",
+        "start": 3.285,
+        "end": 3.539
+      },
+      {
+        "text": "quarenta",
+        "start": 3.555,
+        "end": 4.005
+      },
+      {
+        "text": "e",
+        "start": 4.033,
+        "end": 4.125
+      },
+      {
+        "text": "cinco",
+        "start": 4.131,
+        "end": 4.42
+      },
+      {
+        "text": "graus.",
+        "start": 4.438,
+        "end": 4.745
+      }
+    ]
+  },
+  "s6": {
+    "file": "audio/vo/s6.wav",
+    "seconds": 5.728,
+    "text": "A casa a cem metros gira quase seis graus; a montanha mal mexe. É paralaxe.",
+    "words": [
+      {
+        "text": "A",
+        "start": 0.03,
+        "end": 0.167
+      },
+      {
+        "text": "casa",
+        "start": 0.176,
+        "end": 0.555
+      },
+      {
+        "text": "a",
+        "start": 0.579,
+        "end": 0.717
+      },
+      {
+        "text": "cem",
+        "start": 0.726,
+        "end": 0.967
+      },
+      {
+        "text": "metros",
+        "start": 0.983,
+        "end": 1.466
+      },
+      {
+        "text": "gira",
+        "start": 1.497,
+        "end": 1.876
+      },
+      {
+        "text": "quase",
+        "start": 1.9,
+        "end": 2.331
+      },
+      {
+        "text": "seis",
+        "start": 2.359,
+        "end": 2.653
+      },
+      {
+        "text": "graus;",
+        "start": 2.671,
+        "end": 3.093
+      },
+      {
+        "text": "a",
+        "start": 3.35,
+        "end": 3.466
+      },
+      {
+        "text": "montanha",
+        "start": 3.473,
+        "end": 4.04
+      },
+      {
+        "text": "mal",
+        "start": 4.076,
+        "end": 4.28
+      },
+      {
+        "text": "mexe.",
+        "start": 4.293,
+        "end": 4.708
+      },
+      {
+        "text": "É",
+        "start": 4.985,
+        "end": 5.077
+      },
+      {
+        "text": "paralaxe.",
+        "start": 5.083,
+        "end": 5.668
+      }
+    ]
+  },
+  "s7": {
+    "file": "audio/vo/s7.wav",
+    "seconds": 3.975,
+    "text": "Espera! Agora vem o choque: quantas Terras cabem até a Lua?",
+    "words": [
+      {
+        "text": "Espera!",
+        "start": 0.025,
+        "end": 0.457
+      },
+      {
+        "text": "Agora",
+        "start": 0.77,
+        "end": 1.09
+      },
+      {
+        "text": "vem",
+        "start": 1.111,
+        "end": 1.261
+      },
+      {
+        "text": "o",
+        "start": 1.27,
+        "end": 1.356
+      },
+      {
+        "text": "choque:",
+        "start": 1.361,
+        "end": 1.708
+      },
+      {
+        "text": "quantas",
+        "start": 2.03,
+        "end": 2.454
+      },
+      {
+        "text": "Terras",
+        "start": 2.481,
+        "end": 2.863
+      },
+      {
+        "text": "cabem",
+        "start": 2.887,
+        "end": 3.228
+      },
+      {
+        "text": "até",
+        "start": 3.25,
+        "end": 3.509
+      },
+      {
+        "text": "a",
+        "start": 3.525,
+        "end": 3.634
+      },
+      {
+        "text": "Lua?",
+        "start": 3.641,
+        "end": 3.922
+      }
+    ]
+  },
+  "s8": {
+    "file": "audio/vo/s8.wav",
+    "seconds": 4.573,
+    "text": "No céu, parece perto, logo atrás das nuvens. Só que não!",
+    "words": [
+      {
+        "text": "No",
+        "start": 0.025,
+        "end": 0.294
+      },
+      {
+        "text": "céu,",
+        "start": 0.311,
+        "end": 0.761
+      },
+      {
+        "text": "parece",
+        "start": 1.035,
+        "end": 1.487
+      },
+      {
+        "text": "perto,",
+        "start": 1.516,
+        "end": 1.919
+      },
+      {
+        "text": "logo",
+        "start": 2.265,
+        "end": 2.534
+      },
+      {
+        "text": "atrás",
+        "start": 2.551,
+        "end": 2.857
+      },
+      {
+        "text": "das",
+        "start": 2.877,
+        "end": 3.048
+      },
+      {
+        "text": "nuvens.",
+        "start": 3.059,
+        "end": 3.483
+      },
+      {
+        "text": "Só",
+        "start": 3.76,
+        "end": 3.939
+      },
+      {
+        "text": "que",
+        "start": 3.95,
+        "end": 4.179
+      },
+      {
+        "text": "não!",
+        "start": 4.193,
+        "end": 4.529
+      }
+    ]
+  },
+  "s9": {
+    "file": "audio/vo/s9.wav",
+    "seconds": 6.04,
+    "text": "Na média, são trezentos e oitenta e quatro mil quilômetros: cerca de trinta Terras lado a lado.",
+    "words": [
+      {
+        "text": "Na",
+        "start": 0.025,
+        "end": 0.177
+      },
+      {
+        "text": "média,",
+        "start": 0.187,
+        "end": 0.594
+      },
+      {
+        "text": "são",
+        "start": 0.87,
+        "end": 1.041
+      },
+      {
+        "text": "trezentos",
+        "start": 1.052,
+        "end": 1.565
+      },
+      {
+        "text": "e",
+        "start": 1.598,
+        "end": 1.695
+      },
+      {
+        "text": "oitenta",
+        "start": 1.702,
+        "end": 2.141
+      },
+      {
+        "text": "e",
+        "start": 2.169,
+        "end": 2.267
+      },
+      {
+        "text": "quatro",
+        "start": 2.273,
+        "end": 2.615
+      },
+      {
+        "text": "mil",
+        "start": 2.637,
+        "end": 2.808
+      },
+      {
+        "text": "quilômetros:",
+        "start": 2.819,
+        "end": 3.52
+      },
+      {
+        "text": "cerca",
+        "start": 3.89,
+        "end": 4.221
+      },
+      {
+        "text": "de",
+        "start": 4.242,
+        "end": 4.388
+      },
+      {
+        "text": "trinta",
+        "start": 4.397,
+        "end": 4.768
+      },
+      {
+        "text": "Terras",
+        "start": 4.791,
+        "end": 5.162
+      },
+      {
+        "text": "lado",
+        "start": 5.186,
+        "end": 5.477
+      },
+      {
+        "text": "a",
+        "start": 5.495,
+        "end": 5.601
+      },
+      {
+        "text": "lado.",
+        "start": 5.608,
+        "end": 5.986
+      }
+    ]
+  },
+  "s10": {
+    "file": "audio/vo/s10.wav",
+    "seconds": 6.06,
+    "text": "Rodando dez quilômetros, o ângulo muda menos de dois milésimos de grau. Invisível a olho nu.",
+    "words": [
+      {
+        "text": "Rodando",
+        "start": 0.03,
+        "end": 0.493
+      },
+      {
+        "text": "dez",
+        "start": 0.523,
+        "end": 0.703
+      },
+      {
+        "text": "quilômetros,",
+        "start": 0.714,
+        "end": 1.453
+      },
+      {
+        "text": "o",
+        "start": 1.765,
+        "end": 1.869
+      },
+      {
+        "text": "ângulo",
+        "start": 1.876,
+        "end": 2.305
+      },
+      {
+        "text": "muda",
+        "start": 2.333,
+        "end": 2.619
+      },
+      {
+        "text": "menos",
+        "start": 2.638,
+        "end": 2.964
+      },
+      {
+        "text": "de",
+        "start": 2.984,
+        "end": 3.128
+      },
+      {
+        "text": "dois",
+        "start": 3.137,
+        "end": 3.359
+      },
+      {
+        "text": "milésimos",
+        "start": 3.373,
+        "end": 3.986
+      },
+      {
+        "text": "de",
+        "start": 4.025,
+        "end": 4.168
+      },
+      {
+        "text": "grau.",
+        "start": 4.177,
+        "end": 4.485
+      },
+      {
+        "text": "Invisível",
+        "start": 4.735,
+        "end": 5.34
+      },
+      {
+        "text": "a",
+        "start": 5.379,
+        "end": 5.481
+      },
+      {
+        "text": "olho",
+        "start": 5.488,
+        "end": 5.771
+      },
+      {
+        "text": "nu.",
+        "start": 5.789,
+        "end": 6.016
+      }
+    ]
+  },
+  "s11": {
+    "file": "audio/vo/s11.wav",
+    "seconds": 5.867,
+    "text": "Compare: o poste muda de ângulo e some atrás; a Lua mantém o ângulo sempre fixo.",
+    "words": [
+      {
+        "text": "Compare:",
+        "start": 0.03,
+        "end": 0.444
+      },
+      {
+        "text": "o",
+        "start": 0.71,
+        "end": 0.835
+      },
+      {
+        "text": "poste",
+        "start": 0.843,
+        "end": 1.236
+      },
+      {
+        "text": "muda",
+        "start": 1.261,
+        "end": 1.606
+      },
+      {
+        "text": "de",
+        "start": 1.628,
+        "end": 1.801
+      },
+      {
+        "text": "ângulo",
+        "start": 1.812,
+        "end": 2.33
+      },
+      {
+        "text": "e",
+        "start": 2.363,
+        "end": 2.488
+      },
+      {
+        "text": "some",
+        "start": 2.496,
+        "end": 2.842
+      },
+      {
+        "text": "atrás;",
+        "start": 2.864,
+        "end": 3.326
+      },
+      {
+        "text": "a",
+        "start": 3.595,
+        "end": 3.709
+      },
+      {
+        "text": "Lua",
+        "start": 3.716,
+        "end": 3.917
+      },
+      {
+        "text": "mantém",
+        "start": 3.929,
+        "end": 4.33
+      },
+      {
+        "text": "o",
+        "start": 4.356,
+        "end": 4.47
+      },
+      {
+        "text": "ângulo",
+        "start": 4.477,
+        "end": 4.949
+      },
+      {
+        "text": "sempre",
+        "start": 4.979,
+        "end": 5.38
+      },
+      {
+        "text": "fixo.",
+        "start": 5.405,
+        "end": 5.814
+      }
+    ]
+  },
+  "s12": {
+    "file": "audio/vo/s12.wav",
+    "seconds": 5.375,
+    "text": "Só que, se está parada, por que parece acompanhar? Por causa de um atalho do cérebro.",
+    "words": [
+      {
+        "text": "Só",
+        "start": 0.03,
+        "end": 0.636
+      },
+      {
+        "text": "que,",
+        "start": 0.675,
+        "end": 1.69
+      },
+      {
+        "text": "se",
+        "start": 2.005,
+        "end": 2.195
+      },
+      {
+        "text": "está",
+        "start": 2.207,
+        "end": 2.588
+      },
+      {
+        "text": "parada,",
+        "start": 2.612,
+        "end": 3.259
+      },
+      {
+        "text": "por",
+        "start": 3.545,
+        "end": 3.633
+      },
+      {
+        "text": "que",
+        "start": 3.639,
+        "end": 3.726
+      },
+      {
+        "text": "parece",
+        "start": 3.732,
+        "end": 3.939
+      },
+      {
+        "text": "acompanhar?",
+        "start": 3.952,
+        "end": 4.307
+      },
+      {
+        "text": "Por",
+        "start": 4.5,
+        "end": 4.575
+      },
+      {
+        "text": "causa",
+        "start": 4.58,
+        "end": 4.715
+      },
+      {
+        "text": "de",
+        "start": 4.723,
+        "end": 4.783
+      },
+      {
+        "text": "um",
+        "start": 4.786,
+        "end": 4.846
+      },
+      {
+        "text": "atalho",
+        "start": 4.849,
+        "end": 5.027
+      },
+      {
+        "text": "do",
+        "start": 5.038,
+        "end": 5.097
+      },
+      {
+        "text": "cérebro.",
+        "start": 5.101,
+        "end": 5.33
+      }
+    ]
+  },
+  "s13": {
+    "file": "audio/vo/s13.wav",
+    "seconds": 5.37,
+    "text": "Na Terra, algo fixo na janela enquanto a rua corre costuma andar junto com você.",
+    "words": [
+      {
+        "text": "Na",
+        "start": 0.025,
+        "end": 0.92
+      },
+      {
+        "text": "Terra,",
+        "start": 0.977,
+        "end": 3.372
+      },
+      {
+        "text": "algo",
+        "start": 3.825,
+        "end": 3.928
+      },
+      {
+        "text": "fixo",
+        "start": 3.935,
+        "end": 4.038
+      },
+      {
+        "text": "na",
+        "start": 4.044,
+        "end": 4.096
+      },
+      {
+        "text": "janela",
+        "start": 4.099,
+        "end": 4.254
+      },
+      {
+        "text": "enquanto",
+        "start": 4.264,
+        "end": 4.447
+      },
+      {
+        "text": "a",
+        "start": 4.459,
+        "end": 4.496
+      },
+      {
+        "text": "rua",
+        "start": 4.498,
+        "end": 4.564
+      },
+      {
+        "text": "corre",
+        "start": 4.568,
+        "end": 4.686
+      },
+      {
+        "text": "costuma",
+        "start": 4.693,
+        "end": 4.862
+      },
+      {
+        "text": "andar",
+        "start": 4.873,
+        "end": 4.99
+      },
+      {
+        "text": "junto",
+        "start": 4.998,
+        "end": 5.115
+      },
+      {
+        "text": "com",
+        "start": 5.122,
+        "end": 5.188
+      },
+      {
+        "text": "você.",
+        "start": 5.192,
+        "end": 5.326
+      }
+    ]
+  },
+  "s14": {
+    "file": "audio/vo/s14.wav",
+    "seconds": 4.86,
+    "text": "Quer provar? Faça uma curva de noventa graus. Seu olhar gira e ela troca de janela.",
+    "words": [
+      {
+        "text": "Quer",
+        "start": 0.03,
+        "end": 0.157
+      },
+      {
+        "text": "provar?",
+        "start": 0.165,
+        "end": 0.424
+      },
+      {
+        "text": "Faça",
+        "start": 0.7,
+        "end": 1.103
+      },
+      {
+        "text": "uma",
+        "start": 1.129,
+        "end": 1.477
+      },
+      {
+        "text": "curva",
+        "start": 1.499,
+        "end": 1.958
+      },
+      {
+        "text": "de",
+        "start": 1.987,
+        "end": 2.189
+      },
+      {
+        "text": "noventa",
+        "start": 2.202,
+        "end": 2.863
+      },
+      {
+        "text": "graus.",
+        "start": 2.905,
+        "end": 3.394
+      },
+      {
+        "text": "Seu",
+        "start": 3.735,
+        "end": 3.823
+      },
+      {
+        "text": "olhar",
+        "start": 3.829,
+        "end": 3.986
+      },
+      {
+        "text": "gira",
+        "start": 3.996,
+        "end": 4.135
+      },
+      {
+        "text": "e",
+        "start": 4.144,
+        "end": 4.194
+      },
+      {
+        "text": "ela",
+        "start": 4.197,
+        "end": 4.316
+      },
+      {
+        "text": "troca",
+        "start": 4.324,
+        "end": 4.481
+      },
+      {
+        "text": "de",
+        "start": 4.491,
+        "end": 4.561
+      },
+      {
+        "text": "janela.",
+        "start": 4.565,
+        "end": 4.814
+      }
+    ]
+  },
+  "s15": {
+    "file": "audio/vo/s15.wav",
+    "seconds": 5.065,
+    "text": "Se ela cruzar o céu após horas, é a rotação da Terra, não seus passos.",
+    "words": [
+      {
+        "text": "Se",
+        "start": 0.03,
+        "end": 0.194
+      },
+      {
+        "text": "ela",
+        "start": 0.204,
+        "end": 0.487
+      },
+      {
+        "text": "cruzar",
+        "start": 0.505,
+        "end": 0.924
+      },
+      {
+        "text": "o",
+        "start": 0.95,
+        "end": 1.069
+      },
+      {
+        "text": "céu",
+        "start": 1.077,
+        "end": 1.286
+      },
+      {
+        "text": "após",
+        "start": 1.299,
+        "end": 1.627
+      },
+      {
+        "text": "horas,",
+        "start": 1.648,
+        "end": 2.087
+      },
+      {
+        "text": "é",
+        "start": 2.43,
+        "end": 2.534
+      },
+      {
+        "text": "a",
+        "start": 2.54,
+        "end": 2.644
+      },
+      {
+        "text": "rotação",
+        "start": 2.651,
+        "end": 3.12
+      },
+      {
+        "text": "da",
+        "start": 3.15,
+        "end": 3.293
+      },
+      {
+        "text": "Terra,",
+        "start": 3.302,
+        "end": 3.686
+      },
+      {
+        "text": "não",
+        "start": 3.97,
+        "end": 4.185
+      },
+      {
+        "text": "seus",
+        "start": 4.198,
+        "end": 4.459
+      },
+      {
+        "text": "passos.",
+        "start": 4.476,
+        "end": 5.006
+      }
+    ]
+  },
+  "s16": {
+    "file": "audio/vo/s16.wav",
+    "seconds": 5.415,
+    "text": "Pronto: tanta distância gera quase zero paralaxe. Agora você entende por que ela parece seguir.",
+    "words": [
+      {
+        "text": "Pronto:",
+        "start": 0.025,
+        "end": 0.279
+      },
+      {
+        "text": "tanta",
+        "start": 0.54,
+        "end": 0.852
+      },
+      {
+        "text": "distância",
+        "start": 0.872,
+        "end": 1.396
+      },
+      {
+        "text": "gera",
+        "start": 1.429,
+        "end": 1.704
+      },
+      {
+        "text": "quase",
+        "start": 1.721,
+        "end": 2.033
+      },
+      {
+        "text": "zero",
+        "start": 2.053,
+        "end": 2.327
+      },
+      {
+        "text": "paralaxe.",
+        "start": 2.344,
+        "end": 2.975
+      },
+      {
+        "text": "Agora",
+        "start": 3.26,
+        "end": 3.555
+      },
+      {
+        "text": "você",
+        "start": 3.574,
+        "end": 3.791
+      },
+      {
+        "text": "entende",
+        "start": 3.805,
+        "end": 4.16
+      },
+      {
+        "text": "por",
+        "start": 4.183,
+        "end": 4.321
+      },
+      {
+        "text": "que",
+        "start": 4.33,
+        "end": 4.468
+      },
+      {
+        "text": "ela",
+        "start": 4.477,
+        "end": 4.664
+      },
+      {
+        "text": "parece",
+        "start": 4.676,
+        "end": 5.001
+      },
+      {
+        "text": "seguir.",
+        "start": 5.022,
+        "end": 5.363
+      }
+    ]
+  }
+}
