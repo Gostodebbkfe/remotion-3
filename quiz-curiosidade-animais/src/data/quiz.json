@@ -1,0 +1,307 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "MUNDO ANIMAL"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ANIMAIS",
+          "text": "QUAL ANIMAL FAZ AU AU?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GATO"
+            },
+            {
+              "key": "B",
+              "text": "CACHORRO"
+            },
+            {
+              "key": "C",
+              "text": "VACA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual animal faz au au?"
+        },
+        {
+          "category": "MAMÍFEROS",
+          "text": "QUANTAS PATAS TEM UM CACHORRO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas patas tem um cachorro?"
+        },
+        {
+          "category": "AVES",
+          "text": "QUAL DESTES ANIMAIS PÕE OVO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GALINHA"
+            },
+            {
+              "key": "B",
+              "text": "CACHORRO"
+            },
+            {
+              "key": "C",
+              "text": "GATO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual destes animais põe ovo?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "OCEANO",
+          "text": "QUAL ANIMAL VIVE NA ÁGUA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEÃO"
+            },
+            {
+              "key": "B",
+              "text": "PEIXE"
+            },
+            {
+              "key": "C",
+              "text": "MACACO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual animal vive na água?"
+        },
+        {
+          "category": "INSETOS",
+          "text": "QUANTAS PATAS TEM UMA FORMIGA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas patas tem uma formiga?"
+        },
+        {
+          "category": "ANIMAIS",
+          "text": "QUAL É O ANIMAL MAIS ALTO DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ELEFANTE"
+            },
+            {
+              "key": "B",
+              "text": "GIRAFA"
+            },
+            {
+              "key": "C",
+              "text": "CAVALO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o animal mais alto do mundo?"
+        },
+        {
+          "category": "MAMÍFEROS",
+          "text": "O MORCEGO É UM...",
+          "options": [
+            {
+              "key": "A",
+              "text": "PÁSSARO"
+            },
+            {
+              "key": "B",
+              "text": "MAMÍFERO"
+            },
+            {
+              "key": "C",
+              "text": "RÉPTIL"
+            }
+          ],
+          "answer": "B",
+          "vo": "O morcego é um pássaro, um mamífero ou um réptil?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "OCEANO",
+          "text": "QUANTOS CORAÇÕES TEM UM POLVO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "5"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos corações tem um polvo?"
+        },
+        {
+          "category": "INSETOS",
+          "text": "QUAL INSETO PRODUZ MEL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ABELHA"
+            },
+            {
+              "key": "B",
+              "text": "FORMIGA"
+            },
+            {
+              "key": "C",
+              "text": "MOSCA"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual inseto produz mel?"
+        },
+        {
+          "category": "AVES",
+          "text": "QUAL É A MAIOR AVE DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AVESTRUZ"
+            },
+            {
+              "key": "B",
+              "text": "ÁGUIA"
+            },
+            {
+              "key": "C",
+              "text": "CONDOR"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a maior ave do mundo?"
+        },
+        {
+          "category": "MAMÍFEROS",
+          "text": "QUAL DESTES MAMÍFEROS BOTA OVO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "BALEIA"
+            },
+            {
+              "key": "B",
+              "text": "ORNITORRINCO"
+            },
+            {
+              "key": "C",
+              "text": "MORCEGO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual destes mamíferos bota ovo?"
+        },
+        {
+          "category": "ANIMAIS",
+          "text": "QUAL ANIMAL DORME DE PÉ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CAVALO"
+            },
+            {
+              "key": "B",
+              "text": "GATO"
+            },
+            {
+              "key": "C",
+              "text": "COELHO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual animal dorme de pé?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
