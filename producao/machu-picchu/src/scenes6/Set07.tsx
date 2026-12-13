@@ -3,7 +3,7 @@ import { PALETTE } from "../theme";
 import { clamp, rand } from "../utils/animation";
 import { Instanced, UNIT_BOX, type Instance } from "../components/Instanced";
 import { track6 } from "../data/scenesV6";
-import { Ground, Houses, MAT, RidgeBackdrop, Trees, Walker, mat, useGFrame } from "./setlib";
+import { Ground, Houses, Llama, MAT, RidgeBackdrop, Trees, Walker, mat, useGFrame, walkPoint } from "./setlib";
 import { CITY_HOUSES, lowWalls } from "./Set01";
 
 // SET 7 · floresta — "mito seis: acaso": a mesma cidade do set 1, agora como ruínas sem telhados,
@@ -69,7 +69,17 @@ export const Set07: React.FC = () => {
             const u = clamp(leave * 1.18 - i * 0.045, 0, 1);
             const fade = u > 0.9 ? 1 - (u - 0.9) / 0.1 : 1;
             if (u <= 0.001 || fade <= 0.02) return null;
-            return <Walker key={i} pts={EXIT_PATH} u={u} color={c} mode={i % 3 === 2 ? "carry" : "walk"} ph={i * 0.31} rate={2.6} opacity={fade} />;
+            return <Walker key={i} pts={EXIT_PATH} u={u} color={c} mode={i % 2 === 1 ? "carry" : "walk"} ph={i * 0.31} rate={2.6} opacity={fade} />;
+          })
+        : null}
+      {/* lhamas cargueiras fechando a coluna (ajuste do usuário v6.7) */}
+      {leave > 0.005 && leave < 0.999
+        ? [0, 1, 2].map((i) => {
+            const u = clamp(leave * 1.18 - 0.5 - i * 0.05, 0, 1);
+            const fade = u > 0.9 ? 1 - (u - 0.9) / 0.1 : 1;
+            if (u <= 0.001 || fade <= 0.02) return null;
+            const wp = walkPoint(EXIT_PATH, u);
+            return <Llama key={i} p={wp.p} yaw={wp.yaw} frame={frame} grazing={false} cargo sc={0.9} tone={i % 2 ? "#c09a6a" : undefined} />;
           })
         : null}
       {/* floresta de nuvem cobrindo as ruínas */}

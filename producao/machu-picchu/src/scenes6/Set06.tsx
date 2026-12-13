@@ -90,6 +90,21 @@ export const Set06: React.FC = () => {
       {jets.map((j, i) => (
         <WaterSegment key={i} a={j.a} b={j.b} r={0.13} opacity={j.o * 0.9} />
       ))}
+      {/* canaletas de pedra ladeando o canal (ajuste do usuário v6.7) */}
+      <mesh geometry={UNIT_BOX} material={MAT.granite} position={[-6.55, 0.32, -18]} scale={[0.3, 0.5, 4.4]} castShadow />
+      <mesh geometry={UNIT_BOX} material={MAT.granite} position={[-5.45, 0.32, -18]} scale={[0.3, 0.5, 4.4]} castShadow />
+      {/* fio d'água correndo no canal da nascente até o topo da escadaria */}
+      <WaterSegment a={[-6, 0.42, -20]} b={[-6, 0.4, -16]} r={0.16} opacity={clamp(fount * 2, 0, 1)} />
+      <WaterSegment a={[-6, 0.38, -16]} b={[-3, 0.33, -15]} r={0.15} opacity={clamp(fount * 2 - 0.2, 0, 1)} />
+      <WaterSegment a={[-3, 0.33, -15]} b={[0, yOf(0) + 0.55, zOf(0) + 1.2]} r={0.15} opacity={clamp(fount * 2 - 0.4, 0, 1)} />
+      {/* poço redondo no pé da cascata: a água chega e repousa (ajuste do usuário v6.7) */}
+      <group position={[0, yOf(NF - 1) - 1.5, zOf(NF - 1) + 3.4]}>
+        <mesh geometry={UNIT_CYLINDER} material={MAT.granite} position={[0, 0.1, 0]} scale={[3.6, 0.9, 3.6]} castShadow receiveShadow />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#2a6a78", { roughness: 0.1 })} position={[0, 0.52, 0]} scale={[2.9, 0.12, 2.9]} />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#e6f7fb", { transparent: true, opacity: 0.2 + 0.12 * Math.sin(frame * 0.19), roughness: 0.06 })} position={[0, 0.6, 0]} scale={[2.2, 0.1, 2.2]} />
+        {/* queda da última bacia para o poço */}
+        <WaterSegment a={[0, 1.1, -2.6]} b={[0, 0.6, -0.6]} r={0.12} opacity={clamp(fount * NF - (NF - 1) * 0.55, 0, 1)} />
+      </group>
       {/* casa da nascente (norte) */}
       <group position={[-6, 0, -20]}>
         <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, 1.1, 0]} scale={[4.4, 2.2, 3.6]} castShadow receiveShadow />

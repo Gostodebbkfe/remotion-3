@@ -4,7 +4,7 @@ import { PALETTE } from "../theme";
 import { clamp, rand } from "../utils/animation";
 import { Instanced, UNIT_BOX, UNIT_CYLINDER, UNIT_SPHERE, type Instance } from "../components/Instanced";
 import { track6 } from "../data/scenesV6";
-import { MAT, mat, useGFrame } from "./setlib";
+import { MAT, WaterSegment, mat, useGFrame } from "./setlib";
 
 // SET 3 · subsolo — testemunho (corte) de fundação: 60% da obra é o que ninguém vê.
 // Da esquerda para a direita: muro + piso no nível do chão, e abaixo as camadas que a narração
@@ -73,6 +73,28 @@ export const Set03: React.FC = () => {
       <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, 0.6, -D / 2 + 3.2]} scale={[W - 2, 1.2, 2.6]} castShadow receiveShadow />
       {/* sapata escalonada da fundação */}
       <mesh geometry={UNIT_BOX} material={MAT.granite} position={[0, -0.7, -D / 2 + 1.6]} scale={[W - 1, 1.6, 2.6]} castShadow />
+      {/* blocos individuais da sapata (fundação detalhada, ajuste do usuário v6.7) */}
+      <Instanced
+        items={Array.from({ length: 13 }, (_, i) => ({ p: [X0 + 1 + i * 2, -0.35 + (i % 2) * 0.12, -D / 2 + 1.6], s: [1.8, 0.7, 2.5], r: [0, (rand(`fr${i}`) - 0.5) * 0.06, 0], c: i % 2 ? PALETTE.graniteDark : PALETTE.granite }))}
+        geometry={UNIT_BOX}
+        material={mat("#ffffff")}
+        color={null}
+        shadow
+      />
+      {/* textura de cada camada na face do corte: seixos/raízes/lascas próprios (ajuste v6.7) */}
+      <Instanced
+        items={([
+          ...Array.from({ length: 9 }, (_, i) => ({ p: [X0 + 1.5 + i * 2.8 + rand(`sx${i}`), -0.5 - rand(`sy${i}`) * 0.7, D / 2 + 0.06], s: [0.5, 0.22, 0.16], r: [0, 0, rand(`sr${i}`) * 1.4 - 0.7], c: "#3d2c1c" })),
+          ...Array.from({ length: 10 }, (_, i) => ({ p: [X0 + 1.5 + i * 2.5 + rand(`ax${i}`), -1.7 - rand(`ay${i}`) * 1.4, D / 2 + 0.06], s: [0.26, 0.26, 0.2], c: "#d8c690" })),
+          ...Array.from({ length: 10 }, (_, i) => ({ p: [X0 + 1.5 + i * 2.5 + rand(`gx${i}`), -3.8 - rand(`gy${i}`) * 1.8, D / 2 + 0.06], s: [0.44, 0.4, 0.34], r: [0, rand(`gr${i}`) * 3, 0], c: i % 2 ? "#8f8677" : "#7b7264" })),
+          ...Array.from({ length: 10 }, (_, i) => ({ p: [X0 + 1.5 + i * 2.5 + rand(`cx2${i}`), -6.4 - rand(`cy${i}`) * 2.2, D / 2 + 0.06], s: [0.55, 0.2, 0.4], r: [0, rand(`cr${i}`) * 3, rand(`cz${i}`) * 0.6], c: "#e8e2d2" })),
+        ] as unknown as Instance[])}
+        geometry={UNIT_BOX}
+        material={mat("#ffffff")}
+        color={null}
+      />
+      {/* água correndo dentro do dreno coletor de lascas (ajuste v6.7) */}
+      {build > 0.55 ? <WaterSegment a={[-8, -6.9, 6.1]} b={[14, -6.9, 6.1]} r={0.14} opacity={0.85 * flow} /> : null}
       {/* drenos de lascas */}
       <Instanced items={drains} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} />
       {/* gotas atravessando */}

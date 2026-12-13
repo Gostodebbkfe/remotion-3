@@ -13,15 +13,13 @@ import { CropTufts, Ground, MAT, Walker, mat, useGFrame, walkPoint } from "./set
 //   zona rampas   x 6..20    (bloco vence a ladeira degrau por degrau, equipe puxando)
 //   zona topo     x 12..26   (terraços-plataforma prontos, com cultivos)
 
+// trilha RETA do rio até desaparecer atrás do paredão da pedreira (ajuste do usuário v6.7)
 const PORTER_PATH: Vec3[] = [
-  [-19, 0, 10],
-  [-16, 0.8, 4],
-  [-13, 1.6, -1],
-  [-10, 2.4, -6],
-  [-8.5, 3.0, -4.5],
+  [-6, 0, 16],
+  [-6, 0, -14],
 ];
 
-const LLAMA_PATH: Vec3[] = PORTER_PATH.map(([x, y, z]) => [x + 1.6, y, z + 1.2] as Vec3);
+const LLAMA_PATH: Vec3[] = PORTER_PATH.map(([x, y, z]) => [x + 1.8, y, z + 0.9] as Vec3);
 
 const PONCHO = ["#8f3b2c", "#a3562b", "#7a4a22", "#96492f"];
 
@@ -48,6 +46,11 @@ export const Set02: React.FC = () => {
   const colWalk = clamp(track6("col.walk", frame, 0), 0, 1); // etapa 1: trilha
   const blockOut = clamp(track6("block.out", frame, 0), 0, 1); // etapa 2: pedreira
   const blockUp = clamp(track6("block.up", frame, 0), 0, 1); // etapa 3: rampas
+  // rampa: primeira metade CONSTROI os degraus com operários; segunda metade o bloco sobe e,
+  // no fim, portadores fazem o vai-e-vem usando a rampa pronta (ajuste do usuário v6.7)
+  const stepBuild = clamp(blockUp * 1.8, 0, 1);
+  const rampUse = clamp((blockUp - 0.55) / 0.45, 0, 1);
+  const shuttle = 1 - Math.abs(1 - 2 * (((frame % 200) / 200))); // ping-pong 0..1..0
   const cropsOn = clamp(track6("crops.on", frame, 0), 0, 1); // etapa 4: terraços do topo
 
   // degraus da rampa (sobe para o norte, z 8 -> -8, 0..6 m)
@@ -95,10 +98,10 @@ export const Set02: React.FC = () => {
       <Ground r={40} skirt={24} />
       {/* ---- zona 1: trilha do rio ---- */}
       <group>
-        <mesh geometry={UNIT_BOX} material={MAT.path} position={[-13.5, 0.03, 1]} scale={[5.6, 0.1, 24]} rotation={[0, 0.32, 0]} receiveShadow />
+        <mesh geometry={UNIT_BOX} material={MAT.path} position={[-6, 0.03, 1]} scale={[5.6, 0.1, 32]} receiveShadow />
         {/* rochas da beira */}
         <Instanced
-          items={Array.from({ length: 12 }, (_, i) => ({ p: [-21 + rand(`r${i}`) * 5, 0.18, 13 - rand(`rz${i}`) * 26], s: [0.62 + rand(`rs${i}`) * 0.5, 0.3, 0.55 + rand(`rt${i}`) * 0.4], r: [0, rand(`ry${i}`) * 3, 0], c: PALETTE.stoneShade }))}
+          items={Array.from({ length: 12 }, (_, i) => ({ p: [-9.4 + rand(`r${i}`) * 0.9, 0.18, 14 - i * 2.4], s: [0.62 + rand(`rs${i}`) * 0.5, 0.3, 0.55 + rand(`rt${i}`) * 0.4], r: [0, rand(`ry${i}`) * 3, 0], c: PALETTE.stoneShade }))}
           geometry={UNIT_BOX}
           material={MAT.rock}
           color={null}
@@ -110,8 +113,8 @@ export const Set02: React.FC = () => {
         <Llama pts={LLAMA_PATH} u={clamp(colWalk * 1.25 - 0.16, 0, 1)} ph={0.05} />
         <Llama pts={LLAMA_PATH} u={clamp(colWalk * 1.25 - 0.3, 0, 1)} ph={0.07} />
       </group>
-      {/* ---- zona 2: pedreira ---- */}
-      <group>
+      {/* ---- zona 2: pedreira (afastada da rampa, a oeste/norte) ---- */}
+      <group position={[-7, 0, -4]}>
         {/* paredão escalonado */}
         <mesh geometry={UNIT_BOX} material={MAT.rock} position={[2, 3.2, -10]} scale={[18, 6.4, 3.5]} castShadow receiveShadow />
         <mesh geometry={UNIT_BOX} material={MAT.granite} position={[2, 1.1, -8.4]} scale={[18, 2.2, 2.6]} castShadow receiveShadow />
@@ -122,7 +125,9 @@ export const Set02: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={MAT.rock} position={[2, 0.5, -6.6]} scale={[18.6, 1.0, 2.2]} receiveShadow />
         <Instanced items={blocks} geometry={UNIT_BOX} material={MAT.granite} color={null} shadow />
         <Walker pts={[[3.4, 0, -2.4], [3.4, 0, -2.4]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={blockOut > 0.02 && blockOut < 0.99 ? 1 : 0.15} rate={1.6} />
-        <Walker pts={[[5.6, 0, -1.6], [5.6, 0, -1.6]]} u={0} color="#7a4a22" mode="hammer" ph={0.6} moving={blockOut > 0.02 && blockOut < 0.99 ? 1 : 0.15} rate={1.6} />
+        {/* operários buscando as pedras: vai-e-vem face->canteiro com bloco nas costas */}
+        <Walker pts={[[1.5, 0, -5.5], [5.5, 0, 0.5]]} u={shuttle} color="#7a4a22" mode="carry" ph={0.4} rate={2.4} opacity={clamp(blockOut * 2, 0, 1)} />
+        <Walker pts={[[4.5, 0, -5.8], [7.5, 0, -0.5]]} u={1 - shuttle} color="#96492f" mode="carry" ph={0.9} rate={2.2} opacity={clamp(blockOut * 2 - 0.2, 0, 1)} />
         {/* lascas no chão */}
         <Instanced
           items={Array.from({ length: 14 }, (_, i) => ({ p: [rand(`q${i}`) * 9 - 2, 0.12, rand(`qz${i}`) * 6 - 1], s: [0.5, 0.24, 0.4], r: [0, rand(`qr${i}`) * 3, 0], c: "#a89e8c" }))}
@@ -133,12 +138,16 @@ export const Set02: React.FC = () => {
       </group>
       {/* ---- zona 3: rampas ---- */}
       <group>
-        <Instanced items={steps} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow />
-        {/* bloco grande sobre a rampa */}
+        {/* degraus nascem um a um (stepBuild) — a rampa é construída diante da câmera */}
+        <Instanced items={steps.map((st, i) => ({ ...st, s: [(st.s as number[])[0], (st.s as number[])[1] * clamp(stepBuild * 9 - i, 0, 1), (st.s as number[])[2]], p: [st.p[0], ((st.s as number[])[1] * clamp(stepBuild * 9 - i, 0, 1)) / 2, st.p[2]] }))} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow />
+        {/* operários assentando os degraus durante a construção */}
+        <Walker pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(stepBuild * 1.02, 0, 1)} color="#5d3a2a" mode="hammer" ph={0.25} moving={stepBuild < 0.99 ? 1 : 0.15} rate={1.8} opacity={clamp(stepBuild * 3, 0, 1) * (rampUse < 0.5 ? 1 : 0.4)} />
+        <Walker pts={[[13.6, 0.8, 7], [13.6, 6.1, -6]]} u={clamp(stepBuild * 0.9, 0, 1)} color="#8f3b2c" mode="carry" ph={0.7} rate={1.6} opacity={clamp(stepBuild * 3 - 0.4, 0, 1) * (rampUse < 0.5 ? 1 : 0.4)} />
+        {/* bloco grande sobre a rampa (só depois de construída) */}
         <mesh geometry={UNIT_BOX} material={MAT.granite} position={[big.p[0], big.p[1] + 0.85, big.p[2]]} scale={[3.4, 1.7, 2.2]} castShadow />
         {/* equipe puxando (dois à frente do bloco, com cordas) */}
         {[0, 1].map((i) => (
-          <Walker key={i} pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(blockUp + 0.045 + i * 0.02, 0, 1)} color={PONCHO[i + 2]} mode="carry" ph={0.3 + i * 0.5} rate={2.2} />
+          <Walker key={i} pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(rampUse + 0.045 + i * 0.02, 0, 1)} color={PONCHO[i + 2]} mode="carry" ph={0.3 + i * 0.5} rate={2.2} opacity={rampUse} />
         ))}
         <Instanced
           items={[0, 1].map((i) => {
@@ -153,7 +162,10 @@ export const Set02: React.FC = () => {
           color={null}
         />
         {/* equipe atrás estabilizando */}
-        <Walker pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(blockUp - 0.05, 0, 1)} color="#a3562b" mode="carry" ph={0.8} rate={2.2} />
+        <Walker pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(rampUse - 0.05, 0, 1)} color="#a3562b" mode="carry" ph={0.8} rate={2.2} opacity={rampUse} />
+        {/* rampa pronta: portadores em vai-e-vem carregando o material restante */}
+        <Walker pts={[[10.6, 0.8, 8], [10.6, 6.1, -7]]} u={shuttle} color="#6d4028" mode="carry" ph={0.15} rate={2.6} opacity={clamp(rampUse * 2 - 1, 0, 1)} />
+        <Walker pts={[[13.4, 6.1, -7], [13.4, 0.8, 8]]} u={shuttle} color="#96492f" mode="carry" ph={0.55} rate={2.6} opacity={clamp(rampUse * 2 - 1.2, 0, 1)} />
       </group>
       {/* ---- zona 4: terraços do topo ---- */}
       <group position={[24, 0, -4]}>

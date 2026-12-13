@@ -44,12 +44,30 @@ export const Set08: React.FC = () => {
     <group>
       <RidgeBackdrop z={-46} seed="s8"  landmark />
       <Ground r={21} skirt={16} />
+      {/* curvas de nível em pedra na borda do platô: terraços cercando a vila vista do alto
+          (contorno da crista como na foto clássica — ajuste do usuário v6.7) */}
+      {[0, 1].map((k) => {
+        const hx = 19.5 - k * 2.2;
+        const hz = 18.5 - k * 2.2;
+        const y = 0.1 + k * 0.22;
+        return (
+          <group key={k}>
+            <mesh geometry={UNIT_BOX} material={MAT.stone} position={[hx, y, 0]} scale={[1, 0.5, hz * 2]} castShadow receiveShadow />
+            <mesh geometry={UNIT_BOX} material={MAT.stone} position={[-hx, y, 0]} scale={[1, 0.5, hz * 2]} castShadow receiveShadow />
+            <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, y, hz]} scale={[hx * 2, 0.5, 1]} castShadow receiveShadow />
+            <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, y, -hz]} scale={[hx * 2, 0.5, 1]} castShadow receiveShadow />
+          </group>
+        );
+      })}
       {/* ruínas sem telhado */}
       <Houses houses={CITY_HOUSES} roofs={0} seed="s1" />
       <Instanced items={ruinWalls} geometry={UNIT_BOX} material={MAT.stone} color={null} shadow />
       <mesh geometry={UNIT_BOX} material={MAT.path} position={[1.5, 0.04, 3]} scale={[14, 0.08, 11]} receiveShadow />
       {/* trilha de visita (sul) */}
       <mesh geometry={UNIT_BOX} material={MAT.path} position={[0, 0.05, 11.5]} scale={[18, 0.1, 3.4]} receiveShadow />
+      {/* vielas do setor urbano, como no set 1 (detalhe da cidade, ajuste v6.7) */}
+      <mesh geometry={UNIT_BOX} material={MAT.path} position={[-2, 0.045, -6]} scale={[3.5, 0.07, 26]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={MAT.path} position={[-8, 0.045, -6.5]} scale={[26, 0.07, 3.2]} receiveShadow />
       {/* fantasma da cidade original: volumes translúcidos + telhados, sobre as ruínas */}
       {ghost > 0.02 ? (
         <group>

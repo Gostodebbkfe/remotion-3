@@ -76,17 +76,33 @@ export const Ground: React.FC<{ r?: number; skirt?: number; color?: THREE.Materi
 /** Silhueta de cristas ao fundo (norte, z<0): cones baixos escuros — profundidade sem mundo aberto.
  *  `landmark`: acrescenta o pico icônico do Huayna Picchu (foto-referência v6.6): cone íngreme com
  *  esporões de rocha nua e o ombro menor (Huchuy Picchu) à esquerda, como na foto clássica. */
+const RIDGE_PEAKS: Array<[number, number, number]> = [
+  [-22, 18, 20],
+  [-6, 26, 24],
+  [9, 21, 21],
+  [22, 15, 18],
+  [-32, 12, 16],
+  [32, 11, 15],
+];
+
 export const RidgeBackdrop: React.FC<{ z?: number; seed?: string; landmark?: boolean }> = ({ z = -66, seed = "r", landmark = false }) => {
+  const bands = useMemo<Instance[]>(() => {
+    const out: Instance[] = [];
+    const peaks = RIDGE_PEAKS;
+    // faixas de terraço nas duas cristas mais próximas: encostas cultivadas (foto clássica)
+    [1, 2].forEach((pi) => {
+      const [px, ph, pw] = peaks[pi];
+      for (let t = 0; t < 3; t++) {
+        const yy = ph * (0.24 + t * 0.2);
+        const rr2 = pw * (1 - yy / ph) * 0.8;
+        out.push({ p: [px, yy - 0.4, z - hash(`${seed}${pi}`) * 8], s: [rr2 * 2, 0.35, rr2 * 1.7], c: t % 2 ? "#3f6b3a" : "#4a7a44" });
+      }
+    });
+    return out;
+  }, [z, seed]);
   const items = useMemo(() => {
     const out: Instance[] = [];
-    const peaks: Array<[number, number, number]> = [
-      [-22, 18, 20],
-      [-6, 26, 24],
-      [9, 21, 21],
-      [22, 15, 18],
-      [-32, 12, 16],
-      [32, 11, 15],
-    ];
+    const peaks = RIDGE_PEAKS;
     peaks.forEach(([x, h, w], i) => {
       out.push({ p: [x, h / 2 - 0.4, z - hash(`${seed}${i}`) * 8], s: [w, h, w * 0.8], c: i >= 4 ? "#5d8496" : i % 2 ? PALETTE.jungleDark : "#3a6a4a" });
     });
@@ -99,7 +115,14 @@ export const RidgeBackdrop: React.FC<{ z?: number; seed?: string; landmark?: boo
     }
     return out;
   }, [z, seed]);
-  return <Instanced items={items} geometry={UNIT_CONE} material={mat("#ffffff")} color={null} />;
+  return (
+    <group>
+      {/* vale/neblina sólida sob as cristas: nenhuma montanha "flutua" (ajuste do usuário v6.7) */}
+      <mesh geometry={UNIT_CYLINDER} material={mat("#4a6f5a")} position={[0, -6.6, z - 6]} scale={[240, 9, 140]} />
+      <Instanced items={items} geometry={UNIT_CONE} material={mat("#ffffff")} color={null} />
+      <Instanced items={bands} geometry={UNIT_CYLINDER} material={mat("#ffffff")} color={null} />
+    </group>
+  );
 };
 
 export type HouseSpec = { p: Vec3; w: number; d: number; h: number; yaw?: number };
@@ -233,7 +256,7 @@ export const Walker: React.FC<{
 
 /** Lhama low-poly (referência fotográfica v6.5): corpo canela, pescoço longo que baixa para
  *  pastar (idle com balanço), orelhas altas e sombra de contato. `frame` global da cena. */
-export const Llama: React.FC<{ p: Vec3; yaw?: number; grazing?: boolean; sc?: number; tone?: string; frame?: number }> = ({ p, yaw = 0, grazing = true, sc = 1, tone = PALETTE.llama, frame = 0 }) => {
+export const Llama: React.FC<{ p: Vec3; yaw?: number; grazing?: boolean; sc?: number; tone?: string; frame?: number; cargo?: boolean }> = ({ p, yaw = 0, grazing = true, sc = 1, tone = PALETTE.llama, frame = 0, cargo = false }) => {
   const bob = grazing ? Math.sin(frame * 0.045 + p[0] * 1.3) * 0.12 : Math.sin(frame * 0.03 + p[2]) * 0.04;
   const neckA = grazing ? 2.55 + bob : 0.24 + bob;
   const body = mat(tone);
@@ -254,6 +277,7 @@ export const Llama: React.FC<{ p: Vec3; yaw?: number; grazing?: boolean; sc?: nu
         <mesh geometry={UNIT_BOX} material={face} position={[-0.08, 0.95, 0.02]} scale={[0.05, 0.17, 0.07]} />
       </group>
       <mesh geometry={UNIT_BOX} material={light} position={[0, 1.02, -0.62]} scale={[0.12, 0.2, 0.14]} />
+      {cargo ? <mesh geometry={UNIT_BOX} material={mat("#9aa0a6")} position={[0, 1.34, -0.05]} scale={[0.72, 0.5, 0.95]} castShadow /> : null}
     </group>
   );
 };
