@@ -10,6 +10,8 @@ Se o gelo estiver frio o bastante, parte dessa água congela no ponto de contato
 
 A quantidade de umidade e a temperatura fazem diferença: quanto mais frio o objeto e mais úmida a pele, maior pode ser a aderência. Com o tempo, o calor do dedo pode derreter a ligação, mas não é seguro contar apenas com isso.
 
-Se algo congelado grudar na pele, não puxe à força: isso pode machucar. Use água morna, nunca muito quente, para soltar com cuidado. Se a pele estiver ferida ou muito dolorida, procure atendimento de saúde. Comenta aí se isso já aconteceu com você!
+Se algo congelado grudar na pele, não puxe à força: isso pode machucar. Use água morna, nunca muito quente, para soltar com cuidado. Se a pele estiver ferida ou muito dolorida, procure atendimento de saúde. 
+
+**Final — personagem:** “E com você? Já aconteceu de um gelo grudar no seu dedo? Conta pra mim nos comentários!”
 
 **Fontes:** https://www.scienceabc.com/humans/hands-fingers-stick-ice-freeze-hydrogen-bond ; https://biologyinsights.com/why-does-ice-stick-to-skin-cause-cold-burns/ ; https://itv.es/icemakers/why-does-skin-get-stuck-on-ice/

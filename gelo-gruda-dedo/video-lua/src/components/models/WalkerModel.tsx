@@ -418,7 +418,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             <mesh position={[.275,-.07,0]} rotation={[0,0,-1.13]}><cylinderGeometry args={[.06,.055,.20,7]}/><meshStandardMaterial color={jacket} flatShading/></mesh>
             <mesh position={[.36,-.03,.01]}><dodecahedronGeometry args={[.06,0]}/><meshStandardMaterial color={skin} flatShading/></mesh>
             <mesh position={[.405,-.025,.03]} rotation={[0,0,-1.45]}><cylinderGeometry args={[.019,.019,.11,6]}/><meshStandardMaterial color={skin} flatShading/></mesh>
-            <group position={[.45,.055,.02]}><mesh><boxGeometry args={[.10,.10,.09]}/><meshStandardMaterial color="#8ed9f3" transparent opacity={.80} roughness={.3} flatShading/></mesh><lineSegments><edgesGeometry args={[new THREE.BoxGeometry(.10,.10,.09)]}/><lineBasicMaterial color="#d6f7ff"/></lineSegments></group>
+            <group position={[.51,-.025,.07]}><mesh><boxGeometry args={[.10,.10,.09]}/><meshStandardMaterial color="#8ed9f3" transparent opacity={.80} roughness={.3} flatShading/></mesh><lineSegments><edgesGeometry args={[new THREE.BoxGeometry(.10,.10,.09)]}/><lineBasicMaterial color="#d6f7ff"/></lineSegments></group>
           </group> : (
           <group position={[0.315, 0.46, 0]} rotation={[armLShoulderX, 0, armLShoulderZ]}>
             {/* Ombro */}
