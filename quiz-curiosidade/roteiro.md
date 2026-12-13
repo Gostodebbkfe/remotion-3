@@ -1,23 +1,21 @@
-# Roteiro — Quiz Curiosidade · Por Natureza (60 s)
+# Roteiro — Quiz Curiosidade · Temas Variados (60 s)
 
 Voz: masculina, jovem, confiante e provocadora, pt-BR. A narração lê a pergunta; a alternativa correta acende em verde junto com o som de acerto. Os efeitos marcam cada batida do cronômetro.
 
 ## Gancho — 0 a 3,3 s
 
 - Flash + marca "QUIZ CURIOSIDADE" entra na pancada (lâmpada, átomo e livro).
-- Bolha de fala: "**VOCÊ ACHA QUE CONHECE A NATUREZA?**", com o globo entrando pela esquerda.
+- Bolha de fala: "**VOCÊ ACHA QUE SABE DE TUDO?**", com o globo entrando pela esquerda.
 - Quando a voz fala "Vamos ver!", estoura a estrela **VAMOS VER!** e o globo comemora.
-- **VO:** "Você acha que conhece a natureza? Vamos ver!"
+- **VO:** "Você acha que sabe de tudo? Vamos ver!"
 
 ## Nível 1 — 3,3 a 15,2 s · 3 s por pergunta · fundo laranja
 
-Placa branca com a pergunta, barra dourada do cronômetro e três alternativas A/B/C à direita.
-
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |
-| 01 | OCEANOS | Qual é o maior oceano do planeta? | Atlântico · Índico · Pacífico | **C** | "Qual é o maior oceano do planeta?" |
-| 02 | ANIMAIS | Qual é o animal terrestre mais rápido? | Leão · Guepardo · Cavalo | **B** | "Qual é o animal terrestre mais rápido?" |
-| 03 | ANIMAIS | Quantas patas tem uma aranha? | 6 · 8 · 10 | **B** | "Quantas patas tem uma aranha?" |
+| 01 | ANIMAIS | QUANTAS PATAS TEM UM GATO? | 4 · 6 · 8 | **A** | "Quantas patas tem um gato?" |
+| 02 | COMIDA | QUAL É A COR DA BANANA MADURA? | AZUL · AMARELA · VERMELHA | **B** | "Qual é a cor da banana madura?" |
+| 03 | TEMPO | QUANTOS DIAS TEM UM ANO? | 265 · 465 · 365 | **C** | "Quantos dias tem um ano?" |
 
 ## Chamada do nível 2 — 15,2 a 17,8 s
 
@@ -29,10 +27,10 @@ selo dourado "**ENTÃO VAMOS LÁ!**", "4 PERGUNTAS • 3 SEGUNDOS" e o globo gri
 
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |
-| 04 | ANIMAIS | Qual é o maior animal do planeta? | Elefante · Tubarão branco · Baleia-azul | **C** | "Qual é o maior animal do planeta?" |
-| 05 | ESPAÇO | Qual planeta é o mais quente? | Mercúrio · Vênus · Marte | **B** | "Qual planeta é o mais quente do sistema solar?" |
-| 06 | PLANTAS | O que a planta absorve na fotossíntese? | Oxigênio · Nitrogênio · Gás carbônico | **C** | "O que a planta absorve para fazer fotossíntese?" |
-| 07 | CORPO HUMANO | Qual é o maior órgão do corpo? | Fígado · Pele · Pulmão | **B** | "Qual é o maior órgão do corpo humano?" |
+| 04 | ANIMAIS | QUAL ANIMAL FAZ MIAU? | CACHORRO · GATO · PATO | **B** | "Qual animal faz miau?" |
+| 05 | TEMPO | QUANTAS HORAS TEM UM DIA? | 24 · 12 · 48 | **A** | "Quantas horas tem um dia?" |
+| 06 | COMIDA | QUAL DESTES É UMA FRUTA? | CENOURA · BATATA · MAÇÃ | **C** | "Qual destes é uma fruta?" |
+| 07 | CORPO HUMANO | QUANTOS DEDOS TEM UMA MÃO? | 4 · 6 · 5 | **C** | "Quantos dedos tem uma mão?" |
 
 ## Chamada do nível 3 — 33,7 a 36,3 s
 
@@ -41,15 +39,13 @@ Mesmo formato: "**ESTÁ PREPARADO PRO NÍVEL 3?**" · "**ENTÃO VAMOS LÁ!**" ·
 
 ## Nível 3 — 36,3 a 56,1 s · 3 s por pergunta
 
-A barra fica vermelha no último terço, o globo entra em pânico e, na revelação, comemora.
-
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |
-| 08 | QUÍMICA | Qual gás é o mais abundante no ar? | Oxigênio · Nitrogênio · Gás carbônico | **B** | "Qual gás é o mais abundante no ar?" |
-| 09 | CORPO HUMANO | Quantos ossos tem um adulto? | 106 · 206 · 306 | **B** | "Quantos ossos tem o corpo humano adulto?" |
-| 10 | ESPAÇO | Quanto a luz do Sol leva até a Terra? | 8 segundos · 8 minutos · 8 horas | **B** | "Quanto tempo a luz do sol leva até a Terra?" |
-| 11 | QUÍMICA | Qual metal é líquido à temperatura ambiente? | Mercúrio · Ferro · Alumínio | **A** | "Qual metal é líquido à temperatura ambiente?" |
-| 12 | GEOGRAFIA | Qual é o maior deserto quente do mundo? | Saara · Gobi · Atacama | **A** | "Qual é o maior deserto quente do mundo?" |
+| 08 | ESPAÇO | EM QUAL PLANETA A GENTE MORA? | MARTE · TERRA · VÊNUS | **B** | "Em qual planeta a gente mora?" |
+| 09 | NATUREZA | QUANTAS CORES TEM O ARCO-ÍRIS? | 7 · 5 · 3 | **A** | "Quantas cores tem o arco-íris?" |
+| 10 | ANIMAIS | QUAL É O MAIOR ANIMAL DO MUNDO? | ELEFANTE · GIRAFA · BALEIA-AZUL | **C** | "Qual é o maior animal do mundo?" |
+| 11 | PORTUGUÊS | QUANTAS LETRAS TEM A PALAVRA GATO? | 5 · 4 · 3 | **B** | "Quantas letras tem a palavra gato?" |
+| 12 | MATEMÁTICA | QUANTO É 5 VEZES 5? | 10 · 25 · 20 | **B** | "Quanto é cinco vezes cinco?" |
 
 ## Final — 56,1 a 60 s
 

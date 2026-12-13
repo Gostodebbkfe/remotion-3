@@ -1,8 +1,8 @@
-# Quiz Curiosidade — Por Natureza
+# Quiz Curiosidade — Temas Variados
 
 Vídeo de quiz vertical para YouTube Shorts, **60 segundos exatos**, 1080×1920, 30 fps, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
 
-Referência de linguagem visual: um app de quiz de curiosidades com mascote globo terrestre em 3D, fundo de raios laranja/vermelho com meio-tom, plaquetas brancas com borda dourada e **alternativas A/B/C**.
+Referência de linguagem visual: um app de quiz de curiosidades com mascote globo terrestre dentro de um anel dourado, fundo de raios laranja/vermelho com meio-tom, plaquetas brancas com borda dourada e **alternativas A/B/C**.
 
 Entregável: [`video/quiz-curiosidade.mp4`](./video/quiz-curiosidade.mp4).
 
@@ -35,24 +35,34 @@ Cada pergunta tem **119 frames (3,97 s)**: 7 de entrada, **90 de cronômetro (3,
 
 | # | Nível | Categoria | Pergunta | Alternativas | Certa |
 | --- | --- | --- | --- | --- | --- |
-| 01 | 1 | OCEANOS | Qual é o maior oceano do planeta? | Atlântico · Índico · Pacífico | **C** |
-| 02 | 1 | ANIMAIS | Qual é o animal terrestre mais rápido? | Leão · Guepardo · Cavalo | **B** |
-| 03 | 1 | ANIMAIS | Quantas patas tem uma aranha? | 6 · 8 · 10 | **B** |
-| 04 | 2 | ANIMAIS | Qual é o maior animal do planeta? | Elefante · Tubarão branco · Baleia-azul | **C** |
-| 05 | 2 | ESPAÇO | Qual planeta é o mais quente? | Mercúrio · Vênus · Marte | **B** |
-| 06 | 2 | PLANTAS | O que a planta absorve na fotossíntese? | Oxigênio · Nitrogênio · Gás carbônico | **C** |
-| 07 | 2 | CORPO HUMANO | Qual é o maior órgão do corpo? | Fígado · Pele · Pulmão | **B** |
-| 08 | 3 | QUÍMICA | Qual gás é o mais abundante no ar? | Oxigênio · Nitrogênio · Gás carbônico | **B** |
-| 09 | 3 | CORPO HUMANO | Quantos ossos tem um adulto? | 106 · 206 · 306 | **B** |
-| 10 | 3 | ESPAÇO | Quanto a luz do Sol leva até a Terra? | 8 segundos · 8 minutos · 8 horas | **B** |
-| 11 | 3 | QUÍMICA | Qual metal é líquido à temperatura ambiente? | Mercúrio · Ferro · Alumínio | **A** |
-| 12 | 3 | GEOGRAFIA | Qual é o maior deserto quente do mundo? | Saara · Gobi · Atacama | **A** |
+| 01 | 1 | ANIMAIS | Quantas patas tem um gato? | 4 · 6 · 8 | **A** |
+| 02 | 1 | COMIDA | Qual é a cor da banana madura? | Azul · Amarela · Vermelha | **B** |
+| 03 | 1 | TEMPO | Quantos dias tem um ano? | 265 · 465 · 365 | **C** |
+| 04 | 2 | ANIMAIS | Qual animal faz miau? | Cachorro · Gato · Pato | **B** |
+| 05 | 2 | TEMPO | Quantas horas tem um dia? | 24 · 12 · 48 | **A** |
+| 06 | 2 | COMIDA | Qual destes é uma fruta? | Cenoura · Batata · Maçã | **C** |
+| 07 | 2 | CORPO HUMANO | Quantos dedos tem uma mão? | 4 · 6 · 5 | **C** |
+| 08 | 3 | ESPAÇO | Em qual planeta a gente mora? | Marte · Terra · Vênus | **B** |
+| 09 | 3 | NATUREZA | Quantas cores tem o arco-íris? | 7 · 5 · 3 | **A** |
+| 10 | 3 | ANIMAIS | Qual é o maior animal do mundo? | Elefante · Girafa · Baleia-azul | **C** |
+| 11 | 3 | PORTUGUÊS | Quantas letras tem a palavra gato? | 5 · 4 · 3 | **B** |
+| 12 | 3 | MATEMÁTICA | Quanto é 5 vezes 5? | 10 · 25 · 20 | **B** |
+
+Da 1ª à 7ª a pergunta é boba de propósito; da 8ª em diante ela sobe um degrau, mas sem sair dos 3 segundos.
 
 ## Personagem
 
-Mascote **globo terrestre 3D**: oceanos azuis, continentes verdes, olhos grandes, capa azul com filetes dourados, broche de diamante e lupa dourada. Cinco expressões (`base`, `shout`, `laugh`, `shock`, `wink`) geradas a partir de uma única arte-base.
+Mascote **globo terrestre** com capa azul, monóculo dourado e anel de moldura — as cinco poses vêm do GIF enviado (`think`, `shout`, `shock`, `wink`, `laugh`), uma por estado do vídeo:
 
-As artes nascem em fundo chroma key verde puro e são recortadas por `scripts/prep_mascot2.py`: alfa por **distância da cor-chave** (e não por canal — o personagem é azul/verde e sumiria num keying de canal), *despill* do verde nas bordas e recorte pelo miolo sólido do alfa.
+| Estado | Pose |
+| --- | --- |
+| pergunta no ar | pensando (dedo no queixo) |
+| último segundo | susto |
+| resposta revelada | comemorando |
+| chamada de nível | comemorando |
+| final | rindo com joinha |
+
+`scripts/prep_mascot3.py` extrai os quadros do GIF e recorta cada pose em **emblema circular** — o fundo laranja do próprio desenho fica dentro do emblema e o anel dourado é desenhado em cima, no componente.
 
 ## Como rodar
 

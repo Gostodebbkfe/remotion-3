@@ -1,11 +1,11 @@
-# Produção — Quiz Curiosidade · Por Natureza
+# Produção — Quiz Curiosidade · Temas Variados
 
-Status: **entregue** (v2, com o painel de acertos corrigido).
+Status: **entregue** (v3: mascote do GIF enviado + perguntas bobas de temas variados).
 
 | Etapa | Estado |
 | --- | --- |
 | Roteiro (12 perguntas A/B/C) | ✅ |
-| Mascote globo (5 expressões) | ✅ gerado + recortado por chroma key |
+| Mascote do GIF (5 poses) | ✅ extraído do GIF e recortado em emblema circular |
 | Marca (QUIZ / CURIOSIDADE / POR NATUREZA) | ✅ em código (SVG + fontes) |
 | Trilha 60 s | ✅ 140 BPM |
 | SFX (10) | ✅ |
@@ -31,3 +31,10 @@ Status: **entregue** (v2, com o painel de acertos corrigido).
 ## Pendências
 
 - Nada bloqueante. Para outra versão: trocar `src/data/quiz.json` e rodar o pipeline (prepare_vo → music → mix → render).
+
+## Atualização v3
+
+- Mascote trocado pelo do GIF enviado (`think`, `shout`, `shock`, `wink`, `laugh`), apresentado como emblema circular com anel dourado.
+- Perguntas refeitas: bobas da 1ª à 7ª, degrau da 8ª à 12ª, em temas variados (animais, comida, tempo, corpo humano, espaço, natureza, português, matemática).
+- Faixa da marca passou de "POR NATUREZA" para **TEMAS VARIADOS**; gancho novo: "Você acha que sabe de tudo? Vamos ver!".
+- Tentativa descartada: keying por silhueta (o anel dourado e o globo são peças separadas do traço, o recorte comia o filete). O emblema circular preservou a arte original 1:1.

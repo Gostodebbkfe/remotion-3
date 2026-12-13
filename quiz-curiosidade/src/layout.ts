@@ -12,13 +12,14 @@ export const LAYOUT = {
 };
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  'OCEANOS': '#0A6ED1',
   'ANIMAIS': '#15A64A',
-  'ESPAÇO': '#6A1BB8',
-  'PLANTAS': '#0F7B6C',
+  'COMIDA': '#E2231A',
+  'TEMPO': '#6A1BB8',
   'CORPO HUMANO': '#C2185B',
-  'QUÍMICA': '#E2231A',
-  'GEOGRAFIA': '#8C6A0E',
+  'ESPAÇO': '#0A6ED1',
+  'NATUREZA': '#0F7B6C',
+  'PORTUGUÊS': '#8C3D0E',
+  'MATEMÁTICA': '#1B5FD9',
 };
 
 export const categoryColor = (c: string) => CATEGORY_COLORS[c] ?? '#15A64A';

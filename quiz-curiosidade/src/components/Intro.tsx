@@ -7,8 +7,8 @@ import {Globe} from './Globe';
 import {Logo} from './Header';
 
 export const OUT = 88;
-/** "Vamos ver!" começa em 2,04 s no clipe → frame 62 (clipe entra no frame 2). */
-export const VAMOS_VER = 62;
+/** "Vamos ver!" começa em 1,73 s no clipe → frame 53 (clipe entra no frame 2). */
+export const VAMOS_VER = 53;
 
 /** Gancho: o globo provoca e responde "VAMOS VER!". */
 export const Intro: React.FC<{frame: number}> = ({frame}) => {
@@ -65,7 +65,7 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
               transform: `translateY(${(1 - line2) * 16}px)`,
             }}
           >
-            CONHECE A NATUREZA?
+            SABE DE TUDO?
           </div>
         </div>
         <div
@@ -121,12 +121,12 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
       </div>
 
       <Globe
-        expr={frame >= VAMOS_VER ? 'shout' : 'base'}
+        expr={frame >= VAMOS_VER ? 'shout' : 'think'}
         exprSince={frame >= VAMOS_VER ? VAMOS_VER : 4}
         frame={frame}
-        left={-18}
-        bottom={230}
-        width={600}
+        left={20}
+        bottom={210}
+        size={470}
       />
     </AbsoluteFill>
   );

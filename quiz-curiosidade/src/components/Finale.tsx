@@ -162,7 +162,7 @@ export const Finale: React.FC<{frame: number; total: number}> = ({frame, total})
         </div>
       </div>
 
-      <Globe expr="laugh" exprSince={6} frame={frame} left={-34} bottom={190} width={640} />
+      <Globe expr="laugh" exprSince={6} frame={frame} left={16} bottom={170} size={470} />
     </AbsoluteFill>
   );
 };

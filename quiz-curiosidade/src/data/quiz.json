@@ -4,7 +4,7 @@
   "height": 1920,
   "brand": {
     "name": "QUIZ CURIOSIDADE",
-    "tagline": "POR NATUREZA"
+    "tagline": "TEMAS VARIADOS"
   },
   "intro": {
     "frames": 100,
@@ -22,64 +22,64 @@
       "tickEvery": 30,
       "questions": [
         {
-          "category": "OCEANOS",
-          "text": "QUAL É O MAIOR OCEANO DO PLANETA?",
+          "category": "ANIMAIS",
+          "text": "QUANTAS PATAS TEM UM GATO?",
           "options": [
             {
               "key": "A",
-              "text": "ATLÂNTICO"
+              "text": "4"
             },
             {
               "key": "B",
-              "text": "ÍNDICO"
-            },
-            {
-              "key": "C",
-              "text": "PACÍFICO"
-            }
-          ],
-          "answer": "C",
-          "vo": "Qual é o maior oceano do planeta?"
-        },
-        {
-          "category": "ANIMAIS",
-          "text": "QUAL É O ANIMAL TERRESTRE MAIS RÁPIDO?",
-          "options": [
-            {
-              "key": "A",
-              "text": "LEÃO"
-            },
-            {
-              "key": "B",
-              "text": "GUEPARDO"
-            },
-            {
-              "key": "C",
-              "text": "CAVALO"
-            }
-          ],
-          "answer": "B",
-          "vo": "Qual é o animal terrestre mais rápido?"
-        },
-        {
-          "category": "ANIMAIS",
-          "text": "QUANTAS PATAS TEM UMA ARANHA?",
-          "options": [
-            {
-              "key": "A",
               "text": "6"
             },
             {
-              "key": "B",
+              "key": "C",
               "text": "8"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas patas tem um gato?"
+        },
+        {
+          "category": "COMIDA",
+          "text": "QUAL É A COR DA BANANA MADURA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AZUL"
+            },
+            {
+              "key": "B",
+              "text": "AMARELA"
             },
             {
               "key": "C",
-              "text": "10"
+              "text": "VERMELHA"
             }
           ],
           "answer": "B",
-          "vo": "Quantas patas tem uma aranha?"
+          "vo": "Qual é a cor da banana madura?"
+        },
+        {
+          "category": "TEMPO",
+          "text": "QUANTOS DIAS TEM UM ANO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "265"
+            },
+            {
+              "key": "B",
+              "text": "465"
+            },
+            {
+              "key": "C",
+              "text": "365"
+            }
+          ],
+          "answer": "C",
+          "vo": "Quantos dias tem um ano?"
         }
       ]
     },
@@ -95,83 +95,83 @@
       "questions": [
         {
           "category": "ANIMAIS",
-          "text": "QUAL É O MAIOR ANIMAL DO PLANETA?",
+          "text": "QUAL ANIMAL FAZ MIAU?",
           "options": [
             {
               "key": "A",
-              "text": "ELEFANTE"
+              "text": "CACHORRO"
             },
             {
               "key": "B",
-              "text": "TUBARÃO BRANCO"
+              "text": "GATO"
             },
             {
               "key": "C",
-              "text": "BALEIA-AZUL"
-            }
-          ],
-          "answer": "C",
-          "vo": "Qual é o maior animal do planeta?"
-        },
-        {
-          "category": "ESPAÇO",
-          "text": "QUAL PLANETA É O MAIS QUENTE?",
-          "options": [
-            {
-              "key": "A",
-              "text": "MERCÚRIO"
-            },
-            {
-              "key": "B",
-              "text": "VÊNUS"
-            },
-            {
-              "key": "C",
-              "text": "MARTE"
+              "text": "PATO"
             }
           ],
           "answer": "B",
-          "vo": "Qual planeta é o mais quente do sistema solar?"
+          "vo": "Qual animal faz miau?"
         },
         {
-          "category": "PLANTAS",
-          "text": "O QUE A PLANTA ABSORVE NA FOTOSSÍNTESE?",
+          "category": "TEMPO",
+          "text": "QUANTAS HORAS TEM UM DIA?",
           "options": [
             {
               "key": "A",
-              "text": "OXIGÊNIO"
+              "text": "24"
             },
             {
               "key": "B",
-              "text": "NITROGÊNIO"
+              "text": "12"
             },
             {
               "key": "C",
-              "text": "GÁS CARBÔNICO"
+              "text": "48"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas horas tem um dia?"
+        },
+        {
+          "category": "COMIDA",
+          "text": "QUAL DESTES É UMA FRUTA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CENOURA"
+            },
+            {
+              "key": "B",
+              "text": "BATATA"
+            },
+            {
+              "key": "C",
+              "text": "MAÇÃ"
             }
           ],
           "answer": "C",
-          "vo": "O que a planta absorve para fazer fotossíntese?"
+          "vo": "Qual destes é uma fruta?"
         },
         {
           "category": "CORPO HUMANO",
-          "text": "QUAL É O MAIOR ÓRGÃO DO CORPO?",
+          "text": "QUANTOS DEDOS TEM UMA MÃO?",
           "options": [
             {
               "key": "A",
-              "text": "FÍGADO"
+              "text": "4"
             },
             {
               "key": "B",
-              "text": "PELE"
+              "text": "6"
             },
             {
               "key": "C",
-              "text": "PULMÃO"
+              "text": "5"
             }
           ],
-          "answer": "B",
-          "vo": "Qual é o maior órgão do corpo humano?"
+          "answer": "C",
+          "vo": "Quantos dedos tem uma mão?"
         }
       ],
       "transition": {
@@ -192,104 +192,104 @@
       "tickEvery": 30,
       "questions": [
         {
-          "category": "QUÍMICA",
-          "text": "QUAL GÁS É O MAIS ABUNDANTE NO AR?",
-          "options": [
-            {
-              "key": "A",
-              "text": "OXIGÊNIO"
-            },
-            {
-              "key": "B",
-              "text": "NITROGÊNIO"
-            },
-            {
-              "key": "C",
-              "text": "GÁS CARBÔNICO"
-            }
-          ],
-          "answer": "B",
-          "vo": "Qual gás é o mais abundante no ar?"
-        },
-        {
-          "category": "CORPO HUMANO",
-          "text": "QUANTOS OSSOS TEM UM ADULTO?",
-          "options": [
-            {
-              "key": "A",
-              "text": "106"
-            },
-            {
-              "key": "B",
-              "text": "206"
-            },
-            {
-              "key": "C",
-              "text": "306"
-            }
-          ],
-          "answer": "B",
-          "vo": "Quantos ossos tem o corpo humano adulto?"
-        },
-        {
           "category": "ESPAÇO",
-          "text": "QUANTO A LUZ DO SOL LEVA ATÉ A TERRA?",
+          "text": "EM QUAL PLANETA A GENTE MORA?",
           "options": [
             {
               "key": "A",
-              "text": "8 SEGUNDOS"
+              "text": "MARTE"
             },
             {
               "key": "B",
-              "text": "8 MINUTOS"
+              "text": "TERRA"
             },
             {
               "key": "C",
-              "text": "8 HORAS"
+              "text": "VÊNUS"
             }
           ],
           "answer": "B",
-          "vo": "Quanto tempo a luz do sol leva até a Terra?"
+          "vo": "Em qual planeta a gente mora?"
         },
         {
-          "category": "QUÍMICA",
-          "text": "QUAL METAL É LÍQUIDO À TEMPERATURA AMBIENTE?",
+          "category": "NATUREZA",
+          "text": "QUANTAS CORES TEM O ARCO-ÍRIS?",
           "options": [
             {
               "key": "A",
-              "text": "MERCÚRIO"
+              "text": "7"
             },
             {
               "key": "B",
-              "text": "FERRO"
+              "text": "5"
             },
             {
               "key": "C",
-              "text": "ALUMÍNIO"
+              "text": "3"
             }
           ],
           "answer": "A",
-          "vo": "Qual metal é líquido à temperatura ambiente?"
+          "vo": "Quantas cores tem o arco-íris?"
         },
         {
-          "category": "GEOGRAFIA",
-          "text": "QUAL É O MAIOR DESERTO QUENTE DO MUNDO?",
+          "category": "ANIMAIS",
+          "text": "QUAL É O MAIOR ANIMAL DO MUNDO?",
           "options": [
             {
               "key": "A",
-              "text": "SAARA"
+              "text": "ELEFANTE"
             },
             {
               "key": "B",
-              "text": "GOBI"
+              "text": "GIRAFA"
             },
             {
               "key": "C",
-              "text": "ATACAMA"
+              "text": "BALEIA-AZUL"
             }
           ],
-          "answer": "A",
-          "vo": "Qual é o maior deserto quente do mundo?"
+          "answer": "C",
+          "vo": "Qual é o maior animal do mundo?"
+        },
+        {
+          "category": "PORTUGUÊS",
+          "text": "QUANTAS LETRAS TEM A PALAVRA GATO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas letras tem a palavra gato?"
+        },
+        {
+          "category": "MATEMÁTICA",
+          "text": "QUANTO É 5 VEZES 5?",
+          "options": [
+            {
+              "key": "A",
+              "text": "10"
+            },
+            {
+              "key": "B",
+              "text": "25"
+            },
+            {
+              "key": "C",
+              "text": "20"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quanto é cinco vezes cinco?"
         }
       ],
       "transition": {

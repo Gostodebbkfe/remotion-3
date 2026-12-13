@@ -4,7 +4,7 @@ import {FONT_DISPLAY, FONT_QUESTION} from '../fonts';
 import {COLORS, INK, pop, snap} from '../theme';
 import {AtomIcon, Pill, StrokedText} from './Common';
 
-export const ExprList = ['base', 'shout', 'laugh', 'shock', 'wink'] as const;
+export const ExprList = ['think', 'shout', 'laugh', 'shock', 'wink'] as const;
 export type Expr = (typeof ExprList)[number];
 
 /** Ícone de lâmpada (o "estalo" da curiosidade). */
@@ -80,7 +80,7 @@ export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 
         }}
       >
         <BookIcon size={44} />
-        <span style={{fontFamily: FONT_DISPLAY, fontSize: 44, color: '#fff', letterSpacing: 4}}>POR NATUREZA</span>
+        <span style={{fontFamily: FONT_DISPLAY, fontSize: 44, color: '#fff', letterSpacing: 4}}>TEMAS VARIADOS</span>
       </div>
     </div>
   );
@@ -146,7 +146,7 @@ export const Footer: React.FC<{frame: number}> = ({frame}) => (
   >
     QUIZ CURIOSIDADE
     <span style={{opacity: 0.55}}>•</span>
-    POR NATUREZA
+    TEMAS VARIADOS
   </div>
 );
 

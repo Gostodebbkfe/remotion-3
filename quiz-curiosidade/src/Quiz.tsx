@@ -25,7 +25,7 @@ import {paletteFor} from './theme';
 const exprFor = (frame: number, timerEnd: number, revealStart: number): Expr => {
   if (frame >= revealStart) return 'shout';
   if (timerEnd - frame <= 30) return 'shock';
-  return 'base';
+  return 'think';
 };
 
 export const Quiz: React.FC = () => {
@@ -94,9 +94,9 @@ export const Quiz: React.FC = () => {
             expr={exprFor(frame, current.timerEnd, current.revealStart)}
             exprSince={frame >= current.revealStart ? current.revealStart : current.timerEnd - 30}
             frame={frame}
-            left={-96}
-            bottom={620}
-            width={572}
+            left={2}
+            bottom={600}
+            size={340}
             rotate={frame >= current.revealStart ? -4 : 0}
           />
 

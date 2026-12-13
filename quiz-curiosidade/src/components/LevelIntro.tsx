@@ -129,7 +129,7 @@ export const LevelIntro: React.FC<{
         </div>
       </div>
 
-      <Globe expr="shout" exprSince={start + 4} frame={frame} left={-46} bottom={230} width={640} />
+      <Globe expr="shout" exprSince={start + 4} frame={frame} left={6} bottom={200} size={420} />
 
     </AbsoluteFill>
   );
