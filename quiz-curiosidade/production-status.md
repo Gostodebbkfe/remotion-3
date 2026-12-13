@@ -38,3 +38,7 @@ Status: **entregue** (v3: mascote do GIF enviado + perguntas bobas de temas vari
 - Perguntas refeitas: bobas da 1ª à 7ª, degrau da 8ª à 12ª, em temas variados (animais, comida, tempo, corpo humano, espaço, natureza, português, matemática).
 - Faixa da marca passou de "POR NATUREZA" para **TEMAS VARIADOS**; gancho novo: "Você acha que sabe de tudo? Vamos ver!".
 - Tentativa descartada: keying por silhueta (o anel dourado e o globo são peças separadas do traço, o recorte comia o filete). O emblema circular preservou a arte original 1:1.
+
+## Download
+
+O preview toca o MP4 final em `<video>` nativo (menu do botão direito com "Salvar vídeo como…") e oferece dois botões: 48 MB (original) e 23 MB (leve). Rotas: `/video/*` inline e `/download/*` como anexo.

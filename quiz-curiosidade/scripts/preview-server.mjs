@@ -23,6 +23,7 @@ const buildIfStale = () => {
   const out = path.join(ROOT, 'preview/dist/app.js');
   const sources = [
     path.join(ROOT, 'preview/main.tsx'),
+    path.join(ROOT, 'preview/app.css'),
     ...fs.readdirSync(path.join(ROOT, 'src'), {recursive: true})
       .filter((f) => /\.(tsx?|json)$/.test(String(f)))
       .map((f) => path.join(ROOT, 'src', String(f))),
@@ -70,9 +71,15 @@ const resolveFile = (urlPath) => {
   if (clean === '/app.css') return path.join(ROOT, 'preview/app.css');
   if (clean === '/health') return null;
   const safe = path.normalize(clean).replace(/^(\.\.[/\\])+/, '');
-  // /download/* sai da pasta video/, para o arquivo pesado não viver em public/
-  const base = clean.startsWith('/download/') ? path.join(ROOT, 'video') : path.join(ROOT, 'public');
-  const candidate = path.join(base, clean.startsWith('/download/') ? safe.slice('/download'.length) : safe);
+  // /video/* serve o MP4 final para tocar no <video> (inline, com Range);
+  // /download/* serve o mesmo arquivo como anexo (o navegador baixa).
+  if (clean.startsWith('/video/') || clean.startsWith('/download/')) {
+    const base = path.join(ROOT, 'video');
+    const candidate = path.join(base, safe.slice(clean.indexOf('/', 1)));
+    return candidate.startsWith(base) ? candidate : null;
+  }
+  const base = path.join(ROOT, 'public');
+  const candidate = path.join(base, safe);
   return candidate.startsWith(base) ? candidate : null;
 };
 

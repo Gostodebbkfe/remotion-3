@@ -109,4 +109,5 @@ public/audio            trilha, efeitos, narração e o mix final (embutido no r
 - **Keying do mascote**: fundo verde puro → alfa por distância euclidiana à cor-chave, com *despill* só nas bordas do alfa. Um keying convencional (G > R,B) apagaria os continentes do globo.
 - **Medida de texto**: a placa da pergunta e as alternativas medem a fonte real com `canvas.measureText` (com cache invalidado enquanto a web font não carregou), então nenhuma pergunta ou alternativa estoura a plaqueta.
 - **Cronômetro**: barra dourada que esvazia em 3 s, virando vermelha no último terço — o número não é decoração, a barra anda frame a frame.
-- **Preview**: `scripts/preview-server.mjs` serve o `@remotion/player` numa porta só (o Remotion Studio não funciona no iframe do painel).
+- **Preview**: `scripts/preview-server.mjs` serve uma página única com o **MP4 final em `<video>` nativo** (o Remotion Studio não funciona no iframe do painel). Vantagem do `<video>`: botão direito → "Salvar vídeo como…", picture-in-picture, abrir em nova aba.
+- **Rotas do preview**: `/video/<arquivo>` toca inline (com Range, pro seek funcionar); `/download/<arquivo>` serve como anexo, forçando o download.

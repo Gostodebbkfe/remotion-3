@@ -1,8 +1,18 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {Player} from '@remotion/player';
-import {Quiz} from '../src/Quiz';
-import {FINALE_FRAMES, FPS, HEIGHT, QUIZ_END, WIDTH} from '../src/data/timeline';
+
+/**
+ * Preview com o MP4 final em um <video> nativo.
+ *
+ * O player do Remotion desenha a composição num canvas, e sobre canvas não
+ * existe "Salvar vídeo como..." no menu do botão direito. Aqui o palco é o
+ * próprio arquivo renderizado: clique direito (ou o menu ⋮ do Chrome) oferece
+ * salvar, abrir em nova aba, copiar endereço do vídeo, picture-in-picture etc.
+ */
+
+const FILME = '/video/quiz-curiosidade.mp4';
+const LEVE = '/download/quiz-curiosidade-leve.mp4';
+const COMPLETO = '/download/quiz-curiosidade.mp4';
 
 const Baixar: React.FC<{href: string; titulo: string; info: string}> = ({href, titulo, info}) => (
   <a className="baixar" href={href} download>
@@ -15,24 +25,21 @@ const App: React.FC = () => (
   <div className="wrap">
     <div className="coluna">
       <div className="stage">
-        <Player
-          component={Quiz}
-          durationInFrames={QUIZ_END + FINALE_FRAMES}
-          fps={FPS}
-          compositionWidth={WIDTH}
-          compositionHeight={HEIGHT}
-          style={{width: '100%', height: '100%'}}
+        <video
+          className="filme"
+          src={FILME}
           controls
+          playsInline
           loop
-          doubleClickToFullscreen
-          clickToPlay
-          initialFrame={0}
-          acknowledgeRemotionLicense
+          preload="metadata"
         />
       </div>
       <div className="downloads">
-        <Baixar href="/download/quiz-curiosidade.mp4" titulo="Baixar vídeo" info="1080×1920 · 60 s · 48 MB" />
-        <Baixar href="/download/quiz-curiosidade-leve.mp4" titulo="Versão leve" info="1080×1920 · 60 s · 23 MB" />
+        <Baixar href={COMPLETO} titulo="Baixar vídeo" info="1080×1920 · 60 s · 48 MB" />
+        <Baixar href={LEVE} titulo="Versão leve" info="1080×1920 · 60 s · 23 MB" />
+        <a className="abrir" href={FILME} target="_blank" rel="noreferrer">
+          Abrir em nova aba
+        </a>
       </div>
     </div>
   </div>
