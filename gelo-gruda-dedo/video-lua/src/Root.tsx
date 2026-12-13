@@ -1,0 +1,1 @@
+import React from 'react';import {Composition} from 'remotion';import {IceFilm} from './IceFilm';import data from './ice-data.json';export const RemotionRoot:React.FC=()=> <Composition id="GeloLua" component={IceFilm} width={1080} height={1920} fps={30} durationInFrames={data.frames}/>;
