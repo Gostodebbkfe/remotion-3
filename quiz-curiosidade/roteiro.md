@@ -2,14 +2,14 @@
 
 Voz: masculina, jovem, confiante e provocadora, pt-BR. A narração lê a pergunta; a alternativa correta acende em verde junto com o som de acerto. Os efeitos marcam cada batida do cronômetro.
 
-## Gancho — 0 a 3,3 s
+## Gancho — 0 a 4,9 s
 
 - Flash + marca "QUIZ CURIOSIDADE" entra na pancada (lâmpada, átomo e livro).
-- Bolha de fala: "**VOCÊ ACHA QUE SABE DE TUDO?**", com o globo entrando pela esquerda.
-- Quando a voz fala "Vamos ver!", estoura a estrela **VAMOS VER!** e o globo comemora.
-- **VO:** "Você acha que sabe de tudo? Vamos ver!"
+- Bolha de fala: "**VOCÊ ACHA QUE É CURIOSO O SUFICIENTE?**", com o globo entrando pela esquerda.
+- Quando a voz fala "Então vamos ver", estoura a estrela **VAMOS VER!**; em "como você se sai", ela troca para **COMO VOCÊ SE SAI?**.
+- **VO:** "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
 
-## Nível 1 — 3,3 a 15,2 s · 3 s por pergunta · fundo laranja
+## Nível 1 — 4,9 a 16,2 s · 3 s por pergunta · fundo laranja
 
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |

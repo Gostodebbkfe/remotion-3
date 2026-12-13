@@ -18,7 +18,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import FINALE_START, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS
+from quiz_timeline import FINALE_START, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS
 
 SR = 48000
 VO = ROOT / "public" / "audio" / "vo"
@@ -161,7 +161,7 @@ def main() -> None:
     # as chamadas de nível precisam caber dentro da tela (2,6 s): acelera sem
     # mudar o tom (atempo) em vez de cortar a última palavra
     janela_final = (TOTAL_FRAMES - FINALE_START - 5) / 30
-    TARGET = {"t2": 2.42, "t3": 2.42, "finale": round(janela_final, 2)}
+    TARGET = {"intro": round((INTRO_FRAMES - 6) / 30, 2), "t2": 2.42, "t3": 2.42, "finale": round(janela_final, 2)}
     # perguntas: a fala precisa terminar antes da revelação (entra 3 frames depois do início)
     for q in QUESTIONS:
         TARGET[f"q{q['index']:02d}"] = round((q["revealStart"] - q["start"] - 3) / 30, 2)

@@ -7,15 +7,15 @@
     "tagline": "TEMAS VARIADOS"
   },
   "intro": {
-    "frames": 100,
-    "vo": "Você acha que conhece a natureza? Vamos ver!"
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
   },
   "levels": [
     {
       "id": 1,
       "label": "NÍVEL 1",
       "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 115,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
@@ -87,7 +87,7 @@
       "id": 2,
       "label": "NÍVEL 2",
       "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 115,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,
@@ -185,7 +185,7 @@
       "id": 3,
       "label": "NÍVEL 3",
       "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 119,
+      "questionFrames": 115,
       "cardIn": 7,
       "timerFrames": 90,
       "timerSeconds": 3.0,

@@ -6,15 +6,18 @@ import {makeBurst, StrokedText} from './Common';
 import {Globe} from './Globe';
 import {Logo} from './Header';
 
-export const OUT = 88;
-/** "Vamos ver!" começa em 1,73 s no clipe → frame 53 (clipe entra no frame 2). */
-export const VAMOS_VER = 53;
+export const OUT = 136;
+/** "Então vamos ver" começa em 2,19 s no clipe → frame 68 (clipe entra no frame 2). */
+export const VAMOS_VER = 72;
+/** "como você se sai em um quiz" começa em 3,12 s → frame 96. */
+export const SE_SAI = 96;
 
 /** Gancho: o globo provoca e responde "VAMOS VER!". */
 export const Intro: React.FC<{frame: number}> = ({frame}) => {
   const {fps} = useVideoConfig();
   const bubble = spring({frame: frame - 8, fps, config: {damping: 11, mass: 0.45, stiffness: 190}});
   const vamos = spring({frame: frame - VAMOS_VER, fps, config: {damping: 8, mass: 0.35, stiffness: 260}});
+  const troca = interpolate(frame, [SE_SAI - 4, SE_SAI + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const line2 = snap(frame, 16, 10);
   const exit = interpolate(frame, [OUT, OUT + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
@@ -51,21 +54,21 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
             gap: 4,
           }}
         >
-          <div style={{fontFamily: FONT_DISPLAY, fontSize: 76, color: INK, lineHeight: 1.02, whiteSpace: 'nowrap'}}>
-            VOCÊ ACHA QUE
+          <div style={{fontFamily: FONT_DISPLAY, fontSize: 62, color: INK, lineHeight: 1.04, whiteSpace: 'nowrap'}}>
+            VOCÊ ACHA QUE É
           </div>
           <div
             style={{
               fontFamily: FONT_DISPLAY,
-              fontSize: 76,
+              fontSize: 62,
               color: COLORS.blue,
-              lineHeight: 1.02,
+              lineHeight: 1.04,
               whiteSpace: 'nowrap',
               opacity: line2,
               transform: `translateY(${(1 - line2) * 16}px)`,
             }}
           >
-            SABE DE TUDO?
+            CURIOSO O SUFICIENTE?
           </div>
         </div>
         <div
@@ -111,12 +114,33 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
             alignItems: 'center',
           }}
         >
-          <StrokedText size={68} fill={COLORS.white} stroke={INK} strokeWidth={10} fontFamily={FONT_DISPLAY}>
-            VAMOS
-          </StrokedText>
-          <StrokedText size={68} fill={COLORS.white} stroke={INK} strokeWidth={10} fontFamily={FONT_DISPLAY}>
-            VER!
-          </StrokedText>
+          <div style={{position: 'absolute', inset: 0, opacity: 1 - troca, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            <StrokedText size={68} fill={COLORS.white} stroke={INK} strokeWidth={10} fontFamily={FONT_DISPLAY}>
+              VAMOS
+            </StrokedText>
+            <StrokedText size={68} fill={COLORS.white} stroke={INK} strokeWidth={10} fontFamily={FONT_DISPLAY}>
+              VER!
+            </StrokedText>
+          </div>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              opacity: troca,
+              transform: `scale(${0.9 + 0.1 * troca})`,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <StrokedText size={54} fill={COLORS.white} stroke={INK} strokeWidth={9} fontFamily={FONT_DISPLAY}>
+              COMO VOCÊ
+            </StrokedText>
+            <StrokedText size={54} fill={COLORS.white} stroke={INK} strokeWidth={9} fontFamily={FONT_DISPLAY}>
+              SE SAI?
+            </StrokedText>
+          </div>
         </div>
       </div>
 

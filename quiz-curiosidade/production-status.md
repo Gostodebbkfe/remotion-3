@@ -32,11 +32,17 @@ Status: **entregue** (v3: mascote do GIF enviado + perguntas bobas de temas vari
 
 - Nada bloqueante. Para outra versão: trocar `src/data/quiz.json` e rodar o pipeline (prepare_vo → music → mix → render).
 
+## Atualização v4 (gancho novo)
+
+- Gancho trocado para **"Você acha que é curioso o suficiente? Então vamos ver como você se sai em um QUIZ"** (VO novo, 4,7 s).
+- Para caber nos 60 s sem mexer nos 3 s por pergunta: intro 100 → **148 frames** e revelação 22 → **18 frames** (pergunta 119 → 115). Total segue 1800 frames.
+- Estrela do gancho passou a ter dois beats: **VAMOS VER!** (frame 72) e **COMO VOCÊ SE SAI?** (frame 96), acompanhando a fala.
+
 ## Atualização v3
 
 - Mascote trocado pelo do GIF enviado (`think`, `shout`, `shock`, `wink`, `laugh`), apresentado como emblema circular com anel dourado.
 - Perguntas refeitas: bobas da 1ª à 7ª, degrau da 8ª à 12ª, em temas variados (animais, comida, tempo, corpo humano, espaço, natureza, português, matemática).
-- Faixa da marca passou de "POR NATUREZA" para **TEMAS VARIADOS**; gancho novo: "Você acha que sabe de tudo? Vamos ver!".
+- Faixa da marca passou de "POR NATUREZA" para **TEMAS VARIADOS**; gancho: "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!".
 - Tentativa descartada: keying por silhueta (o anel dourado e o globo são peças separadas do traço, o recorte comia o filete). O emblema circular preservou a arte original 1:1.
 
 ## Download
