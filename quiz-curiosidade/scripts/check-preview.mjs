@@ -1,4 +1,4 @@
-/** Checagem do preview: em 3 larguras, o player monta, toca e não dá erro. */
+/** Checagem do preview: arquivo final em <video> e o player ao vivo, em 3 larguras. */
 import puppeteer from 'puppeteer-core';
 
 const sizes = [[430, 900], [900, 1000], [1440, 900]];
@@ -16,23 +16,27 @@ for (const [w, h] of sizes) {
   p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
 
   await p.goto('http://127.0.0.1:35829/', {waitUntil: 'networkidle2', timeout: 60000});
-  await new Promise((r) => setTimeout(r, 1500));
-
-  // clica no play do player
   await p.evaluate(() => {
-    const btn = [...document.querySelectorAll('button')].find((b) => /play|reproduzir|tocar/i.test(b.getAttribute('aria-label') ?? b.textContent ?? ''));
-    if (btn) btn.click();
+    const v = document.querySelector('video');
+    if (v) { v.currentTime = 6; v.play().catch(() => {}); }
   });
-  await new Promise((r) => setTimeout(r, 4000));
+  await new Promise((r) => setTimeout(r, 2500));
   await p.screenshot({path: `/tmp/prev-${w}.png`});
 
-  const info = await p.evaluate(() => ({
-    txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 90),
-    links: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')),
-    canvas: document.querySelectorAll('canvas').length,
-  }));
+  const video = await p.evaluate(() => {
+    const v = document.querySelector('video');
+    return v ? {tag: v.tagName, dur: Math.round(v.duration), w: v.videoWidth, h: v.videoHeight, ready: v.readyState, t: Math.round(v.currentTime), err: v.error && v.error.code} : null;
+  });
 
-  console.log(w, JSON.stringify(info), 'erros:', JSON.stringify(errs.slice(0, 2)));
+  // alterna para o player e confere que monta
+  await p.evaluate(() => {
+    const b = [...document.querySelectorAll('button')].find((x) => /player/i.test(x.textContent ?? ''));
+    if (b) b.click();
+  });
+  await new Promise((r) => setTimeout(r, 1200));
+  const player = await p.evaluate(() => ({txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 70), toggle: document.querySelectorAll('button.aba').length}));
+
+  console.log(w, 'video:', JSON.stringify(video), 'player:', JSON.stringify(player), 'erros:', JSON.stringify(errs.slice(0, 2)));
   await p.close();
 }
 

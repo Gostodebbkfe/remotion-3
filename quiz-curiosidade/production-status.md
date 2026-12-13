@@ -41,4 +41,4 @@ Status: **entregue** (v3: mascote do GIF enviado + perguntas bobas de temas vari
 
 ## Download
 
-O palco do preview é o player (ao vivo). Para baixar: botões de 48 MB (original) e 23 MB (leve), servidos como anexo. Para o menu nativo do navegador ("Salvar vídeo como…"), o link "Abrir o arquivo final em nova aba" abre o MP4 720p (10 MB). Rotas: `/video/*` inline e `/download/*` como anexo. Tentativa descartada: `<video>` de 48 MB no palco — travava carregando dentro do iframe.
+O preview tem dois palcos: **Arquivo final** (padrão) — `<video>` nativo com a cópia 540×960 (~6 MB), que dá o menu do botão direito com "Salvar vídeo como…" — e **Player ao vivo** (plano B). Downloads: 48 MB (original) e 23 MB (leve), como anexo. Rotas: `/video/*` inline e `/download/*` como anexo. Tentativa descartada: `<video>` com o arquivo de 48 MB no palco — travava carregando dentro do iframe.
