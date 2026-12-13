@@ -1,6 +1,5 @@
 html,
-body,
-#root {
+body {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -9,13 +8,11 @@ body,
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  overflow: hidden;
   color: #fff;
 }
 
 .wrap {
-  position: fixed;
-  inset: 0;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,37 +28,21 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  max-height: 100%;
-  min-height: 0;
+  gap: 12px;
+  width: 100%;
+  max-width: calc((100dvh - 150px) * 9 / 16);
 }
 
-.abas {
-  display: flex;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  flex: none;
-}
-
-.aba {
-  border: 0;
-  cursor: pointer;
-  padding: 8px 16px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: rgba(255, 255, 255, 0.66);
-  background: transparent;
-  font-family: inherit;
-}
-
-.aba.ativa {
-  color: #2a1500;
-  background: #ffc300;
-  box-shadow: 0 2px 0 #a87600;
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .filme {
@@ -73,53 +54,11 @@ body {
   outline: none;
 }
 
-.stage {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  width: min(100%, calc((100dvh - 150px) * 9 / 16));
-  max-height: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
-  background: #1a0d04;
-}
-
-.stage > div {
-  height: 100%;
-}
-
-.abrir {
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 13px;
-  text-decoration: none;
-  padding: 4px;
-}
-
-.abrir:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.loading {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
 .downloads {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  flex: none;
 }
 
 .baixar {
@@ -132,17 +71,11 @@ body {
   background: #ffc300;
   color: #2a1500;
   box-shadow: 0 4px 0 #a87600;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .baixar + .baixar {
   background: #f4f1ea;
   box-shadow: 0 4px 0 #b3ada1;
-}
-
-.baixar:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #a87600;
 }
 
 .baixar-titulo {
@@ -154,4 +87,16 @@ body {
 .baixar-info {
   font-size: 11px;
   opacity: 0.7;
+}
+
+.dica {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.dica a {
+  color: rgba(255, 255, 255, 0.8);
 }

@@ -12,42 +12,10 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 35829);
-
-/** Reconstrói o bundle se o código-fonte for mais novo — o preview nunca fica velho. */
-const buildIfStale = () => {
-  const out = path.join(ROOT, 'preview/dist/app.js');
-  const sources = [
-    path.join(ROOT, 'preview/main.tsx'),
-    path.join(ROOT, 'preview/app.css'),
-    ...fs.readdirSync(path.join(ROOT, 'src'), {recursive: true})
-      .filter((f) => /\.(tsx?|json)$/.test(String(f)))
-      .map((f) => path.join(ROOT, 'src', String(f))),
-  ];
-  const newest = Math.max(...sources.map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0)));
-  const built = fs.existsSync(out) ? fs.statSync(out).mtimeMs : 0;
-  if (built >= newest) {
-    console.log('bundle em dia');
-    return;
-  }
-  console.log('reconstruindo bundle...');
-  fs.mkdirSync(path.dirname(out), {recursive: true});
-  execFileSync(
-    'npx',
-    [
-      'esbuild', 'preview/main.tsx', '--bundle', '--minify', '--target=es2020',
-      '--jsx=automatic', '--define:process.env.NODE_ENV="production"',
-      '--outfile=preview/dist/app.js', '--log-level=warning',
-    ],
-    {cwd: ROOT, stdio: 'inherit'},
-  );
-};
-
-buildIfStale();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -67,7 +35,6 @@ const MIME = {
 const resolveFile = (urlPath) => {
   const clean = decodeURIComponent(urlPath.split('?')[0]);
   if (clean === '/' || clean === '') return path.join(ROOT, 'preview/index.html');
-  if (clean === '/app.js') return path.join(ROOT, 'preview/dist/app.js');
   if (clean === '/app.css') return path.join(ROOT, 'preview/app.css');
   if (clean === '/health') return null;
   const safe = path.normalize(clean).replace(/^(\.\.[/\\])+/, '');
@@ -105,7 +72,7 @@ const server = http.createServer((req, res) => {
       ? {'content-disposition': `attachment; filename="${path.basename(file)}"`}
       : {}),
     'content-length': stat.size,
-    'cache-control': ext === '.html' || ext === '.js' ? 'no-store' : 'public, max-age=3600',
+    'cache-control': ext === '.html' || ext === '.css' ? 'no-store' : 'public, max-age=600',
     'accept-ranges': 'bytes',
   };
 

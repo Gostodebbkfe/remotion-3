@@ -8,7 +8,36 @@
     <link rel="stylesheet" href="/app.css" />
   </head>
   <body>
-    <main id="root"></main>
-    <script src="/app.js"></script>
+    <main class="wrap">
+      <div class="coluna">
+        <div class="stage">
+          <video
+            class="filme"
+            src="/video/quiz-curiosidade-embed.mp4"
+            poster="/preview/poster-embed.jpg"
+            controls
+            playsinline
+            loop
+            preload="metadata"
+          ></video>
+        </div>
+
+        <div class="downloads">
+          <a class="baixar" href="/download/quiz-curiosidade.mp4" download>
+            <span class="baixar-titulo">Baixar vídeo</span>
+            <span class="baixar-info">1080×1920 · 60 s · 48 MB</span>
+          </a>
+          <a class="baixar" href="/download/quiz-curiosidade-leve.mp4" download>
+            <span class="baixar-titulo">Versão leve</span>
+            <span class="baixar-info">1080×1920 · 60 s · 23 MB</span>
+          </a>
+        </div>
+
+        <p class="dica">
+          Botão direito no vídeo → <strong>Salvar vídeo como…</strong> ·
+          <a href="/video/quiz-curiosidade.mp4" target="_blank" rel="noreferrer">abrir o original em nova aba</a>
+        </p>
+      </div>
+    </main>
   </body>
 </html>
