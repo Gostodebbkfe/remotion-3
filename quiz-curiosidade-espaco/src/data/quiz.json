@@ -1,0 +1,307 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "ESPAÇO"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL É O NOME DO NOSSO PLANETA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MARTE"
+            },
+            {
+              "key": "B",
+              "text": "TERRA"
+            },
+            {
+              "key": "C",
+              "text": "LUA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o nome do nosso planeta?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "O QUE A GENTE VÊ NO CÉU DE DIA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "O SOL"
+            },
+            {
+              "key": "B",
+              "text": "A LUA"
+            },
+            {
+              "key": "C",
+              "text": "AS ESTRELAS"
+            }
+          ],
+          "answer": "A",
+          "vo": "O que a gente vê no céu de dia?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL É O SATÉLITE NATURAL DA TERRA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MARTE"
+            },
+            {
+              "key": "B",
+              "text": "O SOL"
+            },
+            {
+              "key": "C",
+              "text": "A LUA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o satélite natural da Terra?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "SISTEMA SOLAR",
+          "text": "QUANTOS PLANETAS TEM O SISTEMA SOLAR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "7"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "9"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos planetas tem o sistema solar?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL PLANETA É CONHECIDO COMO PLANETA VERMELHO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MARTE"
+            },
+            {
+              "key": "B",
+              "text": "VÊNUS"
+            },
+            {
+              "key": "C",
+              "text": "JÚPITER"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual planeta é conhecido como planeta vermelho?"
+        },
+        {
+          "category": "SISTEMA SOLAR",
+          "text": "QUAL É O MAIOR PLANETA DO SISTEMA SOLAR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SATURNO"
+            },
+            {
+              "key": "B",
+              "text": "TERRA"
+            },
+            {
+              "key": "C",
+              "text": "JÚPITER"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o maior planeta do sistema solar?"
+        },
+        {
+          "category": "SISTEMA SOLAR",
+          "text": "QUAL É O PLANETA MAIS QUENTE DO SISTEMA SOLAR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MERCÚRIO"
+            },
+            {
+              "key": "B",
+              "text": "VÊNUS"
+            },
+            {
+              "key": "C",
+              "text": "MARTE"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o planeta mais quente do sistema solar?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ASTRONOMIA",
+          "text": "QUANTO TEMPO A LUZ DO SOL LEVA PRA CHEGAR NA TERRA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "8 SEGUNDOS"
+            },
+            {
+              "key": "B",
+              "text": "8 HORAS"
+            },
+            {
+              "key": "C",
+              "text": "8 MINUTOS"
+            }
+          ],
+          "answer": "C",
+          "vo": "Quanto tempo a luz do Sol leva pra chegar na Terra?"
+        },
+        {
+          "category": "ASTRONOMIA",
+          "text": "QUAL É A ESTRELA MAIS PRÓXIMA DO SOL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SÍRIUS"
+            },
+            {
+              "key": "B",
+              "text": "PRÓXIMA CENTAURI"
+            },
+            {
+              "key": "C",
+              "text": "POLARIS"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é a estrela mais próxima do Sol?"
+        },
+        {
+          "category": "SISTEMA SOLAR",
+          "text": "QUAL PLANETA GIRA DEITADO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "URANO"
+            },
+            {
+              "key": "B",
+              "text": "NETUNO"
+            },
+            {
+              "key": "C",
+              "text": "SATURNO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual planeta gira deitado?"
+        },
+        {
+          "category": "ASTRONOMIA",
+          "text": "UM ANO-LUZ MEDE O QUÊ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "TEMPO"
+            },
+            {
+              "key": "B",
+              "text": "DISTÂNCIA"
+            },
+            {
+              "key": "C",
+              "text": "TEMPERATURA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Um ano-luz mede o quê?"
+        },
+        {
+          "category": "SISTEMA SOLAR",
+          "text": "QUAL É O PLANETA MAIS FRIO DO SISTEMA SOLAR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "URANO"
+            },
+            {
+              "key": "B",
+              "text": "SATURNO"
+            },
+            {
+              "key": "C",
+              "text": "NETUNO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o planeta mais frio do sistema solar?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
