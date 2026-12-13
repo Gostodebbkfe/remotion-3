@@ -156,6 +156,13 @@ export const SceneWeather6: React.FC<{ scene: ScenePlan }> = ({ scene }) => {
   }) : [];
   return (
     <>
+      {/* bancos de névoa da floresta de nuvem envolvendo as cristas (referência fotográfica v6.5) */}
+      <AbsoluteFill style={{ pointerEvents: "none" }}>
+        {[0, 1].map((i) => {
+          const x = ((frame * (0.16 + i * 0.06) + i * 820) % 1900) - 420;
+          return <div key={i} style={{ position: "absolute", left: x, top: 720 + i * 250, width: 980 + i * 260, height: 130 + i * 50, background: "rgba(238,242,246,0.9)", opacity: 0.16 + i * 0.06 + storm * 0.14, borderRadius: "50%", filter: "blur(34px)" }} />;
+        })}
+      </AbsoluteFill>
       {drops.length ? (
         <AbsoluteFill style={{ pointerEvents: "none", opacity: rain * 0.75 }}>
           {drops.map((d, i) => (

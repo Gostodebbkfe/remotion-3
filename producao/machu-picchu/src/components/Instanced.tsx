@@ -59,6 +59,16 @@ export const UNIT_SPHERE = new THREE.SphereGeometry(1, 8, 6);
 /** Pirâmide de base quadrada alinhada aos eixos (meia-lado = 0,707), base em y = 0, ápice em y = 1: telhados de 4 águas, frontões. */
 export const PYRAMID = new THREE.ConeGeometry(1, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0);
 export const PYRAMID_HALF = Math.SQRT1_2; // multiplica a meia-largura desejada para dar o scale do PYRAMID
+/** Telhado de duas-águas (referência fotográfica inca): prisma triangular com a base em y=0,
+ *  ápice em y=1, eixo (cumeeira) ao longo de X; meia-largura na Z = √3/2 (compense no scale). */
+export const GABLE = (() => {
+  const g = new THREE.CylinderGeometry(1, 1, 1, 3, 1);
+  g.rotateZ(Math.PI / 2);
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, 0.5, 0);
+  g.scale(1, 1 / 1.5, 1);
+  return g;
+})();
 
 /** Quaternion [x, y, z, w] de "yaw primeiro, depois inclinação `tilt` sobre o X local (negativo = topo para -z local), depois roll". */
 export const yawTilt = (yaw: number, tilt: number, roll = 0): [number, number, number, number] => {

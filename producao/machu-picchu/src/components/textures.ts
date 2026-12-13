@@ -43,7 +43,7 @@ export const grassTex = (base: string, repeat = 6): THREE.CanvasTexture | null =
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 512, 512);
   noise(ctx, 512, 90, ["#00000022", "#ffffff18", base, "#3d5a2c", "#8fae72"], 2, 9, 7);
-  noise(ctx, 512, 260, ["#5d7a48", "#93b179", "#48663a"], 0.6, 1.8, 13);
+  noise(ctx, 512, 260, ["#5d7a48", "#93b179", "#48663a", "#a8c25c", "#bcd081"], 0.6, 1.8, 13);
   const t = finish(c, repeat);
   cache.set(key, t);
   return t;
@@ -58,7 +58,9 @@ export const stoneTex = (base: string, courses = true, repeat = 4): THREE.Canvas
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 512, 512);
-  noise(ctx, 512, 120, ["#00000020", "#ffffff14", "#8d8577", "#6e675c"], 1.5, 7, 21);
+  noise(ctx, 512, 120, ["#00000020", "#ffffff14", "#8e8c83", "#676156", "#bbaf9d"], 1.5, 7, 21);
+  noise(ctx, 512, 34, ["#d9d6cb", "#cfd6c2"], 0.8, 2.6, 55); // líquen claro (foto)
+  noise(ctx, 512, 26, ["#6a7d52", "#5d7a48"], 0.7, 1.9, 65); // musgo nas fendas (foto)
   if (courses) {
     ctx.strokeStyle = "#00000030";
     ctx.lineWidth = 2;
@@ -78,6 +80,20 @@ export const stoneTex = (base: string, courses = true, repeat = 4): THREE.Canvas
       }
     }
   }
+  // blocos ajustados: leve variação de tom por pedra (granito foto-referenciado, v6.5)
+  let hs = 91;
+  const rr = () => ((hs = (hs * 16807) % 2147483647) / 2147483647);
+  const tints = ["#bbaf9d", "#a79d8f", "#8e8c83", "#c4b8a6"];
+  for (let i = 0; i < 46; i++) {
+    ctx.globalAlpha = 0.1;
+    ctx.fillStyle = tints[Math.floor(rr() * tints.length)];
+    const bw = 40 + rr() * 70;
+    const bh = 22 + rr() * 26;
+    ctx.beginPath();
+    ctx.roundRect(rr() * 512 - bw / 2, rr() * 512 - bh / 2, bw, bh, 7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
   const t = finish(c, repeat);
   cache.set(key, t);
   return t;

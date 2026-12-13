@@ -4,7 +4,7 @@ import { SCENE_FRAMES } from "../utils/timing";
 import * as THREE from "three";
 import { MATTE, PALETTE } from "../theme";
 import { clamp, rand, type Vec3 } from "../utils/animation";
-import { Instanced, PYRAMID, UNIT_BOX, UNIT_CONE, UNIT_CYLINDER, segment, type Instance } from "../components/Instanced";
+import { GABLE, Instanced, UNIT_BOX, UNIT_CONE, UNIT_CYLINDER, segment, type Instance } from "../components/Instanced";
 import { grassTex, modTex, pathTex, stoneTex } from "../components/textures";
 import { Figure, type FigureMode } from "../components/People";
 
@@ -33,6 +33,8 @@ export const MAT = {
   gravel: mat(PALETTE.gravel),
   chips: mat(PALETTE.chips),
   thatch: mat(PALETTE.thatch),
+  /** Alvenaria clara das casas (reboco/rubble foto-referenciado, mais clara que o terraço). */
+  rubble: mat("#d8ccb2", { map: stoneTex("#d8ccb2", true, 6) ?? undefined }),
   path: mat("#b08954", { map: pathTex("#b08954", 8) ?? undefined }),
   jungle: mat(PALETTE.jungle),
   jungleDark: mat(PALETTE.jungleDark),
@@ -84,7 +86,7 @@ export const RidgeBackdrop: React.FC<{ z?: number; seed?: string }> = ({ z = -66
       [32, 11, 15],
     ];
     peaks.forEach(([x, h, w], i) => {
-      out.push({ p: [x, h / 2 - 0.4, z - hash(`${seed}${i}`) * 8], s: [w, h, w * 0.8], c: i % 2 ? PALETTE.jungleDark : "#3a5a33" });
+      out.push({ p: [x, h / 2 - 0.4, z - hash(`${seed}${i}`) * 8], s: [w, h, w * 0.8], c: i >= 4 ? "#5d8496" : i % 2 ? PALETTE.jungleDark : "#3a6a4a" });
     });
     return out;
   }, [z, seed]);
@@ -100,9 +102,12 @@ export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: num
   const roofItems = useMemo<Instance[]>(
     () =>
       houses.map((b, i) => {
-        const rh = Math.max(b.w, b.d) * 0.55;
-        // PYRAMID tem RAIO 1: meia-largura do telhado = w*1,18/2 (beiral pequeno sobre as paredes)
-        return { p: [b.p[0], b.h, b.p[2]], s: [(b.w * 1.18) / 2, rh * roofs, (b.d * 1.18) / 2], r: [0, b.yaw ?? hash(`${seed}r${i}`) * 0.5 - 0.25, 0], c: ["#ffffff", "#f0e2c8", "#e2d2b4", "#faeed6"][i % 4] };
+        // duas-águas íngreme com beiral largo (referência fotográfica v6.5); cumeeira no eixo longo
+        const rh = Math.max(b.w, b.d) * 0.48;
+        const longX = b.w >= b.d;
+        const ridge = (longX ? b.w : b.d) * 1.18;
+        const span = ((longX ? b.d : b.w) * 1.24) / 2 / (Math.sqrt(3) / 2);
+        return { p: [b.p[0], b.h, b.p[2]], s: [ridge, rh * roofs, span], r: [0, (b.yaw ?? hash(`${seed}r${i}`) * 0.5 - 0.25) + (longX ? 0 : Math.PI / 2), 0], c: ["#ffffff", "#f2efe6", "#e5e0d2", "#faf7ee"][i % 4] };
       }),
     [houses, roofs, seed],
   );
@@ -110,15 +115,15 @@ export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: num
     return (
       <group>
         <Instanced items={bodies} geometry={UNIT_BOX} material={MAT.ghost} color={null} />
-        <Instanced items={roofItems} geometry={PYRAMID} material={MAT.ghostRoof} color={null} />
+        <Instanced items={roofItems} geometry={GABLE} material={MAT.ghostRoof} color={null} />
       </group>
     );
   }
   return (
     <group>
       <Instanced items={ao} geometry={UNIT_BOX} material={mat("#1c2a16", { transparent: true, opacity: 0.24 })} color={null} />
-      <Instanced items={bodies} geometry={UNIT_BOX} material={MAT.stone} color={null} shadow />
-      {roofs > 0.02 ? <Instanced items={roofItems} geometry={PYRAMID} material={MAT.thatch} color={null} shadow /> : null}
+      <Instanced items={bodies} geometry={UNIT_BOX} material={MAT.rubble} color={null} shadow />
+      {roofs > 0.02 ? <Instanced items={roofItems} geometry={GABLE} material={MAT.thatch} color={null} shadow /> : null}
     </group>
   );
 };
@@ -171,12 +176,12 @@ export const WaterSegment: React.FC<{ a: Vec3; b: Vec3; r?: number; opacity?: nu
   const fr = useCurrentFrame();
   const s = useMemo(() => segment(a as Vec3, b as Vec3, r), [a, b, r]);
   // filete de brilho pulsando sobre a água (review v6.4)
-  const shine = useMemo(() => segment([a[0], a[1] + r * 0.55, a[2]], [b[0], b[1] + r * 0.55, b[2]], r * 0.34), [a, b, r]);
+  const shine = useMemo(() => segment([a[0], a[1] + r * 0.55, a[2]], [b[0], b[1] + r * 0.55, b[2]], r * 0.26), [a, b, r]);
   if (opacity <= 0.02) return null;
   return (
     <group>
-      <Instanced items={[s]} geometry={UNIT_CYLINDER} material={opacity < 1 ? mat("#2f7f8f", { transparent: true, opacity: opacity * 0.8, roughness: 0.12 }) : MAT.water} color={null} />
-      <Instanced items={[shine]} geometry={UNIT_CYLINDER} material={mat("#cfeef6", { transparent: true, opacity: opacity * (0.28 + 0.16 * Math.sin(fr * 0.23 + a[0] * 1.7)), roughness: 0.08 })} color={null} />
+      <Instanced items={[s]} geometry={UNIT_CYLINDER} material={opacity < 1 ? mat("#2a6a78", { transparent: true, opacity: opacity * 0.8, roughness: 0.12 }) : MAT.water} color={null} />
+      <Instanced items={[shine]} geometry={UNIT_CYLINDER} material={mat("#e6f7fb", { transparent: true, opacity: opacity * (0.34 + 0.2 * Math.sin(fr * 0.23 + a[0] * 1.7)), roughness: 0.08 })} color={null} />
     </group>
   );
 };
@@ -213,6 +218,33 @@ export const Walker: React.FC<{
       {/* sombra de contato: ancora a pessoa no chão (review v6.4) */}
       <mesh geometry={UNIT_CYLINDER} material={mat("#141c10", { transparent: true, opacity: 0.3 * opacity })} position={[p[0], p[1] + 0.02, p[2]]} scale={[1.4 * sc, 0.04, 1.1 * sc]} />
       <Figure p={p} yaw={yaw} color={color} skin={skin} mode={mode} ph={ph} frame={frame} moving={moving} rate={rate} sc={sc} />
+    </group>
+  );
+};
+
+/** Lhama low-poly (referência fotográfica v6.5): corpo canela, pescoço longo que baixa para
+ *  pastar (idle com balanço), orelhas altas e sombra de contato. `frame` global da cena. */
+export const Llama: React.FC<{ p: Vec3; yaw?: number; grazing?: boolean; sc?: number; tone?: string; frame?: number }> = ({ p, yaw = 0, grazing = true, sc = 1, tone = PALETTE.llama, frame = 0 }) => {
+  const bob = grazing ? Math.sin(frame * 0.045 + p[0] * 1.3) * 0.12 : Math.sin(frame * 0.03 + p[2]) * 0.04;
+  const neckA = grazing ? 2.55 + bob : 0.24 + bob;
+  const body = mat(tone);
+  const light = mat(PALETTE.llamaLight);
+  const face = mat(PALETTE.llamaFace);
+  return (
+    <group position={p} rotation={[0, yaw, 0]} scale={sc}>
+      <mesh geometry={UNIT_CYLINDER} material={mat("#141c10", { transparent: true, opacity: 0.28 })} position={[0, 0.02, 0]} scale={[1.5, 0.04, 2.0]} />
+      {([[0.26, 0.42], [-0.26, 0.42], [0.24, -0.46], [-0.24, -0.46]] as Array<[number, number]>).map(([x, z], i) => (
+        <mesh key={i} geometry={UNIT_CYLINDER} material={light} position={[x, 0.36, z]} scale={[0.11, 0.72, 0.11]} />
+      ))}
+      <mesh geometry={UNIT_BOX} material={body} position={[0, 0.92, 0]} scale={[0.62, 0.56, 1.15]} castShadow />
+      <group position={[0, 1.12, 0.5]} rotation={[neckA, 0, 0]}>
+        <mesh geometry={UNIT_BOX} material={body} position={[0, 0.34, 0]} scale={[0.24, 0.78, 0.26]} castShadow />
+        <mesh geometry={UNIT_BOX} material={body} position={[0, 0.78, 0.06]} scale={[0.2, 0.24, 0.42]} />
+        <mesh geometry={UNIT_BOX} material={face} position={[0, 0.74, 0.27]} scale={[0.15, 0.15, 0.16]} />
+        <mesh geometry={UNIT_BOX} material={body} position={[0.08, 0.95, 0.02]} scale={[0.05, 0.17, 0.07]} />
+        <mesh geometry={UNIT_BOX} material={face} position={[-0.08, 0.95, 0.02]} scale={[0.05, 0.17, 0.07]} />
+      </group>
+      <mesh geometry={UNIT_BOX} material={light} position={[0, 1.02, -0.62]} scale={[0.12, 0.2, 0.14]} />
     </group>
   );
 };

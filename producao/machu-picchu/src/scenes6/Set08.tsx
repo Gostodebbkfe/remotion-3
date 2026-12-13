@@ -3,7 +3,7 @@ import { PALETTE } from "../theme";
 import { clamp, rand } from "../utils/animation";
 import { Instanced, UNIT_BOX, type Instance } from "../components/Instanced";
 import { track6 } from "../data/scenesV6";
-import { Ground, Houses, MAT, RidgeBackdrop, Trees, Walker, mat, useGFrame } from "./setlib";
+import { Ground, Houses, Llama, MAT, RidgeBackdrop, Trees, Walker, mat, useGFrame } from "./setlib";
 import { CITY_HOUSES, lowWalls } from "./Set01";
 
 // SET 8 · verdade — HOJE: as mesmas ruínas do set 7 (floresta já madura), com os turistas de
@@ -63,6 +63,9 @@ export const Set08: React.FC = () => {
       ))}
       {/* floresta madura na borda */}
       <Trees spots={TREE_SPOTS} t={1} seed="s8" h={5.8} />
+      {/* lhamas na praça, como nas fotos de hoje (referência fotográfica v6.5) */}
+      <Llama p={[-3.5, 0.08, 5.5]} yaw={0.9} grazing frame={frame} />
+      <Llama p={[4.8, 0.08, 7.2]} yaw={-0.5} grazing={false} frame={frame} tone="#c09a6a" />
       <Instanced
         items={Array.from({ length: 5 }, (_, i) => ({ p: [-14 + i * 7, 0.6 + rand(`n${i}`) * 0.5, 13 + rand(`nz${i}`) * 5], s: [9, 1.2, 4.5] }))}
         geometry={UNIT_BOX}

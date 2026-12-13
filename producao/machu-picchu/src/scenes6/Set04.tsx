@@ -3,7 +3,7 @@ import { PALETTE } from "../theme";
 import { clamp, rand } from "../utils/animation";
 import { Instanced, UNIT_BOX, UNIT_SPHERE, type Instance } from "../components/Instanced";
 import { track6 } from "../data/scenesV6";
-import { CropTufts, MAT, mat, useGFrame } from "./setlib";
+import { CropTufts, Llama, MAT, mat, useGFrame } from "./setlib";
 
 // SET 4 · terraços — "mito três: só plantio": a escadaria agrícola vista de baixo (sul), com o
 // corte-filtro do primeiro terraço mostrando as camadas (pedra > cascalho > areia > solo) e a
@@ -86,6 +86,9 @@ export const Set04: React.FC = () => {
       <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, N * STEP_H + 0.8, 12 - N * STEP_D - 1]} scale={[30, 1.6, 1.1]} castShadow receiveShadow />
       <mesh geometry={UNIT_BOX} material={MAT.grass} position={[0, N * STEP_H + 1.66, 12 - N * STEP_D - 4]} scale={[30, 0.16, 6]} receiveShadow />
       <CropTufts spots={cropSpots} t={crops} seed="s4" />
+      {/* lhamas pastando nos terraços (referência fotográfica v6.5) */}
+      <Llama p={[-6, 4.66, 0.6]} yaw={0.5} grazing frame={frame} sc={0.92} />
+      <Llama p={[5.5, 7.66, -8.2]} yaw={-0.7} grazing={false} frame={frame} sc={0.88} tone="#c09a6a" />
       {/* corte-filtro didático */}
       <Instanced items={cut} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} />
       {drops.length ? <Instanced items={drops} geometry={UNIT_SPHERE} material={mat("#9fd4e8", { transparent: true, opacity: 0.85 * flow, roughness: 0.3 })} color={null} /> : null}
