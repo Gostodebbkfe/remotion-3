@@ -56,7 +56,7 @@ export const Set07: React.FC = () => {
 
   return (
     <group>
-      <RidgeBackdrop z={-46} seed="s7" />
+      <RidgeBackdrop z={-46} seed="s7"  landmark />
       <Ground r={21} skirt={16} />
       <Houses houses={CITY_HOUSES} roofs={roofs} seed="s1" />
       <Instanced items={ruinWalls} geometry={UNIT_BOX} material={MAT.stone} color={null} shadow />

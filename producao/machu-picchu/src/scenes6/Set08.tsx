@@ -42,7 +42,7 @@ export const Set08: React.FC = () => {
 
   return (
     <group>
-      <RidgeBackdrop z={-46} seed="s8" />
+      <RidgeBackdrop z={-46} seed="s8"  landmark />
       <Ground r={21} skirt={16} />
       {/* ruínas sem telhado */}
       <Houses houses={CITY_HOUSES} roofs={0} seed="s1" />

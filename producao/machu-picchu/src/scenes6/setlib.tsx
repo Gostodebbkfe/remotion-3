@@ -73,8 +73,10 @@ export const Ground: React.FC<{ r?: number; skirt?: number; color?: THREE.Materi
   );
 };
 
-/** Silhueta de cristas ao fundo (norte, z<0): cones baixos escuros — profundidade sem mundo aberto. */
-export const RidgeBackdrop: React.FC<{ z?: number; seed?: string }> = ({ z = -66, seed = "r" }) => {
+/** Silhueta de cristas ao fundo (norte, z<0): cones baixos escuros — profundidade sem mundo aberto.
+ *  `landmark`: acrescenta o pico icônico do Huayna Picchu (foto-referência v6.6): cone íngreme com
+ *  esporões de rocha nua e o ombro menor (Huchuy Picchu) à esquerda, como na foto clássica. */
+export const RidgeBackdrop: React.FC<{ z?: number; seed?: string; landmark?: boolean }> = ({ z = -66, seed = "r", landmark = false }) => {
   const items = useMemo(() => {
     const out: Instance[] = [];
     const peaks: Array<[number, number, number]> = [
@@ -88,6 +90,13 @@ export const RidgeBackdrop: React.FC<{ z?: number; seed?: string }> = ({ z = -66
     peaks.forEach(([x, h, w], i) => {
       out.push({ p: [x, h / 2 - 0.4, z - hash(`${seed}${i}`) * 8], s: [w, h, w * 0.8], c: i >= 4 ? "#5d8496" : i % 2 ? PALETTE.jungleDark : "#3a6a4a" });
     });
+    if (landmark) {
+      // Huayna Picchu: pico íngreme levemente inclinado + rocha nua no topo/esporões + ombro menor
+      out.push({ p: [6, 12.8, z - 12], s: [10, 27, 8], r: [0, 0, -0.05], c: "#3a6a4a" });
+      out.push({ p: [7.2, 20.5, z - 11.4], s: [3, 8.5, 2.6], r: [0, 0, -0.05], c: "#7d8278" });
+      out.push({ p: [3.4, 9, z - 11], s: [1.9, 12, 1.6], r: [0, 0, 0.07], c: "#767b70" });
+      out.push({ p: [-3.5, 6.6, z - 7], s: [7, 14, 6], c: PALETTE.jungleDark });
+    }
     return out;
   }, [z, seed]);
   return <Instanced items={items} geometry={UNIT_CONE} material={mat("#ffffff")} color={null} />;

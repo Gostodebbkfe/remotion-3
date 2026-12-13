@@ -129,7 +129,7 @@ export const Set06: React.FC = () => {
         seed="s6"
         h={4.4}
       />
-      <RidgeBackdrop z={-44} seed="s6" />
+      <RidgeBackdrop z={-44} seed="s6"  landmark />
     </group>
   );
 };

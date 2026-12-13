@@ -76,7 +76,7 @@ export const Set01: React.FC = () => {
 
   return (
     <group>
-      <RidgeBackdrop z={-46} seed="s1" />
+      <RidgeBackdrop z={-46} seed="s1"  landmark />
       <group position={[shake, 0, shake * 0.6]}>
         <Ground r={21} skirt={16} />
         {/* falhas geológicas: linhas emissivas rasgando o platô */}
