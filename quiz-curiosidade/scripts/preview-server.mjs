@@ -70,8 +70,10 @@ const resolveFile = (urlPath) => {
   if (clean === '/app.css') return path.join(ROOT, 'preview/app.css');
   if (clean === '/health') return null;
   const safe = path.normalize(clean).replace(/^(\.\.[/\\])+/, '');
-  const candidate = path.join(ROOT, 'public', safe);
-  return candidate.startsWith(path.join(ROOT, 'public')) ? candidate : null;
+  // /download/* sai da pasta video/, para o arquivo pesado não viver em public/
+  const base = clean.startsWith('/download/') ? path.join(ROOT, 'video') : path.join(ROOT, 'public');
+  const candidate = path.join(base, clean.startsWith('/download/') ? safe.slice('/download'.length) : safe);
+  return candidate.startsWith(base) ? candidate : null;
 };
 
 const server = http.createServer((req, res) => {
@@ -86,11 +88,15 @@ const server = http.createServer((req, res) => {
     res.end('not found');
     return;
   }
+  const clean = decodeURIComponent((req.url ?? '/').split('?')[0]);
   const ext = path.extname(file).toLowerCase();
   const type = MIME[ext] ?? 'application/octet-stream';
   const stat = fs.statSync(file);
   const headers = {
     'content-type': type,
+    ...(clean.startsWith('/download/')
+      ? {'content-disposition': `attachment; filename="${path.basename(file)}"`}
+      : {}),
     'content-length': stat.size,
     'cache-control': ext === '.html' || ext === '.js' ? 'no-store' : 'public, max-age=3600',
     'accept-ranges': 'bytes',

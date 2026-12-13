@@ -27,10 +27,19 @@ body {
     #120803;
 }
 
+.coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-height: 100%;
+  min-height: 0;
+}
+
 .stage {
   position: relative;
   aspect-ratio: 9 / 16;
-  width: min(100%, calc((100dvh - 24px) * 9 / 16));
+  width: min(100%, calc((100dvh - 96px) * 9 / 16));
   max-height: 100%;
   border-radius: 18px;
   overflow: hidden;
@@ -53,4 +62,46 @@ body {
   font-size: 14px;
   letter-spacing: 2px;
   color: rgba(255, 255, 255, 0.5);
+}
+
+.downloads {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: none;
+}
+
+.baixar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  background: #ffc300;
+  color: #2a1500;
+  box-shadow: 0 4px 0 #a87600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.baixar:last-child {
+  background: #f4f1ea;
+  box-shadow: 0 4px 0 #b3ada1;
+}
+
+.baixar:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a87600;
+}
+
+.baixar-titulo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.baixar-info {
+  font-size: 11px;
+  opacity: 0.7;
 }
