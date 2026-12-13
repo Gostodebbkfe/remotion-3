@@ -40,23 +40,22 @@ export type WalkerModelProps = {
 const DEG = Math.PI / 180;
 
 // Two segment inverse kinematics keeps the shoulder, elbow and hand connected.
-const FridgeArm: React.FC<{time:number;breath:number;jacket:string;skin:string}> = ({time,breath,jacket,skin}) => {
+const FridgeArm: React.FC<{time:number;breath:number;jacket:string;skin:string;yaw:number}> = ({time,breath,jacket,skin,yaw}) => {
  const ease=(v:number)=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
  const mix=(a:THREE.Vector3,b:THREE.Vector3,k:number)=>a.clone().lerp(b,k);
- const angle=.55*ease((time-.75)/.95);
- // Handle position follows the rotating door around its right-hand hinge.
+ const angle=1.35*ease((Math.min(time,1.15)-.75)/1.15);
  const handle=new THREE.Vector3(1.16-.69*Math.cos(angle)+.055*Math.sin(angle),1.36,.275+.69*Math.sin(angle)+.055*Math.cos(angle));
- const resting=new THREE.Vector3(.30,1.00,.54), pick=new THREE.Vector3(.50,1.20,.20),show=new THREE.Vector3(.33,1.28,.87);
+ const resting=new THREE.Vector3(.26,1.00,.50), reach=new THREE.Vector3(.72,1.28,.34), bump=new THREE.Vector3(.56,1.28,.34), show=new THREE.Vector3(-.40,1.28,.83);
  let world=mix(resting,handle,ease(time/.72));
- if(time>=1.70)world=mix(handle,pick,ease((time-1.70)/.65));
- if(time>=2.35)world=mix(pick,show,ease((time-2.35)/.65));
- // Convert from the room to the character's torso coordinate system (scale .88).
- const wrist=new THREE.Vector3((world.x+.10)/.88,world.y/.88-.88-breath,(world.z-.54)/.88);
- const shoulder=new THREE.Vector3(.315,.46,0), delta=wrist.clone().sub(shoulder),dist=delta.length(),dir=delta.clone().normalize();
- const bend=new THREE.Vector3(dir.y,-dir.x,0).normalize();
+ if(time>=1.15)world=mix(handle,reach,ease((time-1.15)/1.5));
+ if(time>=2.65)world=mix(reach,bump,ease((time-2.65)/.80));
+ if(time>=3.45)world=mix(bump,show,ease((time-3.45)/1.55));
+ const wrist=new THREE.Vector3((world.x+.03)/.88,world.y/.88-.88-breath,(world.z-.54)/.88).applyAxisAngle(new THREE.Vector3(0,1,0),-yaw);
+ const shoulder=new THREE.Vector3(-.315,.46,0), delta=wrist.clone().sub(shoulder),dist=delta.length(),dir=delta.clone().normalize();
+ const bend=new THREE.Vector3(-dir.y,dir.x,0).normalize();
  const elbow=shoulder.clone().add(wrist).multiplyScalar(.5).addScaledVector(bend,Math.sqrt(Math.max(.0025,.27*.27-(dist/2)*(dist/2))));
  const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{const d=b.clone().sub(a),mid=a.clone().add(b).multiplyScalar(.5);return <mesh position={mid} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r,r*.94,d.length(),8]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>};
- return <group><mesh position={shoulder}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><dodecahedronGeometry args={[.067,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(elbow,wrist,.057)}<group position={wrist} rotation={[0,0,-1.15*ease((time-3.15)/.65)]}><mesh><dodecahedronGeometry args={[.06,0]}/><meshStandardMaterial color={skin} flatShading/></mesh><mesh position={[.04,.015,0]} rotation={[0,0,-1.25]}><cylinderGeometry args={[.018,.018,.10,6]}/><meshStandardMaterial color={skin} flatShading/></mesh>{time>=2.35&&<group position={[.057,.115,-.03]}><mesh><boxGeometry args={[.22,.22,.18]}/><meshStandardMaterial color="#8ed9f3" transparent opacity={.82} roughness={.3} flatShading/></mesh><lineSegments><edgesGeometry args={[new THREE.BoxGeometry(.22,.22,.18)]}/><lineBasicMaterial color="#e5fcff"/></lineSegments></group>}</group></group>;
+ return <group><mesh position={shoulder}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><dodecahedronGeometry args={[.067,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(elbow,wrist,.057)}<group position={wrist} rotation={[0,0,-1.15*ease((time-4.4)/.65)]}><mesh><dodecahedronGeometry args={[.06,0]}/><meshStandardMaterial color={skin} flatShading/></mesh><mesh position={[.04,.015,0]} rotation={[0,0,-1.25]}><cylinderGeometry args={[.018,.018,.10,6]}/><meshStandardMaterial color={skin} flatShading/></mesh>{time>=3.45&&<group position={[.057,.115,-.03]}><mesh><boxGeometry args={[.22,.22,.18]}/><meshStandardMaterial color="#8ed9f3" transparent opacity={.82} roughness={.3} flatShading/></mesh><lineSegments><edgesGeometry args={[new THREE.BoxGeometry(.22,.22,.18)]}/><lineBasicMaterial color="#e5fcff"/></lineSegments></group>}</group></group>;
 };
 
 export const WalkerModel: React.FC<WalkerModelProps> = ({
@@ -411,7 +410,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           ))}
 
           {/* ==================== BRAÇO ESQUERDO ==================== */}
-          {fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
+          {icePose ? <group position={[.315,.46,0]}>
             {/* The ice-holding arm is attached at the original shoulder. */}
             <mesh position={[0,0,0]}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
             <mesh position={[.095,-.055,0]} rotation={[0,0,-2.10]}><cylinderGeometry args={[.074,.066,.23,7]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
@@ -458,7 +457,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <dodecahedronGeometry args={[0.092, 0]} />
               <meshStandardMaterial color={jacket} roughness={0.84} flatShading />
@@ -486,6 +485,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               </mesh>
             </group>
           </group>
+
+          }
 
           {/* ==================== PESCOÇO + CABEÇA EXPRESSIVA ==================== */}
           <mesh position={[0, 0.6, 0]} castShadow>

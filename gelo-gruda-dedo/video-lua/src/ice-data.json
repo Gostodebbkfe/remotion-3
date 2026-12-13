@@ -2,123 +2,189 @@
   "scenes": [
     {
       "start": 0,
-      "end": 6.83
+      "end": 9.03
     },
     {
-      "start": 6.83,
-      "end": 12.94
+      "start": 9.03,
+      "end": 15.14
     },
     {
-      "start": 12.94,
-      "end": 21.61
+      "start": 15.14,
+      "end": 23.81
     },
     {
-      "start": 21.61,
-      "end": 29.84
+      "start": 23.81,
+      "end": 32.04
     },
     {
-      "start": 29.84,
-      "end": 35.51
+      "start": 32.04,
+      "end": 37.71
     },
     {
-      "start": 35.51,
-      "end": 45.18
+      "start": 37.71,
+      "end": 47.38
     }
   ],
   "caps": [
     {
-      "start": 3.1,
-      "end": 4.54,
+      "start": 5.3,
+      "end": 6.74,
       "text": "Ai! Por que esse gelo"
     },
     {
-      "start": 4.56,
-      "end": 6.61,
+      "start": 6.76,
+      "end": 8.81,
       "text": "grudou no meu dedo?"
     },
     {
-      "start": 6.93,
-      "end": 9.0,
+      "start": 9.13,
+      "end": 11.2,
       "text": "O segredo está numa camada fininha"
     },
     {
-      "start": 9.03,
-      "end": 12.71,
+      "start": 11.23,
+      "end": 14.91,
       "text": "de umidade que existe na superfície da pele."
     },
     {
-      "start": 13.04,
-      "end": 16.1,
+      "start": 15.24,
+      "end": 18.3,
       "text": "Quando um gelo bem frio encosta no dedo,"
     },
     {
-      "start": 16.12,
-      "end": 18.5,
+      "start": 18.32,
+      "end": 20.7,
       "text": "ele retira calor dessa umidade."
     },
     {
-      "start": 18.52,
-      "end": 21.39,
+      "start": 20.72,
+      "end": 23.59,
       "text": "Uma parte dela pode congelar rapidinho."
     },
     {
-      "start": 21.71,
-      "end": 24.33,
+      "start": 23.91,
+      "end": 26.53,
       "text": "Forma-se uma pequena ponte de gelo"
     },
     {
-      "start": 24.35,
-      "end": 25.95,
+      "start": 26.55,
+      "end": 28.15,
       "text": "entre a pele e o cubo."
     },
     {
-      "start": 25.97,
-      "end": 28.61,
+      "start": 28.17,
+      "end": 30.81,
       "text": "É ela que faz os dois ficarem presos"
     },
     {
-      "start": 28.63,
-      "end": 29.62,
+      "start": 30.83,
+      "end": 31.82,
       "text": "por um momento!"
     },
     {
-      "start": 29.94,
-      "end": 31.32,
+      "start": 32.14,
+      "end": 33.52,
       "text": "Mas o calor do dedo ajuda"
     },
     {
-      "start": 31.34,
-      "end": 33.44,
+      "start": 33.54,
+      "end": 35.64,
       "text": "a derreter essa ponte,"
     },
     {
-      "start": 33.46,
-      "end": 35.29,
+      "start": 35.66,
+      "end": 37.49,
       "text": "e o cubo acaba se soltando."
     },
     {
-      "start": 35.61,
-      "end": 38.28,
+      "start": 37.81,
+      "end": 40.48,
       "text": "Se algo congelado grudar na sua pele,"
     },
     {
-      "start": 38.31,
-      "end": 39.52,
+      "start": 40.51,
+      "end": 41.72,
       "text": "não puxe à força:"
     },
     {
-      "start": 39.55,
-      "end": 42.45,
+      "start": 41.75,
+      "end": 44.65,
       "text": "use água morna para soltar com cuidado."
     },
     {
-      "start": 42.47,
-      "end": 44.95,
+      "start": 44.67,
+      "end": 47.15,
       "text": "Comenta aí se isso já aconteceu com você!"
     }
   ],
-  "frames": 1356,
+  "frames": 1422,
   "speech": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,

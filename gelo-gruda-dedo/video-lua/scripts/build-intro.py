@@ -4,13 +4,13 @@ p=Path(__file__).resolve().parents[2]
 audio,sr=sf.read(p/'video/public/audio/master.wav',dtype='float32')
 data=json.loads((p/'video/src/data.json').read_text())
 # Three seconds of action before the original question; the remainder of the narration is unchanged.
-lead=3.0; intro=np.zeros(int(sr*lead),dtype='float32')
+lead=5.2; intro=np.zeros(int(sr*lead),dtype='float32')
 # Subtle deterministic foley: latch, door and small ice clink. It ends before speech.
 def sound(at,dur,signal):
  n=int(sr*dur); t=np.arange(n)/sr; i=int(sr*at); intro[i:i+n]+=signal(t).astype('float32')
 sound(.78,.09,lambda t:.075*np.exp(-t*45)*(np.sin(2*np.pi*620*t)+.35*np.sin(2*np.pi*1130*t)))
 sound(.87,.60,lambda t:.026*np.sin(2*np.pi*(105*t+18*t*t))*np.sin(np.pi*t/.60)**2)
-sound(2.34,.32,lambda t:.05*np.exp(-t*12)*(np.sin(2*np.pi*1550*t)+.45*np.sin(2*np.pi*2410*t)))
+sound(3.45,.32,lambda t:.05*np.exp(-t*12)*(np.sin(2*np.pi*1550*t)+.45*np.sin(2*np.pi*2410*t)))
 mix=np.concatenate([intro,audio]);sf.write(p/'video-lua/public/audio/master.wav',mix,sr,subtype='PCM_16')
 for i,sc in enumerate(data['scenes']):
  if i: sc['start']=round(sc['start']+lead,3)
