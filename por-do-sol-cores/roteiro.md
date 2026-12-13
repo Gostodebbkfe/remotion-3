@@ -2,21 +2,18 @@
 
 **Gancho — personagem:** “Uau! Por que o céu fica laranja e vermelho no pôr do sol?”
 
-A luz do Sol parece branca, mas é uma mistura de várias cores. Quando ela entra na atmosfera, encontra moléculas do ar e segue viagem em todas as direções.
+**Narração:** A luz do Sol parece branca, mas é uma turma de cores viajando juntinha! Quando ela chega aqui, encontra o ar que envolve a Terra.
 
-As cores de ondas mais curtas, como o azul e o violeta, são espalhadas com mais facilidade pelas moléculas do ar. Durante o dia, essa luz azul espalhada chega aos nossos olhos de várias partes do céu.
+As moléculas do ar espalham mais a luz azul, mandando ela para todo lado. É como se o azul resolvesse brincar de esconde-esconde pelo céu! Por isso a gente vê o céu azul durante o dia.
 
-Perto do pôr do sol, a luz atravessa um caminho muito maior pela atmosfera antes de chegar até nós. Ao longo do percurso, boa parte da luz azul é espalhada para fora da direção dos nossos olhos.
+Quando o Sol está baixinho, a luz faz uma viagem bem mais longa pelo ar. No caminho, muito do azul se espalha e sai da direção dos nossos olhos.
 
-Assim, a luz direta que ainda chega do Sol fica mais rica em tons de amarelo, laranja e vermelho. As nuvens também podem refletir e espalhar essa luz, ganhando aquelas cores incríveis.
+Aí as cores quentinhas, como amarelo, laranja e vermelho, aparecem mais na luz que chega até nós. E elas ainda iluminam as nuvens, pintando o céu!
 
-A quantidade de partículas e de nuvens muda de um dia para outro, por isso cada pôr do sol pode ter cores diferentes. E lembre-se: nunca olhe diretamente para o Sol, mesmo perto do horizonte.
+Cada pôr do sol é diferente, porque o ar e as nuvens também mudam! Mas atenção: nunca olhe diretamente para o Sol, nem quando ele estiver perto do horizonte.
 
 **Final — personagem:** “E você, já viu um pôr do sol dessas cores? Conta pra mim nos comentários!”
 
-## Referências
-- NASA: https://science.nasa.gov/earth/earth-observatory/crepuscular-rays-and-light-scattering-150090/
-- NOAA: https://www.spc.noaa.gov/publications/corfidi/sunset.html
-- NASA: https://www.giss.nasa.gov/edu/icp/research/ppa/1997/reyes/
+**Referências:** https://science.nasa.gov/earth/earth-observatory/crepuscular-rays-and-light-scattering-150090/ ; https://www.spc.noaa.gov/publications/corfidi/sunset.html ; https://www.giss.nasa.gov/edu/icp/research/ppa/1997/reyes/
 
-Ilustrações esquemáticas; distâncias e proporções não estão em escala. O prisma é uma demonstração da composição da luz branca, não uma representação da atmosfera.
+Ilustrações esquemáticas; distâncias e proporções não estão em escala.
