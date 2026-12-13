@@ -68,11 +68,12 @@ const server = http.createServer((req, res) => {
   const stat = fs.statSync(file);
   const headers = {
     'content-type': type,
+    'x-content-type-options': 'nosniff',
     ...(clean.startsWith('/download/')
       ? {'content-disposition': `attachment; filename="${path.basename(file)}"`}
       : {}),
     'content-length': stat.size,
-    'cache-control': ext === '.html' || ext === '.css' ? 'no-store' : 'public, max-age=600',
+    'cache-control': 'no-store',
     'accept-ranges': 'bytes',
   };
 
