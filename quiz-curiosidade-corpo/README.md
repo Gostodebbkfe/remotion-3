@@ -35,12 +35,12 @@ Cada pergunta tem **119 frames (3,97 s)**: 7 de entrada, **90 de cronômetro (3,
 
 | # | Nível | Categoria | Pergunta | Alternativas | Certa |
 | --- | --- | --- | --- | --- | --- |
-| 01 | 1 | CORPO HUMANO | Quantos dedos tem uma mão? | 5 · 4 · 6 | **A** |
-| 02 | 1 | ÓRGÃOS | Qual órgão bombeia o sangue? | O PULMÃO · O CORAÇÃO · O ESTÔMAGO | **B** |
+| 01 | 1 | ÓRGÃOS | O que o coração faz? | BOMBEIA O SANGUE · TROCA O AR · DIGERE A COMIDA | **A** |
+| 02 | 1 | CORPO HUMANO | Onde fica o cérebro? | NO PEITO · NA CABEÇA · NA BARRIGA | **B** |
 | 03 | 1 | CORPO HUMANO | Com qual parte do corpo a gente enxerga? | OS OUVIDOS · O NARIZ · OS OLHOS | **C** |
-| 04 | 2 | CORPO HUMANO | Quantos dentes tem um adulto? | 28 · 32 · 36 | **B** |
-| 05 | 2 | ÓRGÃOS | Qual é o maior órgão do corpo? | A PELE · O FÍGADO · O CÉREBRO | **A** |
-| 06 | 2 | OSSOS | Quantos ossos tem o corpo humano? | 106 · 206 · 306 | **B** |
+| 04 | 2 | CORPO HUMANO | Quantos dentes tem um adulto? | 32 · 28 · 36 | **A** |
+| 05 | 2 | OSSOS | Quantas costelas tem uma pessoa? | 12 · 24 · 36 | **B** |
+| 06 | 2 | ÓRGÃOS | Qual órgão produz a bile? | O FÍGADO · O RIM · O BAÇO | **A** |
 | 07 | 2 | OSSOS | Qual destes não é um osso? | O FÊMUR · O TÍMPANO · O RÁDIO | **B** |
 | 08 | 3 | SANGUE | Quantos litros de sangue tem um adulto? | CERCA DE 2 · CERCA DE 10 · CERCA DE 5 | **C** |
 | 09 | 3 | ÓRGÃOS | Qual órgão produz a insulina? | O PÂNCREAS · O FÍGADO · O RIM | **A** |
@@ -48,7 +48,7 @@ Cada pergunta tem **119 frames (3,97 s)**: 7 de entrada, **90 de cronômetro (3,
 | 11 | 3 | ÓRGÃOS | Quantas câmaras tem o coração? | 2 · 3 · 4 | **C** |
 | 12 | 3 | ÓRGÃOS | Qual órgão filtra o sangue? | OS RINS · O BAÇO · O PULMÃO | **A** |
 
-Nível 1: qualquer pessoa acerta. Nível 2: a mesma pergunta de sempre, mas com um detalhe a mais (quantos dentes, quantos ossos, o que **não** é osso). Nível 3: um degrau curto (insulina, câmaras do coração). Sempre em 3 segundos.
+Nível 1: qualquer pessoa acerta. Nível 2: mesma família, ~30% acima (dentes, costelas, bile, o que não é osso). Nível 3: passo curto (sangue, insulina, fêmur, câmaras do coração). Nenhuma pergunta repetida de outro vídeo.
 
 ## Personagem
 

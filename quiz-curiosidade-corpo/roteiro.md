@@ -11,8 +11,8 @@ Bolha "**VOCÊ ACHA QUE É CURIOSO O SUFICIENTE?**"; estrela **VAMOS VER!** e de
 
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |
-| 01 | CORPO HUMANO | QUANTOS DEDOS TEM UMA MÃO? | 5 · 4 · 6 | **A** | "Quantos dedos tem uma mão?" |
-| 02 | ÓRGÃOS | QUAL ÓRGÃO BOMBEIA O SANGUE? | O PULMÃO · O CORAÇÃO · O ESTÔMAGO | **B** | "Qual órgão bombeia o sangue?" |
+| 01 | ÓRGÃOS | O QUE O CORAÇÃO FAZ? | BOMBEIA O SANGUE · TROCA O AR · DIGERE A COMIDA | **A** | "O que o coração faz?" |
+| 02 | CORPO HUMANO | ONDE FICA O CÉREBRO? | NO PEITO · NA CABEÇA · NA BARRIGA | **B** | "Onde fica o cérebro?" |
 | 03 | CORPO HUMANO | COM QUAL PARTE DO CORPO A GENTE ENXERGA? | OS OUVIDOS · O NARIZ · OS OLHOS | **C** | "Com qual parte do corpo a gente enxerga?" |
 
 ## Chamada do nível 2 — 16,4 a 19,0 s · "ESTÁ PREPARADO PRO NÍVEL 2?" / "ENTÃO VAMOS LÁ!"
@@ -21,9 +21,9 @@ Bolha "**VOCÊ ACHA QUE É CURIOSO O SUFICIENTE?**"; estrela **VAMOS VER!** e de
 
 | # | Categoria | Pergunta | Alternativas | Certa | VO |
 | --- | --- | --- | --- | --- | --- |
-| 04 | CORPO HUMANO | QUANTOS DENTES TEM UM ADULTO? | 28 · 32 · 36 | **B** | "Quantos dentes tem um adulto?" |
-| 05 | ÓRGÃOS | QUAL É O MAIOR ÓRGÃO DO CORPO? | A PELE · O FÍGADO · O CÉREBRO | **A** | "Qual é o maior órgão do corpo?" |
-| 06 | OSSOS | QUANTOS OSSOS TEM O CORPO HUMANO? | 106 · 206 · 306 | **B** | "Quantos ossos tem o corpo humano?" |
+| 04 | CORPO HUMANO | QUANTOS DENTES TEM UM ADULTO? | 32 · 28 · 36 | **A** | "Quantos dentes tem um adulto?" |
+| 05 | OSSOS | QUANTAS COSTELAS TEM UMA PESSOA? | 12 · 24 · 36 | **B** | "Quantas costelas tem uma pessoa?" |
+| 06 | ÓRGÃOS | QUAL ÓRGÃO PRODUZ A BILE? | O FÍGADO · O RIM · O BAÇO | **A** | "Qual órgão produz a bile?" |
 | 07 | OSSOS | QUAL DESTES NÃO É UM OSSO? | O FÊMUR · O TÍMPANO · O RÁDIO | **B** | "Qual destes não é um osso?" |
 
 ## Chamada do nível 3 — 34,4 a 37,0 s · "ESTÁ PREPARADO PRO NÍVEL 3?" / "ENTÃO VAMOS LÁ!"
@@ -45,6 +45,7 @@ Cada pergunta: 7 frames de entrada, **90 frames (3 s) de cronômetro**, **18 fra
 Troféu, confete, **12/12**, **JOGAR NOVAMENTE**, "**COMENTA SUA PONTUAÇÃO E SEGUE PRA REVANCHE!**".
 **VO:** "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
 
-## Regra de dificuldade (vale para os próximos)
+## Regras aplicadas
 
-O nível 1 é o piso. O nível 2 fica ~30% acima do nível 1 — quem acertou o nível 1 tem boa chance de acertar o 2, mas precisa pensar. O nível 3 dá mais um passo curto, sem virar prova de vestibular.
+- Nível 1 é o piso; nível 2 ~30% acima; nível 3 mais um passo curto.
+- **Nenhuma pergunta repetida** de vídeos anteriores (conferido com `python3 scripts/perguntas.py checar`).

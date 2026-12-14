@@ -22,44 +22,44 @@
       "tickEvery": 30,
       "questions": [
         {
-          "category": "CORPO HUMANO",
-          "text": "QUANTOS DEDOS TEM UMA MÃO?",
+          "category": "ÓRGÃOS",
+          "text": "O QUE O CORAÇÃO FAZ?",
           "options": [
             {
               "key": "A",
-              "text": "5"
+              "text": "BOMBEIA O SANGUE"
             },
             {
               "key": "B",
-              "text": "4"
+              "text": "TROCA O AR"
             },
             {
               "key": "C",
-              "text": "6"
+              "text": "DIGERE A COMIDA"
             }
           ],
           "answer": "A",
-          "vo": "Quantos dedos tem uma mão?"
+          "vo": "O que o coração faz?"
         },
         {
-          "category": "ÓRGÃOS",
-          "text": "QUAL ÓRGÃO BOMBEIA O SANGUE?",
+          "category": "CORPO HUMANO",
+          "text": "ONDE FICA O CÉREBRO?",
           "options": [
             {
               "key": "A",
-              "text": "O PULMÃO"
+              "text": "NO PEITO"
             },
             {
               "key": "B",
-              "text": "O CORAÇÃO"
+              "text": "NA CABEÇA"
             },
             {
               "key": "C",
-              "text": "O ESTÔMAGO"
+              "text": "NA BARRIGA"
             }
           ],
           "answer": "B",
-          "vo": "Qual órgão bombeia o sangue?"
+          "vo": "Onde fica o cérebro?"
         },
         {
           "category": "CORPO HUMANO",
@@ -99,11 +99,31 @@
           "options": [
             {
               "key": "A",
-              "text": "28"
+              "text": "32"
             },
             {
               "key": "B",
-              "text": "32"
+              "text": "28"
+            },
+            {
+              "key": "C",
+              "text": "36"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantos dentes tem um adulto?"
+        },
+        {
+          "category": "OSSOS",
+          "text": "QUANTAS COSTELAS TEM UMA PESSOA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "12"
+            },
+            {
+              "key": "B",
+              "text": "24"
             },
             {
               "key": "C",
@@ -111,47 +131,27 @@
             }
           ],
           "answer": "B",
-          "vo": "Quantos dentes tem um adulto?"
+          "vo": "Quantas costelas tem uma pessoa?"
         },
         {
           "category": "ÓRGÃOS",
-          "text": "QUAL É O MAIOR ÓRGÃO DO CORPO?",
+          "text": "QUAL ÓRGÃO PRODUZ A BILE?",
           "options": [
             {
               "key": "A",
-              "text": "A PELE"
-            },
-            {
-              "key": "B",
               "text": "O FÍGADO"
             },
             {
+              "key": "B",
+              "text": "O RIM"
+            },
+            {
               "key": "C",
-              "text": "O CÉREBRO"
+              "text": "O BAÇO"
             }
           ],
           "answer": "A",
-          "vo": "Qual é o maior órgão do corpo?"
-        },
-        {
-          "category": "OSSOS",
-          "text": "QUANTOS OSSOS TEM O CORPO HUMANO?",
-          "options": [
-            {
-              "key": "A",
-              "text": "106"
-            },
-            {
-              "key": "B",
-              "text": "206"
-            },
-            {
-              "key": "C",
-              "text": "306"
-            }
-          ],
-          "answer": "B",
-          "vo": "Quantos ossos tem o corpo humano?"
+          "vo": "Qual órgão produz a bile?"
         },
         {
           "category": "OSSOS",

@@ -1,0 +1,639 @@
+{
+  "regra": "Nenhuma pergunta se repete entre vídeos da série.",
+  "videos": {
+    "quiz-do-senku": "Quiz do Senku · Desafio Científico",
+    "quiz-do-senku-2": "Quiz do Senku · Desafio Geral",
+    "quiz-curiosidade": "Quiz Curiosidade · Por Natureza / Quiz Curiosidade · Temas Variados",
+    "quiz-curiosidade-animais": "Quiz Curiosidade · Mundo Animal",
+    "quiz-curiosidade-espaco": "Quiz Curiosidade · Espaço",
+    "quiz-curiosidade-matematica": "Quiz Curiosidade · Matemática",
+    "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
+    "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
+  },
+  "perguntas": [
+    {
+      "pergunta": "COM QUAL PARTE DO CORPO A GENTE ENXERGA?",
+      "chave": "com qual parte do corpo a gente enxerga",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "EM QUAL PLANETA A GENTE MORA?",
+      "chave": "em qual planeta a gente mora",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "O MORCEGO É UM...",
+      "chave": "o morcego e um",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "O QUE A GENTE VÊ NO CÉU DE DIA?",
+      "chave": "o que a gente ve no ceu de dia",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "O QUE A PLANTA ABSORVE NA FOTOSSÍNTESE?",
+      "chave": "o que a planta absorve na fotossintese",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "O QUE O CORAÇÃO FAZ?",
+      "chave": "o que o coracao faz",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "ONDE FICA O CÉREBRO?",
+      "chave": "onde fica o cerebro",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL DORME DE PÉ?",
+      "chave": "qual animal dorme de pe",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL FAZ AU AU?",
+      "chave": "qual animal faz au au",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL FAZ MIAU?",
+      "chave": "qual animal faz miau",
+      "videos": [
+        "quiz-do-senku-2",
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL VIVE NA ÁGUA?",
+      "chave": "qual animal vive na agua",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES ANIMAIS PÕE OVO?",
+      "chave": "qual destes animais poe ovo",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES É UMA FRUTA?",
+      "chave": "qual destes e uma fruta",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES MAMÍFEROS BOTA OVO?",
+      "chave": "qual destes mamiferos bota ovo",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES NÃO É UM OSSO?",
+      "chave": "qual destes nao e um osso",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES NÚMEROS É PRIMO?",
+      "chave": "qual destes numeros e primo",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A COR DA BANANA MADURA?",
+      "chave": "qual e a cor da banana madura",
+      "videos": [
+        "quiz-do-senku-2",
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A COR DO CÉU EM UM DIA LIMPO?",
+      "chave": "qual e a cor do ceu em um dia limpo",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A ESTRELA MAIS PRÓXIMA DO SOL?",
+      "chave": "qual e a estrela mais proxima do sol",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A FÓRMULA DA ÁGUA?",
+      "chave": "qual e a formula da agua",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A MAIOR AVE DO MUNDO?",
+      "chave": "qual e a maior ave do mundo",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A RAIZ DE 81?",
+      "chave": "qual e a raiz de 81",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A RAIZ QUADRADA DE 144?",
+      "chave": "qual e a raiz quadrada de 144",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A UNIDADE DE FORÇA?",
+      "chave": "qual e a unidade de forca",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O ANIMAL MAIS ALTO DO MUNDO?",
+      "chave": "qual e o animal mais alto do mundo",
+      "videos": [
+        "quiz-do-senku-2",
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O ANIMAL TERRESTRE MAIS RÁPIDO?",
+      "chave": "qual e o animal terrestre mais rapido",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR ANIMAL DO MUNDO?",
+      "chave": "qual e o maior animal do mundo",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR ANIMAL DO PLANETA?",
+      "chave": "qual e o maior animal do planeta",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR DESERTO QUENTE DO MUNDO?",
+      "chave": "qual e o maior deserto quente do mundo",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR OCEANO DO PLANETA?",
+      "chave": "qual e o maior oceano do planeta",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR ÓRGÃO DO CORPO?",
+      "chave": "qual e o maior orgao do corpo",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR PLANETA DO SISTEMA SOLAR?",
+      "chave": "qual e o maior planeta do sistema solar",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O NOME DO NOSSO PLANETA?",
+      "chave": "qual e o nome do nosso planeta",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O OSSO MAIS LONGO DO CORPO?",
+      "chave": "qual e o osso mais longo do corpo",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O PLANETA MAIS FRIO DO SISTEMA SOLAR?",
+      "chave": "qual e o planeta mais frio do sistema solar",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O PLANETA MAIS QUENTE DO SISTEMA SOLAR?",
+      "chave": "qual e o planeta mais quente do sistema solar",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O SATÉLITE NATURAL DA TERRA?",
+      "chave": "qual e o satelite natural da terra",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL GÁS A PLANTA ABSORVE?",
+      "chave": "qual gas a planta absorve",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL GÁS É O MAIS ABUNDANTE NO AR?",
+      "chave": "qual gas e o mais abundante no ar",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL INSETO PRODUZ MEL?",
+      "chave": "qual inseto produz mel",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL METAL É LÍQUIDO À TEMPERATURA AMBIENTE?",
+      "chave": "qual metal e liquido a temperatura ambiente",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL NÚMERO VEM DEPOIS DO 9?",
+      "chave": "qual numero vem depois do 9",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUAL ÓRGÃO FILTRA O SANGUE?",
+      "chave": "qual orgao filtra o sangue",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL ÓRGÃO PRODUZ A BILE?",
+      "chave": "qual orgao produz a bile",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL ÓRGÃO PRODUZ A INSULINA?",
+      "chave": "qual orgao produz a insulina",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUAL ÓRGÃO PRODUZ INSULINA?",
+      "chave": "qual orgao produz insulina",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL PLANETA É CONHECIDO COMO PLANETA VERMELHO?",
+      "chave": "qual planeta e conhecido como planeta vermelho",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL PLANETA É O MAIS PERTO DO SOL?",
+      "chave": "qual planeta e o mais perto do sol",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUAL PLANETA É O MAIS QUENTE?",
+      "chave": "qual planeta e o mais quente",
+      "videos": [
+        "quiz-curiosidade-v1",
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL PLANETA GIRA DEITADO?",
+      "chave": "qual planeta gira deitado",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS CÂMARAS TEM O CORAÇÃO?",
+      "chave": "quantas camaras tem o coracao",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS CORES TEM O ARCO-ÍRIS?",
+      "chave": "quantas cores tem o arco iris",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS COSTELAS TEM UMA PESSOA?",
+      "chave": "quantas costelas tem uma pessoa",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS HORAS TEM UM DIA?",
+      "chave": "quantas horas tem um dia",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS LETRAS TEM A PALAVRA GATO?",
+      "chave": "quantas letras tem a palavra gato",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS LETRAS TEM A PALAVRA SOL?",
+      "chave": "quantas letras tem a palavra sol",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS PATAS TEM UM CACHORRO?",
+      "chave": "quantas patas tem um cachorro",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS PATAS TEM UM GATO?",
+      "chave": "quantas patas tem um gato",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS PATAS TEM UMA ARANHA?",
+      "chave": "quantas patas tem uma aranha",
+      "videos": [
+        "quiz-curiosidade-v1",
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS PATAS TEM UMA FORMIGA?",
+      "chave": "quantas patas tem uma formiga",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS RODAS TEM UM CARRO?",
+      "chave": "quantas rodas tem um carro",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTO A LUZ DO SOL LEVA ATÉ A TERRA?",
+      "chave": "quanto a luz do sol leva ate a terra",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 12 VEZES 12?",
+      "chave": "quanto e 12 vezes 12",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 15% DE 200?",
+      "chave": "quanto e 15 de 200",
+      "videos": [
+        "quiz-do-senku",
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 2 + 2?",
+      "chave": "quanto e 2 2",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 5 × 5?",
+      "chave": "quanto e 5 5",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 5 VEZES 5?",
+      "chave": "quanto e 5 vezes 5",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 6 + 7?",
+      "chave": "quanto e 6 7",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É 7 × 8?",
+      "chave": "quanto e 7 8",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTO É METADE DE 50?",
+      "chave": "quanto e metade de 50",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTO TEMPO A LUZ DO SOL LEVA PRA CHEGAR NA TERRA?",
+      "chave": "quanto tempo a luz do sol leva pra chegar na terra",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS CORAÇÕES TEM UM POLVO?",
+      "chave": "quantos coracoes tem um polvo",
+      "videos": [
+        "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS CROMOSSOMOS TEM O SER HUMANO?",
+      "chave": "quantos cromossomos tem o ser humano",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS DEDOS TEM DUAS MÃOS?",
+      "chave": "quantos dedos tem duas maos",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS DEDOS TEM UMA MÃO?",
+      "chave": "quantos dedos tem uma mao",
+      "videos": [
+        "quiz-do-senku-2",
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS DENTES TEM UM ADULTO?",
+      "chave": "quantos dentes tem um adulto",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS DIAS TEM UM ANO?",
+      "chave": "quantos dias tem um ano",
+      "videos": [
+        "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS DIAS TEM UMA SEMANA?",
+      "chave": "quantos dias tem uma semana",
+      "videos": [
+        "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS LADOS TEM UM TRIÂNGULO?",
+      "chave": "quantos lados tem um triangulo",
+      "videos": [
+        "quiz-do-senku-2",
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS LITROS DE SANGUE TEM UM ADULTO?",
+      "chave": "quantos litros de sangue tem um adulto",
+      "videos": [
+        "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS OSSOS TEM UM ADULTO?",
+      "chave": "quantos ossos tem um adulto",
+      "videos": [
+        "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS PLANETAS NO SISTEMA SOLAR?",
+      "chave": "quantos planetas no sistema solar",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS PLANETAS TEM O SISTEMA SOLAR?",
+      "chave": "quantos planetas tem o sistema solar",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS SEGUNDOS TEM UM MINUTO?",
+      "chave": "quantos segundos tem um minuto",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUE ELEMENTO TEM SÍMBOLO Fe?",
+      "chave": "que elemento tem simbolo fe",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUEM CRIOU A RELATIVIDADE?",
+      "chave": "quem criou a relatividade",
+      "videos": [
+        "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "R$ 20 COM 25% DE DESCONTO FICA:",
+      "chave": "r 20 com 25 de desconto fica",
+      "videos": [
+        "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "UM ANO-LUZ MEDE O QUÊ?",
+      "chave": "um ano luz mede o que",
+      "videos": [
+        "quiz-curiosidade-espaco"
+      ]
+    }
+  ]
+}

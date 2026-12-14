@@ -53,3 +53,10 @@ O preview é uma página HTML estática (sem bundle JS) com o `<video>` nativo d
 
 - Alternativa longa ("PRÓXIMA CENTAURI", "TEMPERATURA") estourava a plaqueta na revelação, porque o √ entrava no flex e comia 60 px do texto.
 - Correção: o √ passou para **dentro do círculo da letra** e a largura útil ficou fixa em 336 px.
+
+## Regra de perguntas (aplicada aqui)
+
+O vídeo foi regravado depois de a regra "nunca repetir pergunta de vídeo anterior" entrar em vigor:
+saíram "quantos dedos tem uma mão", "maior órgão do corpo" (as duas já usadas em vídeos anteriores) e
+"quantos ossos tem o corpo humano" (mesmo fato do v1, com outra roupa). Entraram cérebro, costelas, bile.
+Registro completo em `../perguntas-usadas.md`.
