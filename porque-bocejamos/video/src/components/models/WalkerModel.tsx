@@ -102,19 +102,19 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const kneeL = Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp;
   const kneeR = Math.max(0, Math.cos(walkPhase)) * 0.52 * amp;
   const bob = Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
-  const breath = Math.sin(frame * 0.09) * 0.012;
+  const breath = Math.sin(frame * 0.09) * 0.012 + yawn * .018;
   const torsoTwist = Math.sin(walkPhase) * 0.08 * amp;
   const torsoLean = lerp(0.06 * amp, -0.09, cur); // no gancho, inclina levemente para trás admirando a Lua!
   const scarfSway = Math.sin(frame * 0.11 + 0.6) * 0.09 + 0.14 * amp;
 
   // Braço esquerdo (x = +0.29): balança andando ou relaxado ligeiramente aberto no gancho
   const armLShoulderX = lerp(strideR * 0.85, -0.22, cur);
-  const armLShoulderZ = lerp(0.11, 0.22, cur);
+  const armLShoulderZ = lerp(0.11, 0.22, cur) + yawn*.10;
   const armLElbowX = lerp(-0.18 - Math.max(0, -strideR) * 0.4, -0.45, cur);
 
   // Braço direito (x = -0.29): no gancho (cur=1), ergue a mão perto do queixo pensando!
   const armRShoulderX = lerp(strideL * 0.85, -1.32, cur);
-  const armRShoulderZ = lerp(-0.11, 0.28, cur);
+  const armRShoulderZ = lerp(-0.11, 0.28, cur) - yawn*.10;
   const armRShoulderY = lerp(0, 0.36, cur);
   const armRElbowX = lerp(-0.18 - Math.max(0, -strideL) * 0.4, -1.18, cur);
 
@@ -498,7 +498,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
           <group position={[0, 0.66, 0]} rotation={[headRx, headRy, headRz]}>
             {/* Crânio / rosto estilizado levemente alongado */}
-            <mesh position={[0, 0.2, 0]} scale={[0.96, 1.06, 0.96]} castShadow receiveShadow>
+            <mesh position={[0, 0.2-yawn*.008, 0]} scale={[0.96, 1.06+yawn*.12, 0.96]} castShadow receiveShadow>
               <icosahedronGeometry args={[0.255, 1]} />
               <meshStandardMaterial color={skin} roughness={0.82} flatShading />
             </mesh>
@@ -561,17 +561,14 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={hair} roughness={0.9} flatShading />
             </mesh>
 
-            {/* Boca (suave "o" de admiração/pergunta no gancho; sorrisinho sutil andando) */}
+            {/* The lower jaw drops as the yawn opens and rises as it closes. */}
             {(cur > 0.35 || speech > .02 || yawn > .02) ? (
-              <mesh position={[0, 0.095, 0.225]} scale={[1+yawn*.55, 0.6 + speech * 1.5 + yawn*2.1, 0.4]}>
-                <sphereGeometry args={[0.028, 8, 8]} />
-                <meshBasicMaterial color="#7a3e38" />
-              </mesh>
+              <group position={[0, .095-yawn*.014, .225]}>
+                <mesh scale={[1+yawn*.55, .6+speech*1.5+yawn*2.1, .4]}><sphereGeometry args={[.028,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
+                {yawn>.18 && <mesh position={[0,-.025*yawn,.014]} scale={[1,.38,.35]}><sphereGeometry args={[.018*yawn,10,8]}/><meshBasicMaterial color="#d57c78"/></mesh>}
+              </group>
             ) : (
-              <mesh position={[0, 0.095, 0.228]} rotation={[0, 0, Math.PI]}>
-                <torusGeometry args={[0.036, 0.009, 5, 8, Math.PI]} />
-                <meshBasicMaterial color="#7a3e38" />
-              </mesh>
+              <mesh position={[0, .095, .228]} rotation={[0, 0, Math.PI]}><torusGeometry args={[.036,.009,5,8,Math.PI]}/><meshBasicMaterial color="#7a3e38"/></mesh>
             )}
 
             {/* ==================== CABELO LOW-POLY ESCULPIDO ==================== */}
