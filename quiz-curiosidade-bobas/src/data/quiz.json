@@ -14,11 +14,11 @@
     {
       "id": 1,
       "label": "NÍVEL 1",
-      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 105,
-      "cardIn": 4,
-      "timerFrames": 88,
-      "timerSeconds": 2.93,
+      "subtitle": "5 PERGUNTAS • 4 SEGUNDOS",
+      "questionFrames": 142,
+      "cardIn": 5,
+      "timerFrames": 120,
+      "timerSeconds": 4.0,
       "tickEvery": 30,
       "questions": [
         {
@@ -126,11 +126,11 @@
     {
       "id": 2,
       "label": "NÍVEL 2",
-      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 105,
-      "cardIn": 4,
-      "timerFrames": 88,
-      "timerSeconds": 2.93,
+      "subtitle": "4 PERGUNTAS • 4 SEGUNDOS",
+      "questionFrames": 142,
+      "cardIn": 5,
+      "timerFrames": 120,
+      "timerSeconds": 4.0,
       "tickEvery": 30,
       "questions": [
         {
@@ -229,11 +229,11 @@
     {
       "id": 3,
       "label": "NÍVEL 3",
-      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 105,
-      "cardIn": 4,
-      "timerFrames": 88,
-      "timerSeconds": 2.93,
+      "subtitle": "3 PERGUNTAS • 4 SEGUNDOS",
+      "questionFrames": 142,
+      "cardIn": 5,
+      "timerFrames": 120,
+      "timerSeconds": 4.0,
       "tickEvery": 30,
       "questions": [
         {
@@ -298,7 +298,7 @@
         }
       ],
       "transition": {
-        "frames": 70,
+        "frames": 78,
         "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
         "button": "ENTÃO VAMOS LÁ!",
         "vo": "Está preparado pro nível três? Então vamos lá!"
@@ -306,7 +306,7 @@
     }
   ],
   "finale": {
-    "frames": 104,
+    "frames": 116,
     "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
   }
 }

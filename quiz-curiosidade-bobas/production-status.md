@@ -1,6 +1,6 @@
 # Produção — Quiz Curiosidade · Temas Bobos
 
-Status: **em produção** (vídeo 8, v2 — bordão no gancho, recado na virada do nível 1 pro 2, **12 perguntas** com 5 no nível 1).
+Status: **em produção** (vídeo 8, v3 — bordão no gancho, recado na virada do nível 1 pro 2, **12 perguntas de 4 s** com 5 no nível 1; 75,5 s).
 
 | Etapa | Estado |
 | --- | --- |
@@ -18,14 +18,14 @@ Status: **em produção** (vídeo 8, v2 — bordão no gancho, recado na virada 
 
 ## Números
 
-- **Timeline:** gancho 0–236 · nível 1 236–761 · chamada 761–891 · nível 2 891–1311 · chamada 1311–1381 · nível 3 1381–1696 · final 1696–1800.
-- **Pergunta:** 105 frames = 4 de entrada + **88 de cronômetro (2,93 s)** + 13 de revelação.
-- **Voz:** bordão 7,67 s (sem acelerar, 1,00×); recado do nível 2 em 4,14 s (1,09×); chamada do nível 3 em 2,14 s (1,29×, é a fala curta padrão); final 3,30 s (1,14×). Perguntas entre 1,76 s e 2,97 s para uma janela de 2,97 s até a revelação — nenhuma passou (q11 no limite, 1,03×).
+- **Timeline:** gancho 0–236 · nível 1 236–946 · chamada 946–1076 · nível 2 1076–1644 · chamada 1644–1722 · nível 3 1722–2148 · final 2148–2264 = **75,467 s**.
+- **Pergunta:** 142 frames = 5 de entrada + **120 de cronômetro (4,0 s)** + 17 de revelação.
+- **Voz:** bordão 7,67 s (sem acelerar); recado do nível 2 em 4,14 s (1,09×); chamada do nível 3 em 2,42 s (sem acelerar); final em 3,83 s (sem acelerar). Perguntas entre 1,76 s e 3,05 s para uma janela de 4,07 s — **nenhuma precisou de atempo**.
 
 ## Decisões
 
 - **O gancho é o bordão do usuário**, sem o "Você acha que é curioso…" padrão: a bolha segura a provocação e a estrela troca de texto a cada frase da locução.
 - **A chamada do nível 2 virou o recado**: cartão "LEMBRE-SE: TEM QUE ERRAR!", selo "ACERTOU MAIS DE UMA?" e bilhete "RECOMECE O VÍDEO!" — sincronizados com a fala (62 e 100 frames depois do início).
-- **12 perguntas** (5 no nível 1, 4 no 2, 3 no 3). Com o bordão de 7,7 s e o recado de 4,3 s dentro dos 60 s, o cronômetro de cada pergunta cai para 2,93 s — o de 4 s só caberia com 9 perguntas.
+- **12 perguntas** (5 no nível 1, 4 no 2, 3 no 3) com **4 s de cronômetro** cada. A duração não foi travada em 60 s (não era pedido): o vídeo fecha em 75,5 s, do tamanho que as 12 perguntas de 4 s pedem.
 - Primeira pergunta corrigida: era "quantos **lados**" com resposta 4 (ambíguo: frente/verso são 2); virou "quantas **faces** tem uma nota de dinheiro?" com resposta **2**.
 - Perguntas bobas de propósito, com o nível 2 só um degrau acima.

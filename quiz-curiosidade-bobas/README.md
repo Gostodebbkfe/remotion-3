@@ -1,6 +1,6 @@
 # Quiz Curiosidade — Temas Bobos
 
-Vídeo de quiz vertical para YouTube Shorts, **60 segundos exatos**, 1080×1920, 30 fps, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
+Vídeo de quiz vertical, **75,5 segundos** (12 perguntas de 4 s — a série não tem duração travada), 1080×1920, 30 fps, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
 
 Referência de linguagem visual: um app de quiz de curiosidades com mascote globo terrestre dentro de um anel dourado, fundo de raios laranja/vermelho com meio-tom, plaquetas brancas com borda dourada e **alternativas A/B/C**.
 
@@ -10,11 +10,11 @@ Entregável: [`video/quiz-curiosidade-bobas.mp4`](./video/quiz-curiosidade-bobas
 
 | Item | Valor |
 | --- | --- |
-| Duração | 1800 frames = **60,000 s** (exato) |
+| Duração | 2264 frames = **75,467 s** |
 | Formato | 1080 × 1920 (9:16), 30 fps |
 | Vídeo | H.264, CRF 22, +faststart |
 | Áudio | AAC 192 kbps, 48 kHz, estéreo |
-| Conteúdo | 12 perguntas (5/4/3), 3 níveis, chamada com recado, gancho com bordão |
+| Conteúdo | 12 perguntas de 4 s (5/4/3), 3 níveis, chamada com recado, gancho com bordão |
 | Narração | voz masculina pt-BR, 16 falas (bordão + 12 perguntas + 2 chamadas + final) |
 
 ### Estrutura de tempo
@@ -22,35 +22,14 @@ Entregável: [`video/quiz-curiosidade-bobas.mp4`](./video/quiz-curiosidade-bobas
 | Bloco | Frames | Tempo | Conteúdo |
 | --- | --- | --- | --- |
 | Gancho (bordão) | 0–236 | 0–7,9 s | bolha "Vamos ver se você manda no seu cérebro?" + estrela em 4 batidas (tente errar o máximo / seu cérebro não vai deixar / quer apostar? / vamos lá!) |
-| Nível 1 | 236–761 | 7,9–25,4 s | **5 perguntas**, cronômetro de ~3 s |
-| Chamada 2 | 761–891 | 25,4–29,7 s | **o recado**: "Lembre-se: tem que errar!" / "Acertou mais de uma?" / "Recomece o vídeo!" |
-| Nível 2 | 891–1311 | 29,7–43,7 s | 4 perguntas |
-| Chamada 3 | 1311–1381 | 43,7–46,0 s | "**Está preparado pro nível 3?** Então vamos lá!" |
-| Nível 3 | 1381–1696 | 46,0–56,5 s | 3 perguntas |
-| Final | 1696–1800 | 56,5–60 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
+| Nível 1 | 236–946 | 7,9–31,5 s | **5 perguntas**, cronômetro de **4 s** |
+| Chamada 2 | 946–1076 | 31,5–35,9 s | **o recado**: "Lembre-se: tem que errar!" / "Acertou mais de uma?" / "Recomece o vídeo!" |
+| Nível 2 | 1076–1644 | 35,9–54,8 s | 4 perguntas |
+| Chamada 3 | 1644–1722 | 54,8–57,4 s | "**Está preparado pro nível 3?** Então vamos lá!" |
+| Nível 3 | 1722–2148 | 57,4–71,6 s | 3 perguntas |
+| Final | 2148–2264 | 71,6–75,5 s | troféu, "VOCÊ CONSEGUIU!", 12/12, jogar novamente |
 
-Cada pergunta tem **105 frames (3,5 s)**: 4 de entrada, **88 de cronômetro (2,93 s)** e 13 de revelação.
-
-## As 12 perguntas (A/B/C)
-
-| # | Nível | Categoria | Pergunta | Alternativas | Certa |
-| --- | --- | --- | --- | --- | --- |
-| 01 | 1 | DINHEIRO | Quantas faces tem uma nota de dinheiro? | 2 · 4 · 6 | **A** |
-| 02 | 1 | CIDADE | Quantas cores tem o semáforo? | 2 · 3 · 4 | **B** |
-| 03 | 1 | CALENDÁRIO | Qual dia vem depois de segunda-feira? | SÁBADO · DOMINGO · TERÇA | **C** |
-| 04 | 1 | PADARIA | Quantos pães tem uma dúzia? | 12 · 10 · 20 | **A** |
-| 05 | 1 | CORES | Qual cor se forma misturando azul com amarelo? | ROXO · VERDE · LARANJA | **B** |
-| 06 | 2 | TEMPO | Quantos minutos tem meia hora? | 30 · 15 · 45 | **A** |
-| 07 | 2 | BRASIL | Quantas cores tem a bandeira do Brasil? | 3 · 4 · 5 | **B** |
-| 08 | 2 | MEDIDAS | Quantos centímetros tem um metro? | 100 · 10 · 1000 | **A** |
-| 09 | 2 | TEMPO | Quantos anos tem um século? | 10 · 100 · 50 | **B** |
-| 10 | 3 | BRASIL | Quantos estados tem o Brasil? | 26 · 25 · 27 | **A** |
-| 11 | 3 | ESPORTE | Quantos jogadores tem um time de futebol em campo? | 10 · 11 · 12 | **B** |
-| 12 | 3 | CALENDÁRIO | Quantos dias tem o mês de fevereiro? | 28 · 29 · 30 | **A** |
-
-Tema bobo de propósito: nível 1 é piso (faces da nota, semáforo, dia da semana, dúzia, mistura de cores), nível 2 fica ~30% acima (meia hora, bandeira, metro, século) e o nível 3 dá um passo curto (estados, futebol, fevereiro). Nenhuma pergunta repetida de outro vídeo — conferido com `scripts/perguntas.py`.
-
-Diferenças deste vídeo: o gancho usa o **bordão** do usuário (falado inteiro nos primeiros 7,7 s, com a estrela trocando de texto a cada frase) e a **chamada do nível 2 virou o recado** "lembre-se: tem que errar — se acertou mais de uma, recomece o vídeo", com locução própria. Como a chamada e o bordão ocupam mais tempo, o cronômetro de cada pergunta fica em ~3 s para as 12 perguntas caberem nos 60 s.
+Cada pergunta tem **142 frames (4,73 s)**: 5 de entrada, **120 de cronômetro (4,0 s)** e 17 de revelação.
 
 ## Personagem
 
