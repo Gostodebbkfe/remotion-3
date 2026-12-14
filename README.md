@@ -11,13 +11,14 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-espaco/`](./quiz-curiosidade-espaco) | **Quiz Curiosidade · Espaço** — dificuldade escalonada (pegadinhas a partir do nível 2) | 60 s |
 | [`quiz-curiosidade-matematica/`](./quiz-curiosidade-matematica) | **Quiz Curiosidade · Matemática** — conta de criança no nível 1, primo/raiz/porcentagem no nível 3 | 60 s |
 | [`quiz-curiosidade-corpo/`](./quiz-curiosidade-corpo) | **Quiz Curiosidade · Corpo Humano** — nível 2 só ~30% acima do nível 1 (regra nova) | 60 s |
-| [`quiz-responda-errado/`](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
+| [`quiz-curiosidade-bobas/`](./quiz-curiosidade-bobas) | **Quiz Curiosidade · Temas Bobos** — bordão longo no gancho, 9 perguntas bobas de **4 s** cada | 60 s |
+| [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série
 
-1. **Nenhuma pergunta se repete entre vídeos.** O registro fica em [`perguntas-usadas.md`](./perguntas-usadas.md) e em `perguntas-usadas.json`; antes de gravar, rode `python3 scripts/perguntas.py checar "pergunta 1" "pergunta 2" ...`.
+1. **Nenhuma pergunta se repete entre vídeos.** O registro fica em [`perguntas-usadas.md`](./perguntas-usadas.md) e em `perguntas-usadas.json`; antes de gravar, rode `python3 scripts/perguntas.py checar "pergunta 1" "pergunta 2" ...` (para revisar um vídeo já registrado, acrescente `--exceto <projeto>`).
 2. **Nível 1 é o piso; o nível 2 fica ~30% acima** — quem acertou o 1 tem boa chance no 2, mas precisa pensar. O nível 3 dá mais um passo curto.
-3. Sempre 9:16, 1080×1920, **60 s exatos**, narração em todas as perguntas e **3 s por pergunta**.
+3. Sempre 9:16, 1080×1920, **60 s exatos**, narração em todas as perguntas e **3 s por pergunta** (4 s nos quizzes de tema bobo).
 4. Final fixo: "Acha que ganhou? Comenta sua pontuação e segue pra revanche!".
 
 

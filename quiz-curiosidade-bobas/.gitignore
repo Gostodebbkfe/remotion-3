@@ -1,0 +1,7 @@
+node_modules
+out
+preview/dist
+*.log
+public/audio/music.wav
+public/audio/vo/raw-*.wav
+public/preview/quiz-embed.mp4

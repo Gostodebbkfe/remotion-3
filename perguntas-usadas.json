@@ -8,6 +8,7 @@
     "quiz-curiosidade-espaco": "Quiz Curiosidade · Espaço",
     "quiz-curiosidade-matematica": "Quiz Curiosidade · Matemática",
     "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
+    "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -122,6 +123,13 @@
       "chave": "qual destes numeros e primo",
       "videos": [
         "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUAL DIA VEM DEPOIS DE SEGUNDA-FEIRA?",
+      "chave": "qual dia vem depois de segunda feira",
+      "videos": [
+        "quiz-curiosidade-bobas"
       ]
     },
     {
@@ -373,10 +381,24 @@
       ]
     },
     {
+      "pergunta": "QUANTAS CORES TEM A BANDEIRA DO BRASIL?",
+      "chave": "quantas cores tem a bandeira do brasil",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTAS CORES TEM O ARCO-ÍRIS?",
       "chave": "quantas cores tem o arco iris",
       "videos": [
         "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS CORES TEM O SEMÁFORO?",
+      "chave": "quantas cores tem o semaforo",
+      "videos": [
+        "quiz-curiosidade-bobas"
       ]
     },
     {
@@ -515,6 +537,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS CENTÍMETROS TEM UM METRO?",
+      "chave": "quantos centimetros tem um metro",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTOS CORAÇÕES TEM UM POLVO?",
       "chave": "quantos coracoes tem um polvo",
       "videos": [
@@ -551,6 +580,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS DIAS TEM O MÊS DE FEVEREIRO?",
+      "chave": "quantos dias tem o mes de fevereiro",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTOS DIAS TEM UM ANO?",
       "chave": "quantos dias tem um ano",
       "videos": [
@@ -565,6 +601,20 @@
       ]
     },
     {
+      "pergunta": "QUANTOS ESTADOS TEM O BRASIL?",
+      "chave": "quantos estados tem o brasil",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS JOGADORES TEM UM TIME DE FUTEBOL EM CAMPO?",
+      "chave": "quantos jogadores tem um time de futebol em campo",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTOS LADOS TEM UM TRIÂNGULO?",
       "chave": "quantos lados tem um triangulo",
       "videos": [
@@ -573,10 +623,24 @@
       ]
     },
     {
+      "pergunta": "QUANTOS LADOS TEM UMA NOTA DE DINHEIRO?",
+      "chave": "quantos lados tem uma nota de dinheiro",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTOS LITROS DE SANGUE TEM UM ADULTO?",
       "chave": "quantos litros de sangue tem um adulto",
       "videos": [
         "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS MINUTOS TEM MEIA HORA?",
+      "chave": "quantos minutos tem meia hora",
+      "videos": [
+        "quiz-curiosidade-bobas"
       ]
     },
     {

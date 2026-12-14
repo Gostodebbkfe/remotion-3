@@ -25,6 +25,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+MD = Path(__file__).resolve().parent.parent / "perguntas-usadas.md"
 REGISTRO = ROOT / "perguntas-usadas.json"
 
 # Perguntas do primeiro vídeo de "Quiz Curiosidade" (v1). Elas não estão mais no
@@ -55,6 +56,7 @@ PROJETOS = {
     "quiz-curiosidade-espaco": "Quiz Curiosidade · Espaço",
     "quiz-curiosidade-matematica": "Quiz Curiosidade · Matemática",
     "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
+    "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
 }
 
 
@@ -122,8 +124,63 @@ def cmd_registro(_: argparse.Namespace) -> int:
     dados["videos"]["quiz-curiosidade-v1"] = "Quiz Curiosidade · Por Natureza (v1)"
     dados["perguntas"].sort(key=lambda p: p["chave"])
     REGISTRO.write_text(json.dumps(dados, indent=2, ensure_ascii=False) + "\n")
+    escrever_md(dados)
     print(f"registro reconstruído com {len(dados['perguntas'])} perguntas")
     return 0
+
+
+def escrever_md(dados: dict) -> None:
+    """Gera o perguntas-usadas.md a partir do registro (mesma base, versão legível)."""
+    videos = dados["videos"]
+    linhas = [
+        "# Perguntas já usadas na série",
+        "",
+        "**Regra: nenhuma pergunta se repete entre vídeos.** Cada pergunta usada fica registrada aqui, "
+        "com o vídeo onde apareceu.",
+        "",
+        "Antes de produzir um vídeo novo:",
+        "",
+        "```bash",
+        'python3 scripts/perguntas.py checar "pergunta 1" "pergunta 2" ...',
+        "```",
+        "",
+        "O script ignora maiúsculas, acentos e pontuação e também avisa quando a pergunta é **parecida** "
+        "com outra já usada",
+        "(mesma pergunta com outra roupa conta como repetida). Para revisar um vídeo já registrado, "
+        "use `--exceto <projeto>`.",
+        "Depois de gravar, `python3 scripts/perguntas.py registro` reconstrói este arquivo e o "
+        "`perguntas-usadas.json`.",
+        "",
+    ]
+    unicas: dict[str, list[str]] = {}
+    repetidas = []
+    for item in dados["perguntas"]:
+        if len(item["videos"]) == 1:
+            unicas.setdefault(item["videos"][0], []).append(item["pergunta"])
+        else:
+            repetidas.append(item)
+    for projeto, video in videos.items():
+        lista = sorted(unicas.get(projeto, []))
+        if not lista:
+            continue
+        linhas.append(f"## {video}")
+        linhas.append("")
+        linhas += [f"- {q}" for q in lista]
+        linhas.append("")
+    if repetidas:
+        linhas.append("## Repetições anteriores à regra")
+        linhas.append("")
+        linhas.append(
+            "Usadas em mais de um vídeo **antes** de a regra existir. Ficam registradas para o histórico "
+            "não mentir — e não se repetem daqui pra frente."
+        )
+        linhas.append("")
+        for item in sorted(repetidas, key=lambda x: x["pergunta"]):
+            nomes = ", ".join(videos.get(v, v) for v in item["videos"])
+            linhas.append(f"- {item['pergunta']} — {nomes}")
+        linhas.append("")
+    MD.write_text("\n".join(linhas))
+    print(f"-> {MD.name}")
 
 
 def mais_parecida(chave: str, usadas: list[dict]) -> tuple[dict | None, float]:
@@ -138,6 +195,10 @@ def mais_parecida(chave: str, usadas: list[dict]) -> tuple[dict | None, float]:
 def cmd_checar(args: argparse.Namespace) -> int:
     dados = carregar()
     usadas = dados["perguntas"]
+    exceto = getattr(args, "exceto", None)
+    if exceto:
+        # revisar um vídeo já registrado: ignora as perguntas dele mesmo
+        usadas = [p for p in usadas if exceto not in p["videos"]]
     por_chave = {p["chave"]: p for p in usadas}
     repetidas = 0
     parecidas = 0
@@ -177,6 +238,8 @@ def main() -> int:
     sub.add_parser("registro").set_defaults(func=cmd_registro)
     c = sub.add_parser("checar")
     c.add_argument("perguntas", nargs="+")
+    c.add_argument("--exceto", default=None,
+                   help="projeto cujas perguntas devem ser ignoradas (revisão de um vídeo já registrado)")
     c.set_defaults(func=cmd_checar)
     sub.add_parser("listar").set_defaults(func=cmd_listar)
     args = ap.parse_args()
