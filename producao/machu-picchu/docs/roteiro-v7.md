@@ -29,3 +29,31 @@ Pausa assinada preservada: 1,95 s de silêncio antes de "Nunca foi magia." (cena
 3. `prepare_vo_local.py --seconds 90` → `public/audio/vo/` + `src/data/vo.json`;
 4. `src/data/scenesV7.ts` (cenas/tracks/câmera/badges/captions) + `src/scenes7/Set01..08.tsx` + `MainSequenceV7`;
 5. render por chunks → `assemble.sh` → QC (motion-scan, audiocheck, flicker-probe 8 janelas, holds) → sheet/thumb → commit/push.
+
+---
+
+## v7.1 — rodada de densificação (mesmo VO, mesmos 90 s)
+
+Feedback: "faltando muita animação e conteúdo". Escopo escolhido: **cenário/objetos mais densos**,
+sem mudar duração nem narração. Cada cena ganhou props com **aparição progressiva** (conteúdo + animação):
+
+1. **hook**: anel de 3 terraços descendo da plataforma, escadaria de acesso, 3 qollqas, 6 árvores,
+   lavrador circulando na plataforma, 3ª lhama, aves planando.
+2. **mãos humanas**: ponte de troncos com guarda-corpo sobre o rio, 6 portadores (eram 4),
+   2º cinzelador na face da pedreira, escadaria da pedreira, 2 grupos de ferramentas,
+   qollqas do acampamento em scale-in escalonado, mestre-de-obras apontando no topo da rampa.
+3. **subsolo**: brita pipocando na face de corte da camada de drenagem, 2 cavadores (saem quando a
+   demonstração da água começa), monte de terra crescendo, abrigo de obra, cestos/varas, estacas + corda de marcação.
+4. **terraços**: alas laterais de 3 níveis, escadaria central ligando níveis, 2º canal + queda d'água,
+   pontos de fluxo deslizando nos canais, qollqas no topo, 2º lavrador, lhama, árvores laterais, cultivos nos níveis 0-1.
+5. **pedras**: o painel **sobe fiada a fiada** (fit), andaime com mestre no pranchão, pau-de-carga com
+   corda na fiada alta, ferramentas + jarra, mureta de fundo, árvores.
+6. **água**: abrigo + qollqa na nascente, 2 ramais laterais com fluxo escalonado, bacia de captação no pé
+   (anel de pedra + lâmina), jarras, aguadeiro, escada lateral, juncos crescendo.
+7. **abandono**: vigas de teto caídas, entulho no muro tombado, tufos de capim nos terraços,
+   **última família saindo andando** (2 pessoas + lhama de carga), aves subindo.
+8. **hoje**: andaime de restauração, casal + guia caminhando, 2 placas de circuito, 2 lhamas soltas,
+   escada do caminho ao terraço, 10 árvores.
+
+Regras mantidas: materiais opacos (nada translúcido novo), folgas >= 4 cm, bases enterradas,
+agentes visíveis antes de qualquer prop móvel, movimentos <= ~2 Hz.
