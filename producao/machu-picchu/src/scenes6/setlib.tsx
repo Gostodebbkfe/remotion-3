@@ -56,7 +56,7 @@ export const Ground: React.FC<{ r?: number; skirt?: number; color?: THREE.Materi
       Array.from({ length: 46 }, (_, i) => {
         // topo escalonado por mancha: tops coplanares z-fightavam + o sort dos transparentes
         // alternava a ordem a cada frame = o tom de verde claro "piscava" (ajuste do usuário v6.9)
-        const h = 0.02 + (i % 9) * 0.004;
+        const h = 0.012 + i * 0.0008; // altura ÚNICA e baixa: lado do hexágono quase some (v7)
         return {
         p: [(hash(`${seed}x${i}`) * 2 - 1) * r * 0.84, h / 2, (hash(`${seed}z${i}`) * 2 - 1) * r * 0.84],
         s: [1.6 + hash(`${seed}s${i}`) * 3.0, h, 1.3 + hash(`${seed}q${i}`) * 2.4],
@@ -69,7 +69,7 @@ export const Ground: React.FC<{ r?: number; skirt?: number; color?: THREE.Materi
   return (
     <group>
       <mesh geometry={UNIT_CYLINDER} material={top} position={[0, -0.25, 0]} scale={[r * 2, 0.5, r * 2]} receiveShadow />
-      <Instanced items={patches} geometry={UNIT_CYLINDER} material={mat("#ffffff", { transparent: true, opacity: 0.5 })} color={null} />
+      <Instanced items={patches} geometry={UNIT_CYLINDER} material={mat("#ffffff")} color={null} />
       {/* borda do platô na cor da saia (esconde a lateral clara do disco) */}
       <mesh geometry={UNIT_CYLINDER} material={color} position={[0, -1.0, 0]} scale={[r * 2, 1.6, r * 2]} />
       {/* saia da montanha: cone com a BASE larga no topo (y 0) afinando para baixo */}

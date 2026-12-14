@@ -65,13 +65,10 @@ export const AnimatedCaptions7: React.FC = () => {
         justifyContent: "center",
         flexWrap: "wrap",
         columnGap: 32,
-        opacity: enter * (1 - exit),
-        scale: String(interpolate(enter, [0, 1], [0.86, 1])),
+        opacity: enter * (1 - exit), // v7: SEM scale/transform — raster de texto em escala fracionária piscava em paridade
       }}
     >
       {page.words.map((w, i) => {
-        const active = frame >= w.from && frame < Math.max(w.to, w.from + 4);
-        const pop = active ? interpolate(frame - w.from, [0, 3, 7], [1, 1.08, 1.04], { extrapolateRight: "clamp" }) : 1;
         return (
           <span
             key={i}
@@ -83,9 +80,7 @@ export const AnimatedCaptions7: React.FC = () => {
               color: w.color,
               letterSpacing: 0.5,
               textTransform: "uppercase",
-              textShadow: "0 3px 0 rgba(10,8,4,0.55), 0 10px 26px rgba(0,0,0,0.45)",
-              WebkitTextStroke: "2px rgba(12,10,6,0.85)",
-              transform: `scale(${pop})`,
+              textShadow: "0 2px 0 rgba(10,8,4,0.6), 0 4px 8px rgba(0,0,0,0.5), 0 10px 26px rgba(0,0,0,0.45)",
             }}
           >
             {w.text}

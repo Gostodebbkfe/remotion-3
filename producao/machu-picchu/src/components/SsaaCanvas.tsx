@@ -11,7 +11,9 @@ import { CAMERA } from "../theme";
 // MSAA pelo mesmo custo de rasterização (2× + MSAA 4× = 16 amostras ficou ~4× mais lento no SwiftShader).
 // O R3F mede o contêiner pelo offsetWidth/Height (resize offsetSize), que ignora o transform: o buffer continua
 // com o tamanho cheio e só a composição final é reduzida.
-export const SSAA = 2;
+// v7: SSAA 2x + downscale CSS piscava nas arestas (filtro bilinear do browser tem fase);
+// 1x + MSAA dá o mesmo custo no SwiftShader com AA geométrico estável.
+export const SSAA = 1;
 
 export const SsaaCanvas: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { width, height } = useVideoConfig();
@@ -20,7 +22,7 @@ export const SsaaCanvas: React.FC<{ children: ReactNode }> = ({ children }) => {
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, transform: `scale(${1 / SSAA})`, transformOrigin: "0 0" }}>
-        <ThreeCanvas width={w} height={h} gl={{ antialias: false }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
+        <ThreeCanvas width={w} height={h} gl={{ antialias: SSAA === 1 }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
           {children}
         </ThreeCanvas>
       </div>
