@@ -1,1104 +1,1049 @@
 {
  "s1": {
-  "text": "Dois mil e quatrocentos e trinta metros no ar. Duas falhas geológicas no chão. Cinco séculos de chuva e terremoto, e nenhum muro caiu. Como?",
-  "seconds": 9.674,
+  "text": "Uma crista estreita entre dois picos, cercada de abismo. Tudo ali dizia não. Mesmo assim, por volta de 1450, nasceu uma cidade inteira nesse lugar improvável.",
+  "seconds": 12.234,
   "words": [
    {
-    "text": "Dois",
+    "text": "Uma",
     "start": 0.05,
-    "end": 0.259
-   },
-   {
-    "text": "mil",
-    "start": 0.259,
     "end": 0.467
    },
    {
-    "text": "e",
+    "text": "crista",
     "start": 0.467,
-    "end": 0.676
+    "end": 0.883
    },
    {
-    "text": "quatrocentos",
-    "start": 0.676,
-    "end": 1.276
+    "text": "estreita",
+    "start": 0.883,
+    "end": 1.46
    },
    {
-    "text": "e",
-    "start": 1.276,
-    "end": 1.485
+    "text": "entre",
+    "start": 1.46,
+    "end": 1.877
    },
    {
-    "text": "trinta",
-    "start": 1.485,
-    "end": 1.824
+    "text": "dois",
+    "start": 1.877,
+    "end": 2.133
    },
    {
-    "text": "metros",
-    "start": 1.824,
-    "end": 2.163
+    "text": "picos,",
+    "start": 2.133,
+    "end": 2.55
    },
    {
-    "text": "no",
-    "start": 2.163,
-    "end": 2.371
-   },
-   {
-    "text": "ar.",
-    "start": 2.371,
-    "end": 2.58
-   },
-   {
-    "text": "Duas",
-    "start": 2.8,
-    "end": 3.072
-   },
-   {
-    "text": "falhas",
-    "start": 3.072,
-    "end": 3.514
-   },
-   {
-    "text": "geológicas",
-    "start": 3.514,
-    "end": 4.296
-   },
-   {
-    "text": "no",
-    "start": 4.296,
-    "end": 4.568
-   },
-   {
-    "text": "chão.",
-    "start": 4.568,
-    "end": 4.84
-   },
-   {
-    "text": "Cinco",
-    "start": 5.05,
-    "end": 5.426
-   },
-   {
-    "text": "séculos",
-    "start": 5.426,
-    "end": 5.946
+    "text": "cercada",
+    "start": 2.75,
+    "end": 3.22
    },
    {
     "text": "de",
-    "start": 5.946,
-    "end": 6.178
+    "start": 3.22,
+    "end": 3.43
    },
    {
-    "text": "chuva",
-    "start": 6.178,
-    "end": 6.554
+    "text": "abismo.",
+    "start": 3.43,
+    "end": 3.9
    },
    {
-    "text": "e",
-    "start": 6.554,
-    "end": 6.785
+    "text": "Tudo",
+    "start": 4.24,
+    "end": 4.624
    },
    {
-    "text": "terremoto,",
-    "start": 6.785,
-    "end": 7.45
+    "text": "ali",
+    "start": 4.624,
+    "end": 5.009
    },
    {
-    "text": "e",
-    "start": 7.72,
-    "end": 7.954
+    "text": "dizia",
+    "start": 5.009,
+    "end": 5.393
    },
    {
-    "text": "nenhum",
-    "start": 7.954,
-    "end": 8.335
+    "text": "não.",
+    "start": 5.393,
+    "end": 5.63
    },
    {
-    "text": "muro",
-    "start": 8.335,
-    "end": 8.716
+    "text": "Mesmo",
+    "start": 5.98,
+    "end": 6.355
    },
    {
-    "text": "caiu.",
-    "start": 8.716,
-    "end": 8.95
+    "text": "assim,",
+    "start": 6.355,
+    "end": 6.73
    },
    {
-    "text": "Como?",
-    "start": 9.27,
-    "end": 9.62
+    "text": "por",
+    "start": 6.97,
+    "end": 7.199
+   },
+   {
+    "text": "volta",
+    "start": 7.199,
+    "end": 7.57
+   },
+   {
+    "text": "de",
+    "start": 7.57,
+    "end": 7.799
+   },
+   {
+    "text": "1450,",
+    "start": 7.799,
+    "end": 9.17
+   },
+   {
+    "text": "nasceu",
+    "start": 9.39,
+    "end": 9.716
+   },
+   {
+    "text": "uma",
+    "start": 9.716,
+    "end": 10.041
+   },
+   {
+    "text": "cidade",
+    "start": 10.041,
+    "end": 10.492
+   },
+   {
+    "text": "inteira",
+    "start": 10.492,
+    "end": 10.943
+   },
+   {
+    "text": "nesse",
+    "start": 10.943,
+    "end": 11.268
+   },
+   {
+    "text": "lugar",
+    "start": 11.268,
+    "end": 11.594
+   },
+   {
+    "text": "improvável.",
+    "start": 11.594,
+    "end": 12.17
    }
   ]
  },
  "s2": {
-  "text": "Mito um: seres de outro mundo. Em 1450, Pachacuti sobe com mãos humanas e um plano em quatro etapas. A trilha: cargueiros trazem o granito do rio às costas. A pedreira: a pedra sai a cem passos da obra. As rampas: degrau por degrau, o bloco vence a ladeira. E os terraços: o chão pronto, lá no topo.",
-  "seconds": 20.849,
+  "text": "Mito um: seres de outro mundo. Nada de deuses nem gigantes. Pachacuti chegou com pedreiros, tecelãs e engenheiros de carne e osso, e um plano em quatro etapas.",
+  "seconds": 11.328,
   "words": [
    {
     "text": "Mito",
     "start": 0.05,
-    "end": 0.384
+    "end": 0.446
    },
    {
     "text": "um:",
-    "start": 0.384,
-    "end": 0.59
+    "start": 0.446,
+    "end": 0.69
    },
    {
     "text": "seres",
-    "start": 0.8,
-    "end": 1.151
+    "start": 0.91,
+    "end": 1.272
    },
    {
     "text": "de",
-    "start": 1.151,
-    "end": 1.367
+    "start": 1.272,
+    "end": 1.495
    },
    {
     "text": "outro",
-    "start": 1.367,
-    "end": 1.719
+    "start": 1.495,
+    "end": 1.858
    },
    {
     "text": "mundo.",
-    "start": 1.719,
-    "end": 2.07
+    "start": 1.858,
+    "end": 2.22
    },
    {
-    "text": "Em",
-    "start": 2.27,
-    "end": 2.499
+    "text": "Nada",
+    "start": 2.57,
+    "end": 2.995
    },
    {
-    "text": "1450,",
-    "start": 2.499,
-    "end": 3.87
+    "text": "de",
+    "start": 2.995,
+    "end": 3.256
+   },
+   {
+    "text": "deuses",
+    "start": 3.256,
+    "end": 3.681
+   },
+   {
+    "text": "nem",
+    "start": 3.681,
+    "end": 3.942
+   },
+   {
+    "text": "gigantes.",
+    "start": 3.942,
+    "end": 4.53
    },
    {
     "text": "Pachacuti",
-    "start": 4.08,
-    "end": 4.69
+    "start": 4.87,
+    "end": 5.563
    },
    {
-    "text": "sobe",
-    "start": 4.69,
-    "end": 5.035
+    "text": "chegou",
+    "start": 5.563,
+    "end": 5.955
    },
    {
     "text": "com",
-    "start": 5.035,
-    "end": 5.247
+    "start": 5.955,
+    "end": 6.196
    },
    {
-    "text": "mãos",
-    "start": 5.247,
-    "end": 5.459
+    "text": "pedreiros,",
+    "start": 6.196,
+    "end": 6.738
    },
    {
-    "text": "humanas",
-    "start": 5.459,
-    "end": 5.937
+    "text": "tecelãs",
+    "start": 6.738,
+    "end": 7.28
    },
    {
     "text": "e",
-    "start": 5.937,
-    "end": 6.149
+    "start": 7.28,
+    "end": 7.522
+   },
+   {
+    "text": "engenheiros",
+    "start": 7.522,
+    "end": 8.215
+   },
+   {
+    "text": "de",
+    "start": 8.215,
+    "end": 8.456
+   },
+   {
+    "text": "carne",
+    "start": 8.456,
+    "end": 8.847
+   },
+   {
+    "text": "e",
+    "start": 8.847,
+    "end": 9.088
+   },
+   {
+    "text": "osso,",
+    "start": 9.088,
+    "end": 9.48
+   },
+   {
+    "text": "e",
+    "start": 9.69,
+    "end": 9.875
    },
    {
     "text": "um",
-    "start": 6.149,
-    "end": 6.361
+    "start": 9.875,
+    "end": 10.059
    },
    {
     "text": "plano",
-    "start": 6.361,
-    "end": 6.706
+    "start": 10.059,
+    "end": 10.36
    },
    {
     "text": "em",
-    "start": 6.706,
-    "end": 6.918
+    "start": 10.36,
+    "end": 10.544
    },
    {
     "text": "quatro",
-    "start": 6.918,
-    "end": 7.263
+    "start": 10.544,
+    "end": 10.844
    },
    {
     "text": "etapas.",
-    "start": 7.263,
-    "end": 7.74
-   },
-   {
-    "text": "A",
-    "start": 7.97,
-    "end": 8.218
-   },
-   {
-    "text": "trilha:",
-    "start": 8.218,
-    "end": 8.62
-   },
-   {
-    "text": "cargueiros",
-    "start": 8.95,
-    "end": 9.404
-   },
-   {
-    "text": "trazem",
-    "start": 9.404,
-    "end": 9.732
-   },
-   {
-    "text": "o",
-    "start": 9.732,
-    "end": 9.933
-   },
-   {
-    "text": "granito",
-    "start": 9.933,
-    "end": 10.387
-   },
-   {
-    "text": "do",
-    "start": 10.387,
-    "end": 10.589
-   },
-   {
-    "text": "rio",
-    "start": 10.589,
-    "end": 10.791
-   },
-   {
-    "text": "às",
-    "start": 10.791,
-    "end": 10.992
-   },
-   {
-    "text": "costas.",
-    "start": 10.992,
-    "end": 11.32
-   },
-   {
-    "text": "A",
-    "start": 11.65,
-    "end": 11.804
-   },
-   {
-    "text": "pedreira:",
-    "start": 11.804,
-    "end": 12.15
-   },
-   {
-    "text": "a",
-    "start": 12.36,
-    "end": 12.556
-   },
-   {
-    "text": "pedra",
-    "start": 12.556,
-    "end": 12.876
-   },
-   {
-    "text": "sai",
-    "start": 12.876,
-    "end": 13.072
-   },
-   {
-    "text": "a",
-    "start": 13.072,
-    "end": 13.269
-   },
-   {
-    "text": "cem",
-    "start": 13.269,
-    "end": 13.465
-   },
-   {
-    "text": "passos",
-    "start": 13.465,
-    "end": 13.784
-   },
-   {
-    "text": "da",
-    "start": 13.784,
-    "end": 13.981
-   },
-   {
-    "text": "obra.",
-    "start": 13.981,
-    "end": 14.3
-   },
-   {
-    "text": "As",
-    "start": 14.64,
-    "end": 14.933
-   },
-   {
-    "text": "rampas:",
-    "start": 14.933,
-    "end": 15.41
-   },
-   {
-    "text": "degrau",
-    "start": 15.62,
-    "end": 16.048
-   },
-   {
-    "text": "por",
-    "start": 16.048,
-    "end": 16.312
-   },
-   {
-    "text": "degrau,",
-    "start": 16.312,
-    "end": 16.74
-   },
-   {
-    "text": "o",
-    "start": 16.92,
-    "end": 17.081
-   },
-   {
-    "text": "bloco",
-    "start": 17.081,
-    "end": 17.344
-   },
-   {
-    "text": "vence",
-    "start": 17.344,
-    "end": 17.606
-   },
-   {
-    "text": "a",
-    "start": 17.606,
-    "end": 17.767
-   },
-   {
-    "text": "ladeira.",
-    "start": 17.767,
-    "end": 18.13
-   },
-   {
-    "text": "E",
-    "start": 18.44,
-    "end": 18.593
-   },
-   {
-    "text": "os",
-    "start": 18.593,
-    "end": 18.746
-   },
-   {
-    "text": "terraços:",
-    "start": 18.746,
-    "end": 19.09
-   },
-   {
-    "text": "o",
-    "start": 19.29,
-    "end": 19.456
-   },
-   {
-    "text": "chão",
-    "start": 19.456,
-    "end": 19.621
-   },
-   {
-    "text": "pronto,",
-    "start": 19.621,
-    "end": 19.89
-   },
-   {
-    "text": "lá",
-    "start": 20.21,
-    "end": 20.373
-   },
-   {
-    "text": "no",
-    "start": 20.373,
-    "end": 20.536
-   },
-   {
-    "text": "topo.",
-    "start": 20.536,
-    "end": 20.8
+    "start": 10.844,
+    "end": 11.26
    }
   ]
  },
  "s3": {
-  "text": "Mito dois: magia nos muros. Sessenta por cento da obra é o que ninguém vê: fundações, drenos e camadas de filtro bebendo a chuva.",
-  "seconds": 9.021,
+  "text": "Mito dois: magia nos muros. Sessenta por cento da obra ninguém vê: fundações profundas, drenos e camadas de filtro que bebem a chuva antes que ela derrube tudo.",
+  "seconds": 11.611,
   "words": [
    {
     "text": "Mito",
     "start": 0.05,
-    "end": 0.558
+    "end": 0.607
    },
    {
     "text": "dois:",
-    "start": 0.558,
-    "end": 0.87
+    "start": 0.607,
+    "end": 0.95
    },
    {
     "text": "magia",
-    "start": 1.07,
-    "end": 1.533
+    "start": 1.16,
+    "end": 1.665
    },
    {
     "text": "nos",
-    "start": 1.533,
-    "end": 1.817
+    "start": 1.665,
+    "end": 1.975
    },
    {
     "text": "muros.",
-    "start": 1.817,
-    "end": 2.28
+    "start": 1.975,
+    "end": 2.48
    },
    {
     "text": "Sessenta",
-    "start": 2.62,
-    "end": 3.043
+    "start": 2.82,
+    "end": 3.336
    },
    {
     "text": "por",
-    "start": 3.043,
-    "end": 3.232
+    "start": 3.336,
+    "end": 3.565
    },
    {
     "text": "cento",
-    "start": 3.232,
-    "end": 3.537
+    "start": 3.565,
+    "end": 3.937
    },
    {
     "text": "da",
-    "start": 3.537,
-    "end": 3.726
+    "start": 3.937,
+    "end": 4.166
    },
    {
     "text": "obra",
-    "start": 3.726,
-    "end": 4.031
-   },
-   {
-    "text": "é",
-    "start": 4.031,
-    "end": 4.22
-   },
-   {
-    "text": "o",
-    "start": 4.22,
-    "end": 4.408
-   },
-   {
-    "text": "que",
-    "start": 4.408,
-    "end": 4.596
+    "start": 4.166,
+    "end": 4.539
    },
    {
     "text": "ninguém",
-    "start": 4.596,
-    "end": 4.902
+    "start": 4.539,
+    "end": 4.911
    },
    {
     "text": "vê:",
-    "start": 4.902,
-    "end": 5.09
+    "start": 4.911,
+    "end": 5.14
    },
    {
-    "text": "fundações,",
-    "start": 5.3,
-    "end": 5.863
+    "text": "fundações",
+    "start": 5.35,
+    "end": 6.035
+   },
+   {
+    "text": "profundas,",
+    "start": 6.035,
+    "end": 6.72
    },
    {
     "text": "drenos",
-    "start": 5.863,
-    "end": 6.27
+    "start": 6.86,
+    "end": 7.226
    },
    {
     "text": "e",
-    "start": 6.27,
-    "end": 6.52
+    "start": 7.226,
+    "end": 7.451
    },
    {
     "text": "camadas",
-    "start": 6.52,
-    "end": 7.083
+    "start": 7.451,
+    "end": 7.958
    },
    {
     "text": "de",
-    "start": 7.083,
-    "end": 7.333
+    "start": 7.958,
+    "end": 8.183
    },
    {
     "text": "filtro",
-    "start": 7.333,
-    "end": 7.74
+    "start": 8.183,
+    "end": 8.549
    },
    {
-    "text": "bebendo",
-    "start": 7.74,
+    "text": "que",
+    "start": 8.549,
+    "end": 8.774
+   },
+   {
+    "text": "bebem",
+    "start": 8.774,
+    "end": 9.14
+   },
+   {
+    "text": "a",
+    "start": 9.14,
+    "end": 9.365
+   },
+   {
+    "text": "chuva",
+    "start": 9.365,
+    "end": 9.731
+   },
+   {
+    "text": "antes",
+    "start": 9.731,
+    "end": 10.097
+   },
+   {
+    "text": "que",
+    "start": 10.097,
+    "end": 10.322
+   },
+   {
+    "text": "ela",
+    "start": 10.322,
+    "end": 10.688
+   },
+   {
+    "text": "derrube",
+    "start": 10.688,
+    "end": 11.194
+   },
+   {
+    "text": "tudo.",
+    "start": 11.194,
+    "end": 11.56
+   }
+  ]
+ },
+ "s4": {
+  "text": "Os terraços não são jardim: cada degrau é caixa de cultivo, dreno e contrapeso. A encosta inteira fica travada no lugar, estação após estação.",
+  "seconds": 9.994,
+  "words": [
+   {
+    "text": "Os",
+    "start": 0.05,
+    "end": 0.296
+   },
+   {
+    "text": "terraços",
+    "start": 0.296,
+    "end": 0.849
+   },
+   {
+    "text": "não",
+    "start": 0.849,
+    "end": 1.095
+   },
+   {
+    "text": "são",
+    "start": 1.095,
+    "end": 1.341
+   },
+   {
+    "text": "jardim:",
+    "start": 1.341,
+    "end": 1.74
+   },
+   {
+    "text": "cada",
+    "start": 2.08,
+    "end": 2.411
+   },
+   {
+    "text": "degrau",
+    "start": 2.411,
+    "end": 2.742
+   },
+   {
+    "text": "é",
+    "start": 2.742,
+    "end": 2.946
+   },
+   {
+    "text": "caixa",
+    "start": 2.946,
+    "end": 3.278
+   },
+   {
+    "text": "de",
+    "start": 3.278,
+    "end": 3.481
+   },
+   {
+    "text": "cultivo,",
+    "start": 3.481,
+    "end": 3.94
+   },
+   {
+    "text": "dreno",
+    "start": 4.1,
+    "end": 4.552
+   },
+   {
+    "text": "e",
+    "start": 4.552,
+    "end": 4.83
+   },
+   {
+    "text": "contrapeso.",
+    "start": 4.83,
+    "end": 5.63
+   },
+   {
+    "text": "A",
+    "start": 5.98,
+    "end": 6.175
+   },
+   {
+    "text": "encosta",
+    "start": 6.175,
+    "end": 6.614
+   },
+   {
+    "text": "inteira",
+    "start": 6.614,
+    "end": 7.052
+   },
+   {
+    "text": "fica",
+    "start": 7.052,
+    "end": 7.369
+   },
+   {
+    "text": "travada",
+    "start": 7.369,
+    "end": 7.808
+   },
+   {
+    "text": "no",
+    "start": 7.808,
+    "end": 8.003
+   },
+   {
+    "text": "lugar,",
+    "start": 8.003,
+    "end": 8.32
+   },
+   {
+    "text": "estação",
+    "start": 8.52,
+    "end": 9.042
+   },
+   {
+    "text": "após",
+    "start": 9.042,
+    "end": 9.418
+   },
+   {
+    "text": "estação.",
+    "start": 9.418,
+    "end": 9.94
+   }
+  ]
+ },
+ "s5": {
+  "text": "Na pedreira, o granito sai a cem passos da obra. Sem argamassa: as pedras casam uma com a outra. Quando a terra treme, os blocos dançam um instante, e reassentam.",
+  "seconds": 10.899,
+  "words": [
+   {
+    "text": "Na",
+    "start": 0.05,
+    "end": 0.278
+   },
+   {
+    "text": "pedreira,",
+    "start": 0.278,
+    "end": 0.79
+   },
+   {
+    "text": "o",
+    "start": 1.01,
+    "end": 1.219
+   },
+   {
+    "text": "granito",
+    "start": 1.219,
+    "end": 1.688
+   },
+   {
+    "text": "sai",
+    "start": 1.688,
+    "end": 1.896
+   },
+   {
+    "text": "a",
+    "start": 1.896,
+    "end": 2.105
+   },
+   {
+    "text": "cem",
+    "start": 2.105,
+    "end": 2.314
+   },
+   {
+    "text": "passos",
+    "start": 2.314,
+    "end": 2.652
+   },
+   {
+    "text": "da",
+    "start": 2.652,
+    "end": 2.861
+   },
+   {
+    "text": "obra.",
+    "start": 2.861,
+    "end": 3.2
+   },
+   {
+    "text": "Sem",
+    "start": 3.55,
+    "end": 3.782
+   },
+   {
+    "text": "argamassa:",
+    "start": 3.782,
+    "end": 4.45
+   },
+   {
+    "text": "as",
+    "start": 4.66,
+    "end": 4.856
+   },
+   {
+    "text": "pedras",
+    "start": 4.856,
+    "end": 5.174
+   },
+   {
+    "text": "casam",
+    "start": 5.174,
+    "end": 5.492
+   },
+   {
+    "text": "uma",
+    "start": 5.492,
+    "end": 5.81
+   },
+   {
+    "text": "com",
+    "start": 5.81,
+    "end": 6.006
+   },
+   {
+    "text": "a",
+    "start": 6.006,
+    "end": 6.202
+   },
+   {
+    "text": "outra.",
+    "start": 6.202,
+    "end": 6.52
+   },
+   {
+    "text": "Quando",
+    "start": 6.88,
+    "end": 7.137
+   },
+   {
+    "text": "a",
+    "start": 7.137,
+    "end": 7.296
+   },
+   {
+    "text": "terra",
+    "start": 7.296,
+    "end": 7.553
+   },
+   {
+    "text": "treme,",
+    "start": 7.553,
+    "end": 7.81
+   },
+   {
+    "text": "os",
+    "start": 8.03,
+    "end": 8.267
+   },
+   {
+    "text": "blocos",
+    "start": 8.267,
+    "end": 8.653
+   },
+   {
+    "text": "dançam",
+    "start": 8.653,
+    "end": 9.039
+   },
+   {
+    "text": "um",
+    "start": 9.039,
+    "end": 9.276
+   },
+   {
+    "text": "instante,",
+    "start": 9.276,
+    "end": 9.81
+   },
+   {
+    "text": "e",
+    "start": 10.03,
+    "end": 10.282
+   },
+   {
+    "text": "reassentam.",
+    "start": 10.282,
+    "end": 10.85
+   }
+  ]
+ },
+ "s6": {
+  "text": "Uma nascente no alto, dezesseis fontes em fila. Canais com declive calculado há cinco séculos ainda levam água viva atravessando a cidade.",
+  "seconds": 9.032,
+  "words": [
+   {
+    "text": "Uma",
+    "start": 0.05,
+    "end": 0.362
+   },
+   {
+    "text": "nascente",
+    "start": 0.362,
+    "end": 0.795
+   },
+   {
+    "text": "no",
+    "start": 0.795,
+    "end": 0.987
+   },
+   {
+    "text": "alto,",
+    "start": 0.987,
+    "end": 1.3
+   },
+   {
+    "text": "dezesseis",
+    "start": 1.53,
+    "end": 2.122
+   },
+   {
+    "text": "fontes",
+    "start": 2.122,
+    "end": 2.549
+   },
+   {
+    "text": "em",
+    "start": 2.549,
+    "end": 2.813
+   },
+   {
+    "text": "fila.",
+    "start": 2.813,
+    "end": 3.24
+   },
+   {
+    "text": "Canais",
+    "start": 3.59,
+    "end": 3.929
+   },
+   {
+    "text": "com",
+    "start": 3.929,
+    "end": 4.137
+   },
+   {
+    "text": "declive",
+    "start": 4.137,
+    "end": 4.606
+   },
+   {
+    "text": "calculado",
+    "start": 4.606,
+    "end": 5.204
+   },
+   {
+    "text": "há",
+    "start": 5.204,
+    "end": 5.413
+   },
+   {
+    "text": "cinco",
+    "start": 5.413,
+    "end": 5.751
+   },
+   {
+    "text": "séculos",
+    "start": 5.751,
+    "end": 6.22
+   },
+   {
+    "text": "ainda",
+    "start": 6.22,
+    "end": 6.558
+   },
+   {
+    "text": "levam",
+    "start": 6.558,
+    "end": 6.897
+   },
+   {
+    "text": "água",
+    "start": 6.897,
+    "end": 7.235
+   },
+   {
+    "text": "viva",
+    "start": 7.235,
+    "end": 7.574
+   },
+   {
+    "text": "atravessando",
+    "start": 7.574,
     "end": 8.303
    },
    {
     "text": "a",
     "start": 8.303,
-    "end": 8.553
+    "end": 8.511
    },
    {
-    "text": "chuva.",
-    "start": 8.553,
-    "end": 8.96
-   }
-  ]
- },
- "s4": {
-  "text": "Mito três: só plantio. Setecentos terraços seguram a encosta: pedra, cascalho e areia filtram a água antes dela virar lama.",
-  "seconds": 8.82,
-  "words": [
-   {
-    "text": "Mito",
-    "start": 0.05,
-    "end": 0.545
-   },
-   {
-    "text": "três:",
-    "start": 0.545,
-    "end": 0.85
-   },
-   {
-    "text": "só",
-    "start": 1.05,
-    "end": 1.347
-   },
-   {
-    "text": "plantio.",
-    "start": 1.347,
-    "end": 1.83
-   },
-   {
-    "text": "Setecentos",
-    "start": 2.17,
-    "end": 2.949
-   },
-   {
-    "text": "terraços",
-    "start": 2.949,
-    "end": 3.559
-   },
-   {
-    "text": "seguram",
-    "start": 3.559,
-    "end": 3.999
-   },
-   {
-    "text": "a",
-    "start": 3.999,
-    "end": 4.27
-   },
-   {
-    "text": "encosta:",
-    "start": 4.27,
-    "end": 4.88
-   },
-   {
-    "text": "pedra,",
-    "start": 4.88,
-    "end": 5.32
-   },
-   {
-    "text": "cascalho",
-    "start": 5.45,
-    "end": 5.927
-   },
-   {
-    "text": "e",
-    "start": 5.927,
-    "end": 6.138
-   },
-   {
-    "text": "areia",
-    "start": 6.138,
-    "end": 6.483
-   },
-   {
-    "text": "filtram",
-    "start": 6.483,
-    "end": 6.827
-   },
-   {
-    "text": "a",
-    "start": 6.827,
-    "end": 7.039
-   },
-   {
-    "text": "água",
-    "start": 7.039,
-    "end": 7.383
-   },
-   {
-    "text": "antes",
-    "start": 7.383,
-    "end": 7.727
-   },
-   {
-    "text": "dela",
-    "start": 7.727,
-    "end": 8.072
-   },
-   {
-    "text": "virar",
-    "start": 8.072,
-    "end": 8.416
-   },
-   {
-    "text": "lama.",
-    "start": 8.416,
-    "end": 8.76
-   }
-  ]
- },
- "s5": {
-  "text": "Mito quatro: cola secreta. Não há cola: há encaixe. Polidas pedra contra pedra, as paredes dançam no terremoto e voltam ao lugar.",
-  "seconds": 9.066,
-  "words": [
-   {
-    "text": "Mito",
-    "start": 0.05,
-    "end": 0.445
-   },
-   {
-    "text": "quatro:",
-    "start": 0.445,
-    "end": 0.84
-   },
-   {
-    "text": "cola",
-    "start": 1.17,
-    "end": 1.547
-   },
-   {
-    "text": "secreta.",
-    "start": 1.547,
-    "end": 2.07
-   },
-   {
-    "text": "Não",
-    "start": 2.39,
-    "end": 2.569
-   },
-   {
-    "text": "há",
-    "start": 2.569,
-    "end": 2.749
-   },
-   {
-    "text": "cola:",
-    "start": 2.749,
-    "end": 3.04
-   },
-   {
-    "text": "há",
-    "start": 3.25,
-    "end": 3.478
-   },
-   {
-    "text": "encaixe.",
-    "start": 3.478,
-    "end": 3.99
-   },
-   {
-    "text": "Polidas",
-    "start": 4.31,
-    "end": 4.863
-   },
-   {
-    "text": "pedra",
-    "start": 4.863,
-    "end": 5.262
-   },
-   {
-    "text": "contra",
-    "start": 5.262,
-    "end": 5.661
-   },
-   {
-    "text": "pedra,",
-    "start": 5.661,
-    "end": 6.06
-   },
-   {
-    "text": "as",
-    "start": 6.19,
-    "end": 6.391
-   },
-   {
-    "text": "paredes",
-    "start": 6.391,
-    "end": 6.845
-   },
-   {
-    "text": "dançam",
-    "start": 6.845,
-    "end": 7.172
-   },
-   {
-    "text": "no",
-    "start": 7.172,
-    "end": 7.373
-   },
-   {
-    "text": "terremoto",
-    "start": 7.373,
-    "end": 7.952
-   },
-   {
-    "text": "e",
-    "start": 7.952,
-    "end": 8.154
-   },
-   {
-    "text": "voltam",
-    "start": 8.154,
-    "end": 8.481
-   },
-   {
-    "text": "ao",
-    "start": 8.481,
-    "end": 8.683
-   },
-   {
-    "text": "lugar.",
-    "start": 8.683,
-    "end": 9.01
-   }
-  ]
- },
- "s6": {
-  "text": "Mito cinco: água por milagre. Setecentos e quarenta e nove metros de canal, três por cento de queda, dezesseis fontes: só gravidade.",
-  "seconds": 8.723,
-  "words": [
-   {
-    "text": "Mito",
-    "start": 0.05,
-    "end": 0.435
-   },
-   {
-    "text": "cinco:",
-    "start": 0.435,
-    "end": 0.82
-   },
-   {
-    "text": "água",
-    "start": 1.15,
-    "end": 1.47
-   },
-   {
-    "text": "por",
-    "start": 1.47,
-    "end": 1.667
-   },
-   {
-    "text": "milagre.",
-    "start": 1.667,
-    "end": 2.11
-   },
-   {
-    "text": "Setecentos",
-    "start": 2.43,
-    "end": 2.912
-   },
-   {
-    "text": "e",
-    "start": 2.912,
-    "end": 3.08
-   },
-   {
-    "text": "quarenta",
-    "start": 3.08,
-    "end": 3.457
-   },
-   {
-    "text": "e",
-    "start": 3.457,
-    "end": 3.625
-   },
-   {
-    "text": "nove",
-    "start": 3.625,
-    "end": 3.897
-   },
-   {
-    "text": "metros",
-    "start": 3.897,
-    "end": 4.17
-   },
-   {
-    "text": "de",
-    "start": 4.17,
-    "end": 4.338
-   },
-   {
-    "text": "canal,",
-    "start": 4.338,
-    "end": 4.61
-   },
-   {
-    "text": "três",
-    "start": 4.94,
-    "end": 5.122
-   },
-   {
-    "text": "por",
-    "start": 5.122,
-    "end": 5.305
-   },
-   {
-    "text": "cento",
-    "start": 5.305,
-    "end": 5.601
-   },
-   {
-    "text": "de",
-    "start": 5.601,
-    "end": 5.784
-   },
-   {
-    "text": "queda,",
-    "start": 5.784,
-    "end": 6.08
-   },
-   {
-    "text": "dezesseis",
-    "start": 6.41,
-    "end": 7.043
-   },
-   {
-    "text": "fontes:",
-    "start": 7.043,
-    "end": 7.5
-   },
-   {
-    "text": "só",
-    "start": 7.81,
-    "end": 8.029
-   },
-   {
-    "text": "gravidade.",
-    "start": 8.029,
-    "end": 8.66
+    "text": "cidade.",
+    "start": 8.511,
+    "end": 8.98
    }
   ]
  },
  "s7": {
-  "text": "Mito seis: acaso. Por volta de 1550, o império esvazia a cidade de propósito. A floresta cobre; a pedra espera.",
-  "seconds": 9.18,
+  "text": "Por volta de 1550, o império esvazia a cidade de propósito. A floresta cobre. A pedra espera.",
+  "seconds": 8.106,
   "words": [
    {
-    "text": "Mito",
-    "start": 0.05,
-    "end": 0.533
-   },
-   {
-    "text": "seis:",
-    "start": 0.533,
-    "end": 0.83
-   },
-   {
-    "text": "acaso.",
-    "start": 1.14,
-    "end": 1.68
-   },
-   {
     "text": "Por",
-    "start": 2.0,
-    "end": 2.208
+    "start": 0.06,
+    "end": 0.309
    },
    {
     "text": "volta",
-    "start": 2.208,
-    "end": 2.545
+    "start": 0.309,
+    "end": 0.713
    },
    {
     "text": "de",
-    "start": 2.545,
-    "end": 2.753
+    "start": 0.713,
+    "end": 0.962
    },
    {
     "text": "1550,",
-    "start": 2.753,
-    "end": 3.87
+    "start": 0.962,
+    "end": 2.3
    },
    {
     "text": "o",
-    "start": 4.08,
-    "end": 4.273
+    "start": 2.5,
+    "end": 2.698
    },
    {
     "text": "império",
-    "start": 4.273,
-    "end": 4.708
+    "start": 2.698,
+    "end": 3.144
    },
    {
     "text": "esvazia",
-    "start": 4.708,
-    "end": 5.143
+    "start": 3.144,
+    "end": 3.589
    },
    {
     "text": "a",
-    "start": 5.143,
-    "end": 5.336
+    "start": 3.589,
+    "end": 3.787
    },
    {
     "text": "cidade",
-    "start": 5.336,
-    "end": 5.771
+    "start": 3.787,
+    "end": 4.233
    },
    {
     "text": "de",
-    "start": 5.771,
-    "end": 5.964
+    "start": 4.233,
+    "end": 4.431
    },
    {
     "text": "propósito.",
-    "start": 5.964,
-    "end": 6.52
+    "start": 4.431,
+    "end": 5.0
    },
    {
     "text": "A",
-    "start": 6.83,
-    "end": 7.035
+    "start": 5.34,
+    "end": 5.555
    },
    {
     "text": "floresta",
-    "start": 7.035,
-    "end": 7.497
+    "start": 5.555,
+    "end": 6.04
    },
    {
-    "text": "cobre;",
-    "start": 7.497,
-    "end": 7.83
+    "text": "cobre.",
+    "start": 6.04,
+    "end": 6.39
    },
    {
-    "text": "a",
-    "start": 8.17,
-    "end": 8.367
+    "text": "A",
+    "start": 6.73,
+    "end": 7.001
    },
    {
     "text": "pedra",
-    "start": 8.367,
-    "end": 8.687
+    "start": 7.001,
+    "end": 7.441
    },
    {
     "text": "espera.",
-    "start": 8.687,
-    "end": 9.13
+    "start": 7.441,
+    "end": 8.05
    }
   ]
  },
  "s8": {
-  "text": "Em 1911, guias locais levam Bingham até ela. Patrimônio Mundial desde 1983. Nunca foi magia: foi engenharia. Agora você sabe.",
-  "seconds": 10.548,
+  "text": "Nunca foi magia. Foi projeto, teste e manutenção. Hoje é patrimônio mundial: cada degrau que você pisa é uma aula de engenharia que ainda funciona.",
+  "seconds": 11.19,
   "words": [
    {
-    "text": "Em",
-    "start": 0.05,
-    "end": 0.248
-   },
-   {
-    "text": "1911,",
-    "start": 0.248,
-    "end": 1.31
-   },
-   {
-    "text": "guias",
-    "start": 1.53,
-    "end": 1.759
-   },
-   {
-    "text": "locais",
-    "start": 1.759,
-    "end": 2.131
-   },
-   {
-    "text": "levam",
-    "start": 2.131,
-    "end": 2.503
-   },
-   {
-    "text": "Bingham",
-    "start": 2.503,
-    "end": 2.876
-   },
-   {
-    "text": "até",
-    "start": 2.876,
-    "end": 3.248
-   },
-   {
-    "text": "ela.",
-    "start": 3.248,
-    "end": 3.62
-   },
-   {
-    "text": "Patrimônio",
-    "start": 3.95,
-    "end": 4.597
-   },
-   {
-    "text": "Mundial",
-    "start": 4.597,
-    "end": 4.963
-   },
-   {
-    "text": "desde",
-    "start": 4.963,
-    "end": 5.328
-   },
-   {
-    "text": "1983.",
-    "start": 5.328,
-    "end": 6.96
-   },
-   {
     "text": "Nunca",
-    "start": 7.28,
-    "end": 7.601
+    "start": 0.05,
+    "end": 0.543
    },
    {
     "text": "foi",
-    "start": 7.601,
-    "end": 7.799
+    "start": 0.543,
+    "end": 0.847
    },
    {
-    "text": "magia:",
-    "start": 7.799,
-    "end": 8.12
+    "text": "magia.",
+    "start": 0.847,
+    "end": 1.34
    },
    {
-    "text": "foi",
-    "start": 8.45,
-    "end": 8.677
+    "text": "Foi",
+    "start": 1.56,
+    "end": 1.865
    },
    {
-    "text": "engenharia.",
-    "start": 8.677,
-    "end": 9.33
+    "text": "projeto,",
+    "start": 1.865,
+    "end": 2.55
    },
    {
-    "text": "Agora",
-    "start": 9.66,
-    "end": 10.004
+    "text": "teste",
+    "start": 2.76,
+    "end": 3.242
+   },
+   {
+    "text": "e",
+    "start": 3.242,
+    "end": 3.538
+   },
+   {
+    "text": "manutenção.",
+    "start": 3.538,
+    "end": 4.39
+   },
+   {
+    "text": "Hoje",
+    "start": 4.74,
+    "end": 4.831
+   },
+   {
+    "text": "é",
+    "start": 4.831,
+    "end": 4.887
+   },
+   {
+    "text": "patrimônio",
+    "start": 4.887,
+    "end": 5.049
+   },
+   {
+    "text": "mundial:",
+    "start": 5.049,
+    "end": 5.14
+   },
+   {
+    "text": "cada",
+    "start": 5.3,
+    "end": 5.762
+   },
+   {
+    "text": "degrau",
+    "start": 5.762,
+    "end": 6.224
+   },
+   {
+    "text": "que",
+    "start": 6.224,
+    "end": 6.509
    },
    {
     "text": "você",
-    "start": 10.004,
-    "end": 10.252
+    "start": 6.509,
+    "end": 6.971
    },
    {
-    "text": "sabe.",
-    "start": 10.252,
-    "end": 10.5
+    "text": "pisa",
+    "start": 6.971,
+    "end": 7.433
+   },
+   {
+    "text": "é",
+    "start": 7.433,
+    "end": 7.717
+   },
+   {
+    "text": "uma",
+    "start": 7.717,
+    "end": 8.179
+   },
+   {
+    "text": "aula",
+    "start": 8.179,
+    "end": 8.642
+   },
+   {
+    "text": "de",
+    "start": 8.642,
+    "end": 8.926
+   },
+   {
+    "text": "engenharia",
+    "start": 8.926,
+    "end": 9.744
+   },
+   {
+    "text": "que",
+    "start": 9.744,
+    "end": 10.028
+   },
+   {
+    "text": "ainda",
+    "start": 10.028,
+    "end": 10.49
+   },
+   {
+    "text": "funciona.",
+    "start": 10.49,
+    "end": 11.13
    }
   ]
  }

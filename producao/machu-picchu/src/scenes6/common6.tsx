@@ -149,10 +149,10 @@ export const SceneWeather6: React.FC<{ scene: ScenePlan }> = ({ scene }) => {
   const rain = Math.min(1, storm * 1.2) * vis(scene.startFrame + 4, scene.startFrame + scene.durationInFrames - 4, 10, 10);
   const drops = rain > 0.02 ? Array.from({ length: 130 }, (_, i) => {
     const x = rand(`vx${i}`) * 1140 - 30;
-    const speed = 34 + rand(`vv${i}`) * 26;
-    const len = 70 + rand(`vl${i}`) * 90;
+    const speed = 10 + rand(`vv${i}`) * 7; // < 1/10 do comprimento por frame: chuva não estroba
+    const len = 190 + rand(`vl${i}`) * 130; // fiapos longos cobrem as lacunas → véu contínuo
     const y = ((rand(`vy${i}`) * 2100 + frame * speed) % 2100) - 170;
-    return { x, y, len, o: 0.3 + rand(`vo${i}`) * 0.5 };
+    return { x, y, len, o: 0.09 + rand(`vo${i}`) * 0.13 }; // opacidade baixa: pixel coberto/descoberto quase não muda
   }) : [];
   return (
     <>
@@ -170,7 +170,7 @@ export const SceneWeather6: React.FC<{ scene: ScenePlan }> = ({ scene }) => {
       {drops.length ? (
         <AbsoluteFill style={{ pointerEvents: "none", opacity: rain * 0.75 }}>
           {drops.map((d, i) => (
-            <div key={i} style={{ position: "absolute", left: d.x, top: d.y, width: 3, height: d.len, background: `rgba(220,235,250,${d.o})`, borderRadius: 2, rotate: "-14deg" }} />
+            <div key={i} style={{ position: "absolute", left: d.x, top: d.y, width: 3, height: d.len, background: `rgba(220,235,250,${d.o})`, borderRadius: 2, rotate: "-14deg", filter: "blur(1px)" }} />
           ))}
         </AbsoluteFill>
       ) : null}

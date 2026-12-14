@@ -53,8 +53,10 @@ const buildPages = (): Page[] => {
   }
   // cada bloco fica até o próximo começar (ou um pouco depois da última palavra)
   return pages.map((p, i) => {
+    // encadeia sem BURACOS: um bloco fica em tela até o seguinte entrar — os gaps de 1-2
+    // quadros faziam a linha inteira de legenda piscar (A→B→A, ajuste do usuário v6.9)
     const next = pages[i + 1];
-    const hold = next && next.from - p.to < 12 ? next.from : p.to + 10;
+    const hold = next ? next.from : p.to + 10;
     return { ...p, to: Math.max(hold, p.to) };
   });
 };

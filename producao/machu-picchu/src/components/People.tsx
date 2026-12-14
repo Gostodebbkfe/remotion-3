@@ -54,12 +54,14 @@ export const Figure: React.FC<{
   hat?: string;
   rate?: number;
 }> = ({ p, yaw, color, skin, mode, ph, frame, sc = 1, moving = 1, hat = "#4a2f1f", rate = 1 }) => {
-  const step = frame * 0.32 * rate + ph * 6.28;
+  // cadência REAL de passo (~2 passos/s em 30 fps): 0.32*rate estrobava a 8 Hz e fazia
+  // a figura e a sombra dela "piscarem" no chão (ajuste do usuário v6.9)
+  const step = frame * 0.085 * rate + ph * 6.28;
   const swing = Math.sin(step) * 0.55 * moving;
   const bob = Math.abs(Math.sin(step)) * 0.05 * moving;
   const lean = mode === "carry" ? 0.42 : 0;
   const armL = mode === "carry" ? -1.15 : mode === "hammer" ? -0.5 : mode === "photo" ? -0.2 : -swing * 0.75;
-  const armR = mode === "carry" ? -1.15 : mode === "hammer" ? -1.7 + Math.sin(frame * 0.5 + ph * 6) * 0.75 : mode === "photo" ? -2.5 : swing * 0.75;
+  const armR = mode === "carry" ? -1.15 : mode === "hammer" ? -1.7 + Math.sin(frame * 0.28 + ph * 6) * 0.75 : mode === "photo" ? -2.5 : swing * 0.75;
   return (
     <group position={[p[0], p[1] + bob, p[2]]} rotation={[0, yaw, 0]} scale={sc * FIGS}>
       {/* pernas (pivô no quadril) */}

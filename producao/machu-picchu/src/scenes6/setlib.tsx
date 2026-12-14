@@ -53,12 +53,17 @@ export const Ground: React.FC<{ r?: number; skirt?: number; color?: THREE.Materi
   // manchas de relva clara/escura: quebram o verde uniforme do platô (review v6.4)
   const patches = useMemo<Instance[]>(
     () =>
-      Array.from({ length: 46 }, (_, i) => ({
-        p: [(hash(`${seed}x${i}`) * 2 - 1) * r * 0.84, 0.014, (hash(`${seed}z${i}`) * 2 - 1) * r * 0.84],
-        s: [1.6 + hash(`${seed}s${i}`) * 3.0, 0.028, 1.3 + hash(`${seed}q${i}`) * 2.4],
+      Array.from({ length: 46 }, (_, i) => {
+        // topo escalonado por mancha: tops coplanares z-fightavam + o sort dos transparentes
+        // alternava a ordem a cada frame = o tom de verde claro "piscava" (ajuste do usuário v6.9)
+        const h = 0.02 + (i % 9) * 0.004;
+        return {
+        p: [(hash(`${seed}x${i}`) * 2 - 1) * r * 0.84, h / 2, (hash(`${seed}z${i}`) * 2 - 1) * r * 0.84],
+        s: [1.6 + hash(`${seed}s${i}`) * 3.0, h, 1.3 + hash(`${seed}q${i}`) * 2.4],
         r: [0, hash(`${seed}r${i}`) * 3, 0],
         c: ["#5d7a48", "#6f8f57", "#54704a", "#7a9a63"][i % 4],
-      })),
+      };
+      }),
     [r, seed],
   );
   return (

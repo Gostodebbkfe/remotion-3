@@ -27,7 +27,8 @@ const FIRST_VO = 0.45;
 /** O corte de cada cena acontece este tanto antes da 1ª sílaba da sua fala. */
 const LEAD = 0.25;
 /** Pausa entre o fim de uma fala e o início da próxima (len = cenas - 1). */
-const GAPS: number[] = [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45];
+// v7: pausa assinada de 1,95 s antes do payoff "Nunca foi magia." (abre a cena 8 após o silêncio)
+const GAPS: number[] = [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 1.95];
 
 type VoWord = { text: string; start: number; end: number };
 type VoLine = { text: string; seconds: number; words: VoWord[] };

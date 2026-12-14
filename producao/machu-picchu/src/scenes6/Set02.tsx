@@ -71,7 +71,7 @@ export const Set02: React.FC = () => {
       Array.from({ length: 5 }, (_, i) => {
         const u = clamp(blockOut * 1.4 - i * 0.12, 0, 1);
         return {
-          p: [lerp(1.5, 6.5 + i * 1.1, u), lerp(2.2, 0.5, u), lerp(-2, 1 + i * 0.9, u)],
+          p: [lerp(0.5, 5.5 + i * 1.1, u), lerp(2.2, 0.5, u), lerp(-2, 1 + i * 0.9, u)],
           s: [2.2, 1.3, 1.5],
           r: [0, 0.2 + i * 0.3, lerp(0.1, 0, u)],
         };
@@ -79,12 +79,15 @@ export const Set02: React.FC = () => {
     [blockOut],
   );
   // bloco grande subindo a rampa
+  // o bloco grande ESPERA a rampa ficar pronta e a equipe aparecer: antes disso ele subia
+  // sozinho pelos degraus (ajuste do usuário v6.9)
+  const blockGo = clamp((rampUse - 0.05) / 0.95, 0, 1);
   const big = walkPoint(
     [
       [12, 0.8, 8],
       [12, 6.1, -7],
     ],
-    blockUp,
+    blockGo,
   );
   const cropSpots = useMemo(
     () =>
@@ -125,7 +128,7 @@ export const Set02: React.FC = () => {
         <Llama pts={LLAMA_PATH} u={clamp(colWalk * 1.25 - 0.3, 0, 1)} ph={0.07} />
       </group>
       {/* ---- zona 2: pedreira (afastada da rampa, a oeste/norte) ---- */}
-      <group position={[-7, 0, -4]}>
+      <group position={[-19, 0, -8]}>
         {/* paredão escalonado */}
         <mesh geometry={UNIT_BOX} material={MAT.rock} position={[2, 3.2, -10]} scale={[18, 6.4, 3.5]} castShadow receiveShadow />
         <mesh geometry={UNIT_BOX} material={MAT.granite} position={[2, 1.1, -8.4]} scale={[18, 2.2, 2.6]} castShadow receiveShadow />
@@ -159,11 +162,12 @@ export const Set02: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={MAT.granite} position={[big.p[0], big.p[1] + 0.85, big.p[2]]} scale={[3.4, 1.7, 2.2]} castShadow />
         {/* equipe puxando (dois à frente do bloco, com cordas) */}
         {[0, 1].map((i) => (
-          <Walker key={i} pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(rampUse + 0.045 + i * 0.02, 0, 1)} color={PONCHO[i + 2]} mode="carry" ph={0.3 + i * 0.5} rate={2.2} opacity={rampUse} />
+          <Walker key={i} pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(blockGo + 0.12 + i * 0.05, 0, 1)} color={PONCHO[i + 2]} mode="carry" ph={0.3 + i * 0.5} rate={2.2} opacity={clamp(rampUse * 8, 0, 1)} />
         ))}
+        {blockGo > 0.02 ? (
         <Instanced
           items={[0, 1].map((i) => {
-            const pu = clamp(blockUp + 0.045 + i * 0.02, 0, 1);
+            const pu = clamp(blockGo + 0.12 + i * 0.05, 0, 1);
             const w = walkPoint([[12, 0.8, 8], [12, 6.1, -7]], pu);
             const a: Vec3 = [big.p[0] + (i ? 0.9 : -0.9), big.p[1] + 1.2, big.p[2]];
             const b: Vec3 = [w.p[0] + (i ? 0.5 : -0.5), w.p[1] + 1.3, w.p[2]];
@@ -173,8 +177,9 @@ export const Set02: React.FC = () => {
           material={mat("#5a4632")}
           color={null}
         />
+        ) : null}
         {/* equipe atrás estabilizando */}
-        <Walker pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(rampUse - 0.05, 0, 1)} color="#a3562b" mode="carry" ph={0.8} rate={2.2} opacity={rampUse} />
+        <Walker pts={[[12, 0.8, 8], [12, 6.1, -7]]} u={clamp(blockGo - 0.08, 0, 1)} color="#a3562b" mode="carry" ph={0.8} rate={2.2} opacity={clamp(rampUse * 8, 0, 1)} />
         {/* rampa pronta: portadores em vai-e-vem carregando o material restante */}
         <Walker pts={[[10.6, 0.8, 8], [10.6, 6.1, -7]]} u={shuttle} color="#6d4028" mode="carry" ph={0.15} rate={2.6} opacity={clamp(rampUse * 2 - 1, 0, 1)} />
         <Walker pts={[[13.4, 6.1, -7], [13.4, 0.8, 8]]} u={shuttle} color="#96492f" mode="carry" ph={0.55} rate={2.6} opacity={clamp(rampUse * 2 - 1.2, 0, 1)} />

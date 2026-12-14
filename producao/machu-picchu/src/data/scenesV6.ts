@@ -77,7 +77,7 @@ const P = {
   hookPush: orbit([0, 2, 0], 84, 25, 18),
   // set 2 · quatro zonas lado a lado; uma parada por etapa (cada zona ~14–18 m de largura)
   trailPose: orbit([-13, 2, 0], 58, -14, 11),
-  quarryPose: orbit([2, 2, -4], 44, 18, 13),
+  quarryPose: orbit([-17, 2, -14], 46, 18, 13),
   rampPose: orbit([12, 3.5, 0], 48, -10, 10),
   topPose: orbit([24, 4, -6], 46, -14, 13),
   // set 3 · corte do subsolo (26 m de largura, 15 m de profundidade visível)
