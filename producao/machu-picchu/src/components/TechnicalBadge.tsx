@@ -1,4 +1,4 @@
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { BadgeVariant, SceneBadge } from "../data/scenes";
 import { FONT, PALETTE, SAFE } from "../theme";
 import { clamp } from "../utils/animation";
@@ -64,7 +64,6 @@ export const TechnicalBadge: React.FC<TechnicalBadgeProps> = ({ text, variant, s
   const large = size === "large";
   const h = large ? 128 : subtitle ? 112 : 88;
   const iconSize = large ? 92 : 64;
-  const scale = interpolate(enter, [0, 1], [0.45, 1]) * interpolate(exit, [0, 1], [1, 0.86]);
   return (
     <div
       style={{
@@ -78,8 +77,6 @@ export const TechnicalBadge: React.FC<TechnicalBadgeProps> = ({ text, variant, s
         border: "4px solid rgba(255,255,255,0.7)",
         boxShadow: "0 16px 34px rgba(5, 14, 28, 0.38), 0 3px 0 rgba(0,0,0,0.12)",
         opacity: clamp(enter * 2.2, 0, 1) * (1 - exit),
-        scale: String(scale),
-        translate: `0px ${interpolate(enter, [0, 1], [26, 0]) - exit * 10}px`,
         whiteSpace: "nowrap",
       }}
     >
