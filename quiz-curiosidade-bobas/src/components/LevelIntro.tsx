@@ -5,7 +5,9 @@ import {COLORS, INK, snap} from '../theme';
 import {makeBurst, Pill, StrokedText} from './Common';
 import {Globe} from './Globe';
 
-/** Tela de chamada entre níveis: "está preparado pro nível X?" → "ENTÃO VAMOS LÁ!". */
+/** Tela de chamada entre níveis: "está preparado pro nível X?" → "ENTÃO VAMOS LÁ!".
+ *  Quando a chamada traz um recado (`lines`/`note`), o cartão mostra o aviso e a
+ *  estrela recebe o lembrete — usado na virada do nível 1 pro 2 deste vídeo. */
 export const LevelIntro: React.FC<{
   frame: number;
   start: number;
@@ -14,16 +16,27 @@ export const LevelIntro: React.FC<{
   title: string;
   button: string;
   subtitle: string;
-}> = ({frame, start, end, levelId, title, button, subtitle}) => {
+  lines?: string[];
+  note?: string;
+}> = ({frame, start, end, levelId, title, button, subtitle, lines, note}) => {
   const {fps} = useVideoConfig();
   const local = frame - start;
   const frames = end - start;
+  const comRecado = Boolean(lines && lines.length);
 
   const burst = spring({frame: local - 2, fps, config: {damping: 12, mass: 0.6, stiffness: 130}});
   const card = spring({frame: local - 6, fps, config: {damping: 13, mass: 0.4, stiffness: 240}});
-  const seal = snap(frame, start + 30, 9);
-  const sub = snap(frame, start + 40, 9);
+  // com recado: o bloco de baixo entra na hora do "acertou mais de uma?" e o
+  // bilhete final no "recomece o vídeo!" — alinhado com a locução de 4,1 s
+  const seal = snap(frame, start + (comRecado ? 62 : 30), 9);
+  const sub = snap(frame, start + (comRecado ? 100 : 40), 9);
   const exit = interpolate(frame, [end - 9, end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+
+  const linhas = comRecado
+    ? (lines as string[])
+    : title.includes('PRO NÍVEL')
+      ? [title.split(' PRO NÍVEL')[0], `PRO NÍVEL${title.split('PRO NÍVEL')[1]}`]
+      : [title];
 
   return (
     <AbsoluteFill style={{opacity: 1 - exit, transform: `scale(${1 + exit * 0.1})`}}>
@@ -51,10 +64,10 @@ export const LevelIntro: React.FC<{
       <div
         style={{
           position: 'absolute',
-          top: 360,
+          top: comRecado ? 330 : 360,
           left: 70,
           width: 940,
-          height: 300,
+          height: comRecado ? 330 : 300,
           transform: `translateY(${(1 - card) * 70}px) scale(${0.84 + 0.16 * card})`,
         }}
       >
@@ -74,17 +87,14 @@ export const LevelIntro: React.FC<{
           }}
         >
           <div style={{textAlign: 'center'}}>
-            {(title.includes('PRO NÍVEL')
-              ? [title.split(' PRO NÍVEL')[0], `PRO NÍVEL${title.split('PRO NÍVEL')[1]}`]
-              : [title]
-            ).map((line) => (
+            {linhas.map((line) => (
               <div
                 key={line}
                 style={{
                   fontFamily: FONT_DISPLAY,
-                  fontSize: 76,
-                  color: INK,
-                  lineHeight: 1.06,
+                  fontSize: comRecado ? 78 : 76,
+                  color: line.includes('ERRAR') ? COLORS.red : INK,
+                  lineHeight: 1.04,
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -98,7 +108,7 @@ export const LevelIntro: React.FC<{
       <div
         style={{
           position: 'absolute',
-          top: 700,
+          top: comRecado ? 690 : 700,
           left: 0,
           right: 0,
           display: 'flex',
@@ -113,18 +123,32 @@ export const LevelIntro: React.FC<{
               background: COLORS.gold,
               border: `9px solid ${INK}`,
               borderRadius: 26,
-              padding: '8px 38px 14px',
+              padding: comRecado ? '8px 30px 14px' : '8px 38px 14px',
               boxShadow: `0 12px 0 rgba(70,15,0,0.35), inset 0 -8px 0 rgba(0,0,0,0.18)`,
             }}
           >
-            <StrokedText size={66} fill={COLORS.white} stroke={INK} strokeWidth={9} fontFamily={FONT_DISPLAY}>
+            <StrokedText
+              size={comRecado ? 52 : 66}
+              fill={COLORS.white}
+              stroke={INK}
+              strokeWidth={9}
+              fontFamily={FONT_DISPLAY}
+            >
               {button}
             </StrokedText>
           </div>
         </div>
         <div style={{opacity: sub, transform: `scale(${0.8 + 0.2 * sub})`}}>
-          <Pill bg={COLORS.green} size={30} height={58} borderWidth={6} depth={7} padding="0 24px" letterSpacing={1}>
-            {subtitle}
+          <Pill
+            bg={note ? COLORS.red : COLORS.green}
+            size={note ? 48 : 30}
+            height={note ? 76 : 58}
+            borderWidth={6}
+            depth={7}
+            padding="0 24px"
+            letterSpacing={1}
+          >
+            {note ?? subtitle}
           </Pill>
         </div>
       </div>

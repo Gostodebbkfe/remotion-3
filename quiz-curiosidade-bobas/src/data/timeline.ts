@@ -21,6 +21,9 @@ export type LevelTransitionSpec = {
   title: string;
   button: string;
   vo: string;
+  // chamada "com recado": duas linhas grandes no cartão + bilhete embaixo
+  lines?: string[];
+  note?: string;
 };
 
 export type Level = {

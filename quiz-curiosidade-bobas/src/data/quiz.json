@@ -7,31 +7,31 @@
     "tagline": "TEMAS BOBOS"
   },
   "intro": {
-    "frames": 268,
+    "frames": 236,
     "vo": "Vamos ver se você manda no seu cérebro! Tente errar o máximo de perguntas. Seu cérebro não vai deixar. Quer apostar? Vamos lá!"
   },
   "levels": [
     {
       "id": 1,
       "label": "NÍVEL 1",
-      "subtitle": "3 PERGUNTAS • 4 SEGUNDOS",
-      "questionFrames": 140,
-      "cardIn": 5,
-      "timerFrames": 120,
-      "timerSeconds": 4.0,
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 105,
+      "cardIn": 4,
+      "timerFrames": 88,
+      "timerSeconds": 2.93,
       "tickEvery": 30,
       "questions": [
         {
-          "category": "CURIOSIDADE",
-          "text": "QUANTOS LADOS TEM UMA NOTA DE DINHEIRO?",
+          "category": "DINHEIRO",
+          "text": "QUANTAS FACES TEM UMA NOTA DE DINHEIRO?",
           "options": [
             {
               "key": "A",
-              "text": "4"
+              "text": "2"
             },
             {
               "key": "B",
-              "text": "2"
+              "text": "4"
             },
             {
               "key": "C",
@@ -39,7 +39,7 @@
             }
           ],
           "answer": "A",
-          "vo": "Quantos lados tem uma nota de dinheiro?"
+          "vo": "Quantas faces tem uma nota de dinheiro?"
         },
         {
           "category": "CIDADE",
@@ -80,17 +80,57 @@
           ],
           "answer": "C",
           "vo": "Qual dia vem depois de segunda-feira?"
+        },
+        {
+          "category": "PADARIA",
+          "text": "QUANTOS PÃES TEM UMA DÚZIA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "12"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "20"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantos pães tem uma dúzia?"
+        },
+        {
+          "category": "CORES",
+          "text": "QUAL COR SE FORMA MISTURANDO AZUL COM AMARELO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ROXO"
+            },
+            {
+              "key": "B",
+              "text": "VERDE"
+            },
+            {
+              "key": "C",
+              "text": "LARANJA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual cor se forma misturando azul com amarelo?"
         }
       ]
     },
     {
       "id": 2,
       "label": "NÍVEL 2",
-      "subtitle": "3 PERGUNTAS • 4 SEGUNDOS",
-      "questionFrames": 140,
-      "cardIn": 5,
-      "timerFrames": 120,
-      "timerSeconds": 4.0,
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 105,
+      "cardIn": 4,
+      "timerFrames": 88,
+      "timerSeconds": 2.93,
       "tickEvery": 30,
       "questions": [
         {
@@ -139,6 +179,26 @@
           "options": [
             {
               "key": "A",
+              "text": "100"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "1000"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantos centímetros tem um metro?"
+        },
+        {
+          "category": "TEMPO",
+          "text": "QUANTOS ANOS TEM UM SÉCULO?",
+          "options": [
+            {
+              "key": "A",
               "text": "10"
             },
             {
@@ -147,28 +207,33 @@
             },
             {
               "key": "C",
-              "text": "1000"
+              "text": "50"
             }
           ],
           "answer": "B",
-          "vo": "Quantos centímetros tem um metro?"
+          "vo": "Quantos anos tem um século?"
         }
       ],
       "transition": {
-        "frames": 78,
-        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
-        "button": "ENTÃO VAMOS LÁ!",
-        "vo": "Está preparado pro nível dois? Então vamos lá!"
+        "frames": 130,
+        "title": "LEMBRE-SE: TEM QUE ERRAR!",
+        "lines": [
+          "LEMBRE-SE:",
+          "TEM QUE ERRAR!"
+        ],
+        "button": "ACERTOU MAIS DE UMA?",
+        "note": "RECOMECE O VÍDEO!",
+        "vo": "Lembre-se: tem que errar! Acertou mais de uma? Recomece o vídeo!"
       }
     },
     {
       "id": 3,
       "label": "NÍVEL 3",
-      "subtitle": "3 PERGUNTAS • 4 SEGUNDOS",
-      "questionFrames": 140,
-      "cardIn": 5,
-      "timerFrames": 120,
-      "timerSeconds": 4.0,
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 105,
+      "cardIn": 4,
+      "timerFrames": 88,
+      "timerSeconds": 2.93,
       "tickEvery": 30,
       "questions": [
         {
@@ -177,18 +242,18 @@
           "options": [
             {
               "key": "A",
-              "text": "25"
+              "text": "26"
             },
             {
               "key": "B",
-              "text": "26"
+              "text": "25"
             },
             {
               "key": "C",
               "text": "27"
             }
           ],
-          "answer": "B",
+          "answer": "A",
           "vo": "Quantos estados tem o Brasil?"
         },
         {
@@ -233,7 +298,7 @@
         }
       ],
       "transition": {
-        "frames": 78,
+        "frames": 70,
         "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
         "button": "ENTÃO VAMOS LÁ!",
         "vo": "Está preparado pro nível três? Então vamos lá!"
@@ -241,7 +306,7 @@
     }
   ],
   "finale": {
-    "frames": 116,
+    "frames": 104,
     "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
   }
 }

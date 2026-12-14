@@ -60,6 +60,8 @@ export const Quiz: React.FC = () => {
           title={transition.title}
           button={transition.button}
           subtitle={transition.subtitle}
+          lines={transition.lines}
+          note={transition.note}
         />
       ) : null}
 

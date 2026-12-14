@@ -91,6 +91,13 @@
       ]
     },
     {
+      "pergunta": "QUAL COR SE FORMA MISTURANDO AZUL COM AMARELO?",
+      "chave": "qual cor se forma misturando azul com amarelo",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUAL DESTES ANIMAIS PÕE OVO?",
       "chave": "qual destes animais poe ovo",
       "videos": [
@@ -409,6 +416,13 @@
       ]
     },
     {
+      "pergunta": "QUANTAS FACES TEM UMA NOTA DE DINHEIRO?",
+      "chave": "quantas faces tem uma nota de dinheiro",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTAS HORAS TEM UM DIA?",
       "chave": "quantas horas tem um dia",
       "videos": [
@@ -537,6 +551,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS ANOS TEM UM SÉCULO?",
+      "chave": "quantos anos tem um seculo",
+      "videos": [
+        "quiz-curiosidade-bobas"
+      ]
+    },
+    {
       "pergunta": "QUANTOS CENTÍMETROS TEM UM METRO?",
       "chave": "quantos centimetros tem um metro",
       "videos": [
@@ -623,13 +644,6 @@
       ]
     },
     {
-      "pergunta": "QUANTOS LADOS TEM UMA NOTA DE DINHEIRO?",
-      "chave": "quantos lados tem uma nota de dinheiro",
-      "videos": [
-        "quiz-curiosidade-bobas"
-      ]
-    },
-    {
       "pergunta": "QUANTOS LITROS DE SANGUE TEM UM ADULTO?",
       "chave": "quantos litros de sangue tem um adulto",
       "videos": [
@@ -648,6 +662,13 @@
       "chave": "quantos ossos tem um adulto",
       "videos": [
         "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS PÃES TEM UMA DÚZIA?",
+      "chave": "quantos paes tem uma duzia",
+      "videos": [
+        "quiz-curiosidade-bobas"
       ]
     },
     {

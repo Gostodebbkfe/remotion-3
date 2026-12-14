@@ -6,7 +6,7 @@ import {makeBurst, StrokedText} from './Common';
 import {Globe} from './Globe';
 import {Logo} from './Header';
 
-export const OUT = 256;
+export const OUT = 224;
 
 /** Batidas da estrela, alinhadas com a fala do bordão. */
 export const BEATS = [
