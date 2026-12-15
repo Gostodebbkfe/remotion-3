@@ -31,9 +31,36 @@ export const SceneCamera8: React.FC<{ i: number }> = ({ i }) => {
   return null;
 };
 
-export const SceneSet8: React.FC<{ i: number; op: number; children: React.ReactNode }> = ({ i, op, children }) => {
+/** Céu opaco por cena (gradiente+sol+nuvens) DENTRO do wrapper de fade: o crossfade de
+ * opacidade vira mistura exata quadro-a-quadro (canvas 3D tem alpha; sem isto o canvas de
+ * baixo apareceria nas regiões transparentes e "poparia" no unmount). */
+export const SceneBackdrop8: React.FC<{ i: number; g: number }> = ({ i, g }) => {
+  const cols = MOODS[i];
+  const storm = i === 6 ? 1 : 0;
   return (
-    <AbsoluteFill style={{ opacity: i === 0 ? 1 : op }}>
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${cols[0]} 0%, ${cols[1]} 52%, ${cols[2]} 100%)` }} />
+      {SUN[i] ? (
+        <div style={{ position: "absolute", left: i === 7 ? 640 : 120, top: 210, width: 260, height: 260, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,246,214,0.95) 0%, rgba(255,238,180,0.55) 42%, rgba(255,238,180,0) 70%)", pointerEvents: "none" }} />
+      ) : null}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 60% at 50% 46%, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0) 55%, rgba(4,10,22,0.22) 100%)" }} />
+      {[0, 1, 2].map((k) => {
+        const x = ((g * (0.4 + k * 0.1) + k * 520) % 1560) - 260;
+        return (
+          <div
+            key={k}
+            style={{ position: "absolute", left: x, top: 120 + k * 150, width: 320 + k * 90, height: 74 + k * 16, background: storm ? "rgba(150,158,168,0.9)" : "rgba(255,255,255,0.9)", opacity: 0.4 - k * 0.09, borderRadius: "50%", filter: "blur(24px)", pointerEvents: "none" }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+export const SceneSet8: React.FC<{ i: number; op: number; g: number; children: React.ReactNode }> = ({ i, op, g, children }) => {
+  return (
+    <AbsoluteFill style={{ opacity: op }}>
+      <SceneBackdrop8 i={i} g={g} />
       <SsaaCanvas>
         <SceneCamera8 i={i} />
         <Lighting8 />

@@ -6,7 +6,7 @@ import { Soundtrack7 } from "./audio/Soundtrack7";
 import { AnimatedCaptions8 } from "./components/AnimatedCaptions8";
 import { BadgeLayer } from "./components/TechnicalBadge";
 import { scenes8, FADE8 } from "./data/scenesV8";
-import { Background8, FadeOut8, SceneSet8, Weather8 } from "./scenes8/common8";
+import { FadeOut8, SceneSet8, Weather8 } from "./scenes8/common8";
 import { Grade7, HudTail7 } from "./scenes7/common7";
 import { Cidade8, Crista8, Hoje8, Parede8, Pedreira8, Silencio8, Subsolo8, Viagem8 } from "./scenes8/Sets8";
 import { DURATION } from "./utils/timing";
@@ -19,9 +19,11 @@ export const MainSequenceV8: React.FC = () => {
   // névoa/clima também entra e sai em dissolve (sem pop no unmount do Sequence)
   const wopOf = (i: number) =>
     (i === 0 ? 1 : opOf(i)) * (i === scenes8.length - 1 ? 1 : 1 - opOf(i + 1));
+  // dissolve simétrico: cena i some exatamente na medida em que i+1 aparece (op 0 no unmount)
+  const fadeOf = (i: number) =>
+    Math.min(opOf(i), i === scenes8.length - 1 ? 1 : 1 - opOf(i + 1));
   return (
   <AbsoluteFill style={{ backgroundColor: "#9fc3e3" }}>
-    <Background8 />
     {scenes8.map((sc, i) => {
       const Set = SETS8[i];
       const from = Math.max(0, sc.startFrame - FADE8);
@@ -30,7 +32,7 @@ export const MainSequenceV8: React.FC = () => {
       return (
         <Sequence key={sc.id} name={sc.id} from={from} durationInFrames={dur}>
           <Sequence name={`${sc.id} · set`} from={i === 0 ? 0 : FADE8} durationInFrames={sc.durationInFrames + tail} layout="none">
-            <SceneSet8 i={i} op={opOf(i)}>
+            <SceneSet8 i={i} op={fadeOf(i)} g={rootFrame}>
               <Set />
             </SceneSet8>
           </Sequence>

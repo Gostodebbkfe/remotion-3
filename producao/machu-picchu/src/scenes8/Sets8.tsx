@@ -102,8 +102,8 @@ export const Crista8: React.FC = () => {
           <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={0} />
         </group>
       ) : null}
-      <Walker pts={[[-6, 2.27, -11.8], [6, 2.27, -11.8]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 3 - 1.4, 0, 1)} />
-      <Birds8 frame={frame} y={15} />
+      <Walker pts={[[-6, 2.27, -11.8], [6, 2.27, -11.8]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 4 - 0.3, 0, 1)} />
+      <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
   );
@@ -242,7 +242,7 @@ export const Subsolo8: React.FC = () => {
       {/* camadas deslizam para dentro, de baixo para cima */}
       {LAY.map(([c, i]) => {
         const k = clamp(layers * 4.5 - (3 - i) * 0.85, 0, 1);
-        const x = lerp(-30, 0, k);
+        const x = lerp(-12, 0, k);
         return (
           <mesh key={i} geometry={UNIT_BOX} material={mat(c)} position={[x, -0.9 - i * 1.5, -1]} scale={[18, 1.4, 6]} receiveShadow />
         );
@@ -261,12 +261,12 @@ export const Subsolo8: React.FC = () => {
       <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, 2.2]} scale={[16, 0.7, 0.16]} />
       <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, 3.0]} scale={[16, 0.7, 0.16]} />
       {[0, 1, 2].map((i) => {
-        const u = pour > 0.9 ? (frame * 0.006 + i / 3) % 1 : clamp(pour * 1.3 - i * 0.25, 0, 1);
-        return <mesh key={i} geometry={UNIT_BOX} material={MAT.water} position={[lerp(-8, 8, u), -6.6, 2.6]} scale={[0.8, 0.22, 0.8]} />;
+        const u = (frame * 0.01 + i / 3) % 1;
+        return <mesh key={i} geometry={UNIT_BOX} material={MAT.water} position={[lerp(-8, 8, u), -6.6, 2.6]} scale={[1.1, 0.26, 1.1]} />;
       })}
       {/* sapê: dois operários socam as camadas, em pé no degrau do lado da câmera */}
-      <Walker pts={[[-2.5, -7.15, 4.6], [-2.5, -7.15, 4.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={clamp(layers * 5, 0, 1)} />
-      <Walker pts={[[2.5, -7.15, 4.6], [2.5, -7.15, 4.6]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={clamp(pour * 5, 0, 1)} />
+      <Walker pts={[[-2.5, -7.15, 6.0], [-2.5, -7.15, 6.0]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={clamp(layers * 5, 0, 1)} />
+      <Walker pts={[[2.5, -7.15, 6.0], [2.5, -7.15, 6.0]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={clamp(pour * 5, 0, 1)} />
       {/* a pedra-herói espera no trenó, sobre a laje distante, com um guardião */}
       <group position={[3, 0.05, -5]}>
         <mesh geometry={UNIT_BOX} material={mat("#6b4a2f")} position={[0, 0.1, 0]} scale={[3.2, 0.16, 2.2]} />
