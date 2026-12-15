@@ -16,6 +16,9 @@ const SETS8 = [Crista8, Pedreira8, Viagem8, Subsolo8, Parede8, Cidade8, Silencio
 export const MainSequenceV8: React.FC = () => {
   const rootFrame = useCurrentFrame(); // frame GLOBAL real: o crossfade não depende de semântica de Sequence
   const opOf = (i: number) => (i === 0 ? 1 : Math.max(0, Math.min(1, (rootFrame - scenes8[i].startFrame) / FADE8)));
+  // névoa/clima também entra e sai em dissolve (sem pop no unmount do Sequence)
+  const wopOf = (i: number) =>
+    (i === 0 ? 1 : opOf(i)) * (i === scenes8.length - 1 ? 1 : 1 - opOf(i + 1));
   return (
   <AbsoluteFill style={{ backgroundColor: "#9fc3e3" }}>
     <Background8 />
@@ -32,7 +35,9 @@ export const MainSequenceV8: React.FC = () => {
             </SceneSet8>
           </Sequence>
           <Sequence name={`${sc.id} · clima`} from={i === 0 ? 0 : FADE8} durationInFrames={sc.durationInFrames} layout="none">
-            <Weather8 scene={sc} />
+            <div style={{ position: "absolute", inset: 0, opacity: wopOf(i), pointerEvents: "none" }}>
+              <Weather8 scene={sc} />
+            </div>
           </Sequence>
           <Sequence name={`${sc.id} · 2D`} from={i === 0 ? 0 : FADE8} durationInFrames={sc.durationInFrames + tail} layout="none">
             <HudTail7 tail={tail} dur={sc.durationInFrames}>
