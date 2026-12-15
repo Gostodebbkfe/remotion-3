@@ -104,7 +104,7 @@ export const Crista8: React.FC = () => {
           <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={0} />
         </group>
       ) : null}
-      <Walker pts={[[-6, 2.27, -11.8], [6, 2.27, -11.8]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
+      <Walker pts={[[-6, 2.27, -10.2], [6, 2.27, -10.2]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
       <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
@@ -139,7 +139,7 @@ export const Pedreira8: React.FC = () => {
         items={Array.from({ length: 5 }, (_, i) => {
           const k = clamp(cut * 4 - i * 0.5, 0, 1);
           const kk = k * (1 - clamp((cut - 0.6) * 3, 0, 1));
-          return { p: [-1.4 + i * 0.5, 0.5 + kk * 1.1, -4.6 + (i % 2) * 0.5], s: [0.16 * kk, 0.16 * kk, 0.16 * kk], r: [0, i, 0], c: "#a89e8c" };
+          return { p: [-1.4 + i * 0.5, 0.5 + kk * 1.1, -4.6 + (i % 2) * 0.5], s: [0.26 * kk, 0.26 * kk, 0.26 * kk], r: [0, i, 0], c: "#a89e8c" };
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null}
       />
@@ -149,6 +149,27 @@ export const Pedreira8: React.FC = () => {
           geometry={UNIT_CONE} material={mat("#ffffff")} color={null}
         />
       ) : null}
+      {/* retireiros: levam blocos soltos da face até a pilha, ida e volta, sincronizados com o corte */}
+      {[0, 1].map((i) => {
+        const w = clamp((cut - 0.18 - i * 0.38) / 0.42, 0, 1);
+        const u = 1 - Math.abs(1 - 2 * w);
+        const pt = walkPoint(RETIRO, u);
+        const indo = w < 0.5;
+        return (
+          <group key={`ret${i}`}>
+            <Walker pts={RETIRO} u={u} color={i ? "#4a3a5a" : "#3a5a4a"} mode="carry" ph={0.2 + i * 0.5} rate={1.0} opacity={clamp((cut - 0.16 - i * 0.38) * 12, 0, 1)} />
+            {indo && w > 0.02 ? <mesh geometry={UNIT_BOX} material={mat("#c9bfa8")} position={[pt.p[0], pt.p[1] + 1.95, pt.p[2]]} scale={[0.55, 0.45, 0.5]} castShadow /> : null}
+          </group>
+        );
+      })}
+      {/* pilha de blocos retirados cresce conforme os retireiros completam a ida */}
+      <Instanced
+        items={[0, 1, 2].map((i) => {
+          const k = clamp((cut - 0.39 - i * 0.19) * 8, 0, 1);
+          return { p: [-6.6 + (i % 2) * 0.9, 0.25 * k, 1.6 + Math.floor(i / 2) * 0.8], s: [0.8 * k, 0.5 * k, 0.7 * k], r: [0, i * 0.7, 0], c: "#c9bfa8" };
+        })}
+        geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
+      />
       {/* fim da cena: equipe prepara os roletes (agentes antes do movimento da cena 3) */}
       {Array.from({ length: 3 }, (_, i) => {
         const k = clamp(rollers * 3 - i * 0.6, 0, 1);
@@ -167,7 +188,18 @@ export const Pedreira8: React.FC = () => {
 };
 
 /* ------------------------------------------------------------ 3 · a viagem */
-const DRAG: Vec3[] = [[-16, 0.35, 0], [-8.5, 0.35, 0], [-2.5, 0.35, 0], [8, 0.35, 0], [12.8, 3.5, -4]];
+const RETIRO: Vec3[] = [[-1.6, 0.05, -4.6], [-4.2, 0.05, -1.4], [-6.6, 0.05, 1.6]];
+const DRAG: Vec3[] = [
+  [-16, 0.35, 0], [-13, 0.35, 0], [-10, 0.35, 0], [-7, 0.35, 0],
+  [-4, 0.35, 0], [-1, 0.35, 0], [2, 0.35, 0], [5, 0.35, 0],
+  [8, 0.35, -0.2],
+  [8, 0.55, -1.2], [8.8, 0.55, -1.5],
+  [9.2, 1.15, -1.9], [10.0, 1.15, -2.2],
+  [10.4, 1.75, -2.6], [11.2, 1.75, -2.9],
+  [11.6, 2.35, -3.3], [12.4, 2.35, -3.6],
+  [12.8, 2.95, -4.0], [13.6, 2.95, -4.3],
+  [16.0, 3.2, -5.0], [18.5, 3.4, -5.6],
+];
 export const Viagem8: React.FC = () => {
   const frame = useGFrame(2);
   const bridge = clamp(track8("bridge.t", frame, 0), 0, 1);
@@ -189,8 +221,8 @@ export const Viagem8: React.FC = () => {
           <mesh geometry={UNIT_BOX} material={mat("#8a6a3a")} position={[-5.5, 0.85, 1.1]} scale={[4.8, 0.45, 0.12]} castShadow />
         </group>
       ) : null}
-      <Walker pts={[[-7.4, 0.1, -1.1], [-3.6, 0.1, -1.1]]} u={clamp(bridge * 2, 0, 1)} color="#5d3a2a" mode="carry" ph={0.2} rate={1.6} opacity={clamp(bridge * 6, 0, 1) * (1 - clamp((bridge - 0.9) * 10, 0, 1))} />
-      <Walker pts={[[-7.4, 0.1, 1.1], [-3.6, 0.1, 1.1]]} u={clamp(bridge * 2 - 0.2, 0, 1)} color="#8f3b2c" mode="carry" ph={0.6} rate={1.5} opacity={clamp(bridge * 6 - 0.4, 0, 1) * (1 - clamp((bridge - 0.9) * 10, 0, 1))} />
+      <Walker pts={[[-7.4, 0.1, -1.1], [-3.6, 0.1, -1.1]]} u={clamp(bridge * 1.2 - 0.1, 0, 1)} color="#5d3a2a" mode="carry" ph={0.2} rate={1.0} opacity={clamp(bridge * 6, 0, 1) * (1 - clamp((bridge - 0.9) * 10, 0, 1))} />
+      <Walker pts={[[-7.4, 0.1, 1.1], [-3.6, 0.1, 1.1]]} u={clamp(bridge * 1.2 - 0.35, 0, 1)} color="#8f3b2c" mode="carry" ph={0.6} rate={0.95} opacity={clamp(bridge * 6 - 0.4, 0, 1) * (1 - clamp((bridge - 0.9) * 10, 0, 1))} />
       {/* rampa a leste: nasce antes do bloco chegar */}
       <Instanced
         items={Array.from({ length: 5 }, (_, i) => {
@@ -199,7 +231,7 @@ export const Viagem8: React.FC = () => {
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
       />
-      <Walker pts={[[9, 0.1, 1.6], [12, 0.1, 1.6]]} u={shuttleOf(frame, 160)} color="#96492f" mode="carry" ph={0.4} rate={1.5} opacity={clamp(ramp * 5, 0, 1) * (1 - clamp((ramp - 0.95) * 20, 0, 1))} />
+      <Walker pts={[[9, 0.1, 1.6], [12, 0.1, 1.6]]} u={shuttleOf(frame, 240)} color="#96492f" mode="carry" ph={0.4} rate={1.0} opacity={clamp(ramp * 5, 0, 1) * (1 - clamp((ramp - 0.95) * 20, 0, 1))} />
       {/* trenó + roletes girando + pedra-herói */}
       <group position={[hero.p[0], hero.p[1], hero.p[2]]} rotation={[0, hero.yaw, 0]}>
         <mesh geometry={UNIT_BOX} material={mat("#6b4a2f")} position={[0, -0.12, 0]} scale={[3.2, 0.16, 2.2]} castShadow />
@@ -215,10 +247,10 @@ export const Viagem8: React.FC = () => {
       </group>
       {/* 4 puxadores à frente, 2 empurradores atrás — todos visíveis antes do arraste */}
       {[0, 1, 2, 3].map((i) => (
-        <Walker key={i} pts={DRAG} u={clamp(drag + 0.05 + i * 0.035, 0, 1)} color={["#8f3b2c", "#a3562b", "#7a4a22", "#96492f"][i]} mode="carry" ph={i * 0.4} rate={2.0} />
+        <Walker key={i} pts={DRAG} u={clamp(drag + 0.05 + i * 0.035, 0, 1)} color={["#8f3b2c", "#a3562b", "#7a4a22", "#96492f"][i]} mode="carry" ph={i * 0.4} rate={1.1} opacity={clamp((drag - 0.02) * 40, 0, 1) * (1 - clamp((drag - 0.9) * 10, 0, 1))} />
       ))}
       {[0, 1].map((i) => (
-        <Walker key={`e${i}`} pts={DRAG} u={clamp(drag - 0.06 - i * 0.04, 0, 1)} color={["#5d3a2a", "#7a3850"][i]} mode="carry" ph={0.3 + i * 0.5} rate={2.0} />
+        <Walker key={`e${i}`} pts={DRAG} u={clamp(drag - 0.06 - i * 0.04, 0, 1)} color={["#5d3a2a", "#7a3850"][i]} mode="carry" ph={0.3 + i * 0.5} rate={1.1} opacity={clamp((drag - 0.08) * 40, 0, 1) * (1 - clamp((drag - 0.9) * 10, 0, 1))} />
       ))}
       <Llama p={[6, 0.12, 5]} yaw={-0.9} grazing frame={0} />
       <Birds8 frame={frame} y={12} />
@@ -258,13 +290,31 @@ export const Subsolo8: React.FC = () => {
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
       />
-      {/* dreno na base com água correndo */}
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.8, 2.6]} scale={[16, 0.3, 1.0]} />
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, 2.2]} scale={[16, 0.7, 0.16]} />
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, 3.0]} scale={[16, 0.7, 0.16]} />
+      {/* dreno na base: canal de pedra aparelhada (fiadas alternadas), leito de brita e água contínua */}
+      <mesh geometry={UNIT_BOX} material={mat("#3a2f26")} position={[0, -6.98, 2.6]} scale={[16, 0.12, 1.3]} />
+      <Instanced
+        items={[0, 1].flatMap((row) =>
+          Array.from({ length: 10 }, (_, i) => ({
+            p: [-7.6 + i * 1.7 + (row ? 0.85 : 0), -6.62, row ? 3.18 : 2.02],
+            s: [1.55, 0.55, 0.34],
+            c: (i + row) % 2 ? "#8d9299" : "#7d848b",
+          })),
+        )}
+        geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
+      />
+      <Instanced
+        items={Array.from({ length: 9 }, (_, i) => ({
+          p: [-6.8 + i * 1.7 + rand(`gb${i}`) * 0.6, -6.86, 2.6 + rand(`gz${i}`) * 0.5],
+          s: [0.34, 0.16, 0.3],
+          r: [0, rand(`gr${i}`) * 3, 0],
+          c: i % 2 ? "#9aa0a6" : "#6f767c",
+        }))}
+        geometry={UNIT_BOX} material={mat("#ffffff")} color={null}
+      />
+      <mesh geometry={UNIT_BOX} material={MAT.water} position={[0, -6.72, 2.6]} scale={[15.4, 0.16, 0.9]} />
       {[0, 1, 2].map((i) => {
         const u = (frame * 0.01 + i / 3) % 1;
-        return <mesh key={i} geometry={UNIT_BOX} material={MAT.water} position={[lerp(-8, 8, u), -6.6, 2.6]} scale={[1.1, 0.26, 1.1]} />;
+        return <mesh key={i} geometry={UNIT_BOX} material={mat("#dff3ff")} position={[lerp(-7.5, 7.5, u), -6.62, 2.6]} scale={[0.9, 0.08, 0.6]} />;
       })}
       {/* sapê: dois operários socam as camadas, em pé no degrau do lado da câmera */}
       <Walker pts={[[-2.5, -7.15, 6.0], [-2.5, -7.15, 6.0]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={clamp(layers * 5, 0, 1)} />
@@ -376,6 +426,17 @@ const CityCore8: React.FC<{ frame: number; veg: number; abandono: boolean; flow:
         <mesh geometry={UNIT_BOX} material={MAT.water} position={[5 + i * 0.4, 0.62, 8 - i * 3.2]} scale={[1.1, 0.1, 1.1]} />
       </group>
     ))}
+    {/* miolo urbano: fileira de casas entre a cascata e a parede (a "cidade" que esvazia) */}
+    <Houses
+      houses={[
+        { p: [-4, 0, -9.5], w: 3.0, d: 2.5, h: 1.8, yaw: 0.15 },
+        { p: [0, 0, -10.5], w: 3.4, d: 2.7, h: 2.0, yaw: -0.2 },
+        { p: [3.8, 0, -9.8], w: 2.8, d: 2.4, h: 1.7, yaw: 0.3 },
+        { p: [-1.6, 0, -12.6], w: 3.2, d: 2.6, h: 1.9, yaw: -0.1 },
+      ]}
+      roofs={1 - clamp((veg - 0.35) / 0.4, 0, 1)}
+      seed="cc8h"
+    />
     {/* a parede da pedra-herói, ao fundo à direita (continuidade) */}
     <WallPanel8 place={1} hero p={[9, 0, -6]} sc={0.9} />
     {abandono ? (
