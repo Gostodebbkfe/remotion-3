@@ -26,3 +26,10 @@ Reconstituição ilustrativa: seres humanos não coexistiram com dinossauros nã
 - Smithsonian, evidências e consequências do impacto: https://naturalhistory.si.edu/sites/default/files/media/file/video-transcript-mass-extinction-solving-dinosaur-mystery2.pdf
 - NASA, impacto e cratera na península de Iucatã: https://science.nasa.gov/earth/earth-observatory/sediment-swirls-off-the-yucatan-149114/
 - Smithsonian, vulcanismo contemporâneo: https://naturalhistory.si.edu/research/botany/news/plant-press/explosive-fossil-fruit-found-buried-beneath-ancient-indian-lava-flows
+
+## Referências para a cadeia alimentar
+- Smithsonian, Formação Hell Creek: samambaias, *Triceratops* e *Tyrannosaurus rex* ocorreram na região no fim do Cretáceo: https://qrius.si.edu/taxonomy/term/12238
+- Natural History Museum: *Triceratops* era herbívoro, quadrúpede e viveu há 68–66 milhões de anos; há indícios fósseis de encontros com *Tyrannosaurus*: https://www.nhm.ac.uk/discover/dino-directory/triceratops.html
+- Natural History Museum: *T. rex* era um carnívoro que poderia caçar e consumir carcaças: https://www.nhm.ac.uk/resources/business-centre/touring-exhibitions/dinosaur_encounter_info_doc_final-14683.pdf
+
+A sequência de planta → herbívoro → carnívoro é um **exemplo simplificado**, não uma afirmação de que toda a dieta dessas espécies era composta exclusivamente por esses organismos ou de que todos morreram simultaneamente. Cores e aparência são reconstituições artísticas.
