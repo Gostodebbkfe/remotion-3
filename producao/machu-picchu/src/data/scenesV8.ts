@@ -45,7 +45,7 @@ export const scenes8: ScenePlan8[] = [
   mk(1, "pedreira", "s2", [lin("cut.t", 20, 140, 0, 1, "inOut"), lin("rollers.t", 120, 300, 0, 1)],
     [badge("MÃOS HUMANAS", "positive", 1.6, { subtitle: "cinzel e alavanca" }), badge("GRANITO LOCAL", "info", 6.8, { subtitle: "a cem passos da obra" })],
     ["PEDREIRA", "GRANITO", "MÃOS", "HISTÓRIA"], "close lateral na face de rocha"),
-  mk(2, "viagem", "s3", [lin("bridge.t", 10, 60, 0, 1), lin("ramp.t", 40, 130, 0, 1), lin("drag.t", 70, 320, 0, 1, "inOut")],
+  mk(2, "viagem", "s3", [lin("bridge.t", 10, 60, 0, 1), lin("ramp.t", 40, 130, 0, 1), lin("drag.t", 25, 345, 0, 1)],
     [badge("SEM RODAS", "info", 1.8, { subtitle: "troncos · cordas · braços" }), badge("2,5 t POR BLOCO", "warning", 7.4)],
     ["TRONCOS", "PONTE", "RAMPA", "CRISTA", "CORDAS", "BRAÇOS", "RODA", "DEUS"], "travelling lateral seguindo o bloco"),
   mk(3, "subsolo", "s4", [lin("layers.t", 20, 260, 0, 1), lin("pour.t", 50, 290, 0, 1)],
