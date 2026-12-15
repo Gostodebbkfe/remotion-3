@@ -9,6 +9,7 @@
     "quiz-curiosidade-matematica": "Quiz Curiosidade · Matemática",
     "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
     "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
+    "quiz-curiosidade-comida": "Quiz Curiosidade · Comida",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -17,6 +18,20 @@
       "chave": "com qual parte do corpo a gente enxerga",
       "videos": [
         "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "DE ONDE VEM O AÇÚCAR MAIS COMUM DO BRASIL?",
+      "chave": "de onde vem o acucar mais comum do brasil",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
+      "pergunta": "DE QUE FRUTA SE FAZ O GUACAMOLE?",
+      "chave": "de que fruta se faz o guacamole",
+      "videos": [
+        "quiz-curiosidade-comida"
       ]
     },
     {
@@ -62,6 +77,13 @@
       ]
     },
     {
+      "pergunta": "QUAL ALIMENTO É RICO EM PROTEÍNA?",
+      "chave": "qual alimento e rico em proteina",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
       "pergunta": "QUAL ANIMAL DORME DE PÉ?",
       "chave": "qual animal dorme de pe",
       "videos": [
@@ -91,6 +113,13 @@
       ]
     },
     {
+      "pergunta": "QUAL CEREAL É O MAIS CONSUMIDO NO MUNDO?",
+      "chave": "qual cereal e o mais consumido no mundo",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
       "pergunta": "QUAL COR SE FORMA MISTURANDO AZUL COM AMARELO?",
       "chave": "qual cor se forma misturando azul com amarelo",
       "videos": [
@@ -98,10 +127,31 @@
       ]
     },
     {
+      "pergunta": "QUAL DESTAS BEBIDAS É FEITA DE UVA?",
+      "chave": "qual destas bebidas e feita de uva",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES ALIMENTOS É UMA LEGUMINOSA?",
+      "chave": "qual destes alimentos e uma leguminosa",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
       "pergunta": "QUAL DESTES ANIMAIS PÕE OVO?",
       "chave": "qual destes animais poe ovo",
       "videos": [
         "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES É UM PEIXE?",
+      "chave": "qual destes e um peixe",
+      "videos": [
+        "quiz-curiosidade-comida"
       ]
     },
     {
@@ -152,6 +202,13 @@
       "chave": "qual e a cor do ceu em um dia limpo",
       "videos": [
         "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A ESPECIARIA MAIS CARA DO MUNDO?",
+      "chave": "qual e a especiaria mais cara do mundo",
+      "videos": [
+        "quiz-curiosidade-comida"
       ]
     },
     {
@@ -212,6 +269,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É O INGREDIENTE PRINCIPAL DO PÃO?",
+      "chave": "qual e o ingrediente principal do pao",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
       "pergunta": "QUAL É O MAIOR ANIMAL DO MUNDO?",
       "chave": "qual e o maior animal do mundo",
       "videos": [
@@ -268,6 +332,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É O PAÍS DE ORIGEM DA PIZZA?",
+      "chave": "qual e o pais de origem da pizza",
+      "videos": [
+        "quiz-curiosidade-comida"
+      ]
+    },
+    {
       "pergunta": "QUAL É O PLANETA MAIS FRIO DO SISTEMA SOLAR?",
       "chave": "qual e o planeta mais frio do sistema solar",
       "videos": [
@@ -286,6 +357,13 @@
       "chave": "qual e o satelite natural da terra",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL FRUTA TEM MAIS VITAMINA C QUE A LARANJA?",
+      "chave": "qual fruta tem mais vitamina c que a laranja",
+      "videos": [
+        "quiz-curiosidade-comida"
       ]
     },
     {
@@ -378,6 +456,13 @@
       "chave": "qual planeta gira deitado",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL TEMPERO VEM DA CASCA DE UMA ÁRVORE?",
+      "chave": "qual tempero vem da casca de uma arvore",
+      "videos": [
+        "quiz-curiosidade-comida"
       ]
     },
     {

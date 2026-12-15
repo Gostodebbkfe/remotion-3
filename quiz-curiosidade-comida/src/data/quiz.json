@@ -1,0 +1,307 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "COMIDA"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "3 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "FRUTAS",
+          "text": "DE QUE FRUTA SE FAZ O GUACAMOLE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ABACATE"
+            },
+            {
+              "key": "B",
+              "text": "TOMATE"
+            },
+            {
+              "key": "C",
+              "text": "MANGA"
+            }
+          ],
+          "answer": "A",
+          "vo": "De que fruta se faz o guacamole?"
+        },
+        {
+          "category": "PADARIA",
+          "text": "QUAL É O INGREDIENTE PRINCIPAL DO PÃO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ARROZ"
+            },
+            {
+              "key": "B",
+              "text": "FARINHA DE TRIGO"
+            },
+            {
+              "key": "C",
+              "text": "AÇÚCAR"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o ingrediente principal do pão?"
+        },
+        {
+          "category": "BEBIDAS",
+          "text": "QUAL DESTAS BEBIDAS É FEITA DE UVA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEITE"
+            },
+            {
+              "key": "B",
+              "text": "CHÁ"
+            },
+            {
+              "key": "C",
+              "text": "VINHO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual destas bebidas é feita de uva?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "4 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "GRÃOS",
+          "text": "QUAL DESTES ALIMENTOS É UMA LEGUMINOSA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "FEIJÃO"
+            },
+            {
+              "key": "B",
+              "text": "ARROZ"
+            },
+            {
+              "key": "C",
+              "text": "BATATA"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual destes alimentos é uma leguminosa?"
+        },
+        {
+          "category": "NUTRIÇÃO",
+          "text": "QUAL ALIMENTO É RICO EM PROTEÍNA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ARROZ"
+            },
+            {
+              "key": "B",
+              "text": "OVO"
+            },
+            {
+              "key": "C",
+              "text": "ALFACE"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual alimento é rico em proteína?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL É O PAÍS DE ORIGEM DA PIZZA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "FRANÇA"
+            },
+            {
+              "key": "B",
+              "text": "GRÉCIA"
+            },
+            {
+              "key": "C",
+              "text": "ITÁLIA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o país de origem da pizza?"
+        },
+        {
+          "category": "AÇÚCAR",
+          "text": "DE ONDE VEM O AÇÚCAR MAIS COMUM DO BRASIL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "DO MILHO"
+            },
+            {
+              "key": "B",
+              "text": "DA CANA-DE-AÇÚCAR"
+            },
+            {
+              "key": "C",
+              "text": "DA BETERRABA"
+            }
+          ],
+          "answer": "B",
+          "vo": "De onde vem o açúcar mais comum do Brasil?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "CEREAIS",
+          "text": "QUAL CEREAL É O MAIS CONSUMIDO NO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ARROZ"
+            },
+            {
+              "key": "B",
+              "text": "TRIGO"
+            },
+            {
+              "key": "C",
+              "text": "MILHO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual cereal é o mais consumido no mundo?"
+        },
+        {
+          "category": "FRUTAS",
+          "text": "QUAL FRUTA TEM MAIS VITAMINA C QUE A LARANJA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MAÇÃ"
+            },
+            {
+              "key": "B",
+              "text": "ACEROLA"
+            },
+            {
+              "key": "C",
+              "text": "BANANA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual fruta tem mais vitamina C que a laranja?"
+        },
+        {
+          "category": "TEMPEROS",
+          "text": "QUAL É A ESPECIARIA MAIS CARA DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "PIMENTA"
+            },
+            {
+              "key": "B",
+              "text": "CANELA"
+            },
+            {
+              "key": "C",
+              "text": "AÇAFRÃO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é a especiaria mais cara do mundo?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL DESTES É UM PEIXE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "BALEIA"
+            },
+            {
+              "key": "B",
+              "text": "TUBARÃO"
+            },
+            {
+              "key": "C",
+              "text": "GOLFINHO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual destes é um peixe?"
+        },
+        {
+          "category": "TEMPEROS",
+          "text": "QUAL TEMPERO VEM DA CASCA DE UMA ÁRVORE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CANELA"
+            },
+            {
+              "key": "B",
+              "text": "ORÉGANO"
+            },
+            {
+              "key": "C",
+              "text": "ALHO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual tempero vem da casca de uma árvore?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
