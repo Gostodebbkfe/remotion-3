@@ -1,5 +1,7 @@
 # Como os dinossauros foram extintos?
 
+**Gancho: Téo observa um esqueleto em um museu e se volta ao público.**
+
 **Téo:** Os dinossauros eram gigantes! Então, como eles desapareceram da Terra?
 
 Há cerca de sessenta e seis milhões de anos, um asteroide com aproximadamente dez quilômetros de largura atingiu a região onde hoje fica a península de Iucatã, no México. O impacto abriu uma enorme cratera chamada Chicxulub.
