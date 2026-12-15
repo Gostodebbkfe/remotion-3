@@ -38,3 +38,19 @@ os visitantes fotografam hoje.
 - Cada cena: um movimento de câmera lento + vida contínua (ciclos <= ~0,5 Hz).
 - 1º plano escuro em todas as cenas (profundidade); paleta por clima de cena.
 - Pausa assinada de 1,95 s antes de "Nunca foi magia." (abre a cena 8).
+
+## v8.1 — correção de palco e vida (2026-12-15)
+- **Subsolo8 (cena 4) reconstruído em cut-away**: laje distante (topo 0) + degrau do lado da
+  câmera (topo -6,0) com a trincheira aberta entre eles; camadas (brita/dreno/contrapeso)
+  deslizam para dentro e ficam visíveis; pedra-herói no trenó sobre a laje distante
+  (continuidade 2→8); sapê com 2 operários no degrau (ciclo <= 0,5 Hz); dreno com água em
+  fluxo contínuo (wrap fora do quadro); brita vertida centrada (retrato: só x ±4 entra).
+- **Câmera s4**: acima do solo, olhando para dentro da trincheira
+  ([0,-2.2,1] d34 az10 el24 → [0,-3.2,-1] d24 az6 el22). Antes o olho ficava abaixo do topo
+  do solo → disco de chão culado por backface → cena vazia + "degrau" no corte 1050.
+- **Cena 7**: êxodo com 2 moradores + lhama em primeiro plano (exit.t), antes só vegetação.
+- **Cena 8**: fila entra em quadro desde o início (crowd.t 8→300, caminho x -6→16,
+  u base 0,35); restauradora/fotógrafo aparecem mais cedo.
+- **Crossfade deterministic**: opacidade do dissolve calculada no frame GLOBAL da raiz
+  (MainSequenceV8) e passada como prop ao SceneSet8 — não depende de semântica de Sequence.
+- Re-render só dos chunks afetados: 02, 03, 05L, 06L (scripts/render-fix-v8.sh).
