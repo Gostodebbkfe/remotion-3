@@ -12,6 +12,7 @@
     "quiz-curiosidade-comida": "Quiz Curiosidade · Comida",
     "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
     "quiz-curiosidade-geral": "Quiz Curiosidade · Temas Variados (vol. 3)",
+    "quiz-curiosidade-geral-2": "Quiz Curiosidade · Temas Variados (vol. 4)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -41,6 +42,13 @@
       "chave": "em qual planeta a gente mora",
       "videos": [
         "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "EM QUE ANO FOI LANÇADO O PRIMEIRO TOY STORY?",
+      "chave": "em que ano foi lancado o primeiro toy story",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {
@@ -171,6 +179,13 @@
       ]
     },
     {
+      "pergunta": "QUAL DESTAS FRUTAS É VERMELHA POR DENTRO?",
+      "chave": "qual destas frutas e vermelha por dentro",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL DESTES ALIMENTOS É UMA LEGUMINOSA?",
       "chave": "qual destes alimentos e uma leguminosa",
       "videos": [
@@ -249,6 +264,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É A COR DA ESMERALDA?",
+      "chave": "qual e a cor da esmeralda",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL É A COR DO CÉU EM UM DIA LIMPO?",
       "chave": "qual e a cor do ceu em um dia limpo",
       "videos": [
@@ -281,6 +303,13 @@
       "chave": "qual e a maior ave do mundo",
       "videos": [
         "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A MAIOR FLORESTA TROPICAL DO MUNDO?",
+      "chave": "qual e a maior floresta tropical do mundo",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {
@@ -397,10 +426,24 @@
       ]
     },
     {
+      "pergunta": "QUAL É O NOME DO FUNDADOR DO FACEBOOK?",
+      "chave": "qual e o nome do fundador do facebook",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL É O NOME DO NOSSO PLANETA?",
       "chave": "qual e o nome do nosso planeta",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O NOME DO RATINHO DO FILME RATATOUILLE?",
+      "chave": "qual e o nome do ratinho do filme ratatouille",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {
@@ -467,6 +510,13 @@
       ]
     },
     {
+      "pergunta": "QUAL EMPRESA É DONA DO YOUTUBE?",
+      "chave": "qual empresa e dona do youtube",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL FRUTA TEM MAIS VITAMINA C QUE A LARANJA?",
       "chave": "qual fruta tem mais vitamina c que a laranja",
       "videos": [
@@ -509,6 +559,13 @@
       ]
     },
     {
+      "pergunta": "QUAL INSTRUMENTO MEDE A TEMPERATURA?",
+      "chave": "qual instrumento mede a temperatura",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL INSTRUMENTO TEM TECLAS PRETAS E BRANCAS?",
       "chave": "qual instrumento tem teclas pretas e brancas",
       "videos": [
@@ -537,6 +594,13 @@
       ]
     },
     {
+      "pergunta": "QUAL OBJETO FUNCIONA COM PILHA?",
+      "chave": "qual objeto funciona com pilha",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUAL ÓRGÃO FILTRA O SANGUE?",
       "chave": "qual orgao filtra o sangue",
       "videos": [
@@ -562,6 +626,13 @@
       "chave": "qual orgao produz insulina",
       "videos": [
         "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL PERSONAGEM DO FOLCLORE TEM UMA PERNA SÓ?",
+      "chave": "qual personagem do folclore tem uma perna so",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {
@@ -608,6 +679,13 @@
       ]
     },
     {
+      "pergunta": "QUANTAS CASAS TEM UM TABULEIRO DE XADREZ?",
+      "chave": "quantas casas tem um tabuleiro de xadrez",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUANTAS CORDAS TEM UM VIOLÃO?",
       "chave": "quantas cordas tem um violao",
       "videos": [
@@ -640,6 +718,13 @@
       "chave": "quantas costelas tem uma pessoa",
       "videos": [
         "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS ESTRELAS TEM A BANDEIRA DOS ESTADOS UNIDOS?",
+      "chave": "quantas estrelas tem a bandeira dos estados unidos",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {
@@ -884,6 +969,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS GRAMAS TEM UM QUILO?",
+      "chave": "quantos gramas tem um quilo",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUANTOS JOGADORES TEM UM TIME DE FUTEBOL EM CAMPO?",
       "chave": "quantos jogadores tem um time de futebol em campo",
       "videos": [
@@ -990,10 +1082,24 @@
       ]
     },
     {
+      "pergunta": "QUEM É O REI DOS DEUSES NA MITOLOGIA GREGA?",
+      "chave": "quem e o rei dos deuses na mitologia grega",
+      "videos": [
+        "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
       "pergunta": "QUEM ESCREVEU DOM CASMURRO?",
       "chave": "quem escreveu dom casmurro",
       "videos": [
         "quiz-curiosidade-geral"
+      ]
+    },
+    {
+      "pergunta": "QUEM INVENTOU A LÂMPADA ELÉTRICA?",
+      "chave": "quem inventou a lampada eletrica",
+      "videos": [
+        "quiz-curiosidade-geral-2"
       ]
     },
     {

@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "TEMAS VARIADOS"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "FRUTAS",
+          "text": "QUAL DESTAS FRUTAS É VERMELHA POR DENTRO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "BANANA"
+            },
+            {
+              "key": "B",
+              "text": "MELANCIA"
+            },
+            {
+              "key": "C",
+              "text": "UVA VERDE"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual destas frutas é vermelha por dentro?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL INSTRUMENTO MEDE A TEMPERATURA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "RÉGUA"
+            },
+            {
+              "key": "B",
+              "text": "BARÔMETRO"
+            },
+            {
+              "key": "C",
+              "text": "TERMÔMETRO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual instrumento mede a temperatura?"
+        },
+        {
+          "category": "CORES",
+          "text": "QUAL É A COR DA ESMERALDA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "VERDE"
+            },
+            {
+              "key": "B",
+              "text": "VERMELHA"
+            },
+            {
+              "key": "C",
+              "text": "AZUL"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a cor da esmeralda?"
+        },
+        {
+          "category": "CASA",
+          "text": "QUAL OBJETO FUNCIONA COM PILHA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GARFO"
+            },
+            {
+              "key": "B",
+              "text": "VASSOURA"
+            },
+            {
+              "key": "C",
+              "text": "CONTROLE REMOTO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual objeto funciona com pilha?"
+        },
+        {
+          "category": "MEDIDAS",
+          "text": "QUANTOS GRAMAS TEM UM QUILO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "100"
+            },
+            {
+              "key": "B",
+              "text": "1000"
+            },
+            {
+              "key": "C",
+              "text": "500"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos gramas tem um quilo?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "INVENÇÕES",
+          "text": "QUEM INVENTOU A LÂMPADA ELÉTRICA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "THOMAS EDISON"
+            },
+            {
+              "key": "B",
+              "text": "NIKOLA TESLA"
+            },
+            {
+              "key": "C",
+              "text": "ISAAC NEWTON"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem inventou a lâmpada elétrica?"
+        },
+        {
+          "category": "FOLCLORE",
+          "text": "QUAL PERSONAGEM DO FOLCLORE TEM UMA PERNA SÓ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CURUPIRA"
+            },
+            {
+              "key": "B",
+              "text": "IARA"
+            },
+            {
+              "key": "C",
+              "text": "SACI"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual personagem do folclore tem uma perna só?"
+        },
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUAL EMPRESA É DONA DO YOUTUBE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GOOGLE"
+            },
+            {
+              "key": "B",
+              "text": "META"
+            },
+            {
+              "key": "C",
+              "text": "AMAZON"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual empresa é dona do YouTube?"
+        },
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUAL É O NOME DO FUNDADOR DO FACEBOOK?",
+          "options": [
+            {
+              "key": "A",
+              "text": "BILL GATES"
+            },
+            {
+              "key": "B",
+              "text": "STEVE JOBS"
+            },
+            {
+              "key": "C",
+              "text": "MARK ZUCKERBERG"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o nome do fundador do Facebook?"
+        },
+        {
+          "category": "MITOLOGIA",
+          "text": "QUEM É O REI DOS DEUSES NA MITOLOGIA GREGA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "POSEIDON"
+            },
+            {
+              "key": "B",
+              "text": "ZEUS"
+            },
+            {
+              "key": "C",
+              "text": "HADES"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quem é o rei dos deuses na mitologia grega?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "JOGOS",
+          "text": "QUANTAS CASAS TEM UM TABULEIRO DE XADREZ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "36"
+            },
+            {
+              "key": "B",
+              "text": "64"
+            },
+            {
+              "key": "C",
+              "text": "100"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas casas tem um tabuleiro de xadrez?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUANTAS ESTRELAS TEM A BANDEIRA DOS ESTADOS UNIDOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "50"
+            },
+            {
+              "key": "B",
+              "text": "48"
+            },
+            {
+              "key": "C",
+              "text": "52"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas estrelas tem a bandeira dos Estados Unidos?"
+        },
+        {
+          "category": "NATUREZA",
+          "text": "QUAL É A MAIOR FLORESTA TROPICAL DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AMAZÔNICA"
+            },
+            {
+              "key": "B",
+              "text": "DO CONGO"
+            },
+            {
+              "key": "C",
+              "text": "DE BORNÉU"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a maior floresta tropical do mundo?"
+        },
+        {
+          "category": "CINEMA",
+          "text": "QUAL É O NOME DO RATINHO DO FILME RATATOUILLE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GUS"
+            },
+            {
+              "key": "B",
+              "text": "REMY"
+            },
+            {
+              "key": "C",
+              "text": "EMILE"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o nome do ratinho do filme Ratatouille?"
+        },
+        {
+          "category": "CINEMA",
+          "text": "EM QUE ANO FOI LANÇADO O PRIMEIRO TOY STORY?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1985"
+            },
+            {
+              "key": "B",
+              "text": "1995"
+            },
+            {
+              "key": "C",
+              "text": "2005"
+            }
+          ],
+          "answer": "B",
+          "vo": "Em que ano foi lançado o primeiro Toy Story?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
