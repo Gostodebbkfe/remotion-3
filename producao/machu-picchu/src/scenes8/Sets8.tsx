@@ -102,7 +102,7 @@ export const Crista8: React.FC = () => {
           <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={0} />
         </group>
       ) : null}
-      <Walker pts={[[-6, 2.27, -11.8], [6, 2.27, -11.8]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 4 - 0.3, 0, 1)} />
+      <Walker pts={[[-6, 2.27, -11.8], [6, 2.27, -11.8]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
       <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
@@ -332,8 +332,8 @@ export const Parede8: React.FC = () => {
       <LayerRidges8 />
       <WallPanel8 place={place} qw={qw} hero />
       {/* guias nas laterais do vão + homem do pau-de-carga (agentes da subida) */}
-      <Walker pts={[[-0.2, 0.05, 2.2], [-0.2, 0.05, 2.2]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={clamp(place * 4, 0, 1) * (1 - qw)} />
-      <Walker pts={[[3.2, 0.05, 2.2], [3.2, 0.05, 2.2]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={clamp(place * 4 - 0.3, 0, 1) * (1 - qw)} />
+      <Walker pts={[[-0.2, 0.05, 2.2], [-0.2, 0.05, 2.2]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={1 - qw} />
+      <Walker pts={[[3.2, 0.05, 2.2], [3.2, 0.05, 2.2]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={1 - qw} />
       <Walker pts={[[-8.4, 0.05, 0.6], [-8.4, 0.05, 0.6]]} u={0} color="#96492f" mode="carry" ph={0.4} moving={place > 0.55 && place < 0.98 ? 1 : 0} rate={1.3} opacity={clamp((place - 0.5) * 5, 0, 1) * (1 - qw)} />
       <ToolCluster8 p={[6.6, 0.02, 3]} yaw={0.8} />
       <mesh geometry={UNIT_CONE} material={mat("#8a5a3a")} position={[7.6, 0.34, 3.6]} scale={[0.42, 0.68, 0.42]} castShadow />
