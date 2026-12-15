@@ -13,7 +13,7 @@ import { DURATION } from "./utils/timing";
 
 const SETS8 = [Crista8, Pedreira8, Viagem8, Subsolo8, Parede8, Cidade8, Silencio8, Hoje8];
 
-export const MainSequenceV8: React.FC = () => {
+export const MainSequenceV8: React.FC<{ clean?: boolean }> = ({ clean = false }) => {
   const rootFrame = useCurrentFrame(); // frame GLOBAL real: o crossfade não depende de semântica de Sequence
   const opOf = (i: number) => (i === 0 ? 1 : Math.max(0, Math.min(1, (rootFrame - scenes8[i].startFrame) / FADE8)));
   // névoa/clima também entra e sai em dissolve (sem pop no unmount do Sequence)
@@ -43,14 +43,14 @@ export const MainSequenceV8: React.FC = () => {
           </Sequence>
           <Sequence name={`${sc.id} · 2D`} from={i === 0 ? 0 : FADE8} durationInFrames={sc.durationInFrames + tail} layout="none">
             <HudTail7 tail={tail} dur={sc.durationInFrames}>
-              <BadgeLayer badges={sc.badges} />
+              {!clean && <BadgeLayer badges={sc.badges} />}
             </HudTail7>
           </Sequence>
         </Sequence>
       );
     })}
     <Grade7 />
-    <AnimatedCaptions8 />
+    {!clean && <AnimatedCaptions8 />}
     <FadeOut8 />
     <Soundtrack7 />
   </AbsoluteFill>

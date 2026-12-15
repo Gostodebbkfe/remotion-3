@@ -1,29 +1,23 @@
 import { Composition } from "remotion";
-import { MainSequence } from "./MainSequence";
-import { MainSequenceV6 } from "./MainSequenceV6";
-import { MainSequenceV7 } from "./MainSequenceV7";
 import { MainSequenceV8 } from "./MainSequenceV8";
-import { ThumbnailStill } from "./Thumbnail";
-import { ThumbnailStill6 } from "./ThumbnailV6";
+import { ThumbnailStill8 } from "./ThumbnailV8";
 import { FPS, HEIGHT, WIDTH } from "./utils/timing";
 import { VIDEO } from "./data/scenes";
 
-// Troque o id e mantenha durationInFrames = SECONDS × 30 (utils/timing.ts); scenes.ts valida a soma.
-// Capa (thumbnail) do Short: o mundo 3D num quadro escolhido (cena 6: o Taj pelo eixo do espelho d'água, obra concluída)
-// + título. Renderize com scripts/thumbnail.mjs (usa inputProps para trocar o quadro sem editar aqui).
-const THUMB_FRAME = 400; // cena 1 (hold do gancho: cidade construída, turistas, sem chuva): o quadro de fundo da capa
+// v8 — "A jornada de uma pedra": único par de composições registradas.
+// As composições legadas (TajShort/Thumbnail/MachuShort6/MachuShort7/Thumbnail6) foram
+// DESREGISTRADAS na revisão de 2026-12-15: elas liam o vo.json novo (timing v8) com planos de
+// cena antigos e produziam Sequences com durationInFrames negativa (-9), o que crashava o
+// Studio ao abrir (o player avalia a 1ª composição registrada). Os módulos v5/v6/v7 permanecem
+// no repositório como referência, sem registro ativo.
+// Capa: scripts/thumbnail.mjs (COMP=Thumbnail8, FRAME= troca o quadro).
+const THUMB_FRAME = 1250; // cena 4: cut-away da trincheira com a pedra-herói no trenó (sem badge)
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="TajShort" component={MainSequence} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
-      <Composition id="Thumbnail" component={ThumbnailStill} defaultProps={{ frame: THUMB_FRAME }} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
-      {/* v6 — sets fechados por cena + crossfades (o vídeo corrente); v5 fica registrado como MachuShort/Thumbnail */}
-      <Composition id="MachuShort6" component={MainSequenceV6} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
-      <Composition id="MachuShort7" component={MainSequenceV7} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
-      {/* v8 — "A jornada de uma pedra": projeto novo (roteiro, sets, câmera) */}
       <Composition id="MachuShort8" component={MainSequenceV8} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
-      <Composition id="Thumbnail6" component={ThumbnailStill6} defaultProps={{ frame: THUMB_FRAME }} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
+      <Composition id="Thumbnail8" component={ThumbnailStill8} defaultProps={{ frame: THUMB_FRAME }} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
     </>
   );
 };
