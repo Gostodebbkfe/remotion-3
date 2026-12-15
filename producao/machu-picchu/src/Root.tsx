@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { MainSequence } from "./MainSequence";
 import { MainSequenceV6 } from "./MainSequenceV6";
 import { MainSequenceV7 } from "./MainSequenceV7";
+import { MainSequenceV8 } from "./MainSequenceV8";
 import { ThumbnailStill } from "./Thumbnail";
 import { ThumbnailStill6 } from "./ThumbnailV6";
 import { FPS, HEIGHT, WIDTH } from "./utils/timing";
@@ -20,6 +21,8 @@ export const RemotionRoot: React.FC = () => {
       {/* v6 — sets fechados por cena + crossfades (o vídeo corrente); v5 fica registrado como MachuShort/Thumbnail */}
       <Composition id="MachuShort6" component={MainSequenceV6} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition id="MachuShort7" component={MainSequenceV7} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
+      {/* v8 — "A jornada de uma pedra": projeto novo (roteiro, sets, câmera) */}
+      <Composition id="MachuShort8" component={MainSequenceV8} durationInFrames={VIDEO.durationInFrames} fps={FPS} width={WIDTH} height={HEIGHT} />
       <Composition id="Thumbnail6" component={ThumbnailStill6} defaultProps={{ frame: THUMB_FRAME }} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} />
     </>
   );

@@ -1,1049 +1,924 @@
 {
  "s1": {
-  "text": "Uma crista estreita entre dois picos, cercada de abismo. Tudo ali dizia não. Mesmo assim, por volta de 1450, nasceu uma cidade inteira nesse lugar improvável.",
-  "seconds": 12.234,
+  "text": "Entre dois abismos, no ombro de uma montanha, existe uma cidade que não devia existir. Quem colocou cada pedra dela no lugar?",
+  "seconds": 9.315,
   "words": [
    {
-    "text": "Uma",
+    "text": "Entre",
     "start": 0.05,
-    "end": 0.467
-   },
-   {
-    "text": "crista",
-    "start": 0.467,
-    "end": 0.883
-   },
-   {
-    "text": "estreita",
-    "start": 0.883,
-    "end": 1.46
-   },
-   {
-    "text": "entre",
-    "start": 1.46,
-    "end": 1.877
+    "end": 0.527
    },
    {
     "text": "dois",
-    "start": 1.877,
-    "end": 2.133
+    "start": 0.527,
+    "end": 0.82
    },
    {
-    "text": "picos,",
-    "start": 2.133,
-    "end": 2.55
+    "text": "abismos,",
+    "start": 0.82,
+    "end": 1.48
    },
    {
-    "text": "cercada",
-    "start": 2.75,
-    "end": 3.22
+    "text": "no",
+    "start": 1.67,
+    "end": 1.87
    },
    {
-    "text": "de",
-    "start": 3.22,
-    "end": 3.43
-   },
-   {
-    "text": "abismo.",
-    "start": 3.43,
-    "end": 3.9
-   },
-   {
-    "text": "Tudo",
-    "start": 4.24,
-    "end": 4.624
-   },
-   {
-    "text": "ali",
-    "start": 4.624,
-    "end": 5.009
-   },
-   {
-    "text": "dizia",
-    "start": 5.009,
-    "end": 5.393
-   },
-   {
-    "text": "não.",
-    "start": 5.393,
-    "end": 5.63
-   },
-   {
-    "text": "Mesmo",
-    "start": 5.98,
-    "end": 6.355
-   },
-   {
-    "text": "assim,",
-    "start": 6.355,
-    "end": 6.73
-   },
-   {
-    "text": "por",
-    "start": 6.97,
-    "end": 7.199
-   },
-   {
-    "text": "volta",
-    "start": 7.199,
-    "end": 7.57
+    "text": "ombro",
+    "start": 1.87,
+    "end": 2.195
    },
    {
     "text": "de",
-    "start": 7.57,
-    "end": 7.799
-   },
-   {
-    "text": "1450,",
-    "start": 7.799,
-    "end": 9.17
-   },
-   {
-    "text": "nasceu",
-    "start": 9.39,
-    "end": 9.716
+    "start": 2.195,
+    "end": 2.395
    },
    {
     "text": "uma",
-    "start": 9.716,
-    "end": 10.041
+    "start": 2.395,
+    "end": 2.72
+   },
+   {
+    "text": "montanha,",
+    "start": 2.72,
+    "end": 3.17
+   },
+   {
+    "text": "existe",
+    "start": 3.4,
+    "end": 3.972
+   },
+   {
+    "text": "uma",
+    "start": 3.972,
+    "end": 4.385
    },
    {
     "text": "cidade",
-    "start": 10.041,
-    "end": 10.492
+    "start": 4.385,
+    "end": 4.957
    },
    {
-    "text": "inteira",
-    "start": 10.492,
-    "end": 10.943
+    "text": "que",
+    "start": 4.957,
+    "end": 5.211
    },
    {
-    "text": "nesse",
-    "start": 10.943,
-    "end": 11.268
+    "text": "não",
+    "start": 5.211,
+    "end": 5.465
    },
    {
-    "text": "lugar",
-    "start": 11.268,
-    "end": 11.594
+    "text": "devia",
+    "start": 5.465,
+    "end": 5.878
    },
    {
-    "text": "improvável.",
-    "start": 11.594,
-    "end": 12.17
+    "text": "existir.",
+    "start": 5.878,
+    "end": 6.45
+   },
+   {
+    "text": "Quem",
+    "start": 6.82,
+    "end": 7.047
+   },
+   {
+    "text": "colocou",
+    "start": 7.047,
+    "end": 7.558
+   },
+   {
+    "text": "cada",
+    "start": 7.558,
+    "end": 7.927
+   },
+   {
+    "text": "pedra",
+    "start": 7.927,
+    "end": 8.295
+   },
+   {
+    "text": "dela",
+    "start": 8.295,
+    "end": 8.664
+   },
+   {
+    "text": "no",
+    "start": 8.664,
+    "end": 8.891
+   },
+   {
+    "text": "lugar?",
+    "start": 8.891,
+    "end": 9.26
    }
   ]
  },
  "s2": {
-  "text": "Mito um: seres de outro mundo. Nada de deuses nem gigantes. Pachacuti chegou com pedreiros, tecelãs e engenheiros de carne e osso, e um plano em quatro etapas.",
-  "seconds": 11.328,
+  "text": "Tudo começa na pedreira. Um bloco de granito, cinzelado por mãos humanas, separa-se da rocha-mãe. Ele ainda não sabe, mas vai atravessar a história.",
+  "seconds": 11.0,
   "words": [
    {
-    "text": "Mito",
-    "start": 0.05,
-    "end": 0.446
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.436
    },
    {
-    "text": "um:",
-    "start": 0.446,
-    "end": 0.69
+    "text": "começa",
+    "start": 0.436,
+    "end": 0.957
    },
    {
-    "text": "seres",
-    "start": 0.91,
-    "end": 1.272
+    "text": "na",
+    "start": 0.957,
+    "end": 1.189
    },
    {
-    "text": "de",
-    "start": 1.272,
-    "end": 1.495
+    "text": "pedreira.",
+    "start": 1.189,
+    "end": 1.71
    },
    {
-    "text": "outro",
-    "start": 1.495,
-    "end": 1.858
+    "text": "Um",
+    "start": 2.09,
+    "end": 2.335
    },
    {
-    "text": "mundo.",
-    "start": 1.858,
-    "end": 2.22
-   },
-   {
-    "text": "Nada",
-    "start": 2.57,
-    "end": 2.995
+    "text": "bloco",
+    "start": 2.335,
+    "end": 2.733
    },
    {
     "text": "de",
-    "start": 2.995,
-    "end": 3.256
+    "start": 2.733,
+    "end": 2.979
    },
    {
-    "text": "deuses",
-    "start": 3.256,
-    "end": 3.681
+    "text": "granito,",
+    "start": 2.979,
+    "end": 3.53
    },
    {
-    "text": "nem",
-    "start": 3.681,
-    "end": 3.942
+    "text": "cinzelado",
+    "start": 3.66,
+    "end": 4.427
    },
    {
-    "text": "gigantes.",
-    "start": 3.942,
-    "end": 4.53
+    "text": "por",
+    "start": 4.427,
+    "end": 4.693
    },
    {
-    "text": "Pachacuti",
-    "start": 4.87,
-    "end": 5.563
+    "text": "mãos",
+    "start": 4.693,
+    "end": 4.96
    },
    {
-    "text": "chegou",
-    "start": 5.563,
-    "end": 5.955
+    "text": "humanas,",
+    "start": 4.96,
+    "end": 5.56
    },
    {
-    "text": "com",
-    "start": 5.955,
-    "end": 6.196
+    "text": "separa-se",
+    "start": 5.81,
+    "end": 6.519
    },
    {
-    "text": "pedreiros,",
-    "start": 6.196,
-    "end": 6.738
+    "text": "da",
+    "start": 6.519,
+    "end": 6.765
    },
    {
-    "text": "tecelãs",
-    "start": 6.738,
-    "end": 7.28
+    "text": "rocha-mãe.",
+    "start": 6.765,
+    "end": 7.32
    },
    {
-    "text": "e",
-    "start": 7.28,
-    "end": 7.522
+    "text": "Ele",
+    "start": 7.71,
+    "end": 7.976
    },
    {
-    "text": "engenheiros",
-    "start": 7.522,
-    "end": 8.215
+    "text": "ainda",
+    "start": 7.976,
+    "end": 8.241
    },
    {
-    "text": "de",
-    "start": 8.215,
-    "end": 8.456
+    "text": "não",
+    "start": 8.241,
+    "end": 8.404
    },
    {
-    "text": "carne",
-    "start": 8.456,
-    "end": 8.847
+    "text": "sabe,",
+    "start": 8.404,
+    "end": 8.67
    },
    {
-    "text": "e",
-    "start": 8.847,
-    "end": 9.088
+    "text": "mas",
+    "start": 9.05,
+    "end": 9.283
    },
    {
-    "text": "osso,",
-    "start": 9.088,
-    "end": 9.48
+    "text": "vai",
+    "start": 9.283,
+    "end": 9.515
    },
    {
-    "text": "e",
-    "start": 9.69,
-    "end": 9.875
+    "text": "atravessar",
+    "start": 9.515,
+    "end": 10.184
    },
    {
-    "text": "um",
-    "start": 9.875,
-    "end": 10.059
+    "text": "a",
+    "start": 10.184,
+    "end": 10.417
    },
    {
-    "text": "plano",
-    "start": 10.059,
-    "end": 10.36
-   },
-   {
-    "text": "em",
-    "start": 10.36,
-    "end": 10.544
-   },
-   {
-    "text": "quatro",
-    "start": 10.544,
-    "end": 10.844
-   },
-   {
-    "text": "etapas.",
-    "start": 10.844,
-    "end": 11.26
+    "text": "história.",
+    "start": 10.417,
+    "end": 10.94
    }
   ]
  },
  "s3": {
-  "text": "Mito dois: magia nos muros. Sessenta por cento da obra ninguém vê: fundações profundas, drenos e camadas de filtro que bebem a chuva antes que ela derrube tudo.",
-  "seconds": 11.611,
+  "text": "Arrastado sobre troncos, cruzando ponte e rampa, o bloco vence a crista. Cordas, alavancas e dezenas de braços. Nenhuma roda. Nenhum deus.",
+  "seconds": 12.348,
   "words": [
    {
-    "text": "Mito",
+    "text": "Arrastado",
     "start": 0.05,
-    "end": 0.607
+    "end": 0.909
    },
    {
-    "text": "dois:",
-    "start": 0.607,
-    "end": 0.95
+    "text": "sobre",
+    "start": 0.909,
+    "end": 1.394
    },
    {
-    "text": "magia",
-    "start": 1.16,
-    "end": 1.665
+    "text": "troncos,",
+    "start": 1.394,
+    "end": 1.88
    },
    {
-    "text": "nos",
-    "start": 1.665,
-    "end": 1.975
+    "text": "cruzando",
+    "start": 2.13,
+    "end": 2.698
    },
    {
-    "text": "muros.",
-    "start": 1.975,
-    "end": 2.48
-   },
-   {
-    "text": "Sessenta",
-    "start": 2.82,
-    "end": 3.336
-   },
-   {
-    "text": "por",
-    "start": 3.336,
-    "end": 3.565
-   },
-   {
-    "text": "cento",
-    "start": 3.565,
-    "end": 3.937
-   },
-   {
-    "text": "da",
-    "start": 3.937,
-    "end": 4.166
-   },
-   {
-    "text": "obra",
-    "start": 4.166,
-    "end": 4.539
-   },
-   {
-    "text": "ninguém",
-    "start": 4.539,
-    "end": 4.911
-   },
-   {
-    "text": "vê:",
-    "start": 4.911,
-    "end": 5.14
-   },
-   {
-    "text": "fundações",
-    "start": 5.35,
-    "end": 6.035
-   },
-   {
-    "text": "profundas,",
-    "start": 6.035,
-    "end": 6.72
-   },
-   {
-    "text": "drenos",
-    "start": 6.86,
-    "end": 7.226
+    "text": "ponte",
+    "start": 2.698,
+    "end": 3.108
    },
    {
     "text": "e",
-    "start": 7.226,
-    "end": 7.451
+    "start": 3.108,
+    "end": 3.36
    },
    {
-    "text": "camadas",
-    "start": 7.451,
-    "end": 7.958
+    "text": "rampa,",
+    "start": 3.36,
+    "end": 3.77
    },
    {
-    "text": "de",
-    "start": 7.958,
-    "end": 8.183
+    "text": "o",
+    "start": 4.0,
+    "end": 4.236
    },
    {
-    "text": "filtro",
-    "start": 8.183,
-    "end": 8.549
+    "text": "bloco",
+    "start": 4.236,
+    "end": 4.619
    },
    {
-    "text": "que",
-    "start": 8.549,
-    "end": 8.774
-   },
-   {
-    "text": "bebem",
-    "start": 8.774,
-    "end": 9.14
+    "text": "vence",
+    "start": 4.619,
+    "end": 5.001
    },
    {
     "text": "a",
-    "start": 9.14,
-    "end": 9.365
+    "start": 5.001,
+    "end": 5.237
    },
    {
-    "text": "chuva",
-    "start": 9.365,
-    "end": 9.731
+    "text": "crista.",
+    "start": 5.237,
+    "end": 5.62
    },
    {
-    "text": "antes",
-    "start": 9.731,
-    "end": 10.097
+    "text": "Cordas,",
+    "start": 6.0,
+    "end": 6.74
    },
    {
-    "text": "que",
-    "start": 10.097,
-    "end": 10.322
+    "text": "alavancas",
+    "start": 6.94,
+    "end": 7.83
    },
    {
-    "text": "ela",
-    "start": 10.322,
-    "end": 10.688
+    "text": "e",
+    "start": 7.83,
+    "end": 8.14
    },
    {
-    "text": "derrube",
-    "start": 10.688,
-    "end": 11.194
+    "text": "dezenas",
+    "start": 8.14,
+    "end": 8.837
    },
    {
-    "text": "tudo.",
-    "start": 11.194,
-    "end": 11.56
+    "text": "de",
+    "start": 8.837,
+    "end": 9.147
+   },
+   {
+    "text": "braços.",
+    "start": 9.147,
+    "end": 9.65
+   },
+   {
+    "text": "Nenhuma",
+    "start": 10.04,
+    "end": 10.609
+   },
+   {
+    "text": "roda.",
+    "start": 10.609,
+    "end": 11.02
+   },
+   {
+    "text": "Nenhum",
+    "start": 11.4,
+    "end": 11.951
+   },
+   {
+    "text": "deus.",
+    "start": 11.951,
+    "end": 12.29
    }
   ]
  },
  "s4": {
-  "text": "Os terraços não são jardim: cada degrau é caixa de cultivo, dreno e contrapeso. A encosta inteira fica travada no lugar, estação após estação.",
-  "seconds": 9.994,
+  "text": "Mas ninguém assenta pedra sobre terra fofa. Sob a cidade, sessenta por cento da obra: brita, dreno e contrapeso. Camadas que ninguém vê.",
+  "seconds": 10.857,
   "words": [
    {
-    "text": "Os",
+    "text": "Mas",
     "start": 0.05,
-    "end": 0.296
+    "end": 0.3
    },
    {
-    "text": "terraços",
-    "start": 0.296,
-    "end": 0.849
+    "text": "ninguém",
+    "start": 0.3,
+    "end": 0.705
    },
    {
-    "text": "não",
-    "start": 0.849,
-    "end": 1.095
+    "text": "assenta",
+    "start": 0.705,
+    "end": 1.267
    },
    {
-    "text": "são",
-    "start": 1.095,
-    "end": 1.341
+    "text": "pedra",
+    "start": 1.267,
+    "end": 1.673
    },
    {
-    "text": "jardim:",
-    "start": 1.341,
-    "end": 1.74
+    "text": "sobre",
+    "start": 1.673,
+    "end": 2.079
    },
    {
-    "text": "cada",
-    "start": 2.08,
-    "end": 2.411
+    "text": "terra",
+    "start": 2.079,
+    "end": 2.484
    },
    {
-    "text": "degrau",
-    "start": 2.411,
-    "end": 2.742
+    "text": "fofa.",
+    "start": 2.484,
+    "end": 2.89
    },
    {
-    "text": "é",
-    "start": 2.742,
-    "end": 2.946
+    "text": "Sob",
+    "start": 3.28,
+    "end": 3.485
    },
    {
-    "text": "caixa",
-    "start": 2.946,
-    "end": 3.278
+    "text": "a",
+    "start": 3.485,
+    "end": 3.689
    },
    {
-    "text": "de",
-    "start": 3.278,
-    "end": 3.481
+    "text": "cidade,",
+    "start": 3.689,
+    "end": 4.15
    },
    {
-    "text": "cultivo,",
-    "start": 3.481,
-    "end": 3.94
+    "text": "sessenta",
+    "start": 4.39,
+    "end": 5.197
+   },
+   {
+    "text": "por",
+    "start": 5.197,
+    "end": 5.556
+   },
+   {
+    "text": "cento",
+    "start": 5.556,
+    "end": 6.139
+   },
+   {
+    "text": "da",
+    "start": 6.139,
+    "end": 6.497
+   },
+   {
+    "text": "obra:",
+    "start": 6.497,
+    "end": 7.08
+   },
+   {
+    "text": "brita,",
+    "start": 7.32,
+    "end": 7.88
    },
    {
     "text": "dreno",
-    "start": 4.1,
-    "end": 4.552
+    "start": 8.12,
+    "end": 8.368
    },
    {
     "text": "e",
-    "start": 4.552,
-    "end": 4.83
+    "start": 8.368,
+    "end": 8.521
    },
    {
     "text": "contrapeso.",
-    "start": 4.83,
-    "end": 5.63
+    "start": 8.521,
+    "end": 8.96
    },
    {
-    "text": "A",
-    "start": 5.98,
-    "end": 6.175
+    "text": "Camadas",
+    "start": 9.34,
+    "end": 9.899
    },
    {
-    "text": "encosta",
-    "start": 6.175,
-    "end": 6.614
+    "text": "que",
+    "start": 9.899,
+    "end": 10.148
    },
    {
-    "text": "inteira",
-    "start": 6.614,
-    "end": 7.052
+    "text": "ninguém",
+    "start": 10.148,
+    "end": 10.551
    },
    {
-    "text": "fica",
-    "start": 7.052,
-    "end": 7.369
-   },
-   {
-    "text": "travada",
-    "start": 7.369,
-    "end": 7.808
-   },
-   {
-    "text": "no",
-    "start": 7.808,
-    "end": 8.003
-   },
-   {
-    "text": "lugar,",
-    "start": 8.003,
-    "end": 8.32
-   },
-   {
-    "text": "estação",
-    "start": 8.52,
-    "end": 9.042
-   },
-   {
-    "text": "após",
-    "start": 9.042,
-    "end": 9.418
-   },
-   {
-    "text": "estação.",
-    "start": 9.418,
-    "end": 9.94
+    "text": "vê.",
+    "start": 10.551,
+    "end": 10.8
    }
   ]
  },
  "s5": {
-  "text": "Na pedreira, o granito sai a cem passos da obra. Sem argamassa: as pedras casam uma com a outra. Quando a terra treme, os blocos dançam um instante, e reassentam.",
-  "seconds": 10.899,
+  "text": "Na parede, o bloco encontra seu par, sem argamassa. Quando a terra treme, as pedras dançam um instante e reassentam, exatas.",
+  "seconds": 10.077,
   "words": [
    {
     "text": "Na",
     "start": 0.05,
-    "end": 0.278
+    "end": 0.299
    },
    {
-    "text": "pedreira,",
-    "start": 0.278,
-    "end": 0.79
+    "text": "parede,",
+    "start": 0.299,
+    "end": 0.86
    },
    {
     "text": "o",
-    "start": 1.01,
-    "end": 1.219
+    "start": 1.1,
+    "end": 1.343
    },
    {
-    "text": "granito",
-    "start": 1.219,
-    "end": 1.688
+    "text": "bloco",
+    "start": 1.343,
+    "end": 1.738
    },
    {
-    "text": "sai",
-    "start": 1.688,
-    "end": 1.896
+    "text": "encontra",
+    "start": 1.738,
+    "end": 2.284
    },
    {
-    "text": "a",
-    "start": 1.896,
-    "end": 2.105
+    "text": "seu",
+    "start": 2.284,
+    "end": 2.527
    },
    {
-    "text": "cem",
-    "start": 2.105,
-    "end": 2.314
+    "text": "par,",
+    "start": 2.527,
+    "end": 2.77
    },
    {
-    "text": "passos",
-    "start": 2.314,
-    "end": 2.652
+    "text": "sem",
+    "start": 3.01,
+    "end": 3.273
    },
    {
-    "text": "da",
-    "start": 2.652,
-    "end": 2.861
-   },
-   {
-    "text": "obra.",
-    "start": 2.861,
-    "end": 3.2
-   },
-   {
-    "text": "Sem",
-    "start": 3.55,
-    "end": 3.782
-   },
-   {
-    "text": "argamassa:",
-    "start": 3.782,
-    "end": 4.45
-   },
-   {
-    "text": "as",
-    "start": 4.66,
-    "end": 4.856
-   },
-   {
-    "text": "pedras",
-    "start": 4.856,
-    "end": 5.174
-   },
-   {
-    "text": "casam",
-    "start": 5.174,
-    "end": 5.492
-   },
-   {
-    "text": "uma",
-    "start": 5.492,
-    "end": 5.81
-   },
-   {
-    "text": "com",
-    "start": 5.81,
-    "end": 6.006
-   },
-   {
-    "text": "a",
-    "start": 6.006,
-    "end": 6.202
-   },
-   {
-    "text": "outra.",
-    "start": 6.202,
-    "end": 6.52
+    "text": "argamassa.",
+    "start": 3.273,
+    "end": 4.03
    },
    {
     "text": "Quando",
-    "start": 6.88,
-    "end": 7.137
+    "start": 4.41,
+    "end": 4.7
    },
    {
     "text": "a",
-    "start": 7.137,
-    "end": 7.296
+    "start": 4.7,
+    "end": 4.879
    },
    {
     "text": "terra",
-    "start": 7.296,
-    "end": 7.553
+    "start": 4.879,
+    "end": 5.17
    },
    {
     "text": "treme,",
-    "start": 7.553,
-    "end": 7.81
+    "start": 5.17,
+    "end": 5.46
    },
    {
-    "text": "os",
-    "start": 8.03,
-    "end": 8.267
+    "text": "as",
+    "start": 5.7,
+    "end": 5.887
    },
    {
-    "text": "blocos",
-    "start": 8.267,
-    "end": 8.653
+    "text": "pedras",
+    "start": 5.887,
+    "end": 6.191
    },
    {
     "text": "dançam",
-    "start": 8.653,
-    "end": 9.039
+    "start": 6.191,
+    "end": 6.495
    },
    {
     "text": "um",
-    "start": 9.039,
-    "end": 9.276
+    "start": 6.495,
+    "end": 6.682
    },
    {
-    "text": "instante,",
-    "start": 9.276,
-    "end": 9.81
+    "text": "instante",
+    "start": 6.682,
+    "end": 7.102
    },
    {
     "text": "e",
-    "start": 10.03,
-    "end": 10.282
+    "start": 7.102,
+    "end": 7.289
    },
    {
-    "text": "reassentam.",
-    "start": 10.282,
-    "end": 10.85
+    "text": "reassentam,",
+    "start": 7.289,
+    "end": 7.71
+   },
+   {
+    "text": "exatas.",
+    "start": 7.94,
+    "end": 10.02
    }
   ]
  },
  "s6": {
-  "text": "Uma nascente no alto, dezesseis fontes em fila. Canais com declive calculado há cinco séculos ainda levam água viva atravessando a cidade.",
-  "seconds": 9.032,
+  "text": "Ao redor, a cidade respira: terraços que são caixas de cultivo, dezesseis fontes em fila, água descendo no declive calculado a olho.",
+  "seconds": 10.714,
   "words": [
    {
-    "text": "Uma",
+    "text": "Ao",
     "start": 0.05,
-    "end": 0.362
+    "end": 0.317
    },
    {
-    "text": "nascente",
-    "start": 0.362,
-    "end": 0.795
-   },
-   {
-    "text": "no",
-    "start": 0.795,
-    "end": 0.987
-   },
-   {
-    "text": "alto,",
-    "start": 0.987,
-    "end": 1.3
-   },
-   {
-    "text": "dezesseis",
-    "start": 1.53,
-    "end": 2.122
-   },
-   {
-    "text": "fontes",
-    "start": 2.122,
-    "end": 2.549
-   },
-   {
-    "text": "em",
-    "start": 2.549,
-    "end": 2.813
-   },
-   {
-    "text": "fila.",
-    "start": 2.813,
-    "end": 3.24
-   },
-   {
-    "text": "Canais",
-    "start": 3.59,
-    "end": 3.929
-   },
-   {
-    "text": "com",
-    "start": 3.929,
-    "end": 4.137
-   },
-   {
-    "text": "declive",
-    "start": 4.137,
-    "end": 4.606
-   },
-   {
-    "text": "calculado",
-    "start": 4.606,
-    "end": 5.204
-   },
-   {
-    "text": "há",
-    "start": 5.204,
-    "end": 5.413
-   },
-   {
-    "text": "cinco",
-    "start": 5.413,
-    "end": 5.751
-   },
-   {
-    "text": "séculos",
-    "start": 5.751,
-    "end": 6.22
-   },
-   {
-    "text": "ainda",
-    "start": 6.22,
-    "end": 6.558
-   },
-   {
-    "text": "levam",
-    "start": 6.558,
-    "end": 6.897
-   },
-   {
-    "text": "água",
-    "start": 6.897,
-    "end": 7.235
-   },
-   {
-    "text": "viva",
-    "start": 7.235,
-    "end": 7.574
-   },
-   {
-    "text": "atravessando",
-    "start": 7.574,
-    "end": 8.303
+    "text": "redor,",
+    "start": 0.317,
+    "end": 0.75
    },
    {
     "text": "a",
-    "start": 8.303,
-    "end": 8.511
+    "start": 0.97,
+    "end": 1.201
    },
    {
-    "text": "cidade.",
-    "start": 8.511,
-    "end": 8.98
+    "text": "cidade",
+    "start": 1.201,
+    "end": 1.72
+   },
+   {
+    "text": "respira:",
+    "start": 1.72,
+    "end": 2.24
+   },
+   {
+    "text": "terraços",
+    "start": 2.62,
+    "end": 3.209
+   },
+   {
+    "text": "que",
+    "start": 3.209,
+    "end": 3.471
+   },
+   {
+    "text": "são",
+    "start": 3.471,
+    "end": 3.733
+   },
+   {
+    "text": "caixas",
+    "start": 3.733,
+    "end": 4.159
+   },
+   {
+    "text": "de",
+    "start": 4.159,
+    "end": 4.421
+   },
+   {
+    "text": "cultivo,",
+    "start": 4.421,
+    "end": 5.01
+   },
+   {
+    "text": "dezesseis",
+    "start": 5.38,
+    "end": 6.048
+   },
+   {
+    "text": "fontes",
+    "start": 6.048,
+    "end": 6.531
+   },
+   {
+    "text": "em",
+    "start": 6.531,
+    "end": 6.828
+   },
+   {
+    "text": "fila,",
+    "start": 6.828,
+    "end": 7.31
+   },
+   {
+    "text": "água",
+    "start": 7.69,
+    "end": 8.071
+   },
+   {
+    "text": "descendo",
+    "start": 8.071,
+    "end": 8.599
+   },
+   {
+    "text": "no",
+    "start": 8.599,
+    "end": 8.833
+   },
+   {
+    "text": "declive",
+    "start": 8.833,
+    "end": 9.36
+   },
+   {
+    "text": "calculado",
+    "start": 9.36,
+    "end": 10.035
+   },
+   {
+    "text": "a",
+    "start": 10.035,
+    "end": 10.269
+   },
+   {
+    "text": "olho.",
+    "start": 10.269,
+    "end": 10.65
    }
   ]
  },
  "s7": {
-  "text": "Por volta de 1550, o império esvazia a cidade de propósito. A floresta cobre. A pedra espera.",
-  "seconds": 8.106,
+  "text": "Um século de silêncio. A floresta sobe nas paredes, a cidade esvazia, e a pedra fica esperando quem saiba ler.",
+  "seconds": 9.276,
   "words": [
    {
-    "text": "Por",
-    "start": 0.06,
-    "end": 0.309
+    "text": "Um",
+    "start": 0.05,
+    "end": 0.31
    },
    {
-    "text": "volta",
-    "start": 0.309,
-    "end": 0.713
-   },
-   {
-    "text": "de",
-    "start": 0.713,
-    "end": 0.962
-   },
-   {
-    "text": "1550,",
-    "start": 0.962,
-    "end": 2.3
-   },
-   {
-    "text": "o",
-    "start": 2.5,
-    "end": 2.698
-   },
-   {
-    "text": "império",
-    "start": 2.698,
-    "end": 3.144
-   },
-   {
-    "text": "esvazia",
-    "start": 3.144,
-    "end": 3.589
-   },
-   {
-    "text": "a",
-    "start": 3.589,
-    "end": 3.787
-   },
-   {
-    "text": "cidade",
-    "start": 3.787,
-    "end": 4.233
+    "text": "século",
+    "start": 0.31,
+    "end": 0.895
    },
    {
     "text": "de",
-    "start": 4.233,
-    "end": 4.431
+    "start": 0.895,
+    "end": 1.155
    },
    {
-    "text": "propósito.",
-    "start": 4.431,
-    "end": 5.0
+    "text": "silêncio.",
+    "start": 1.155,
+    "end": 1.74
    },
    {
     "text": "A",
-    "start": 5.34,
-    "end": 5.555
+    "start": 2.13,
+    "end": 2.387
    },
    {
     "text": "floresta",
-    "start": 5.555,
-    "end": 6.04
+    "start": 2.387,
+    "end": 2.966
    },
    {
-    "text": "cobre.",
-    "start": 6.04,
-    "end": 6.39
+    "text": "sobe",
+    "start": 2.966,
+    "end": 3.384
    },
    {
-    "text": "A",
-    "start": 6.73,
-    "end": 7.001
+    "text": "nas",
+    "start": 3.384,
+    "end": 3.641
+   },
+   {
+    "text": "paredes,",
+    "start": 3.641,
+    "end": 4.22
+   },
+   {
+    "text": "a",
+    "start": 4.47,
+    "end": 4.855
+   },
+   {
+    "text": "cidade",
+    "start": 4.855,
+    "end": 5.723
+   },
+   {
+    "text": "esvazia,",
+    "start": 5.723,
+    "end": 6.59
+   },
+   {
+    "text": "e",
+    "start": 6.69,
+    "end": 6.905
+   },
+   {
+    "text": "a",
+    "start": 6.905,
+    "end": 7.121
    },
    {
     "text": "pedra",
-    "start": 7.001,
-    "end": 7.441
+    "start": 7.121,
+    "end": 7.471
    },
    {
-    "text": "espera.",
-    "start": 7.441,
-    "end": 8.05
+    "text": "fica",
+    "start": 7.471,
+    "end": 7.82
+   },
+   {
+    "text": "esperando",
+    "start": 7.82,
+    "end": 8.439
+   },
+   {
+    "text": "quem",
+    "start": 8.439,
+    "end": 8.655
+   },
+   {
+    "text": "saiba",
+    "start": 8.655,
+    "end": 9.005
+   },
+   {
+    "text": "ler.",
+    "start": 9.005,
+    "end": 9.22
    }
   ]
  },
  "s8": {
-  "text": "Nunca foi magia. Foi projeto, teste e manutenção. Hoje é patrimônio mundial: cada degrau que você pisa é uma aula de engenharia que ainda funciona.",
-  "seconds": 11.19,
+  "text": "Nunca foi magia. Hoje o mundo fila para ver, e encontra uma aula de engenharia que ainda funciona, pedra sobre pedra.",
+  "seconds": 8.399,
   "words": [
    {
     "text": "Nunca",
-    "start": 0.05,
-    "end": 0.543
+    "start": 0.06,
+    "end": 0.572
    },
    {
     "text": "foi",
-    "start": 0.543,
-    "end": 0.847
+    "start": 0.572,
+    "end": 0.888
    },
    {
     "text": "magia.",
-    "start": 0.847,
-    "end": 1.34
-   },
-   {
-    "text": "Foi",
-    "start": 1.56,
-    "end": 1.865
-   },
-   {
-    "text": "projeto,",
-    "start": 1.865,
-    "end": 2.55
-   },
-   {
-    "text": "teste",
-    "start": 2.76,
-    "end": 3.242
-   },
-   {
-    "text": "e",
-    "start": 3.242,
-    "end": 3.538
-   },
-   {
-    "text": "manutenção.",
-    "start": 3.538,
-    "end": 4.39
+    "start": 0.888,
+    "end": 1.4
    },
    {
     "text": "Hoje",
-    "start": 4.74,
-    "end": 4.831
+    "start": 1.78,
+    "end": 2.095
    },
    {
-    "text": "é",
-    "start": 4.831,
-    "end": 4.887
+    "text": "o",
+    "start": 2.095,
+    "end": 2.29
    },
    {
-    "text": "patrimônio",
-    "start": 4.887,
-    "end": 5.049
+    "text": "mundo",
+    "start": 2.29,
+    "end": 2.605
    },
    {
-    "text": "mundial:",
-    "start": 5.049,
-    "end": 5.14
+    "text": "fila",
+    "start": 2.605,
+    "end": 2.92
    },
    {
-    "text": "cada",
-    "start": 5.3,
-    "end": 5.762
+    "text": "para",
+    "start": 2.92,
+    "end": 3.236
    },
    {
-    "text": "degrau",
-    "start": 5.762,
-    "end": 6.224
+    "text": "ver,",
+    "start": 3.236,
+    "end": 3.43
    },
    {
-    "text": "que",
-    "start": 6.224,
-    "end": 6.509
+    "text": "e",
+    "start": 3.66,
+    "end": 3.871
    },
    {
-    "text": "você",
-    "start": 6.509,
-    "end": 6.971
-   },
-   {
-    "text": "pisa",
-    "start": 6.971,
-    "end": 7.433
-   },
-   {
-    "text": "é",
-    "start": 7.433,
-    "end": 7.717
+    "text": "encontra",
+    "start": 3.871,
+    "end": 4.346
    },
    {
     "text": "uma",
-    "start": 7.717,
-    "end": 8.179
+    "start": 4.346,
+    "end": 4.689
    },
    {
     "text": "aula",
-    "start": 8.179,
-    "end": 8.642
+    "start": 4.689,
+    "end": 5.032
    },
    {
     "text": "de",
-    "start": 8.642,
-    "end": 8.926
+    "start": 5.032,
+    "end": 5.244
    },
    {
     "text": "engenharia",
-    "start": 8.926,
-    "end": 9.744
+    "start": 5.244,
+    "end": 5.851
    },
    {
     "text": "que",
-    "start": 9.744,
-    "end": 10.028
+    "start": 5.851,
+    "end": 6.062
    },
    {
     "text": "ainda",
-    "start": 10.028,
-    "end": 10.49
+    "start": 6.062,
+    "end": 6.405
    },
    {
-    "text": "funciona.",
-    "start": 10.49,
-    "end": 11.13
+    "text": "funciona,",
+    "start": 6.405,
+    "end": 6.88
+   },
+   {
+    "text": "pedra",
+    "start": 7.12,
+    "end": 7.527
+   },
+   {
+    "text": "sobre",
+    "start": 7.527,
+    "end": 7.933
+   },
+   {
+    "text": "pedra.",
+    "start": 7.933,
+    "end": 8.34
    }
   ]
  }
