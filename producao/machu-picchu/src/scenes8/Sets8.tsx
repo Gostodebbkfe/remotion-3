@@ -90,14 +90,16 @@ export const Crista8: React.FC = () => {
           <mesh geometry={UNIT_BOX} material={MAT.grass} position={[0, 1.4 - i * 0.45 + 0.07, -7.1 + i * 2.1]} scale={[17 + i * 2, 0.14, 2.4]} receiveShadow />
         </group>
       ))}
-      {houses.map((h, i) => {
-        const k = clamp(cityOn * 3 - i * 0.5, 0, 1);
-        return k > 0.02 ? <Houses key={i} houses={[{ ...h, h: h.h * k }]} roofs={1} seed={`c8h${i}`} /> : null;
-      })}
+      <group position={[0, 2.2, 0]}>
+        {houses.map((h, i) => {
+          const k = clamp(cityOn * 3 - i * 0.5, 0, 1);
+          return k > 0.02 ? <Houses key={i} houses={[{ ...h, h: h.h * k }]} roofs={1} seed={`c8h${i}`} /> : null;
+        })}
+      </group>
       {cityOn > 0.4 ? (
         <group>
-          <mesh geometry={UNIT_CYLINDER} material={mat("#c9b280")} position={[-6.4, 0.94 + 1.2, -12]} scale={[1.2, 1.8, 1.2]} castShadow />
-          <mesh geometry={UNIT_CONE} material={mat("#8a6a3a")} position={[-6.4, 2.14 + 1.2, -12]} scale={[1.5, 0.9, 1.5]} castShadow />
+          <mesh geometry={UNIT_CYLINDER} material={mat("#c9b280")} position={[-6.4, 3.1, -12]} scale={[1.2, 1.8, 1.2]} castShadow />
+          <mesh geometry={UNIT_CONE} material={mat("#8a6a3a")} position={[-6.4, 4.45, -12]} scale={[1.5, 0.9, 1.5]} castShadow />
           <Llama p={[-5, 2.27, -11]} yaw={0.8} grazing frame={0} />
           <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={0} />
         </group>

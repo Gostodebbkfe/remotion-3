@@ -159,7 +159,7 @@ export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: num
   return (
     <group>
       <Instanced items={ao} geometry={UNIT_BOX} material={mat("#1c2a16", { transparent: true, opacity: 0.24 })} color={null} />
-      <Instanced items={bodies} geometry={UNIT_BOX} material={MAT.rubble} color={null} shadow />
+      <Instanced items={bodies} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow />
       {roofs > 0.02 ? <Instanced items={roofItems} geometry={GABLE} material={MAT.thatch} color={null} shadow /> : null}
     </group>
   );
