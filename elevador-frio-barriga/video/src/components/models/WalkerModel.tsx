@@ -32,6 +32,7 @@ export type WalkerModelProps = {
   frame?: number;
   /** Multiplicador de tamanho global do personagem (padrão 1). */
   modelScale?: number;
+  showGroundShadow?: boolean;
   liftButton?: number;
   yawn?: number;
   icePose?: boolean;
@@ -81,6 +82,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   walkAmp = 0,
   frame = 0,
   modelScale = 1,
+  showGroundShadow = true,
   liftButton = -1,
   yawn = 0,
   icePose = false,
@@ -140,10 +142,10 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   return (
     <group position={position} rotation={[0, yaw, 0]} scale={sTot}>
       {/* Sombra de contato macia no chão */}
-      <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      {showGroundShadow && <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.42, 16]} />
         <meshBasicMaterial color="#050b14" transparent opacity={0.42} depthWrite={false} />
-      </mesh>
+      </mesh>}
 
       {/* Raiz do corpo com bob da caminhada */}
       <group position={[0, bob, 0]}>
