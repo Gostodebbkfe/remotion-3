@@ -13,3 +13,7 @@ out/
 .tools/gstatic-mirror/
 .tools/gstatic.crt
 .tools/gstatic.key
+.tools/piper-voices/
+
+# Artefatos de execução do Python (os .pyc originais do ZIP já rastreados permanecem)
+__pycache__/
