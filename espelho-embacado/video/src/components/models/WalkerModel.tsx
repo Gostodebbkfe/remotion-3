@@ -33,6 +33,7 @@ export type WalkerModelProps = {
   /** Multiplicador de tamanho global do personagem (padrão 1). */
   modelScale?: number;
   pointSky?: number;
+  bathTowel?: boolean;
   showGroundShadow?: boolean;
   liftButton?: number;
   yawn?: number;
@@ -86,6 +87,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   frame = 0,
   modelScale = 1,
   pointSky = 0,
+  bathTowel = false,
   showGroundShadow = true,
   liftButton = -1,
   yawn = 0,
@@ -96,11 +98,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   if (scale <= 0.002) return null;
 
   const isA = variant === "heroA";
-  const jacket = isA ? PALETTE.walkerAJacket : PALETTE.walkerBJacket;
-  const jacketDark = isA ? PALETTE.walkerAJacketDark : PALETTE.walkerBJacketDark;
+  const jacket = bathTowel ? PALETTE.walkerASkin : isA ? PALETTE.walkerAJacket : PALETTE.walkerBJacket;
+  const jacketDark = bathTowel ? "#dfa87f" : isA ? PALETTE.walkerAJacketDark : PALETTE.walkerBJacketDark;
   const jacketTrim = isA ? "#7fd4ff" : "#fff1b8";
-  const pants = isA ? PALETTE.walkerAPants : PALETTE.walkerBPants;
-  const pantsCuff = isA ? "#384b6e" : "#3a4a69";
+  const pants = bathTowel ? PALETTE.walkerASkin : isA ? PALETTE.walkerAPants : PALETTE.walkerBPants;
+  const pantsCuff = bathTowel ? "#d8a47d" : isA ? "#384b6e" : "#3a4a69";
   const shoe = isA ? PALETTE.walkerAShoe : "#3b82f6";
   const skin = isA ? PALETTE.walkerASkin : PALETTE.walkerBSkin;
   const skinShade = isA ? "#dfa87f" : "#c4845a";
@@ -177,7 +179,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
             {/* Tênis detalhado */}
-            <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
               {/* Sola branca */}
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
@@ -203,7 +205,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <boxGeometry args={[0.12, 0.05, 0.06]} />
                 <meshStandardMaterial color="#ffffff" roughness={0.8} flatShading />
               </mesh>
-            </group>
+            </group>}
           </group>
         </group>
 
@@ -226,7 +228,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
-            <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
                 <meshStandardMaterial color="#f1f5f9" roughness={0.75} flatShading />
@@ -247,7 +249,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <boxGeometry args={[0.12, 0.05, 0.06]} />
                 <meshStandardMaterial color="#ffffff" roughness={0.8} flatShading />
               </mesh>
-            </group>
+            </group>}
           </group>
         </group>
 
@@ -266,8 +268,20 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           <meshStandardMaterial color="#d8e0ec" roughness={0.45} metalness={0.3} flatShading />
         </mesh>
 
+        {bathTowel && <group position={[0,.69,.005]}>
+          <mesh castShadow><cylinderGeometry args={[.258,.29,.55,10]} /><meshStandardMaterial color="#f3f6ef" roughness={1} flatShading /></mesh>
+          <mesh position={[0,.235,0]}><cylinderGeometry args={[.265,.265,.075,10]}/><meshStandardMaterial color="#d7e8e3" roughness={1} flatShading/></mesh>
+          <mesh position={[.105,-.005,.255]} rotation={[0,0,-.06]}><boxGeometry args={[.20,.44,.028]}/><meshStandardMaterial color="#e3efeb" roughness={1} flatShading/></mesh>
+          <mesh position={[0,-.205,.272]}><boxGeometry args={[.42,.022,.012]}/><meshStandardMaterial color="#aad6d0" roughness={1}/></mesh>
+          <mesh position={[0,-.162,.272]}><boxGeometry args={[.42,.012,.012]}/><meshStandardMaterial color="#aad6d0" roughness={1}/></mesh>
+        </group>}
         {/* ==================== TORSO + JAQUETA + MOCHILA + BRAÇOS + CABEÇA ==================== */}
         <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, 0]}>
+          {bathTowel ? <group>
+            <mesh position={[0,.29,0]} castShadow><cylinderGeometry args={[.24,.25,.46,10]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
+            <mesh position={[0,.44,0]} castShadow><boxGeometry args={[.49,.18,.28]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
+            <mesh position={[0,.10,.15]}><sphereGeometry args={[.012,8,6]}/><meshStandardMaterial color="#b78364"/></mesh>
+          </group> : <>
           {/* Barra da camiseta clara por baixo da jaqueta */}
           <mesh position={[0, 0.03, 0.01]} castShadow>
             <boxGeometry args={[0.45, 0.07, 0.28]} />
@@ -427,6 +441,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             </group>
           ))}
 
+          </>}
           {/* ==================== BRAÇO ESQUERDO ==================== */}
           {pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
             {/* The ice-holding arm is attached at the original shoulder. */}
