@@ -10,6 +10,7 @@
     "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
     "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
     "quiz-curiosidade-comida": "Quiz Curiosidade · Comida",
+    "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -63,6 +64,13 @@
       ]
     },
     {
+      "pergunta": "O QUE CAUSA AS MARÉS?",
+      "chave": "o que causa as mares",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "O QUE O CORAÇÃO FAZ?",
       "chave": "o que o coracao faz",
       "videos": [
@@ -88,6 +96,13 @@
       "chave": "qual animal dorme de pe",
       "videos": [
         "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL É CONHECIDO COMO REI DA SELVA?",
+      "chave": "qual animal e conhecido como rei da selva",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {
@@ -190,6 +205,20 @@
       ]
     },
     {
+      "pergunta": "QUAL É A CAPITAL DA ARGENTINA?",
+      "chave": "qual e a capital da argentina",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A CAPITAL DO BRASIL?",
+      "chave": "qual e a capital do brasil",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "QUAL É A COR DA BANANA MADURA?",
       "chave": "qual e a cor da banana madura",
       "videos": [
@@ -230,6 +259,13 @@
       "chave": "qual e a maior ave do mundo",
       "videos": [
         "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A MOEDA DO JAPÃO?",
+      "chave": "qual e a moeda do japao",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {
@@ -297,6 +333,20 @@
       ]
     },
     {
+      "pergunta": "QUAL É O MAIOR ESTADO DO BRASIL EM ÁREA?",
+      "chave": "qual e o maior estado do brasil em area",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O MAIOR OCEANO DO MUNDO?",
+      "chave": "qual e o maior oceano do mundo",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "QUAL É O MAIOR OCEANO DO PLANETA?",
       "chave": "qual e o maior oceano do planeta",
       "videos": [
@@ -339,6 +389,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É O PAÍS MAIS POPULOSO DO MUNDO?",
+      "chave": "qual e o pais mais populoso do mundo",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "QUAL É O PLANETA MAIS FRIO DO SISTEMA SOLAR?",
       "chave": "qual e o planeta mais frio do sistema solar",
       "videos": [
@@ -357,6 +414,13 @@
       "chave": "qual e o satelite natural da terra",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL EMPRESA CRIOU O WINDOWS?",
+      "chave": "qual empresa criou o windows",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {
@@ -385,6 +449,13 @@
       "chave": "qual inseto produz mel",
       "videos": [
         "quiz-curiosidade-animais"
+      ]
+    },
+    {
+      "pergunta": "QUAL INSTRUMENTO TEM TECLAS PRETAS E BRANCAS?",
+      "chave": "qual instrumento tem teclas pretas e brancas",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {
@@ -470,6 +541,13 @@
       "chave": "quantas camaras tem o coracao",
       "videos": [
         "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS CORDAS TEM UM VIOLÃO?",
+      "chave": "quantas cordas tem um violao",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {
@@ -643,6 +721,20 @@
       ]
     },
     {
+      "pergunta": "QUANTOS BITS TEM UM BYTE?",
+      "chave": "quantos bits tem um byte",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS CENTAVOS TEM UM REAL?",
+      "chave": "quantos centavos tem um real",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "QUANTOS CENTÍMETROS TEM UM METRO?",
       "chave": "quantos centimetros tem um metro",
       "videos": [
@@ -771,6 +863,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS PONTOS VALE UMA CESTA DE TRÊS NO BASQUETE?",
+      "chave": "quantos pontos vale uma cesta de tres no basquete",
+      "videos": [
+        "quiz-curiosidade-variados"
+      ]
+    },
+    {
       "pergunta": "QUANTOS SEGUNDOS TEM UM MINUTO?",
       "chave": "quantos segundos tem um minuto",
       "videos": [
@@ -789,6 +888,13 @@
       "chave": "quem criou a relatividade",
       "videos": [
         "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUEM PINTOU A MONA LISA?",
+      "chave": "quem pintou a mona lisa",
+      "videos": [
+        "quiz-curiosidade-variados"
       ]
     },
     {

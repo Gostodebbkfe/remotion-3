@@ -58,6 +58,7 @@ PROJETOS = {
     "quiz-curiosidade-corpo": "Quiz Curiosidade · Corpo Humano",
     "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
     "quiz-curiosidade-comida": "Quiz Curiosidade · Comida",
+    "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
 }
 
 

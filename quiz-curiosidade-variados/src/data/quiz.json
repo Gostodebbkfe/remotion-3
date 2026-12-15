@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "TEMAS VARIADOS"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "BRASIL",
+          "text": "QUAL É A CAPITAL DO BRASIL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "RIO DE JANEIRO"
+            },
+            {
+              "key": "B",
+              "text": "SÃO PAULO"
+            },
+            {
+              "key": "C",
+              "text": "BRASÍLIA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é a capital do Brasil?"
+        },
+        {
+          "category": "MÚSICA",
+          "text": "QUANTAS CORDAS TEM UM VIOLÃO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "7"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas cordas tem um violão?"
+        },
+        {
+          "category": "DINHEIRO",
+          "text": "QUANTOS CENTAVOS TEM UM REAL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "100"
+            },
+            {
+              "key": "B",
+              "text": "10"
+            },
+            {
+              "key": "C",
+              "text": "50"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantos centavos tem um real?"
+        },
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUAL EMPRESA CRIOU O WINDOWS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "GOOGLE"
+            },
+            {
+              "key": "B",
+              "text": "APPLE"
+            },
+            {
+              "key": "C",
+              "text": "MICROSOFT"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual empresa criou o Windows?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL ANIMAL É CONHECIDO COMO REI DA SELVA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEÃO"
+            },
+            {
+              "key": "B",
+              "text": "TIGRE"
+            },
+            {
+              "key": "C",
+              "text": "LOBO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual animal é conhecido como rei da selva?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "TECNOLOGIA",
+          "text": "QUANTOS BITS TEM UM BYTE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "8"
+            },
+            {
+              "key": "C",
+              "text": "16"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos bits tem um byte?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL É A CAPITAL DA ARGENTINA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SANTIAGO"
+            },
+            {
+              "key": "B",
+              "text": "LIMA"
+            },
+            {
+              "key": "C",
+              "text": "BUENOS AIRES"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é a capital da Argentina?"
+        },
+        {
+          "category": "ESPORTE",
+          "text": "QUANTOS PONTOS VALE UMA CESTA DE TRÊS NO BASQUETE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos pontos vale uma cesta de três no basquete?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL É A MOEDA DO JAPÃO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "IENE"
+            },
+            {
+              "key": "B",
+              "text": "WON"
+            },
+            {
+              "key": "C",
+              "text": "YUAN"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a moeda do Japão?"
+        },
+        {
+          "category": "MÚSICA",
+          "text": "QUAL INSTRUMENTO TEM TECLAS PRETAS E BRANCAS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "FLAUTA"
+            },
+            {
+              "key": "B",
+              "text": "PIANO"
+            },
+            {
+              "key": "C",
+              "text": "VIOLÃO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual instrumento tem teclas pretas e brancas?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL É O MAIOR OCEANO DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ATLÂNTICO"
+            },
+            {
+              "key": "B",
+              "text": "PACÍFICO"
+            },
+            {
+              "key": "C",
+              "text": "ÍNDICO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o maior oceano do mundo?"
+        },
+        {
+          "category": "ARTE",
+          "text": "QUEM PINTOU A MONA LISA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEONARDO DA VINCI"
+            },
+            {
+              "key": "B",
+              "text": "VAN GOGH"
+            },
+            {
+              "key": "C",
+              "text": "PICASSO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem pintou a Mona Lisa?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL É O PAÍS MAIS POPULOSO DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CHINA"
+            },
+            {
+              "key": "B",
+              "text": "ÍNDIA"
+            },
+            {
+              "key": "C",
+              "text": "ESTADOS UNIDOS"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o país mais populoso do mundo?"
+        },
+        {
+          "category": "NATUREZA",
+          "text": "O QUE CAUSA AS MARÉS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A LUA"
+            },
+            {
+              "key": "B",
+              "text": "O VENTO"
+            },
+            {
+              "key": "C",
+              "text": "O SOL"
+            }
+          ],
+          "answer": "A",
+          "vo": "O que causa as marés?"
+        },
+        {
+          "category": "BRASIL",
+          "text": "QUAL É O MAIOR ESTADO DO BRASIL EM ÁREA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "PARÁ"
+            },
+            {
+              "key": "B",
+              "text": "MATO GROSSO"
+            },
+            {
+              "key": "C",
+              "text": "AMAZONAS"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o maior estado do Brasil em área?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}
