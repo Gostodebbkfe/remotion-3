@@ -14,6 +14,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-bobas/`](./quiz-curiosidade-bobas) | **Quiz Curiosidade · Temas Bobos** — bordão longo no gancho, recado na virada do nível 1 pro 2 e **12 perguntas** bobas de 4 s (5/4/3) | 75,5 s |
 | [`quiz-curiosidade-comida/`](./quiz-curiosidade-comida) | **Quiz Curiosidade · Comida** — formato padrão da série (gancho curto, 12 perguntas de 3 s, 3/4/5) sobre comida e bebida | 60 s |
 | [`quiz-curiosidade-variados/`](./quiz-curiosidade-variados) | **Quiz Curiosidade · Temas Variados (vol. 2)** — primeiro no formato novo: **15 perguntas** (5 por nível) de assuntos misturados | 71,5 s |
+| [`quiz-curiosidade-geral/`](./quiz-curiosidade-geral) | **Quiz Curiosidade · Temas Variados (vol. 3)** — 15 perguntas (5 por nível) de assuntos misturados, do calendário à história | 71,5 s |
 | [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série

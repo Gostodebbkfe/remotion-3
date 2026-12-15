@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "TEMAS VARIADOS"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "CALENDÁRIO",
+          "text": "QUAL É O PRIMEIRO MÊS DO ANO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "JANEIRO"
+            },
+            {
+              "key": "B",
+              "text": "FEVEREIRO"
+            },
+            {
+              "key": "C",
+              "text": "DEZEMBRO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o primeiro mês do ano?"
+        },
+        {
+          "category": "MATEMÁTICA",
+          "text": "QUANTAS FACES TEM UM CUBO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas faces tem um cubo?"
+        },
+        {
+          "category": "TRANSPORTE",
+          "text": "QUAL MEIO DE TRANSPORTE ANDA NOS TRILHOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "TREM"
+            },
+            {
+              "key": "B",
+              "text": "ÔNIBUS"
+            },
+            {
+              "key": "C",
+              "text": "NAVIO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual meio de transporte anda nos trilhos?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "EM QUE PAÍS FICA A TORRE EIFFEL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ITÁLIA"
+            },
+            {
+              "key": "B",
+              "text": "INGLATERRA"
+            },
+            {
+              "key": "C",
+              "text": "FRANÇA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Em que país fica a Torre Eiffel?"
+        },
+        {
+          "category": "ESPORTE",
+          "text": "QUANTOS TEMPOS TEM UMA PARTIDA DE FUTEBOL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "3"
+            },
+            {
+              "key": "C",
+              "text": "4"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantos tempos tem uma partida de futebol?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL É O MAIOR PAÍS DA AMÉRICA DO SUL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "BRASIL"
+            },
+            {
+              "key": "B",
+              "text": "ARGENTINA"
+            },
+            {
+              "key": "C",
+              "text": "PERU"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o maior país da América do Sul?"
+        },
+        {
+          "category": "LIVROS",
+          "text": "QUEM ESCREVEU DOM CASMURRO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "JORGE AMADO"
+            },
+            {
+              "key": "B",
+              "text": "MACHADO DE ASSIS"
+            },
+            {
+              "key": "C",
+              "text": "CLARICE LISPECTOR"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quem escreveu Dom Casmurro?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL É O SÍMBOLO QUÍMICO DO OURO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AU"
+            },
+            {
+              "key": "B",
+              "text": "AG"
+            },
+            {
+              "key": "C",
+              "text": "FE"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o símbolo químico do ouro?"
+        },
+        {
+          "category": "ESPORTE",
+          "text": "QUANTOS JOGADORES TEM UM TIME DE VÔLEI EM QUADRA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "7"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos jogadores tem um time de vôlei em quadra?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL ANIMAL PÕE OVO E TEM PELO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "PATO"
+            },
+            {
+              "key": "B",
+              "text": "GALINHA"
+            },
+            {
+              "key": "C",
+              "text": "ORNITORRINCO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual animal põe ovo e tem pelo?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ESPAÇO",
+          "text": "QUANTAS LUAS TEM MARTE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas luas tem Marte?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL GÁS A GENTE RESPIRA PARA VIVER?",
+          "options": [
+            {
+              "key": "A",
+              "text": "HIDROGÊNIO"
+            },
+            {
+              "key": "B",
+              "text": "OXIGÊNIO"
+            },
+            {
+              "key": "C",
+              "text": "HÉLIO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual gás a gente respira para viver?"
+        },
+        {
+          "category": "HISTÓRIA",
+          "text": "EM QUE ANO O HOMEM PISOU NA LUA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "1969"
+            },
+            {
+              "key": "B",
+              "text": "1959"
+            },
+            {
+              "key": "C",
+              "text": "1979"
+            }
+          ],
+          "answer": "A",
+          "vo": "Em que ano o homem pisou na Lua?"
+        },
+        {
+          "category": "IDIOMAS",
+          "text": "QUAL IDIOMA TEM MAIS FALANTES NATIVOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "INGLÊS"
+            },
+            {
+              "key": "B",
+              "text": "MANDARIM"
+            },
+            {
+              "key": "C",
+              "text": "ESPANHOL"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual idioma tem mais falantes nativos?"
+        },
+        {
+          "category": "HISTÓRIA",
+          "text": "QUEM DESCOBRIU O BRASIL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CRISTÓVÃO COLOMBO"
+            },
+            {
+              "key": "B",
+              "text": "VASCO DA GAMA"
+            },
+            {
+              "key": "C",
+              "text": "PEDRO ÁLVARES CABRAL"
+            }
+          ],
+          "answer": "C",
+          "vo": "Quem descobriu o Brasil?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}

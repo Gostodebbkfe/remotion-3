@@ -11,6 +11,7 @@
     "quiz-curiosidade-bobas": "Quiz Curiosidade · Temas Bobos",
     "quiz-curiosidade-comida": "Quiz Curiosidade · Comida",
     "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
+    "quiz-curiosidade-geral": "Quiz Curiosidade · Temas Variados (vol. 3)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -40,6 +41,20 @@
       "chave": "em qual planeta a gente mora",
       "videos": [
         "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "EM QUE ANO O HOMEM PISOU NA LUA?",
+      "chave": "em que ano o homem pisou na lua",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
+      "pergunta": "EM QUE PAÍS FICA A TORRE EIFFEL?",
+      "chave": "em que pais fica a torre eiffel",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
@@ -118,6 +133,13 @@
       "videos": [
         "quiz-do-senku-2",
         "quiz-curiosidade"
+      ]
+    },
+    {
+      "pergunta": "QUAL ANIMAL PÕE OVO E TEM PELO?",
+      "chave": "qual animal poe ovo e tem pelo",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
@@ -361,6 +383,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É O MAIOR PAÍS DA AMÉRICA DO SUL?",
+      "chave": "qual e o maior pais da america do sul",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUAL É O MAIOR PLANETA DO SISTEMA SOLAR?",
       "chave": "qual e o maior planeta do sistema solar",
       "videos": [
@@ -410,10 +439,24 @@
       ]
     },
     {
+      "pergunta": "QUAL É O PRIMEIRO MÊS DO ANO?",
+      "chave": "qual e o primeiro mes do ano",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUAL É O SATÉLITE NATURAL DA TERRA?",
       "chave": "qual e o satelite natural da terra",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O SÍMBOLO QUÍMICO DO OURO?",
+      "chave": "qual e o simbolo quimico do ouro",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
@@ -431,6 +474,13 @@
       ]
     },
     {
+      "pergunta": "QUAL GÁS A GENTE RESPIRA PARA VIVER?",
+      "chave": "qual gas a gente respira para viver",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUAL GÁS A PLANTA ABSORVE?",
       "chave": "qual gas a planta absorve",
       "videos": [
@@ -445,6 +495,13 @@
       ]
     },
     {
+      "pergunta": "QUAL IDIOMA TEM MAIS FALANTES NATIVOS?",
+      "chave": "qual idioma tem mais falantes nativos",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUAL INSETO PRODUZ MEL?",
       "chave": "qual inseto produz mel",
       "videos": [
@@ -456,6 +513,13 @@
       "chave": "qual instrumento tem teclas pretas e brancas",
       "videos": [
         "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUAL MEIO DE TRANSPORTE ANDA NOS TRILHOS?",
+      "chave": "qual meio de transporte anda nos trilhos",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
@@ -579,6 +643,13 @@
       ]
     },
     {
+      "pergunta": "QUANTAS FACES TEM UM CUBO?",
+      "chave": "quantas faces tem um cubo",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUANTAS FACES TEM UMA NOTA DE DINHEIRO?",
       "chave": "quantas faces tem uma nota de dinheiro",
       "videos": [
@@ -604,6 +675,13 @@
       "chave": "quantas letras tem a palavra sol",
       "videos": [
         "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS LUAS TEM MARTE?",
+      "chave": "quantas luas tem marte",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
@@ -813,6 +891,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS JOGADORES TEM UM TIME DE VÔLEI EM QUADRA?",
+      "chave": "quantos jogadores tem um time de volei em quadra",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUANTOS LADOS TEM UM TRIÂNGULO?",
       "chave": "quantos lados tem um triangulo",
       "videos": [
@@ -877,6 +962,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS TEMPOS TEM UMA PARTIDA DE FUTEBOL?",
+      "chave": "quantos tempos tem uma partida de futebol",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
       "pergunta": "QUE ELEMENTO TEM SÍMBOLO Fe?",
       "chave": "que elemento tem simbolo fe",
       "videos": [
@@ -888,6 +980,20 @@
       "chave": "quem criou a relatividade",
       "videos": [
         "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUEM DESCOBRIU O BRASIL?",
+      "chave": "quem descobriu o brasil",
+      "videos": [
+        "quiz-curiosidade-geral"
+      ]
+    },
+    {
+      "pergunta": "QUEM ESCREVEU DOM CASMURRO?",
+      "chave": "quem escreveu dom casmurro",
+      "videos": [
+        "quiz-curiosidade-geral"
       ]
     },
     {
