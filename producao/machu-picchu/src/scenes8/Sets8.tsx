@@ -232,48 +232,52 @@ export const Subsolo8: React.FC = () => {
   const LAY: [string, number][] = [["#6b4a2f", 0], ["#c9b280", 1], ["#8d9299", 2], ["#4a3a2c", 3]];
   return (
     <group>
-      <Ground r={24} skirt={18} top={mat(PALETTE.soil)} />
-      {/* trincheira: camadas deslizam para dentro, de baixo para cima */}
+      {/* cut-away: laje distante (topo 0) + degrau do lado da câmera (topo -5,2); trincheira aberta entre eles */}
+      <mesh geometry={UNIT_BOX} material={mat(PALETTE.soil)} position={[0, -4, -13.6]} scale={[48, 8, 20.8]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={MAT.grass} position={[0, 0.07, -6.1]} scale={[36, 0.14, 5.8]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={mat(PALETTE.soil)} position={[0, -10, 13.6]} scale={[48, 8, 20.8]} receiveShadow />
+      {/* piso da trincheira */}
+      <mesh geometry={UNIT_BOX} material={mat(PALETTE.soil)} position={[0, -7.3, -0.4]} scale={[20, 0.7, 7.2]} receiveShadow />
+      {/* camadas deslizam para dentro, de baixo para cima */}
       {LAY.map(([c, i]) => {
         const k = clamp(layers * 4.5 - (3 - i) * 0.85, 0, 1);
         const x = lerp(-30, 0, k);
         return (
-          <mesh key={i} geometry={UNIT_BOX} material={mat(c)} position={[x, -0.9 - i * 1.5, -2]} scale={[18, 1.4, 6]} receiveShadow />
+          <mesh key={i} geometry={UNIT_BOX} material={mat(c)} position={[x, -0.9 - i * 1.5, -1]} scale={[18, 1.4, 6]} receiveShadow />
         );
       })}
-      {/* brita vertida na camada 3 (cai e assenta) */}
+      {/* brita vertida sobre as camadas (cai e assenta) */}
       <Instanced
         items={Array.from({ length: 12 }, (_, i) => {
           const u = clamp(pour * 1.6 - i * 0.08, 0, 1);
           const y = lerp(0.4, -3.6 - (i % 3) * 0.35, u);
-          return { p: [-7 + (i % 6) * 2.8 + rand(`g8${i}`) * 0.8, y, -1.4 + (i % 2) * 1.2], s: [0.5, 0.4, 0.4], r: [0, i * 0.6, 0], c: i % 2 ? "#9aa0a6" : "#7d848b" };
+          return { p: [-3.5 + (i % 6) * 1.4 + rand(`g8${i}`) * 0.5, y, -2.4 + (i % 2) * 1.2], s: [0.5, 0.4, 0.4], r: [0, i * 0.6, 0], c: i % 2 ? "#9aa0a6" : "#7d848b" };
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
       />
       {/* dreno na base com água correndo */}
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.4, 1.6]} scale={[16, 0.3, 1.4]} />
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.0, 0.95]} scale={[16, 0.7, 0.18]} />
-      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.0, 2.25]} scale={[16, 0.7, 0.18]} />
+      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.8, 0.6]} scale={[16, 0.3, 1.4]} />
+      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, -0.05]} scale={[16, 0.7, 0.18]} />
+      <mesh geometry={UNIT_BOX} material={MAT.stone} position={[0, -6.45, 1.25]} scale={[16, 0.7, 0.18]} />
       {[0, 1, 2].map((i) => {
-        const u = clamp(pour * 1.3 - i * 0.25, 0, 1);
-        return <mesh key={i} geometry={UNIT_BOX} material={MAT.water} position={[lerp(-7, 7, u), -6.15, 1.6]} scale={[0.8, 0.22, 0.8]} />;
+        const u = pour > 0.9 ? (frame * 0.006 + i / 3) % 1 : clamp(pour * 1.3 - i * 0.25, 0, 1);
+        return <mesh key={i} geometry={UNIT_BOX} material={MAT.water} position={[lerp(-8, 8, u), -6.6, 0.6]} scale={[0.8, 0.22, 0.8]} />;
       })}
-      {/* sapê: dois operários socam as camadas (agentes do assentamento) */}
-      <Walker pts={[[-9, 0.05, 2.6], [-9, 0.05, 2.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={layers > 0.05 && layers < 0.95 ? 1 : 0} rate={1.5} opacity={clamp(layers * 5, 0, 1)} />
-      <Walker pts={[[9, 0.05, 2.6], [9, 0.05, 2.6]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={pour > 0.05 && pour < 0.95 ? 1 : 0} rate={1.4} opacity={clamp(pour * 5, 0, 1)} />
-      {/* a pedra-herói espera no trenó, à direita, com um guardião */}
-      <group position={[13, 0.05, 3]}>
+      {/* sapê: dois operários socam as camadas, em pé no degrau do lado da câmera */}
+      <Walker pts={[[-2.5, -5.95, 4.6], [-2.5, -5.95, 4.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={clamp(layers * 5, 0, 1)} />
+      <Walker pts={[[2.5, -5.95, 4.6], [2.5, -5.95, 4.6]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={clamp(pour * 5, 0, 1)} />
+      {/* a pedra-herói espera no trenó, sobre a laje distante, com um guardião */}
+      <group position={[3, 0.05, -5]}>
         <mesh geometry={UNIT_BOX} material={mat("#6b4a2f")} position={[0, 0.1, 0]} scale={[3.2, 0.16, 2.2]} />
         <HeroBlock8 p={[0, 1.05, 0]} r={[0, -0.4, 0]} s={0.9} />
         <Walker pts={[[2.4, 0.05, 1.4], [2.4, 0.05, 1.4]]} u={0} color="#7a4a22" mode="walk" ph={0.5} rate={1} moving={0} />
       </group>
-      {/* tampa de relva só nas bordas (corte aberto para a câmera) + estacas */}
-      <mesh geometry={UNIT_BOX} material={MAT.grass} position={[0, 0.07, 4.6]} scale={[18, 0.14, 3]} receiveShadow />
-      {[-8, -5].map((x, i) => (
-        <mesh key={i} geometry={UNIT_CYLINDER} material={mat("#6b4a2f")} position={[x, 0.6, 5.2]} scale={[0.07, 1.1, 0.07]} />
+      {/* estacas + corda e ferramentas no degrau */}
+      {[-3, 0].map((x, i) => (
+        <mesh key={i} geometry={UNIT_CYLINDER} material={mat("#6b4a2f")} position={[x, -5.4, 5.2]} scale={[0.07, 1.1, 0.07]} />
       ))}
-      <Instanced items={[segment([-8, 1.02, 5.2] as Vec3, [-5, 1.02, 5.2] as Vec3, 0.03)]} geometry={UNIT_CYLINDER} material={mat("#5a4632")} color={null} />
-      <ToolCluster8 p={[5, 0.14, 5]} yaw={-0.4} />
+      <Instanced items={[segment([-3, -4.78, 5.2] as Vec3, [0, -4.78, 5.2] as Vec3, 0.03)]} geometry={UNIT_CYLINDER} material={mat("#5a4632")} color={null} />
+      <ToolCluster8 p={[-3, -5.86, 6.4]} yaw={-0.4} />
       <Foreground8 seed="s8f" />
     </group>
   );
@@ -408,12 +412,17 @@ export const Cidade8: React.FC = () => {
 export const Silencio8: React.FC = () => {
   const frame = useGFrame(6);
   const veg = clamp(track8("veg.t", frame, 0), 0, 1);
+  const exit = clamp(track8("exit.t", frame, 0), 0, 1);
   return (
     <group>
       <Ground r={34} skirt={22} />
       <LayerRidges8 />
       <CityCore8 frame={frame} veg={veg} abandono flow={1} grow={1} />
       <Birds8 frame={frame} n={3} y={12 + veg * 6} />
+      {/* êxodo: últimos moradores descem o caminho, perto da câmera */}
+      <Walker pts={[[-4, 0.05, 9], [12, 0.05, 13]]} u={clamp(exit * 1.2 - 0.05, 0, 1)} color="#6a4a3a" mode="walk" ph={0.1} rate={1.1} opacity={clamp(exit * 6, 0, 1)} />
+      <Walker pts={[[-6, 0.05, 11], [10, 0.05, 15]]} u={clamp(exit * 1.2 - 0.25, 0, 1)} color="#4a3a5a" mode="walk" ph={0.6} rate={1.0} opacity={clamp(exit * 6 - 1, 0, 1)} />
+      <Llama p={[-2, 0.05, 12]} yaw={1.2} grazing={false} frame={frame} />
       <Foreground8 seed="s8g" />
     </group>
   );
@@ -435,13 +444,13 @@ export const Hoje8: React.FC = () => {
           <mesh key={i} geometry={UNIT_CYLINDER} material={mat("#6b4a2f")} position={[x, 1.7, 0]} scale={[0.1, 3.4, 0.1]} castShadow />
         ))}
         <mesh geometry={UNIT_BOX} material={mat("#8a6a3a")} position={[0, 2.4, 0]} scale={[3.5, 0.1, 0.5]} castShadow />
-        <Walker pts={[[0, 2.5, 0], [0, 2.5, 0]]} u={0} color="#38507a" mode="hammer" ph={0.3} moving={1} rate={1.2} opacity={clamp((local - 30) / 40, 0, 1)} />
+        <Walker pts={[[0, 2.5, 0], [0, 2.5, 0]]} u={0} color="#38507a" mode="hammer" ph={0.3} moving={1} rate={1.2} opacity={clamp((local - 6) / 40, 0, 1)} />
       </group>
       {/* fila de visitantes passando + fotógrafo mirando a parede */}
       {[0, 1, 2, 3, 4].map((i) => (
-        <Walker key={i} pts={[[-14, 0.05, 5 + (i % 2) * 1.2], [14, 0.05, 5 + (i % 2) * 1.2]]} u={clamp(crowd * 1.1 - i * 0.09, 0, 1)} color={["#38507a", "#7a3850", "#3a6a5a", "#5a4a6a", "#6a5a3a"][i]} mode="walk" ph={i * 0.35} rate={1.4} />
+        <Walker key={i} pts={[[-6, 0.05, 5 + (i % 2) * 1.2], [16, 0.05, 5 + (i % 2) * 1.2]]} u={clamp(0.35 + crowd * 1.05 - i * 0.1, 0, 1)} color={["#38507a", "#7a3850", "#3a6a5a", "#5a4a6a", "#6a5a3a"][i]} mode="walk" ph={i * 0.35} rate={1.4} />
       ))}
-      <Walker pts={[[4, 0.05, 7.6], [4, 0.05, 7.6]]} u={0} color="#507a38" mode="photo" ph={0.4} rate={1} opacity={clamp((local - 50) / 40, 0, 1)} />
+      <Walker pts={[[4, 0.05, 7.6], [4, 0.05, 7.6]]} u={0} color="#507a38" mode="photo" ph={0.4} rate={1} opacity={clamp((local - 18) / 40, 0, 1)} />
       <Llama p={[-9, 0.05, 6]} yaw={0.7} grazing frame={0} />
       {[[-7, 8.4], [8, 9.2]].map(([x, z], i) => (
         <group key={i}>

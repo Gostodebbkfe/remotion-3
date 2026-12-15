@@ -1,7 +1,7 @@
 // MainSequenceV8.tsx — PROJETO v8 "A jornada de uma pedra": sets fechados por cena +
 // crossfade de FADE8 quadros, camadas 2D globais (badges em fade, legendas palavra-a-palavra,
 // grade) e trilha. Cortes vêm de scenes8 (derivados da VO real).
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Soundtrack7 } from "./audio/Soundtrack7";
 import { AnimatedCaptions8 } from "./components/AnimatedCaptions8";
 import { BadgeLayer } from "./components/TechnicalBadge";
@@ -13,7 +13,10 @@ import { DURATION } from "./utils/timing";
 
 const SETS8 = [Crista8, Pedreira8, Viagem8, Subsolo8, Parede8, Cidade8, Silencio8, Hoje8];
 
-export const MainSequenceV8: React.FC = () => (
+export const MainSequenceV8: React.FC = () => {
+  const rootFrame = useCurrentFrame(); // frame GLOBAL real: o crossfade não depende de semântica de Sequence
+  const opOf = (i: number) => (i === 0 ? 1 : Math.max(0, Math.min(1, (rootFrame - scenes8[i].startFrame) / FADE8)));
+  return (
   <AbsoluteFill style={{ backgroundColor: "#9fc3e3" }}>
     <Background8 />
     {scenes8.map((sc, i) => {
@@ -24,7 +27,7 @@ export const MainSequenceV8: React.FC = () => (
       return (
         <Sequence key={sc.id} name={sc.id} from={from} durationInFrames={dur}>
           <Sequence name={`${sc.id} · set`} from={i === 0 ? 0 : FADE8} durationInFrames={sc.durationInFrames + tail} layout="none">
-            <SceneSet8 i={i}>
+            <SceneSet8 i={i} op={opOf(i)}>
               <Set />
             </SceneSet8>
           </Sequence>
@@ -44,4 +47,5 @@ export const MainSequenceV8: React.FC = () => (
     <FadeOut8 />
     <Soundtrack7 />
   </AbsoluteFill>
-);
+  );
+};

@@ -11,7 +11,7 @@ export type ScenePlan8 = {
   highlights: string[]; captions: CaptionBlock[]; audioCues: AudioCue[];
 };
 
-export const FADE8 = 12;
+export const FADE8 = 24; // dissolve linear de 0,8 s: pares de alto contraste sem degrau final
 
 const NARR: Record<VoKey, string> = {
   s1: "Entre dois abismos, no ombro de uma montanha, existe uma cidade que não devia existir. Quem colocou cada pedra dela no lugar?",
@@ -60,7 +60,7 @@ export const scenes8: ScenePlan8[] = [
   mk(6, "silencio", "s7", [lin("veg.t", 30, 260, 0, 1), lin("exit.t", 60, 300, 0, 1)],
     [badge("~1550: A CIDADE ESVAZIA", "warning", 2.0), badge("A FLORESTA GUARDA", "info", 6.8)],
     ["SÉCULO", "SILÊNCIO", "FLORESTA", "PAREDES", "CIDADE", "PEDRA"], "deriva lenta, céu fechando"),
-  mk(7, "hoje", "s8", [lin("crowd.t", 20, 300, 0, 1)],
+  mk(7, "hoje", "s8", [lin("crowd.t", 8, 300, 0, 1)],
     [badge("NUNCA FOI MAGIA", "positive", 0.3, { size: "large" }), badge("PATRIMÔNIO MUNDIAL", "info", 5.2, { subtitle: "engenharia que ainda funciona" })],
     ["MAGIA", "MUNDO", "AULA", "ENGENHARIA", "PEDRA"], "push-in final na parede"),
 ];

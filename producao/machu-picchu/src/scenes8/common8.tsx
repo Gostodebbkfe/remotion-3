@@ -1,9 +1,9 @@
 // common8.tsx — núcleo v8: canvas 1×+MSAA por cena, céu com clima por cena (amanhecer →
 // tempestade → dourado), sol em disco, névoa SEM chuva/clarão, grade e fade reaproveitados.
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { clamp } from "../utils/animation";
 import { DURATION } from "../utils/timing";
-import { scenes8, FADE8, type ScenePlan8 } from "../data/scenesV8";
+import { scenes8, type ScenePlan8 } from "../data/scenesV8";
 import { cameraPoseAt8 } from "../utils/camera8";
 import { SsaaCanvas } from "../components/SsaaCanvas";
 import { usePose } from "../components/CameraController";
@@ -31,9 +31,7 @@ export const SceneCamera8: React.FC<{ i: number }> = ({ i }) => {
   return null;
 };
 
-export const SceneSet8: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
-  const local = useCurrentFrame();
-  const op = interpolate(local, [0, FADE8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+export const SceneSet8: React.FC<{ i: number; op: number; children: React.ReactNode }> = ({ i, op, children }) => {
   return (
     <AbsoluteFill style={{ opacity: i === 0 ? 1 : op }}>
       <SsaaCanvas>
