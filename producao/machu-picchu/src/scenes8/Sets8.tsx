@@ -100,11 +100,12 @@ export const Crista8: React.FC = () => {
         <group>
           <mesh geometry={UNIT_CYLINDER} material={mat("#c9b280")} position={[-6.4, 3.1, -12]} scale={[1.2, 1.8, 1.2]} castShadow />
           <mesh geometry={UNIT_CONE} material={mat("#8a6a3a")} position={[-6.4, 4.45, -12]} scale={[1.5, 0.9, 1.5]} castShadow />
-          <Llama p={[-5, 2.27, -11]} yaw={0.8} grazing frame={0} />
-          <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={0} />
+          <Llama p={[-5, 2.27, -11]} yaw={0.8} grazing frame={frame} />
+          <Llama p={[6, 2.27, -11.4]} yaw={-0.6} grazing frame={frame} />
         </group>
       ) : null}
       <Walker pts={[[-6, 2.27, -10.2], [6, 2.27, -10.2]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
+          <Walker pts={[[-6.4, 2.27, -12], [-1, 2.27, -12.8]]} u={shuttleOf(frame + 90, 260)} color="#8f3b2c" mode="carry" ph={0.7} rate={1.0} opacity={clamp(cityOn * 6 - 2, 0, 1)} />
       <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
@@ -130,8 +131,8 @@ export const Pedreira8: React.FC = () => {
       <HeroBlock8 p={[-2.2 + hx, 0.85, -5.4]} r={[0, 0.25, 0]} />
       {/* três cinzeladores (visíveis desde o 1º quadro) + mestre apontando */}
       <Walker pts={[[-0.4, 0.05, -3.6], [-0.4, 0.05, -3.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.5} />
-      <Walker pts={[[-2.6, 0.05, -3.2], [-2.6, 0.05, -3.2]]} u={0} color="#8f3b2c" mode="hammer" ph={0.6} moving={1} rate={0.45} />
-      <Walker pts={[[-4.6, 0.05, -4.2], [-4.6, 0.05, -4.2]]} u={0} color="#96492f" mode="hammer" ph={0.9} moving={1} rate={0.4} />
+      <Walker pts={[[-2.6, 0.05, -3.2], [-6.6, 0.05, 1.6]]} u={shuttleOf(frame + 40, 200)} color="#8f3b2c" mode="carry" ph={0.6} rate={1.0} opacity={clamp(cut * 4, 0, 1)} />
+      <Walker pts={[[-4.6, 0.05, -4.2], [-7.6, 0.05, 0.8]]} u={shuttleOf(frame + 130, 230)} color="#96492f" mode="carry" ph={0.9} rate={0.95} opacity={clamp(cut * 4 - 0.3, 0, 1)} />
       <Walker pts={[[2.6, 0.05, -3.4], [2.6, 0.05, -3.4]]} u={0} color="#7a4a22" mode="photo" ph={0.4} rate={0.4} opacity={clamp(cut * 4, 0, 1)} />
       <Walker pts={[[-11, 0.05, 6.5], [11, 0.05, 7.5]]} u={clamp(frame / 360, 0, 1)} color="#4a3a2a" mode="walk" ph={0.15} rate={1.1} />
       {/* lascas pipocam no corte; pó opaco sobe e some */}
@@ -178,8 +179,8 @@ export const Pedreira8: React.FC = () => {
             position={[-0.6 + i * 1.1, 0.16, lerp(-2.4, -3.9, k)]} scale={[0.16, 2.2, 0.16]} castShadow />
         );
       })}
-      <Walker pts={[[1.4, 0.05, -2.6], [1.4, 0.05, -2.6]]} u={0} color="#a3562b" mode="carry" ph={0.5} moving={rollers > 0.05 && rollers < 0.95 ? 1 : 0} rate={1.4} opacity={clamp(rollers * 4, 0, 1)} />
-      <Walker pts={[[0.2, 0.05, -2.2], [0.2, 0.05, -2.2]]} u={0} color="#7a4a22" mode="carry" ph={0.8} moving={rollers > 0.1 && rollers < 0.9 ? 1 : 0} rate={1.3} opacity={clamp(rollers * 4 - 0.5, 0, 1)} />
+      <Walker pts={[[1.4, 0.05, -2.6], [1.4, 0.05, -2.6]]} u={0} color="#a3562b" mode="carry" ph={0.5} rate={1.4} opacity={clamp(rollers * 4, 0, 1)} />
+      <Walker pts={[[0.2, 0.05, -2.2], [0.2, 0.05, -2.2]]} u={0} color="#7a4a22" mode="carry" ph={0.8} rate={1.3} opacity={clamp(rollers * 4 - 0.5, 0, 1)} />
       <ToolCluster8 p={[3.4, 0.02, -4.6]} yaw={0.6} />
       <Birds8 frame={frame} y={13} />
       <Foreground8 seed="p8f" />
@@ -249,6 +250,8 @@ export const Viagem8: React.FC = () => {
       {[0, 1, 2, 3].map((i) => (
         <Walker key={i} pts={DRAG} u={clamp(drag + 0.05 + i * 0.035, 0, 1)} color={["#8f3b2c", "#a3562b", "#7a4a22", "#96492f"][i]} mode="carry" ph={i * 0.4} rate={1.1} opacity={clamp((drag - 0.02) * 40, 0, 1) * (1 - clamp((drag - 0.9) * 10, 0, 1))} />
       ))}
+      {/* ultimeiro sobe com a cena já fechando e espera no topo (para de andar ao chegar) */}
+      <Walker pts={DRAG} u={clamp(drag * 5.58 - 4.63, 0, 0.85)} color="#7a3850" mode="carry" ph={0.15} rate={0.75} opacity={clamp((drag - 0.86) * 30, 0, 1)} />
       {[0, 1].map((i) => (
         <Walker key={`e${i}`} pts={DRAG} u={clamp(drag - 0.06 - i * 0.04, 0, 1)} color={["#5d3a2a", "#7a3850"][i]} mode="carry" ph={0.3 + i * 0.5} rate={1.1} opacity={clamp((drag - 0.08) * 40, 0, 1) * (1 - clamp((drag - 0.9) * 10, 0, 1))} />
       ))}
@@ -386,7 +389,7 @@ export const Parede8: React.FC = () => {
       {/* guias nas laterais do vão + homem do pau-de-carga (agentes da subida) */}
       <Walker pts={[[-0.2, 0.05, 2.2], [-0.2, 0.05, 2.2]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.45} opacity={1 - qw} />
       <Walker pts={[[3.2, 0.05, 2.2], [3.2, 0.05, 2.2]]} u={0} color="#8f3b2c" mode="hammer" ph={0.7} moving={1} rate={0.4} opacity={1 - qw} />
-      <Walker pts={[[-8.4, 0.05, 0.6], [-8.4, 0.05, 0.6]]} u={0} color="#96492f" mode="carry" ph={0.4} moving={place > 0.55 && place < 0.98 ? 1 : 0} rate={1.3} opacity={clamp((place - 0.5) * 5, 0, 1) * (1 - qw)} />
+      <Walker pts={[[-8.4, 0.05, 0.6], [-8.4, 0.05, 0.6]]} u={0} color="#96492f" mode="carry" ph={0.4} rate={1.3} opacity={clamp((place - 0.5) * 5, 0, 1) * (1 - qw)} />
       <ToolCluster8 p={[6.6, 0.02, 3]} yaw={0.8} />
       <mesh geometry={UNIT_CONE} material={mat("#8a5a3a")} position={[7.6, 0.34, 3.6]} scale={[0.42, 0.68, 0.42]} castShadow />
       <Foreground8 seed="w8f" />
