@@ -112,7 +112,7 @@ caberia em 8 s; quem não cabia era o card).
 
 | # | Referência | Especificação | Status |
 | --- | --- | --- | --- |
-| 1 | **Bryan — imagem aprovada** | **20 anos, cabelo castanho cacheado, rosto sem barba**, aparência jovem e expressiva. Âncora de rosto/cabelo em **todos** os planos. Figurino S1: camiseta/moletom escuro. | ⚠️ Usuário confirmou que vai **enviar** — aguardando o anexo (guardar em `serie-bryan/referencias/`) |
+| 1 | **Bryan — folha de perfil (RECEBIDA)** | **20 anos, cabelo castanho cacheado, rosto sem barba** — idêntico à folha em **todos** os planos. A folha aprovada traz: 3 ângulos (**frente, 3/4 45°, perfil 90°**), 6 expressões (**neutro, preocupado, surpreso, determinado, com medo, cansado**), paleta (cinza escuro, marrom, bege) e referência de traaje (moletom escuro, jaqueta usada, mochila). Marcas discretas no rosto da folha fazem parte do rosto aprovado; sujeira/ferimentos **novos** só acumulam conforme a jornada (continuidade temporal, bíblia §3). | ✅ Guardada em `serie-bryan/referencias/perfil-personagem-bryan.png` (1774×887, sha256 `8dd10801…`) |
 | 2 | Apartamento de Bryan | Sala modesta; sofá-cama, mesa com celular, cortina fina, janela para a rua. Sem excesso de elementos aleatórios. | A criar (Fase 2) |
 | 3 | Rua/quarteirão | Residencial brasileiro genérico (cidade **provisória**, §11.2): prédios baixos, calçada, semáforo apagado, bicicleta caída, lixo moderado. | A criar (Fase 2) |
 | 4 | A pessoa da rua | Figura masculina distante, roupa comum/jaqueta, **sem traços definidos** (figura de reação, não personagem recorrente — §11.3). | A criar (Fase 2) |
@@ -146,7 +146,9 @@ econômico, sem jump scares. **Duração de ~1,5 s validada pelo usuário — n�
 1. Duração final ≤ 90 s (planejado **80,0 s**; recalibrado com TTS real sem exceder o teto).
 2. 1080 × 1920, 30 fps, pt-BR.
 3. Narração exclusivamente Piper `pt_BR-faber-medium` (~155 wpm); nenhum outro serviço de voz.
-4. Bryan **20 anos, cabelo castanho cacheado, sem barba** — idêntico à referência em todos os planos.
+4. Bryan **20 anos, cabelo castanho cacheado, sem barba** — idêntico à folha recebida
+   (`serie-bryan/referencias/perfil-personagem-bryan.png`) em todos os planos; expressões
+   limitadas às 6 aprovadas; marcas discretas preservadas, sem ferimentos novos em EP01.
 5. **Ameaça invisível em todos os frames do EP01** (nenhuma silhueta/contorno/VFX); apenas reação +
    vazio; nada reconhecível de *Bird Box*.
 6. Gancho final **misterioso** ("o silêncio não estava sozinho"), sem explicar a ameaça.
@@ -157,8 +159,9 @@ econômico, sem jump scares. **Duração de ~1,5 s validada pelo usuário — n�
 
 ## 11. Pontos sinalizados para validação
 
-1. **Imagem de referência de Bryan:** usuário confirmou que vai enviar (aguardando anexo). É
-   bloqueio obrigatório antes de produzir as cenas.
+1. **Imagem de referência de Bryan — RESOLVIDA:** folha de perfil recebida do usuário e versionada
+   em `serie-bryan/referencias/perfil-personagem-bryan.png`; ângulos, expressões, paleta e traaje
+   anotados na §7.1 como âncora oficial da produção.
 2. **Cidade/região:** permanece **provisória** conforme bíblia §9; não fixei nenhuma.
 3. **A pessoa da rua:** desconhecido ambígulo, sem nome e sem retorno marcado — se quiser função
    narrativa futura, dizer na aprovação.

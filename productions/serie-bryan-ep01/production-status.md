@@ -45,9 +45,14 @@ composições `--gl=swangle` exit 0 (1350 frames) ✓; E2E TTS→`prepare_vo`→
 
 ## Pendências
 
-1. **Imagem de referência de Bryan** — usuário confirmou que vai enviar (aguardando anexo). Bloqueio
-   obrigatório antes da produção de cenas.
-2. **Aprovação final** do roteiro v2 e do plano de cenas.
+1. **Aprovação final** do roteiro v2 e do plano de cenas (única pendência restante).
+
+## Resolvido nesta iteração
+
+- **Imagem de referência de Bryan RECEBIDA** do usuário e salva em
+  `serie-bryan/referencias/perfil-personagem-bryan.png` (1774×887 RGB, 2.413.113 B, sha256
+  `8dd1080139e5318f5d053a04cddeab132b08479f079399d2292d57ad93c6539c`). Folha traz 3 ângulos
+  (frente/3-4/perfil), 6 expressões aprovadas, paleta e traaje — todos extraídos para o roteiro §7.1.
 
 ## Decisões registradas
 
