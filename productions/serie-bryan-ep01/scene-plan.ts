@@ -1,6 +1,7 @@
-// scene-plan.ts — Fase 1 do EP01 — QUANDO O MUNDO FECHOU OS OLHOS (v2)
-// STATUS: AGUARDANDO APROVAÇÃO FINAL — implementação e renderização não iniciadas.
-// v2: ajustes do usuário aplicados (S5 sem regra, S6 misterioso, S6 = 300 frames, total 2400).
+// scene-plan.ts — Fase 1 do EP01 — QUANDO O MUNDO FECHOU OS OLHOS (v3)
+// STATUS: AGUARDANDO APROVAÇÃO — áudio, animação e MP4 NÃO gerados.
+// v3: desenvolvimento final — novo final do S6 ("algo terrível acontecido, sem explicar"),
+//     estilo cinematográfico realista; linhas de tempo inalteradas (2400 frames = 80,0 s).
 //
 // Tipos espelhados de assets/template/src/data/scenes.ts (contrato: references/scene-plan-contract.md).
 // startFrame é GLOBAL; câmera/legendas/áudio são frames LOCAIS à cena. Semi-aberto [início, fim).
@@ -21,7 +22,7 @@ export const VIDEO: VideoConfig = {
   height: 1920,
   fps: 30,
   durationInFrames: 2400, // 80,0 s planejados; teto da série = 90 s (2700 frames)
-  theme: "serie-bryan-suspense-ilustracao (decidido: ilustração sombria)",
+  theme: "serie-bryan-suspense-realista (estilo cinematográfico realista — instrução v3)",
   language: "pt-BR",
 };
 
@@ -213,16 +214,16 @@ export const SCENES: ScenePlan[] = [
     durationInFrames: 300, // 10,0 s [2100, 2400) — AJUSTE #6: era 240; +60 frames p/ cartela
     voKey: "s6",
     narration:
-      "A cidade tinha parado. E eu sentia que o silêncio não estava sozinho.", // AJUSTE #2: misterioso
+      "A cidade tinha parado. Eu sabia que algo terrível tinha acontecido — mas não sabia o quê.", // v3: percepção sem explicação
     camera: cam("perspective", "hold"), // hold + push-in mínimo no olho; parada no título
     objects: [],
     animations: [],
     badges: [], // cartela: frames locais 240–300 (8,0–10,0 s) — componente próprio, não badge
-    highlights: ["SILÊNCIO", "SOZINHO"],
-    captions: [{ text: "A cidade tinha parado…", from: 24, to: 184 }], // provisório (5,3 s)
+    highlights: ["ALGO", "TERRÍVEL"],
+    captions: [{ text: "A cidade tinha parada…", from: 18, to: 224 }], // provisório (6,9 s)
     audioCues: [
-      narr("s6", 24), // inicia ~0,8 s; termina ~6,1 s; fade 6,3–7,0; cartela 8,0–10,0
-      sfx("cortina-baque", 190, 0.5), // ~6,3 s local, logo após a fala
+      narr("s6", 18), // inicia ~0,6 s; termina ~7,5 s; fade 7,5–8,0; cartela 8,0–10,0
+      sfx("cortina-baque", 225, 0.5), // ~7,5 s local, durante o fade
     ],
   },
 ];

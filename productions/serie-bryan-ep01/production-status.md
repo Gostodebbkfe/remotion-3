@@ -1,16 +1,20 @@
 # production-status — EP01 "O dia em que tudo parou"
 
-**Status: AGUARDANDO APROVAÇÃO FINAL — implementação e renderização não iniciadas.**
+**Status: AGUARDANDO APROVAÇÃO — planejamento completo entregue; áudio, animação e MP4 NÃO gerados.**
 
-**Histórico:** v1 (commit `253b61d`) → **v2** — os 6 ajustes do usuário foram aplicados ao roteiro e
-ao plano de cenas (registro completo em `roteiro.md` §12). Áudio e render continuam proibidos até a
-aprovação final.
+**Histórico:** v1 (`253b61d`) → v2 com os 6 ajustes (`975db17`) → referência oficial do Bryan
+(`402b27d`) → **v3** — desenvolvimento final do EP01: roteiro completo com planejamento visual
+detalhado das 6 cenas (os 7 campos por cena), novo final ("algo terrível aconteceu, sem explicar"),
+faixa 75–85 s validada (80,0 s), estilo cinematográfico realista (conflito com a escolha anterior
+de ilustração sinalizado em `roteiro.md` §13.7), plano de áudio consolidado.
 
 ## Entregas desta etapa (Fase 1 — preparação e planejamento)
 
-- `roteiro.md` (v2) — roteiro completo do EP01: briefing, tabela cronológica com os 7 campos por
-  cena, diálogos, narração integral + verificação de duração, referências visuais, assinatura
-  sonora, ficha de continuidade, 10 critérios de aceite, pontos sinalizados e registro de ajustes.
+- `roteiro.md` (**v3**) — roteiro completo: briefing, tabela cronológica, **planejamento visual
+  detalhado cena a cena** (cenário/iluminação, posição/expressão, câmera, movimentos corporais,
+  efeitos visuais, efeitos sonoros, transições), diálogos, narração integral + verificação de
+  duração, identidade visual, plano de áudio, ficha de continuidade, 10 critérios de aceite,
+  sinalizações e registro de ajustes.
 - `scene-plan.ts` (v2) — linha do tempo em frames (6 cenas, **2400 frames = 80,0 s** @ 30 fps) com
   tipos do contrato `references/scene-plan-contract.md`; cortes PLANNED; áudio sempre
   `status: "planned"`.
