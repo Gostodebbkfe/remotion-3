@@ -812,113 +812,118 @@
   ]
  },
  "s8": {
-  "text": "Nunca foi magia. Hoje o mundo fila para ver, e encontra uma aula de engenharia que ainda funciona, pedra sobre pedra.",
-  "seconds": 8.399,
+  "text": "Nunca foi magia. Hoje o mundo faz fila para ver, e encontra uma aula de engenharia que ainda funciona, pedra sobre pedra.",
+  "seconds": 8.951,
   "words": [
    {
     "text": "Nunca",
-    "start": 0.06,
-    "end": 0.572
+    "start": 0.05,
+    "end": 0.52
    },
    {
     "text": "foi",
-    "start": 0.572,
-    "end": 0.888
+    "start": 0.52,
+    "end": 0.81
    },
    {
     "text": "magia.",
-    "start": 0.888,
-    "end": 1.4
+    "start": 0.81,
+    "end": 1.28
    },
    {
     "text": "Hoje",
-    "start": 1.78,
-    "end": 2.095
+    "start": 1.67,
+    "end": 2.007
    },
    {
     "text": "o",
-    "start": 2.095,
-    "end": 2.29
+    "start": 2.007,
+    "end": 2.214
    },
    {
     "text": "mundo",
-    "start": 2.29,
-    "end": 2.605
+    "start": 2.214,
+    "end": 2.551
+   },
+   {
+    "text": "faz",
+    "start": 2.551,
+    "end": 2.759
    },
    {
     "text": "fila",
-    "start": 2.605,
-    "end": 2.92
+    "start": 2.759,
+    "end": 3.096
    },
    {
     "text": "para",
-    "start": 2.92,
-    "end": 3.236
+    "start": 3.096,
+    "end": 3.433
    },
    {
     "text": "ver,",
-    "start": 3.236,
-    "end": 3.43
+    "start": 3.433,
+    "end": 3.64
    },
    {
     "text": "e",
-    "start": 3.66,
-    "end": 3.871
+    "start": 3.88,
+    "end": 4.1
    },
    {
     "text": "encontra",
-    "start": 3.871,
-    "end": 4.346
+    "start": 4.1,
+    "end": 4.594
    },
    {
     "text": "uma",
-    "start": 4.346,
-    "end": 4.689
+    "start": 4.594,
+    "end": 4.951
    },
    {
     "text": "aula",
-    "start": 4.689,
-    "end": 5.032
+    "start": 4.951,
+    "end": 5.308
    },
    {
     "text": "de",
-    "start": 5.032,
-    "end": 5.244
+    "start": 5.308,
+    "end": 5.528
    },
    {
     "text": "engenharia",
-    "start": 5.244,
-    "end": 5.851
+    "start": 5.528,
+    "end": 6.159
    },
    {
     "text": "que",
-    "start": 5.851,
-    "end": 6.062
+    "start": 6.159,
+    "end": 6.379
    },
    {
     "text": "ainda",
-    "start": 6.062,
-    "end": 6.405
+    "start": 6.379,
+    "end": 6.736
    },
    {
     "text": "funciona,",
-    "start": 6.405,
-    "end": 6.88
+    "start": 6.736,
+    "end": 7.23
    },
    {
     "text": "pedra",
-    "start": 7.12,
-    "end": 7.527
+    "start": 7.6,
+    "end": 8.03
    },
    {
     "text": "sobre",
-    "start": 7.527,
-    "end": 7.933
+    "start": 8.03,
+    "end": 8.46
    },
    {
     "text": "pedra.",
-    "start": 7.933,
-    "end": 8.34
+    "start": 8.46,
+    "end": 8.89
    }
   ]
  }

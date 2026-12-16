@@ -21,7 +21,7 @@ const NARR: Record<VoKey, string> = {
   s5: "Na parede, o bloco encontra seu par, sem argamassa. Quando a terra treme, as pedras dançam um instante e reassentam, exatas.",
   s6: "Ao redor, a cidade respira: terraços que são caixas de cultivo, dezesseis fontes em fila, água descendo no declive calculado a olho.",
   s7: "Um século de silêncio. A floresta sobe nas paredes, a cidade esvazia, e a pedra fica esperando quem saiba ler.",
-  s8: "Nunca foi magia. Hoje o mundo fila para ver, e encontra uma aula de engenharia que ainda funciona, pedra sobre pedra.",
+  s8: "Nunca foi magia. Hoje o mundo faz fila para ver, e encontra uma aula de engenharia que ainda funciona, pedra sobre pedra.",
 };
 
 const lin = (target: string, startFrame: number, endFrame: number, from: number, to: number, easing: EaseName = "linear"): TrackAnimation =>
