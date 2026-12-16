@@ -105,7 +105,7 @@ export const Crista8: React.FC = () => {
         </group>
       ) : null}
       <Walker pts={[[-6, 2.27, -10.2], [6, 2.27, -10.2]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
-          <Walker pts={[[-6.4, 2.27, -10.9], [-1.5, 2.27, -11.1]]} u={shuttleOf(frame + 90, 260)} color="#8f3b2c" mode="carry" ph={0.7} rate={1.0} skin="#8a5a30" opacity={clamp(cityOn * 6 - 2, 0, 1)} />
+          <Walker pts={[[-6.4, 2.27, -10.9], [-1.5, 2.27, -11.1]]} u={shuttleOf(frame + 90, 260)} color="#8f3b2c" mode="carry" ph={0.7} rate={1.0} skin="#8a5a30" opacity={clamp((frame - 110) / 20, 0, 1)} />
       <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
@@ -130,16 +130,16 @@ export const Pedreira8: React.FC = () => {
       {/* a pedra-herói desliza para fora da rocha-mãe */}
       <HeroBlock8 p={[-2.2 + hx, 0.85, -5.4]} r={[0, 0.25, 0]} />
       {/* três cinzeladores (visíveis desde o 1º quadro) + mestre apontando */}
-      <Walker pts={[[-0.4, 0.05, -3.6], [-0.4, 0.05, -3.6]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.5} />
-      <Walker pts={[[-2.6, 0.05, -3.6], [-2.6, 0.05, -3.6]]} u={0} color="#8f3b2c" mode="hammer" ph={0.6} moving={1} rate={0.5} skin="#8a5a30" />
+      <Walker pts={[[-0.6, 0.05, -4.0], [-0.6, 0.05, -4.0]]} u={0} color="#5d3a2a" mode="hammer" ph={0.2} moving={1} rate={0.5} />
+      <Walker pts={[[0.9, 0.05, -4.0], [0.9, 0.05, -4.0]]} u={0} color="#8f3b2c" mode="hammer" ph={0.6} moving={1} rate={0.5} skin="#8a5a30" />
       {/* cunhas cravadas na face + lascas que saltam a cada golpe */}
       <Instanced
-        items={[-0.4, -2.6, -1.5].map((hx2) => ({ p: [hx2, 1.15, -4.5], s: [0.1, 0.3, 0.1], c: "#9aa0a6" }))}
+        items={[-0.6, 0.9, 0.1].map((hx2) => ({ p: [hx2, 1.15, -4.5], s: [0.1, 0.3, 0.1], c: "#9aa0a6" }))}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null}
       />
       <Instanced
         items={[0, 1, 2].map((i) => {
-          const hx2 = [-0.4, -2.6, -1.5][i];
+          const hx2 = [-0.6, 0.9, 0.1][i];
           const rt = [0.5, 0.5, 0.45][i];
           const ph2 = [0.2, 0.6, 0.9][i];
           const pop = Math.max(0, Math.sin((frame * rt / 30 + ph2) * Math.PI * 2));
@@ -147,7 +147,7 @@ export const Pedreira8: React.FC = () => {
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null}
       />
-      <Walker pts={[[-4.6, 0.05, -4.2], [-7.6, 0.05, 0.8]]} u={shuttleOf(frame + 130, 230)} color="#96492f" mode="carry" ph={0.9} rate={0.95} skin="#c98d5a" opacity={clamp(cut * 4 - 0.3, 0, 1)} />
+      <Walker pts={[[-1.4, 0.05, -3.0], [-7.6, 0.05, 0.8]]} u={shuttleOf(frame + 130, 230)} color="#96492f" mode="carry" ph={0.9} rate={0.95} skin="#c98d5a" opacity={clamp(cut * 4 - 0.3, 0, 1)} />
       <Walker pts={[[2.6, 0.05, -3.4], [2.6, 0.05, -3.4]]} u={0} color="#7a4a22" mode="photo" ph={0.4} rate={0.4} opacity={clamp(cut * 4, 0, 1)} />
       <Walker pts={[[-11, 0.05, 6.5], [11, 0.05, 7.5]]} u={clamp(frame / 360, 0, 1)} color="#4a3a2a" mode="walk" ph={0.15} rate={1.1} />
       {/* lascas pipocam no corte; pó opaco sobe e some */}
@@ -206,7 +206,7 @@ export const Pedreira8: React.FC = () => {
 /* ------------------------------------------------------------ 3 · a viagem */
 const BRIDGE_N: Vec3[] = [[-12, 0.15, -1.1], [-8, 0.15, -1.1], [-7.6, 0.55, -1.1], [-3.4, 0.55, -1.1], [-3, 0.15, -1.1], [1, 0.15, -1.1]];
 const BRIDGE_S: Vec3[] = [[1, 0.15, 1.1], [-3, 0.15, 1.1], [-3.4, 0.55, 1.1], [-7.6, 0.55, 1.1], [-8, 0.15, 1.1], [-12, 0.15, 1.1]];
-const RETIRO: Vec3[] = [[-1.6, 0.05, -4.0], [-4.2, 0.05, -1.4], [-6.6, 0.05, 1.6]];
+const RETIRO: Vec3[] = [[-1.2, 0.05, -3.4], [-4.2, 0.05, -1.4], [-6.6, 0.05, 1.6]];
 const DRAG: Vec3[] = [
   [-16, 0.35, 0], [-13, 0.35, 0], [-10, 0.35, 0], [-7, 0.35, 0],
   [-4, 0.35, 0], [-1, 0.35, 0], [2, 0.35, 0], [5, 0.35, 0],
@@ -586,13 +586,17 @@ export const Hoje8: React.FC = () => {
       {/* o miolo urbano hoje: paredes de pedra sem telhado (ruína preservada) */}
       <Houses
         houses={[
-          { p: [5.5, 0, -6.0], w: 3.0, d: 2.5, h: 1.5, yaw: 0.4 },
-          { p: [9.0, 0, -7.5], w: 3.4, d: 2.7, h: 1.7, yaw: 0.25 },
-          { p: [6.5, 0, -10.0], w: 2.8, d: 2.4, h: 1.4, yaw: 0.5 },
-          { p: [11.0, 0, -4.0], w: 3.2, d: 2.6, h: 1.6, yaw: 0.15 },
-          { p: [3.0, 0, -9.5], w: 2.6, d: 2.2, h: 1.3, yaw: 0.35 },
+          { p: [4.0, 0, -5.2], w: 2.8, d: 2.4, h: 1.5, yaw: 0.06 },
+          { p: [6.8, 0, -5.4], w: 3.0, d: 2.5, h: 1.7, yaw: -0.04 },
+          { p: [9.6, 0, -5.2], w: 2.6, d: 2.3, h: 1.2, yaw: 0.08 },
+          { p: [4.6, 0, -8.4], w: 2.6, d: 2.2, h: 1.1, yaw: -0.06 },
+          { p: [7.4, 0, -8.6], w: 3.0, d: 2.5, h: 1.6, yaw: 0.05 },
+          { p: [10.2, 0, -8.2], w: 2.4, d: 2.1, h: 0.9, yaw: -0.08 },
+          { p: [5.8, 0, -11.4], w: 2.8, d: 2.3, h: 1.3, yaw: 0.04 },
+          { p: [8.6, 0, -11.6], w: 2.6, d: 2.2, h: 1.0, yaw: -0.05 },
         ]}
         roofs={0}
+        wall="#b7ab93"
         seed="h8r"
       />
       {/* restauração ativa: andaime + restauradora */}

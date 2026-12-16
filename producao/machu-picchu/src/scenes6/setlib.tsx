@@ -133,7 +133,7 @@ export const RidgeBackdrop: React.FC<{ z?: number; seed?: string; landmark?: boo
 export type HouseSpec = { p: Vec3; w: number; d: number; h: number; yaw?: number };
 
 /** Casas do setor urbano: caixa de pedra + telhado de palha (pirâmide de 4 águas). */
-export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: number; seed?: string }> = ({ houses, roofs = 1, ghost = 0, seed = "h" }) => {
+export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: number; seed?: string; wall?: string }> = ({ houses, roofs = 1, ghost = 0, seed = "h", wall = "#ffffff" }) => {
   const bodies = useMemo<Instance[]>(() => houses.map((b, i) => ({ p: [b.p[0], b.h / 2, b.p[2]], s: [b.w, b.h, b.d], r: [0, b.yaw ?? hash(`${seed}r${i}`) * 0.5 - 0.25, 0], c: ["#ffffff", "#efe9dc", "#e2dbcb", "#f7f3e8"][i % 4] })), [houses, seed]);
   const ao = useMemo<Instance[]>(() => houses.map((b) => ({ p: [b.p[0], 0.015, b.p[2]], s: [b.w * 1.35, 0.03, b.d * 1.35] })), [houses]);
   const roofItems = useMemo<Instance[]>(
@@ -159,7 +159,7 @@ export const Houses: React.FC<{ houses: HouseSpec[]; roofs?: number; ghost?: num
   return (
     <group>
       <Instanced items={ao} geometry={UNIT_BOX} material={mat("#1c2a16", { transparent: true, opacity: 0.24 })} color={null} />
-      <Instanced items={bodies} geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow />
+      <Instanced items={bodies} geometry={UNIT_BOX} material={mat(wall)} color={null} shadow />
       {roofs > 0.02 ? <Instanced items={roofItems} geometry={GABLE} material={MAT.thatch} color={null} shadow /> : null}
     </group>
   );
