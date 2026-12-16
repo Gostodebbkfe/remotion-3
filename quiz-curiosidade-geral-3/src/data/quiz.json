@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "TEMAS VARIADOS"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "PORTUGUÊS",
+          "text": "QUANTAS LETRAS TEM O ALFABETO PORTUGUÊS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "26"
+            },
+            {
+              "key": "B",
+              "text": "23"
+            },
+            {
+              "key": "C",
+              "text": "27"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas letras tem o alfabeto português?"
+        },
+        {
+          "category": "CASA",
+          "text": "QUAL DESTES OBJETOS É USADO NA CHUVA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "LEQUE"
+            },
+            {
+              "key": "B",
+              "text": "GUARDA-CHUVA"
+            },
+            {
+              "key": "C",
+              "text": "PANELA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual destes objetos é usado na chuva?"
+        },
+        {
+          "category": "CORPO",
+          "text": "QUAL É O SENTIDO QUE USA O NARIZ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "OLFATO"
+            },
+            {
+              "key": "B",
+              "text": "PALADAR"
+            },
+            {
+              "key": "C",
+              "text": "TATO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o sentido que usa o nariz?"
+        },
+        {
+          "category": "NATUREZA",
+          "text": "EM QUE ESTAÇÃO DO ANO AS FOLHAS CAEM?",
+          "options": [
+            {
+              "key": "A",
+              "text": "VERÃO"
+            },
+            {
+              "key": "B",
+              "text": "PRIMAVERA"
+            },
+            {
+              "key": "C",
+              "text": "OUTONO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Em que estação do ano as folhas caem?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "O SOL É UMA ESTRELA OU UM PLANETA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "UMA ESTRELA"
+            },
+            {
+              "key": "B",
+              "text": "UM PLANETA"
+            },
+            {
+              "key": "C",
+              "text": "UMA LUA"
+            }
+          ],
+          "answer": "A",
+          "vo": "O Sol é uma estrela ou um planeta?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL É O NOME DA GALÁXIA ONDE VIVEMOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ANDRÔMEDA"
+            },
+            {
+              "key": "B",
+              "text": "VIA LÁCTEA"
+            },
+            {
+              "key": "C",
+              "text": "NUVEM DE MAGALHÃES"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o nome da galáxia onde vivemos?"
+        },
+        {
+          "category": "LIVROS",
+          "text": "QUEM ESCREVEU O PEQUENO PRÍNCIPE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ANTOINE DE SAINT-EXUPÉRY"
+            },
+            {
+              "key": "B",
+              "text": "JÚLIO VERNE"
+            },
+            {
+              "key": "C",
+              "text": "VICTOR HUGO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem escreveu O Pequeno Príncipe?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL METAL É MAIS USADO EM FIOS ELÉTRICOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "OURO"
+            },
+            {
+              "key": "B",
+              "text": "FERRO"
+            },
+            {
+              "key": "C",
+              "text": "COBRE"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual metal é mais usado em fios elétricos?"
+        },
+        {
+          "category": "BRASIL",
+          "text": "QUANTOS ANOS TEM UM MANDATO DE PRESIDENTE NO BRASIL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "5"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantos anos tem um mandato de presidente no Brasil?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL PAÍS TEM O FORMATO DE UMA BOTA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ESPANHA"
+            },
+            {
+              "key": "B",
+              "text": "CHILE"
+            },
+            {
+              "key": "C",
+              "text": "ITÁLIA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual país tem o formato de uma bota?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ARTE",
+          "text": "QUEM PINTOU O TETO DA CAPELA SISTINA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MICHELÂNGELO"
+            },
+            {
+              "key": "B",
+              "text": "LEONARDO DA VINCI"
+            },
+            {
+              "key": "C",
+              "text": "RAFAEL"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem pintou o teto da Capela Sistina?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL É A UNIDADE DE MEDIDA DE ENERGIA NA COMIDA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "WATT"
+            },
+            {
+              "key": "B",
+              "text": "CALORIA"
+            },
+            {
+              "key": "C",
+              "text": "LITRO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é a unidade de medida de energia na comida?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL PLANETA TEM OS ANÉIS MAIS VISÍVEIS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SATURNO"
+            },
+            {
+              "key": "B",
+              "text": "JÚPITER"
+            },
+            {
+              "key": "C",
+              "text": "URANO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual planeta tem os anéis mais visíveis?"
+        },
+        {
+          "category": "MÚSICA",
+          "text": "QUEM COMPÔS A NONA SINFONIA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MOZART"
+            },
+            {
+              "key": "B",
+              "text": "BACH"
+            },
+            {
+              "key": "C",
+              "text": "BEETHOVEN"
+            }
+          ],
+          "answer": "C",
+          "vo": "Quem compôs a Nona Sinfonia?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL DESTES ANIMAIS É INVERTEBRADO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MINHOCA"
+            },
+            {
+              "key": "B",
+              "text": "SAPO"
+            },
+            {
+              "key": "C",
+              "text": "TARTARUGA"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual destes animais é invertebrado?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}

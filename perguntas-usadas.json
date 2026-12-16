@@ -13,6 +13,7 @@
     "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
     "quiz-curiosidade-geral": "Quiz Curiosidade · Temas Variados (vol. 3)",
     "quiz-curiosidade-geral-2": "Quiz Curiosidade · Temas Variados (vol. 4)",
+    "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -59,6 +60,13 @@
       ]
     },
     {
+      "pergunta": "EM QUE ESTAÇÃO DO ANO AS FOLHAS CAEM?",
+      "chave": "em que estacao do ano as folhas caem",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "EM QUE PAÍS FICA A TORRE EIFFEL?",
       "chave": "em que pais fica a torre eiffel",
       "videos": [
@@ -98,6 +106,13 @@
       "chave": "o que o coracao faz",
       "videos": [
         "quiz-curiosidade-corpo"
+      ]
+    },
+    {
+      "pergunta": "O SOL É UMA ESTRELA OU UM PLANETA?",
+      "chave": "o sol e uma estrela ou um planeta",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -193,6 +208,13 @@
       ]
     },
     {
+      "pergunta": "QUAL DESTES ANIMAIS É INVERTEBRADO?",
+      "chave": "qual destes animais e invertebrado",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUAL DESTES ANIMAIS PÕE OVO?",
       "chave": "qual destes animais poe ovo",
       "videos": [
@@ -232,6 +254,13 @@
       "chave": "qual destes numeros e primo",
       "videos": [
         "quiz-curiosidade-matematica"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES OBJETOS É USADO NA CHUVA?",
+      "chave": "qual destes objetos e usado na chuva",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -341,6 +370,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É A UNIDADE DE MEDIDA DE ENERGIA NA COMIDA?",
+      "chave": "qual e a unidade de medida de energia na comida",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUAL É O ANIMAL MAIS ALTO DO MUNDO?",
       "chave": "qual e o animal mais alto do mundo",
       "videos": [
@@ -426,6 +462,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É O NOME DA GALÁXIA ONDE VIVEMOS?",
+      "chave": "qual e o nome da galaxia onde vivemos",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUAL É O NOME DO FUNDADOR DO FACEBOOK?",
       "chave": "qual e o nome do fundador do facebook",
       "videos": [
@@ -493,6 +536,13 @@
       "chave": "qual e o satelite natural da terra",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O SENTIDO QUE USA O NARIZ?",
+      "chave": "qual e o sentido que usa o nariz",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -587,6 +637,13 @@
       ]
     },
     {
+      "pergunta": "QUAL METAL É MAIS USADO EM FIOS ELÉTRICOS?",
+      "chave": "qual metal e mais usado em fios eletricos",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUAL NÚMERO VEM DEPOIS DO 9?",
       "chave": "qual numero vem depois do 9",
       "videos": [
@@ -629,6 +686,13 @@
       ]
     },
     {
+      "pergunta": "QUAL PAÍS TEM O FORMATO DE UMA BOTA?",
+      "chave": "qual pais tem o formato de uma bota",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUAL PERSONAGEM DO FOLCLORE TEM UMA PERNA SÓ?",
       "chave": "qual personagem do folclore tem uma perna so",
       "videos": [
@@ -662,6 +726,13 @@
       "chave": "qual planeta gira deitado",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL PLANETA TEM OS ANÉIS MAIS VISÍVEIS?",
+      "chave": "qual planeta tem os aneis mais visiveis",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -760,6 +831,13 @@
       "chave": "quantas letras tem a palavra sol",
       "videos": [
         "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS LETRAS TEM O ALFABETO PORTUGUÊS?",
+      "chave": "quantas letras tem o alfabeto portugues",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -874,6 +952,13 @@
       "chave": "quanto tempo a luz do sol leva pra chegar na terra",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUANTOS ANOS TEM UM MANDATO DE PRESIDENTE NO BRASIL?",
+      "chave": "quantos anos tem um mandato de presidente no brasil",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {
@@ -1068,6 +1153,13 @@
       ]
     },
     {
+      "pergunta": "QUEM COMPÔS A NONA SINFONIA?",
+      "chave": "quem compos a nona sinfonia",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUEM CRIOU A RELATIVIDADE?",
       "chave": "quem criou a relatividade",
       "videos": [
@@ -1096,6 +1188,13 @@
       ]
     },
     {
+      "pergunta": "QUEM ESCREVEU O PEQUENO PRÍNCIPE?",
+      "chave": "quem escreveu o pequeno principe",
+      "videos": [
+        "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
       "pergunta": "QUEM INVENTOU A LÂMPADA ELÉTRICA?",
       "chave": "quem inventou a lampada eletrica",
       "videos": [
@@ -1107,6 +1206,13 @@
       "chave": "quem pintou a mona lisa",
       "videos": [
         "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUEM PINTOU O TETO DA CAPELA SISTINA?",
+      "chave": "quem pintou o teto da capela sistina",
+      "videos": [
+        "quiz-curiosidade-geral-3"
       ]
     },
     {

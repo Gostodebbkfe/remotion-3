@@ -16,6 +16,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-variados/`](./quiz-curiosidade-variados) | **Quiz Curiosidade · Temas Variados (vol. 2)** — primeiro no formato novo: **15 perguntas** (5 por nível) de assuntos misturados | 71,5 s |
 | [`quiz-curiosidade-geral/`](./quiz-curiosidade-geral) | **Quiz Curiosidade · Temas Variados (vol. 3)** — 15 perguntas (5 por nível) de assuntos misturados, do calendário à história | 71,5 s |
 | [`quiz-curiosidade-geral-2/`](./quiz-curiosidade-geral-2) | **Quiz Curiosidade · Temas Variados (vol. 4)** — 15 perguntas (5 por nível): do folclore ao cinema, passando por mitologia e xadrez | 71,5 s |
+| [`quiz-curiosidade-geral-3/`](./quiz-curiosidade-geral-3) | **Quiz Curiosidade · Temas Variados (vol. 5)** — 15 perguntas (5 por nível): alfabeto, galáxia, Capela Sistina, Beethoven e mais | 71,5 s |
 | [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série

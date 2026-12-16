@@ -61,6 +61,7 @@ PROJETOS = {
     "quiz-curiosidade-variados": "Quiz Curiosidade · Temas Variados (vol. 2)",
     "quiz-curiosidade-geral": "Quiz Curiosidade · Temas Variados (vol. 3)",
     "quiz-curiosidade-geral-2": "Quiz Curiosidade · Temas Variados (vol. 4)",
+    "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
 }
 
 
