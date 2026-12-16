@@ -1,5 +1,6 @@
-// scene-plan.ts — Fase 1 do EP01 — QUANDO O MUNDO FECHOU OS OLHOS
-// STATUS: AGUARDANDO APROVAÇÃO — implementação e renderização não iniciadas.
+// scene-plan.ts — Fase 1 do EP01 — QUANDO O MUNDO FECHOU OS OLHOS (v2)
+// STATUS: AGUARDANDO APROVAÇÃO FINAL — implementação e renderização não iniciadas.
+// v2: ajustes do usuário aplicados (S5 sem regra, S6 misterioso, S6 = 300 frames, total 2400).
 //
 // Tipos espelhados de assets/template/src/data/scenes.ts (contrato: references/scene-plan-contract.md).
 // startFrame é GLOBAL; câmera/legendas/áudio são frames LOCAIS à cena. Semi-aberto [início, fim).
@@ -19,18 +20,18 @@ export const VIDEO: VideoConfig = {
   width: 1080,
   height: 1920,
   fps: 30,
-  durationInFrames: 2340, // 78,0 s planejados; teto da série = 90 s (2700 frames)
-  theme: "serie-bryan-suspense (provisório)",
+  durationInFrames: 2400, // 80,0 s planejados; teto da série = 90 s (2700 frames)
+  theme: "serie-bryan-suspense-ilustracao (decidido: ilustração sombria)",
   language: "pt-BR",
 };
 
 /** negative = problema (✖), positive = solução (✔), info = neutro, warning = pergunta (❓). */
 export type BadgeVariant = "positive" | "negative" | "info" | "warning";
 
-export type CameraKey = { at: number; position: Vec3; target: Vec3; zoom?: number; easing?: EaseName };
-
 export type Vec3 = [number, number, number];
 export type EaseName = "linear" | "inOut" | "out" | "in" | "soft";
+
+export type CameraKey = { at: number; position: Vec3; target: Vec3; zoom?: number; easing?: EaseName };
 
 export type CameraPlan = {
   projection: "perspective" | "orthographic";
@@ -106,18 +107,18 @@ const sfx = (src: string, at: number, volume = 1): AudioCue => ({
   status: "planned", // a criar na Fase 2 (síntese local — nenhum arquivo prometido aqui)
 });
 
-// PENDENTE pós-aprovação (§11.7 do roteiro): poses de câmera (position/target) serão definidas
-// quando a abordagem visual (2.5D/3D/ilustração) estiver escolhida. `movement` já registra a
-// intenção de cada cena; `keys: []` é deliberado — não inventamos coordenadas antes do método.
+// Poses de câmera (position/target) serão preenchidas na Fase 2, no método ilustração escolhido
+// (§11.7 do roteiro). `movement` já registra a intenção; `keys: []` é deliberado — sem coordenadas
+// inventadas antes da implementação.
 const cam = (projection: CameraPlan["projection"], movement: CameraPlan["movement"]): CameraPlan => ({
   projection,
   movement,
   keys: [],
 });
 
-// PENDENTE pós-aprovação: objetos, animações e badges dependem da abordagem visual.
-// Badges didáticos (template do poço) não se aplicam a este suspense; o título final de S6 é
-// componente próprio de cena, não badge.
+// Objetos/animações/badges: preenchidos na Fase 2 conforme o método ilustração.
+// Badges didáticos do template não se aplicam ao suspense; o título final de S6 (frames 240–300
+// locais) é componente próprio de cena, não badge.
 export const SCENES: ScenePlan[] = [
   {
     id: "ep01-s1-despertar",
@@ -131,7 +132,7 @@ export const SCENES: ScenePlan[] = [
     animations: [],
     badges: [],
     highlights: ["CIDADE", "PARADO"],
-    captions: [{ text: "Dormi como qualquer outra noite…", from: 60, to: 198 }], // provisório
+    captions: [{ text: "Dormi como qualquer outra noite…", from: 60, to: 220 }], // provisório (5,3 s)
     audioCues: [narr("s1", 60)], // fala inicia ~2,0 s local
   },
   {
@@ -146,7 +147,7 @@ export const SCENES: ScenePlan[] = [
     animations: [],
     badges: [],
     highlights: ["BUZINA", "CONVERSA", "RESPIRAÇÃO"],
-    captions: [{ text: "Nenhuma buzina. Nenhuma conversa…", from: 60, to: 288 }], // provisório
+    captions: [{ text: "Nenhuma buzina. Nenhuma conversa…", from: 60, to: 300 }], // provisório (8,0 s)
     audioCues: [narr("s2", 60), sfx("vento", 0, 0.5), sfx("alarme-distante", 240, 0.35)],
   },
   {
@@ -161,7 +162,7 @@ export const SCENES: ScenePlan[] = [
     animations: [],
     badges: [],
     highlights: ["ECOS", "ALARMES"],
-    captions: [{ text: "Durante a noite, algo aconteceu…", from: 30, to: 354 }], // provisório
+    captions: [{ text: "Durante a noite, algo aconteceu…", from: 30, to: 336 }], // provisório (10,2 s)
     audioCues: [
       narr("s3", 30), // inicia ~1,0 s local; diálogo sai dentro do mesmo clipe (mesma voz)
       sfx("vidro-distante", 75, 0.4),
@@ -181,43 +182,48 @@ export const SCENES: ScenePlan[] = [
     animations: [],
     badges: [],
     highlights: ["VI", "NADA", "INIMIGO"],
-    captions: [{ text: "Foi quando eu vi…", from: 60, to: 525 }], // provisório
+    captions: [{ text: "Foi quando eu vi…", from: 60, to: 526 }], // provisório (15,5 s)
     audioCues: [
-      narr("s4", 60), // blocos 1 e 2 + diálogo no mesmo clipe; beats visuais realinhados pós-TTS
+      narr("s4", 60), // blocos 1 e 2 + diálogo no mesmo clipe; beats realinhados pós-TTS
       sfx("passos-calcada", 30, 0.4),
-      // ASSINATURA §8 do roteiro: ~local 300–345 TODA a ambência cai para silêncio absoluto
-      // (implementação: automação de volume da cama de ambência na Fase 2 — não é cue de arquivo)
+      // AJUSTE #3: a ameaça NUNCA aparece (nenhum frame) — só reação + vazio.
+      // AJUSTE #4 (§8 do roteiro): ~local 301–346 (1,5 s) TODA a ambência cai para silêncio
+      // absoluto (implementação: automação de volume da cama de ambência na Fase 2).
       sfx("passos-correndo", 420, 0.5),
     ],
   },
   {
-    id: "ep01-s5-a-regua",
+    id: "ep01-s5-medo-sem-nome", // AJUSTE #1: antes "a-regua" — Bryan NÃO compreende regras
     startFrame: 1740,
     durationInFrames: 360, // 12,0 s [1740, 2100)
     voKey: "s5",
-    narration: "Não vi nada lá. Mas ele viu. Então aprendi: olhar pode ser perigoso.",
+    narration:
+      "Não vi nada lá. Mas ele viu. E de repente eu não sabia mais para onde olhar.",
     camera: cam("perspective", "dolly-out"), // dolly-out discreto + hold estável
     objects: [],
     animations: [],
     badges: [],
-    highlights: ["OLHAR", "PERIGOSO"],
-    captions: [{ text: "Não vi nada lá. Mas ele viu…", from: 90, to: 258 }], // provisório
+    highlights: ["NADA", "OLHAR"],
+    captions: [{ text: "Não vi nada lá. Mas ele viu…", from: 90, to: 306 }], // provisório (7,2 s)
     audioCues: [narr("s5", 90), sfx("drone-grave", 60, 0.22)], // trilha econômica entra aqui
   },
   {
     id: "ep01-s6-fecho",
     startFrame: 2100,
-    durationInFrames: 240, // 8,0 s [2100, 2340)
+    durationInFrames: 300, // 10,0 s [2100, 2400) — AJUSTE #6: era 240; +60 frames p/ cartela
     voKey: "s6",
     narration:
-      "A cidade tinha parado. E, naquela manhã, eu tinha aprendido uma coisa só: não olhe.",
+      "A cidade tinha parado. E eu sentia que o silêncio não estava sozinho.", // AJUSTE #2: misterioso
     camera: cam("perspective", "hold"), // hold + push-in mínimo no olho; parada no título
     objects: [],
     animations: [],
-    badges: [], // título da série/episódio = componente de cena próprio (últimos ~60 frames)
-    highlights: ["NÃO OLHE"],
-    captions: [{ text: "A cidade tinha parado…", from: 24, to: 207 }], // provisório
-    audioCues: [narr("s6", 24), sfx("cortina-baque", 180, 0.5)],
+    badges: [], // cartela: frames locais 240–300 (8,0–10,0 s) — componente próprio, não badge
+    highlights: ["SILÊNCIO", "SOZINHO"],
+    captions: [{ text: "A cidade tinha parado…", from: 24, to: 184 }], // provisório (5,3 s)
+    audioCues: [
+      narr("s6", 24), // inicia ~0,8 s; termina ~6,1 s; fade 6,3–7,0; cartela 8,0–10,0
+      sfx("cortina-baque", 190, 0.5), // ~6,3 s local, logo após a fala
+    ],
   },
 ];
 
