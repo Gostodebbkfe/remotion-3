@@ -599,7 +599,7 @@ export const Hoje8: React.FC = () => {
         seed="h8r"
       />
       {/* restauração ativa: andaime + restauradora */}
-      <group position={[6.2, 0, -6.2]} rotation={[0, -0.35, 0]}>
+      <group position={[4.0, 0, -3.7]} rotation={[0, 0, 0]}>
         {[-1.6, 1.6].map((x, i) => (
           <mesh key={i} geometry={UNIT_CYLINDER} material={mat("#6b4a2f")} position={[x, 1.7, 0]} scale={[0.1, 3.4, 0.1]} castShadow />
         ))}
