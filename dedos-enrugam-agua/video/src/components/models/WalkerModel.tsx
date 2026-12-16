@@ -35,6 +35,7 @@ export type WalkerModelProps = {
   pointSky?: number;
   bathTowel?: boolean;
   inspectHand?: number;
+  ballAction?: number;
   shower?: boolean;
   mirrorWipe?: number;
   showGroundShadow?: boolean;
@@ -79,6 +80,7 @@ const PointArm:React.FC<{amount:number;jacket:string;skin:string}>=({amount,jack
 const WipeArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shoulder=new THREE.Vector3(.315,.46,0),a=Math.max(0,Math.min(1,amount)),wrist=new THREE.Vector3(.29,.78,.41+.08*a),delta=wrist.clone().sub(shoulder),dir=delta.clone().normalize(),dist=delta.length(),elbow=shoulder.clone().add(wrist).multiplyScalar(.5).add(new THREE.Vector3(.08,-.08,-.05));const bone=(p:THREE.Vector3,q:THREE.Vector3,r:number)=>{const d=q.clone().sub(p);return <mesh position={p.clone().add(q).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.9,r,d.length(),8]}/><meshStandardMaterial color={skin} roughness={.85} flatShading/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,9,7]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.075)}<mesh position={elbow}><sphereGeometry args={[.06,9,7]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.055)}<mesh position={wrist}><sphereGeometry args={[.065,12,8]}/><meshStandardMaterial color={skin}/></mesh></group>};
 
 const InspectArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shoulder=new THREE.Vector3(.315,.46,0),elbow=new THREE.Vector3(.33,.18,0).lerp(new THREE.Vector3(.42,.34,.12),amount),wrist=new THREE.Vector3(.34,-.06,0).lerp(new THREE.Vector3(.45,.57,.16),amount);const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}><cylinderGeometry args={[r,r*.93,a.distanceTo(b),10]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.088,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.066)}<mesh position={elbow}><sphereGeometry args={[.06,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.05)}<group position={wrist}><mesh position={[0,.035,0]} scale={[.065,.07,.025]}><sphereGeometry args={[1,12,9]}/><meshStandardMaterial color={skin}/></mesh>{[-.037,-.012,.012,.037].map((x,i)=><mesh key={i} position={[x,.105+(i===1||i===2?.006:0),0]}><capsuleGeometry args={[.010,.037,4,8]}/><meshStandardMaterial color={skin}/></mesh>)}<mesh position={[-.065,.045,0]} rotation={[0,0,.8]}><capsuleGeometry args={[.012,.04,4,8]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
+const BallArm:React.FC<{time:number;breath:number;skin:string}>=({time,breath,skin})=>{const e=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},reach=e((time-.35)/1.8),grip=e((time-2.1)/1.15),lift=e((time-3.5)/2),shoulder=new THREE.Vector3(.315,.46,0),wrist=new THREE.Vector3(.37,.03,.03).lerp(new THREE.Vector3(.69,.04-breath,.13),reach).add(new THREE.Vector3(0,.27*lift,0)),elbow=shoulder.clone().lerp(wrist,.48).add(new THREE.Vector3(-.03,-.12,.04));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.88,r,d.length(),12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><sphereGeometry args={[.065,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.057)}<group position={wrist}><mesh position={[.04,0,0]} scale={[.085,.065,.038]}><sphereGeometry args={[1,18,12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>{[0,1,2,3].map(i=>{const x=.045+i*.032,y=.055+grip*.058,z=.025+i*.028;return <group key={i}><mesh position={[x,y,z]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.012,.040,5,10]}/><meshStandardMaterial color={skin}/></mesh></group>})}<mesh position={[.075,-.065-grip*.035,.065]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.016,.07,5,10]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
 export const WalkerModel: React.FC<WalkerModelProps> = ({
   variant = "heroA",
   position = [0, 0, 0],
@@ -95,6 +97,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   pointSky = 0,
   bathTowel: bathTowelProp = false,
   inspectHand = 0,
+  ballAction = -1,
   shower = false,
   mirrorWipe = -1,
   showGroundShadow = true,
@@ -459,7 +462,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
           </>}
           {/* ==================== BRAÇO ESQUERDO ==================== */}
-          {inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
+          {ballAction >= 0 ? <BallArm time={ballAction} breath={breath} skin={skin}/> : inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
             {/* The ice-holding arm is attached at the original shoulder. */}
             <mesh position={[0,0,0]}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
             <mesh position={[.095,-.055,0]} rotation={[0,0,-2.10]}><cylinderGeometry args={[.074,.066,.23,7]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
