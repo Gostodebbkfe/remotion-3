@@ -1,309 +1,295 @@
 # Roteiro — EP01 "O DIA EM QUE TUDO PAROU" — QUANDO O MUNDO FECHOU OS OLHOS
 
-> **Status: AGUARDANDO APROVAÇÃO — planejamento completo entregue; áudio, animação e MP4 NÃO gerados.**
-> **Versão 3** — desenvolvimento final do EP01 conforme instruções do usuário (registro em §14).
-> Base: `serie-bryan/BIBLIA-DA-SERIE.md` + `serie-bryan/TEMPORADA-1.md` (branch `serie-bryan`).
-> Convenção: MM:SS:FF a 30 fps; frames semi-abertos [início, fim). Tempos de fala = estimativa
-> planejada (155 wpm, Piper `pt_BR-faber-medium`, `--length-scale 1.5` + 0,30 s/frase); cortes
-> recalibrados com o TTS real na Fase 2.
+> **Status: SINCRONIZAÇÃO REAL CONCLUÍDA E VALIDADA — aguardando AUTORIZAÇÃO FINAL para produção
+> (cenas/animação/MP4).** Narração Piper GERADA e medida; MP4 NÃO renderizado; animação NÃO
+> iniciada.
+> **Versão 4 (final com tempos corrigidos)** — base: `serie-bryan/BIBLIA-DA-SERIE.md` +
+> `serie-bryan/TEMPORADA-1.md`. Convenção: MM:SS:FF a 30 fps; frames semi-abertos [início, fim).
+> **Todos os tempos de fala abaixo são REAIS** (medidos no áudio gerado), não estimativas.
 
 ## 1. Briefing de produção
 
 - **Episódio:** EP01 — "O dia em que tudo parou" (1º de 8 da Temporada 1).
-- **Formato:** 9:16, 1080 × 1920, 30 fps, pt-BR. **Duração planejada: 80,0 s (2400 frames)** —
-  faixa exigida 75–85 s ✅, teto absoluto 90 s (margem 10 s para recalibragem pós-TTS).
-- **Estilo:** **cinematográfico realista** (instrução v3 do usuário — ver sinalização §13.7):
-  fotografia sombria, paleta de cinzas frios, verdes dessaturados, marrons e pontos de luz quente;
-  contraste controlado; grão de filme fino; trilha econômica; silêncio carrega o suspense; **sem
-  sustos sonoros gratuitos**.
-- **Narração:** primeira pessoa — Bryan conta o que viveu, íntimo e espontâneo, voz masculina
-  brasileira Piper `pt_BR-faber-medium` (~155 wpm).
-- **Diálogos:** naturais, curtos (2 falas), ditos pelo próprio Bryan.
-- **Arco do episódio:** suspense crescente — silêncio → ecos → testemunho → medo → percepção.
-- **Ameaça:** **nunca aparece — em nenhum frame** (sem criatura, silhueta, contorno, sombra
-  completa, VFX ou reflexo). Origem e regras **não reveladas**. Nada reconhecível de *Bird Box*.
+- **Formato:** 9:16, 1080 × 1920, 30 fps, pt-BR. **Duração final planejada: 80,5 s (2415
+  frames)** — faixa 75–85 s ✅ · nunca > 90 s ✅ (margem real 9,5 s para variação).
+- **Estilo:** cinematográfico realista; paleta cinzas frios/verdes dessaturados/marrons + ponto de
+  luz quente; grão fino; trilha econômica; sem sustos gratuitos.
+- **Narração:** primeira pessoa, Piper `pt_BR-faber-medium` (gerada: 8 clipes, 51,57 s de fala
+  real, 142 wpm efetivo com pausas — ritmo de suspense dentro da referência da bíblia).
+- **Diálogos:** 2 falas curtas e naturais, na própria voz de Bryan.
+- **Ameaça:** **invisível em 100% do episódio** (regra reforçada na §7). Origem e regras nunca
+> reveladas.
 
-## 2. Beats (conforme TEMPORADA-1.md, refinados pelas instruções do usuário)
+## 2. Beats (TEMPORADA-1, refinados)
 
-1. Bryan acorda; a cidade está estranhamente silenciosa. (S1)
-2. Sons vindos da rua indicam que algo terrível aconteceu durante a noite. (S2–S3)
-3. Ele presencia a reação inexplicável de uma pessoa do lado de fora — e o vazio para onde ela
-   olha. (S4)
-4. Recuo com medo sem compreender nada; encerramento: **Bryan percebe que algo terrível
-   aconteceu, sem explicar o fenômeno**. (S5–S6)
+1. Bryan acorda; a cidade parada. (S1)
+2. Sons da noite indicam que algo terrível aconteceu. (S2–S3)
+3. Reação inexplicável de uma pessoa do lado de fora + o vazio para onde ela olha. (S4)
+4. Recuo com medo sem compreender; encerramento: **Bryan percebe que algo terrível aconteceu,
+   sem explicar o fenômeno**. (S5–S6)
 
-> **Continuidade sinalizada:** TEMPORADA-1 diz o EP01 terminando quando Bryan "percebe que observar
-> o fenômeno pode ser perigoso". A leitura atual mantém o beats sem contradizer — ele *sente* o
-> perigo por instinto em S5 (não enuncia regra alguma) e em S6 conclui apenas que **algo terrível
-> aconteceu** (sem dizer o quê, como nem por quê). Nenhum documento da série foi alterado.
+> Continuidade sinalizada (v3): o perigo é sentido por instinto em S5 (nenhuma regra enunciada)
+> e a conclusão de S6 é apenas "algo terrível aconteceu" — sem dizer o quê, como nem por quê.
 
-## 3. Tabela cronológica (7 campos)
+## 3. Tabela cronológica — tempos REAIS corrigidos (7 campos)
 
-| Cena | Timestamp / Quadro | Duração | Ação | Enquadramento | Movimento de câmera | Áudio | Narração / Texto | Transição |
+| Cena | Timestamp / Quadro | Duração | Ação | Enquadramento | Câmera | Áudio | Narração / Texto | Transição |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **S1 — O despertar** | 00:00:00 – 00:12:00<br>[0, 360) | 12,0 s | Bryan acorda; senta; escuta o silêncio | Close médio na penumbra | Hold + push-in | Room tone; respiração | s1 (≈5,3 s, ~2,0 s) | Fade-in do preto → corte seco |
-| **S2 — A rua vazia** | 00:12:00 – 00:26:00<br>[360, 780) | 14,0 s | Levanta a cortina; varre a rua vazia | OTS → geral da rua | Hold + pan lateral | Vento; 1 alarme distante | s2 (≈8,0 s, ~2,0 s) | Corte seco |
-| **S3 — Os sons da noite** | 00:26:00 – 00:39:00<br>[780, 1170) | 13,0 s | Escuta ecos; testa o celular | Close; insert do celular | Hold → micro-tremor | 3 ecos; silêncios | s3 + diálogo (≈10,2 s, ~1,0 s) | Corte seco |
-| **S4 — A pessoa na calçada** | 00:39:00 – 00:58:00<br>[1170, 1740) | 19,0 s | Estranho congela, recua, foge; Bryan sussurra | Fresta → telefoto → close | Handheld + push-in | Passos; **silêncio 1,5 s**; corrida | s4 + diálogo (≈15,5 s, ~2,0 s) | Corte seco |
-| **S5 — Medo sem nome** | 00:58:00 – 01:10:00<br>[1740, 2100) | 12,0 s | Recua da janela; encosta na parede | Médio fechado | Dolly-out + hold | Respiração; drone grave | s5 (≈7,2 s, ~3,0 s) | Corte seco |
-| **S6 — Fecho** | 01:10:00 – 01:20:00<br>[2100, 2400) | 10,0 s | Fecha a cortina; percepção final; título | Close extremo no olho → preto | Hold + push-in mínimo | Baque; drone sai | s6 (≈6,9 s, ~0,6 s) + cartela | Fade-out → cartela → fim |
+| **S1 — O despertar** | 00:00:00 – 00:12:00<br>[0, 360) | 12,0 s | Acorda; senta; escuta | Close médio na penumbra | Hold + push-in | Room tone; respiração | **s1 REAL: 5,384 s** (2,0 → 7,38 s) | Fade-in → corte seco |
+| **S2 — A rua vazia** | 00:12:00 – 00:25:00<br>[360, 750) | 13,0 s | Cortina; rua vazia | OTS → geral | Hold + pan | Vento; alarme (~8,0 s) | **s2 REAL: 8,495 s** (2,0 → 10,50 s) | Corte seco |
+| **S3 — Os sons da noite** | 00:25:00 – 00:39:00<br>[750, 1170) | 14,0 s | Ecos; celular; ligação | Close; insert macro | Hold → micro-tremor | 3 ecos (2,5/5,0/7,5 s) | **s3 REAL: 11,143 s** (1,0 → 12,14 s) + diálogo (10,17 → 12,14 s) | Corte seco |
+| **S4 — A pessoa na calçada** | 00:39:00 – 00:58:00<br>[1170, 1740) | 19,0 s | Congela → **silêncio absoluto 1,5 s** → sussurro → foge | Fresta → telefoto → close | Handheld + push-in | **janela [8,70–10,20] local: ZERO áudio** | **s4a 7,189 s** (1,5 → 8,69) · **SILÊNCIO 1,500 s** · **s4b 2,025 s** (10,40 → 12,43) · **s4c 4,428 s** (12,90 → 17,33) | Corte seco |
+| **S5 — Medo sem nome** | 00:58:00 – 01:10:00<br>[1740, 2100) | 12,0 s | Recua; parede; desvia o olhar | Médio fechado | Dolly-out + hold | Respiração; drone (~2,0 s) | **s5 REAL: 6,041 s** (3,0 → 9,04 s) | Corte seco |
+| **S6 — Fecho** | 01:10:00 – 01:20:15<br>[2100, 2415) | 10,5 s | Fecha cortina; percepção; título | Close no olho → preto | Hold + push-in | Baque (7,6 s); drone sai | **s6 REAL: 6,870 s** (0,6 → 7,47 s) + cartela (8,4 → 10,5 s) | Fade-out → cartela → fim |
 
-**Total: 80,0 s = 2400 frames** (S1 360 + S2 420 + S3 390 + S4 570 + S5 360 + S6 300).
+**Total: 80,5 s = 2415 frames** (S1 360 + S2 390 + S3 420 + S4 570 + S5 360 + S6 315).
+**Correções de distribuição feitas com base nos tempos reais:** S2 14→**13 s** (fala real era
+menor), S3 13→**14 s** (fala real era maior + folga para baixar o celular), S6 10→**10,5 s**
+(fala real + fade + cartela de 2,1 s).
 
-## 4. Planejamento visual detalhado — cena a cena
+## 4. Planejamento visual detalhado — cena a cena (com âncoras reais)
 
 ### S1 — O despertar (00:00:00 – 00:12:00 · [0, 360) · 12,0 s)
 
-- **Cenário e iluminação:** sala modesta de apartamento de solteiro; sofá-cama, mesa com celular,
-  cortina fina fechada. Penumbra de madrugada; única fonte: fresta fria e azulada da manhã sob a
-  cortina, rasante no rosto de Bryan. Ponto de luz quente discreto (lâmpada de hall apagada —
-  proposta). Grão de filme fino, vignette suave.
-- **Posição e expressão:** Bryan deitado no sofá, depois sentado na borda. Expressão **CANSADO**
-  (folha aprovada); olhos pesados, olhar perdido no chão.
-- **Câmera:** plano fixo (hold) em close médio (rosto + ombros); *push-in* lento de ~8% ao longo
-  dos 12 s — observação, sem tremor.
-- **Movimentos corporais:** acorda com a cabeça erguendo devagar; pisca; passa a mão no rosto;
-  fica imóvel; respiração visível no ombro; vira a cabeça levemente em direção à janela ao notar o
-  silêncio.
-- **Efeitos visuais:** poeira suspensa na fresta de luz; fade-in do preto (0,8 s); grão contínuo.
-  **Nada de VFX sobrenatural.**
-- **Efeitos sonoros:** room tone quase inaudível; respiração de Bryan; um estalo distante do
-  prédio (local ~9,0 s) — nada mais. Silêncio como elemento.
-- **Narração:** "Dormi como qualquer outra noite. Quando abri os olhos, a cidade tinha parado."
-  (s1, ≈5,3 s, inicia 2,0 s local).
-- **Transição:** entra com fade-in do preto (0,8 s); sai em corte seco.
+- **Cenário/iluminação:** sala modesta; sofá-cama, mesa com celular, cortina fechada; penumbra
+  de madrugada com fresta fria e azulada rasante no rosto; grão fino, vignette.
+- **Posição/expressão:** deitado → sentado na borda; expressão **CANSADO**; olhar perdido.
+- **Câmera:** hold em close médio + *push-in* ~8% (observação, sem tremor).
+- **Movimentos corporais:** acorda devagar, pisca, passa a mão no rosto, imóvel, vira a cabeça
+  para a janela ao notar o silêncio.
+- **Efeitos visuais:** poeira na fresta; fade-in do preto (0,8 s); **nenhum VFX**.
+- **Efeitos sonoros:** room tone quase inaudível; respiração; estalo distante (~9,0 s).
+- **Narração (real):** s1 em [60, 222) frames = 2,0 → 7,38 s; folga final 4,62 s.
+- **Transição:** fade-in do preto → corte seco.
 
-### S2 — A rua vazia (00:12:00 – 00:26:00 · [360, 780) · 14,0 s)
+### S2 — A rua vazia (00:12:00 – 00:25:00 · [360, 750) · 13,0 s)
 
-- **Cenário e iluminação:** mesmo apartamento, janela da sala; do lado de fora um quarteirão
-  residencial genérico (cidade provisória): prédios baixos, calçada, semáforo apagado, bicicleta
-  caída, lixo espalhado com moderação. Manhã cinza e lavada, luz plana e fria; um único ponto de
-  luz quente no quadro: lâmpada acesa num andar de cima (proposta).
-- **Posição e expressão:** Bryan de pé junto à janela, corpo lateral, puxa a cortina com duas
-  dedos. Expressão **PREOCUPADO**; olhos varrendo a rua de cima a baixo. Nenhuma outra pessoa
-  visível.
-- **Câmera:** começa em over-the-shoulder (Bryan desfocado em 1º plano, rua em foco); *rack focus*
-  da mão na cortina para a rua; depois *pan/track* lateral lento (~20°) acompanhando o olhar dele;
-  plano estável (tripé/estabilização) — observação.
-- **Movimentos corporais:** anda da sala até a janela (costas para a câmera); trava os dedos na
-  cortina; inclina o torso para frente; engole em seco; recua meio passo ao ver a rua vazia.
-- **Efeitos visuais:** reflexo fraco do rosto de Bryan no vidro (sobreposto, discreto); grão;
-  vignette. **Sem criatura, sem sombra estranha — a rua é apenas vazia.**
-- **Efeitos sonoros:** vento fino entre os prédios (0 s, fundo contínuo); alarme de carro
-  distante, uma única emissão (local ~8,0 s); depois silêncio.
-- **Narração:** "Nenhuma buzina. Nenhuma conversa. Só o vento entre os prédios — como se a cidade
-  tivesse segurado a respiração." (s2, ≈8,0 s, inicia 2,0 s).
-- **Transição:** corte seco na entrada e na saída.
+- **Cenário/iluminação:** janela ↔ quarteirão residencial (prédios baixos, semáforo apagado,
+  bicicleta caída, lixo moderado); manhã cinza/lavada; 1 ponto quente: lâmpada acesa num andar.
+- **Posição/expressão:** de pé na janela, cortina com dois dedos; **PREOCUPADO**; rua vazia.
+- **Câmera:** OTS → *rack focus* (mão→rua) → *pan/track* ~20° estável.
+- **Movimentos corporais:** até a janela, dedos travados na cortina, torso inclinado, engole em
+  seco, recua meio passo.
+- **Efeitos visuais:** **reflexo do próprio Bryan no vidro** (permitido — é ele; qualquer
+  representação da ameaça é proibida, §7); grão/vignette.
+- **Efeitos sonoros:** vento contínuo (0 s); alarme distante único em 240 frames (8,0 s local).
+- **Narração (real):** s2 em [60, 315) = 2,0 → 10,50 s; folga 2,50 s.
+- **Transição:** corte seco.
 
-### S3 — Os sons da noite (00:26:00 – 00:39:00 · [780, 1170) · 13,0 s)
+### S3 — Os sons da noite (00:25:00 – 00:39:00 · [750, 1170) · 14,0 s)
 
-- **Cenário e iluminação:** mesma sala, agora mais perto da mesa. Luz fria da manhã + brilho
-  frio da tela do celular como segunda fonte, batendo no rosto. Contraste levemente mais alto.
-- **Posição e expressão:** Bryan parado, cabeça inclinada para escutar; depois pega o celular da
-  mesa. Expressão **PREOCUPADO** (maxilar tenso, sobrelhos erguidos).
-- **Câmera:** hold em close no rosto/ouvido; micro-tremor (handheld) de ~2–3 px a cada som
-  distante, voltando ao hold; corte de enquadramento para insert do celular em macro (tela sem
-  sinal) com leve *push-in*.
-- **Movimentos corporais:** congela ao primeiro eco; a cabeça gira em direção ao som; a mão agarra
-  o celular; o polegar desliza na tela; respiração presa entre os ecos; abaixa o braço devagar ao
-  ver "sem sinal".
-- **Efeitos visuais:** leve *screen glow* pulsante na tela do celular; grão; nenhum VFX
-  sobrenatural.
-- **Efeitos sonoros:** eco de **vidro** distante (local ~2,5 s); **alarme que corta no meio**
-  (local ~5,0 s); **metal** distante (local ~7,5 s); zurnido baixo do celular entre silêncios.
-- **Narração:** "Durante a noite, algo aconteceu. De manhã, restaram só ecos: vidro, alarmes — e
-  um alarme que parou no meio." (s3, ≈8,0 s, inicia 1,0 s) + **Diálogo:** "Alô? … Alguém aí?"
-  (sussurro tenso, ~9,3 s).
+- **Cenário/iluminação:** mesma sala; luz fria + brilho da tela do celular no rosto; contraste
+  levemente mais alto.
+- **Posição/expressão:** parado escutando; pega o celular; **PREOCUPADO** (maxilar tenso).
+- **Câmera:** hold em close → micro-tremor a cada eco → insert macro do celular (push-in).
+- **Movimentos corporais:** congela no eco, gira a cabeça, agarra o celular, polegar na tela,
+  respiração presa, abaixa o braço ao ver "sem sinal".
+- **Efeitos visuais:** screen glow; nenhum VFX.
+- **Efeitos sonoros:** vidro (75 f), alarme-cortado (150 f), metal (225 f) — locais de S3.
+- **Narração (real):** s3 em [30, 365) = 1,0 → 12,14 s. **Diálogo real** "Alô? … Alguém aí?":
+  inicia em 9,171 s do clipe → **10,17 → 12,14 s local** (insert do celular alinha em ~10,2 s).
+  Folga 1,86 s (tempo de baixar o celular).
 - **Transição:** corte seco.
 
 ### S4 — A pessoa na calçada (00:39:00 – 00:58:00 · [1170, 1740) · 19,0 s)
 
-- **Cenário e iluminação:** fresta da cortina (interior escuro) ↔ rua em telefoto (luz plana
-  fria da manhã). O interior de Bryan fica deliberadamente mais escuro que a rua — ele observa da
-  sombra. Ameaça **ausente**: o ponto para onde a pessoa olha é apenas rua vazia.
-- **Posição e expressão:** **Bryan** na fresta, meio rosto visível, expressão **COM MEDO**
-  (olhos arregalados, respiração curta); depois close com a máscara de medo. **Estranho** (figura
-  masculina distante, jaqueta comum, sem traços definidos): atravessa rápido, congela no meio da
-  calçada, recua um passo, ergue as mãos diante de si, olha para o vazio, se vira e corre.
-- **Câmera:** entra com handheld discreto; *push-in* lento do quadro geral até a pessoa
-  (compressão de telefoto); no congelar dele, o tremor cresce ~30%; corte para close de Bryan com
-  micro-tremor; volta para a rua em correção seca.
-- **Movimentos corporais:** Bryan prende a respiração, os dedos se fecham na borda da cortina;
-  o estranho: passos rápidos → parada seca (0,5 s imóvel) → recuo de um passo → mãos erguidas
-  (palmas para a rua vazia) → cabeça seguindo algo invisível → giro e corrida sem olhar para
-  trás; Bryan solta o ar e sussurra pela fresta.
-- **Efeitos visuais:** **queda de saturação e contraste de ~10% por 1,5 s** exatamente no
-  congelar (contraponto visual da assinatura sonora — proposta vinculada ao ajuste aprovado #4);
-  grão; *lens breathing* sutil no push-in. **Em nenhum frame: criatura, silhueta, contorno,
-  sombra completa, VFX ou reflexo.**
-- **Efeitos sonoros:** passos distantes na calçada (0–3 s local); **SILÊNCIO ABSOLUTO de ~1,5 s**
-  no congelar (~10,0 s local: vento, passos e ecos somem juntos; narração e sussurro atravessam);
-  passos que correm e se afastam (~14,0 s); respiração de Bryan sempre presente.
-- **Narração:** bloco 1 "Foi quando eu vi. Um homem atravessava a rua e parou no meio, como se
-  alguém tivesse dado uma ordem." (≈8,0 s, inicia 2,0 s) + **Diálogo:** "Ei! Você está bem?"
-  (sussurro, ~10,3 s) + bloco 2 "Ele olhava para nada — e recuou como se fosse o pior inimigo."
-  (≈4,6 s, ~12,5 s).
+- **Cenário/iluminação:** interior escuro (fresta) ↔ rua em telefoto, luz plana fria; o ponto
+  para onde a pessoa olha é **apenas rua vazia**.
+- **Posição/expressão:** **Bryan** na fresta, **COM MEDO**. **Estranho** (jaqueta, sem traços
+  definidos): atravessa → congela → recua → mãos erguidas → olha o vazio → foge sem olhar atrás.
+- **Câmera:** handheld → *push-in* telefoto (tremor +30% no congelar) → close de Bryan → volta
+  à rua em corte seco.
+- **Movimentos corporais:** Bryan prende a respiração, dedos fecham na cortina, sussurra;
+  estranho: passos rápidos → parada seca → recuo → mãos para o vazio → corrida.
+- **Efeitos visuais:** queda de saturação/contraste ~10% **exatamente na janela de silêncio**;
+  grão; lens breathing. **§7: nenhuma representação da criatura em frame algum.**
+- **Efeitos sonoros — LINHA DO TEMPO REAL (frames locais):**
+
+  | Intervalo | Áudio |
+  | --- | --- |
+  | [0, 45) | ambência (vento) + passos distantes |
+  | [45, 261) | **s4a** narração (7,189 s) — estranho atravessa e congela em ~261 |
+  | **[261, 306)** | **SILÊNCIO ABSOLUTO — 1,500 s exatos: sem narração, sem diálogo, sem trilha, sem ambência, sem efeitos sonoros. ZERO áudio.** |
+  | [306, 312) | silêncio se mantém (respiro) |
+  | [312, 373) | **s4b** "Ei! Você está bem?" (2,025 s), voz pura; ambência volta em fade [306,315) |
+  | [373, 520) | passos da corrida (373) + **s4c** narração (4,428 s, em 387) |
+  | [520, 570) | cauda: passos se afastam, respiração de Bryan |
+
+- **Narração (real):** s4a [45, 261) = 1,5 → 8,69 s · s4b [312, 373) = 10,40 → 12,43 s ·
+  s4c [387, 520) = 12,90 → 17,33 s; folga final 1,67 s.
 - **Transição:** corte seco (com corte seco de som no congelar).
 
 ### S5 — Medo sem nome (00:58:00 – 01:10:00 · [1740, 2100) · 12,0 s)
 
-- **Cenário e iluminação:** interior mais escuro — cortina já baixada; só uma fresta de luz fria
-  no chão; o ponto quente do hall ganha peso (único calor do quadro). Bryan de costas para a
-  janela: a ameaça fica atrás dele, fora de quadro.
-- **Posição e expressão:** encosta as costas na parede e desliza até quase sentar; expressão
-  **COM MEDO** (olhos secos, mandíbula tensa), depois esfrega o rosto (também **CANSADO**).
-- **Câmera:** dolly-out discreto do close até médio fechado; termina em hold estável — voltou à
-  observação, mas o quadro agora é mais fechado/mais escuro que em S1 (arco visual do medo).
-- **Movimentos corporais:** afasta-se da janela em três passos rápidos; encosta; as mãos tremem
-  levemente; ele olha para o chão, depois para a cortina — e **desvia o olhar** (sem entender
-  porquê); respiração se acelera e vai se controlando.
-- **Efeitos visuais:** grão; vignette levemente mais fechado que nas cenas anteriores; fresta de
-  luz no chão como única movimentação (névoa mínima). Nenhum VFX.
-- **Efeitos sonoros:** respiração; vento fraco atrás da cortina; entra o **drone grave discreto**
-  (trilha de suspense, ~−20 dB, local 2,0 s) e acompanha até o fim.
-- **Narração:** "Não vi nada lá. Mas ele viu. E de repente eu não sabia mais para onde olhar."
-  (s5, ≈7,2 s, inicia 3,0 s).
+- **Cenário/iluminação:** cortina baixada; fresta fria no chão; ponto quente do hall; ameaça
+  **atrás dele, fora de quadro**.
+- **Posição/expressão:** encosta e desliza na parede; **COM MEDO** → esfrega o rosto
+  (**CANSADO**).
+- **Câmera:** dolly-out até médio fechado → hold (mais fechado/escuro que S1).
+- **Movimentos corporais:** três passos rápidos; mãos tremidas; olha o chão, olha a cortina e
+  **desvia o olhar**; respiração se controla.
+- **Efeitos visuais:** vignette mais fechado; névoa mínima; nenhum VFX.
+- **Efeitos sonoros:** respiração; vento; **drone grave ~−20 dB entra em 60 f (2,0 s)** e vai
+  até S6.
+- **Narração (real):** s5 em [90, 271) = 3,0 → 9,04 s; folga 2,96 s.
 - **Transição:** corte seco.
 
-### S6 — Fecho (01:10:00 – 01:20:00 · [2100, 2400) · 10,0 s)
+### S6 — Fecho (01:10:00 – 01:20:15 · [2100, 2415) · 10,5 s)
 
-- **Cenário e iluminação:** mesmo canto; luz rasante fria no olho de Bryan; ao fechar a cortina,
-  o quadro cai para quase preto (o ponto quente some por último).
-- **Posição e expressão:** close extremo no olho (cílios, reflexo da fresta); expressão
-  **PREOCUPADO** que se resolve em algo firme quando ele toma a decisão de fechar a cortina.
-- **Câmera:** hold + *push-in* mínimo (~5%) até o corte para o preto; parada total durante a
-  cartela.
-- **Movimentos corporais:** o olho olha para a fresta, pisca uma vez; a mão entra em quadro e
-  puxa a cortina de uma vez; o corpo recua para o escuro.
-- **Efeitos visuais:** fade-out para o preto (≈7,5–8,0 s); cartela tipográfica em tela limpa
-  (8,0–10,0 s): **QUANDO O MUNDO FECHOU OS OLHOS** + **EP01 · O dia em que tudo parou**; grão
-  sobre o preto. Nenhum VFX de ameaça.
-- **Efeitos sonoros:** baque suave da cortina (~7,5 s); o drone sai do grave para o silêncio
-  (fade 1,5 s); silêncio final.
-- **Narração:** "A cidade tinha parado. Eu sabia que algo terrível tinha acontecido — mas não
-  sabia o quê." (s6, ≈6,9 s, inicia 0,6 s). **Percepção sem explicação** — nenhuma origem, regra
-  ou criatura reveladas.
-- **Transição:** fade-out para o preto; cartela; fim.
+- **Cenário/iluminação:** luz rasante no olho; ao fechar a cortina, quase preto.
+- **Posição/expressão:** close extremo no olho (**PREOCUPADO**); decisão firme ao puxar.
+- **Câmera:** hold + *push-in* ~5% → preto → parada total na cartela.
+- **Movimentos corporais:** olho na fresta, pisca, mão fecha a cortina de uma vez, recua.
+- **Efeitos visuais:** fade-out [234, 249) = 7,8 → 8,3 s; **cartela [252, 315) = 8,4 → 10,5 s
+  (2,1 s)**: QUANDO O MUNDO FECHOU OS OLHOS — EP01 · O dia em que tudo parou; grão no preto.
+- **Efeitos sonoros:** baque da cortina em 228 f (7,6 s); drone sai em fade (1,5 s); silêncio.
+- **Narração (real):** s6 em [18, 224) = 0,6 → 7,47 s — "A cidade tinha parado. Eu sabia que
+  algo terrível tinha acontecido — mas não sabia o quê." (**percepção sem explicação**).
+- **Transição:** fade-out → cartela → fim.
 
-## 5. Diálogos
+## 5. Diálogos — tempos reais
 
-| Momento | Fala | Nota |
+| Fala | Âncora real (local na cena) | Cenário |
 | --- | --- | --- |
-| S3 ~9,3 s | "Alô? … Alguém aí?" | Sussurro tenso, olhando para a tela sem sinal. |
-| S4 ~10,3 s | "Ei! Você está bem?" | Sussurro pela fresta; a pessoa não reage. |
+| "Alô? … Alguém aí?" | clipe s3: 9,171 → 11,143 s · **cena: 10,17 → 12,14 s** | S3, insert do celular |
+| "Ei! Você está bem?" | clipe s4b inteiro: 2,025 s · **cena: 10,40 → 12,43 s** | S4, logo após o silêncio absoluto |
 
-Mesma voz Piper `pt_BR-faber-medium` (Bryan é o narrador); falas curtas por causa do timbre único
-do Piper (sinalização §13.5).
+## 6. Sincronização real — execução e validação (SOMENTE o que foi executado)
 
-## 6. Narração integral + verificação de duração
+### 6.0 Narração integral — texto REAL enviado ao TTS (`vo-lines.json`)
 
-- s1: Dormi como qualquer outra noite. Quando abri os olhos, a cidade tinha parado.
-- s2: Nenhuma buzina. Nenhuma conversa. Só o vento entre os prédios — como se a cidade tivesse segurado a respiração.
-- s3: Durante a noite, algo aconteceu. De manhã, restaram só ecos: vidro, alarmes — e um alarme que parou no meio. Alô? … Alguém aí?
-- s4: Foi quando eu vi. Um homem atravessava a rua e parou no meio, como se alguém tivesse dado uma ordem. Ei! Você está bem? Ele olhava para nada — e recuou como se fosse o pior inimigo.
-- s5: Não vi nada lá. Mas ele viu. E de repente eu não sabia mais para onde olhar.
-- s6: A cidade tinha parado. Eu sabia que algo terrível tinha acontecido — mas não sabia o quê.
+- **s1:** Dormi como qualquer outra noite. Quando abri os olhos, a cidade tinha parado.
+- **s2:** Nenhuma buzina. Nenhuma conversa. Só o vento entre os prédios — como se a cidade tivesse segurado a respiração.
+- **s3:** Durante a noite, algo aconteceu. De manhã, restaram só ecos: vidro, alarmes — e um alarme que parou no meio. Alô? … Alguém aí?
+- **s4a:** Foi quando eu vi. Um homem atravessava a rua e parou no meio, como se alguém tivesse dado uma ordem.
+- **s4b:** Ei! Você está bem?
+- **s4c:** Ele olhava para nada — e recuou como se fosse o pior inimigo.
+- **s5:** Não vi nada lá. Mas ele viu. E de repente eu não sabia mais para onde olhar.
+- **s6:** A cidade tinha parado. Eu sabia que algo terrível tinha acontecido — mas não sabia o quê.
 
-**Verificação (executada, modelo 155 wpm + 0,30 s/frase):**
+### 6.1 Cadeia executada
 
-| Cena | Palavras | Fala estimada | Início → fim | Cena | Folga |
+```
+python3 scripts/voiceover_piper.py --lines productions/serie-bryan-ep01/vo-lines.json   → exit 0
+python3 scripts/prepare_vo.py   (original, inalterado)                                  → exit 0
+```
+
+- **8 clipes gerados** (`public/audio/vo/`): s1, s2, s3, **s4a, s4b, s4c** (S4 dividido para
+  viabilizar o silêncio absoluto), s5, s6 — voz `pt_BR-faber-medium`, `--length-scale 1.5`
+  (padrão aprovado), pausa 0,30 s.
+- Guarda de consistência do Piper (tokens × grupos fonêmicos) passou nos 8 clipes.
+
+### 6.2 Duração individual de cada fala (vo.json, pós-aparo)
+
+| Key | Duração real | Palavras | Início → fim na cena | Cena | Folga |
 | --- | --- | --- | --- | --- | --- |
-| s1 | 13 | 5,3 s | 2,0 → 7,3 s | 12,0 s | 4,7 s ✅ |
-| s2 | 18 | 8,0 s | 2,0 → 10,0 s | 14,0 s | 4,1 s ✅ |
-| s3 | 22 | 10,2 s | 1,0 → 11,2 s | 13,0 s | 1,8 s ✅ |
-| s4 | 36 | 15,5 s | 2,0 → 17,5 s | 19,0 s | 1,5 s ✅ |
-| s5 | 17 | 7,2 s | 3,0 → 10,2 s | 12,0 s | 1,8 s ✅ |
-| s6 | 16 | 6,9 s | 0,6 → 7,5 s | 10,0 s | 2,5 s ✅ |
-| **Total** | **122** | **53,1 s (66%)** | — | **80,0 s** | faixa 75–85 ✅ · margem 10 s p/ 90 s |
+| s1 | **5,384 s** | 13 | 2,00 → 7,38 s | 12,0 s | 4,62 s ✅ |
+| s2 | **8,495 s** | 19 | 2,00 → 10,50 s | 13,0 s | 2,50 s ✅ |
+| s3 | **11,143 s** | 24 | 1,00 → 12,14 s | 14,0 s | 1,86 s ✅ |
+| s4a | **7,189 s** | 20 | 1,50 → 8,69 s | — | janela abaixo |
+| *silêncio absoluto* | **1,500 s** | — | 8,70 → 10,20 s (f [261,306)) | — | ZERO áudio ✅ |
+| s4b | **2,025 s** | 4 | 10,40 → 12,43 s | — | — |
+| s4c | **4,428 s** | 13 | 12,90 → 17,33 s | 19,0 s | 1,67 s ✅ |
+| s5 | **6,041 s** | 17 | 3,00 → 9,04 s | 12,0 s | 2,96 s ✅ |
+| s6 | **6,870 s** | 17 | 0,60 → 7,47 s | 10,5 s | fade/cartela ✅ |
+| **TOTAL** | **51,57 s** | 122 | fala = 64% do episódio | **80,5 s** | ∈ 75–85 ✅ ≤ 90 ✅ |
 
-## 7. Identidade visual
+### 6.3 Verificações executadas
 
-- **Referência oficial:** `serie-bryan/referencias/perfil-personagem-bryan.png` (folha aprovada:
-  frente, 3/4 45°, perfil 90°; expressões neutro/preocupado/surpreso/determinado/com medo/cansado;
-  paleta cinza escuro/marrom/bege; traaje moletom escuro, jaqueta usada, mochila).
-- **Regras rígidas:** rosto, cabelo castanho cacheado, idade aparente (20 anos) e proporções
-  **idênticos em todas as cenas e em todos os ângulos**; apenas as 6 expressões aprovadas; marcas
-  discretas da folha preservadas; sem sujeira/ferimentos novos em EP01 (primeira manhã); sem
-  mudança de figurino entre cenas.
-- **Estilo:** cinematográfico realista — grão fino, vignette suave, luz prática fria, contraste
-  controlado com detalhe em sombra.
-- **Criatura:** ausente em 100% do episódio (§1 e S4).
-
-## 8. Plano de áudio
-
-| Camada | Definição |
+| Check | Resultado |
 | --- | --- |
-| Narração | Piper `pt_BR-faber-medium`, masculina brasileira, ~155 wpm (`--length-scale 1.5`), primeira pessoa; 2 falas curtas na mesma voz |
-| Trilha | Drone grave de suspense **discreto** (entra em S5 ~−20 dB, acompanha até S6 e faz fade); sem música em S1–S4 (o silêncio carrega) |
-| Silêncio-assinatura | **Silêncio absoluto ~1,5 s** em S4 no congelar da pessoa (ambência inteira cai; narração e sussurro atravessam) — contraponto visual: queda leve de saturação |
-| Ambência/SFX | Room tone, vento, ecos da noite (vidro/alarme/metal), passos, respiração, baque da cortina — todos `status: planned` até gerados |
-| Proibido | Sustos sonoros gratuitos; qualquer som que "revele" a ameaça |
+| `vo.json`: 8 keys, palavras **monotônicas**, `start ≤ end` | ✅ em todos os clipes |
+| Inícios de palavra dentro da duração aparada | ✅ em todos os clipes |
+| `ffprobe` nos 8 mp3 | ✅ 5,59 / 8,70 / 11,36 / 7,44 / 2,22 / 4,62 / 6,24 / 7,16 s (bate com o timeline bruto) |
+| `audiocheck.py` nos 8 mp3 | ✅ peak −3,8 a −4,1 dBFS; **0 amostras ≥ −0,1 dBFS** (sem clipping) |
+| `audiocheck.py` nos 8 wav (após normalizar −17 dB RMS) | ✅ peak −4,8 a −6,5 dBFS; 0 amostras ≥ −0,1 dBFS |
+| wpm efetivo (122 palavras / 51,57 s com pausas) | **142 wpm** — ritmo de suspense; ajuste fino possível via `--length-scale` se desejar |
+| Distribuição das cenas vs. fala real | ✅ todas as 6 cenas com folga (menor: S3, 1,86 s); correções S2/S3/S6 aplicadas |
 
-## 9. Ficha de continuidade — estado ao final do EP01 (proposta)
+### 6.4 Nuance medido (sem alterar ferramenta original)
+
+O `prepare_vo.py` (original, **não alterado**) apara só o **início** do áudio; por isso o **fim da
+última palavra** de cada clipe excede a duração aparada em **0,08–0,19 s** (cauda de silêncio
+aparada). Todos os **inícios** — âncoras de sincronia — estão corretos. Tratamento na Fase 2:
+limitar o fim da última legenda à duração do clipe (clamp). Nenhuma alteração de script foi
+necessária.
+
+## 7. Identidade visual — regras rígidas
+
+- **Referência oficial:** `serie-bryan/referencias/perfil-personagem-bryan.png` — rosto, cabelo
+  castanho cacheado, 20 anos, proporções idênticos em todas as cenas/ângulos; só as 6 expressões
+  aprovadas; marcas discretas preservadas; sem sujeira/ferimentos novos; sem mudança de figurino.
+- **Estilo:** cinematográfico realista (grão, vignette, luz prática fria, contraste controlado).
+- **AMEAÇA COMPLETAMENTE INVISÍVEL — em NENHUM frame do EP01:** nada de **silhueta, olhos,
+  sombras suspeitas, reflexos, contornos, texturas, partículas ou qualquer representação visual
+  da criatura**. O monstro é a ausência: só a reação da pessoa e o vazio para onde ela olha.
+  (Reflexo do próprio Bryan no vidro de S2 é dele, não da ameaça — único reflexo permitido.)
+
+## 8. Plano de áudio (estado real)
+
+| Camada | Estado |
+| --- | --- |
+| Narração | ✅ **GERADA E VALIDADA**: 8 mp3 + 8 wav + `src/data/vo.json` (Piper `pt_BR-faber-medium`, 1,5) |
+| Silêncio absoluto S4 | **[261, 306) local = 1,500 s: ZERO áudio** — sem narração (s4a termina em 261; s4b começa em 312), sem diálogo, sem trilha, sem ambência, sem sfx. Nenhum cue de áudio existe nesse intervalo |
+| Trilha | Drone discreto (S5 em diante, ~−20 dB); S1–S4 sem música — status **planned** (sfx/trilha a criar na Fase 2) |
+| Ambência/SFX | vento, ecos, passos, respiração, baque da cortina — **planned** (arquivos a gerar) |
+| Proibido | Sustos gratuitos; qualquer áudio na janela absoluta; som que revele a ameaça |
+
+## 9. Ficha de continuidade — estado ao final do EP01
 
 | Campo | Estado |
 | --- | --- |
-| Onde Bryan está | Apartamento dele, sala junto à janela (cortina fechada) |
-| Horário | Primeira manhã após o fenômeno (~05:30–06:00) |
-| Estado físico/emocional | Sem ferimentos; assustado; **percebeu que algo terrível aconteceu — sem entender o quê** |
+| Onde | Apartamento dele, sala (cortina fechada) |
+| Horário | Primeira manhã (~05:30–06:00) |
+| Estado | Sem ferimentos; assustado; **percebeu que algo terrível aconteceu — sem entender o quê** |
 | Itens | Celular (sem sinal); roupas do dia anterior |
-| O que sabe | Cidade parada; ecos da noite; alguém reagiu a algo invisível. **Nenhuma regra compreendida** |
-| Personagens | 1 desconhecido visto de longe — fugiu; paradero desconhecido |
-| Pistas da irmã | Nenhuma em EP01 (não introduzir) |
-| Gancho → EP02 | Medo instintivo da janela + "algo terrível acontecido, sem saber o quê" — EP02 o obriga a buscar água sem se expor |
+| O que sabe | Cidade parada; ecos da noite; reação de alguém ao invisível. **Nenhuma regra compreendida** |
+| Personagens | 1 desconhecido — fugiu; paradero desconhecido |
+| Irmã | Nenhuma pista em EP01 |
+| Gancho → EP02 | Medo instintico da janela + "algo terrível, sem saber o quê" |
 
-## 10. Critérios de aceite
+## 10. Critérios de aceite (versão final)
 
-1. Duração 75–85 s (planejado **80,0 s**), nunca > 90 s após TTS real.
-2. 1080 × 1920, 30 fps, pt-BR; estilo cinematográfico realista.
-3. Narração exclusivamente Piper `pt_BR-faber-medium`, primeira pessoa; diálogos curtos e naturais.
-4. Bryan idêntico à folha oficial em todas as cenas (rosto/cabelo/idade/proporções; 6 expressões).
-5. Criatura **ausente em todos os frames**; origem e regras **não reveladas**; nada de *Bird Box*.
-6. Final: Bryan percebe que algo terrível aconteceu, **sem explicar o fenômeno**.
-7. Silêncio absoluto ~1,5 s no congelar (S4); trilha discreta só de S5 em diante.
-8. Suspense crescente; uma única situação central; gancho para EP02.
-9. Áudio/animação/MP4 **não gerados** antes desta aprovação.
-10. Zero alterações em arquivos técnicos originais.
+1. Duração 75–85 s → **80,5 s medidos**; nunca > 90 s após montagem.
+2. 1080×1920, 30 fps, pt-BR; estilo cinematográfico realista.
+3. Narração Piper `pt_BR-faber-medium` **gerada e sincronizada** (validação §6); 2 diálogos com
+   âncoras reais.
+4. Bryan idêntico à folha oficial em todas as cenas; só as 6 expressões aprovadas.
+5. **Criatura invisível em todos os frames** (silhueta/olhos/sombras/reflexos/VFX proibidos);
+   origem e regras não reveladas; nada de *Bird Box*.
+6. Final: percepção de "algo terrível aconteceu", sem explicação.
+7. **Silêncio absoluto 1,500 s em S4** sem nenhum tipo de áudio.
+8. Suspense crescente; gancho para EP02.
+9. MP4/animação/stills **não gerados** — aguardam autorização final.
+10. Ferramentas originais inalteradas (`voiceover_piper.py`, `prepare_vo.py`, `voiceover.py`).
 
-## 11. Plano de produção ( SOMENTE após aprovação )
+## 11. Próximos passos — SOMENTE após AUTORIZAÇÃO FINAL
 
-1. Narração: `scripts/voiceover_piper.py --lines …` (faber, `--length-scale 1.5`) → timings →
-   `prepare_vo.py` original → `vo.json` → validar `audiocheck.py` + ffprobe.
-2. Realinhar cortes de cada cena com a voz real (scene-plan `PLANNED → medido`).
-3. Cenas: stills cinematográficos realistas (referência oficial do Bryan em todos) → movimento
-   (parallax/push-ins) → legendas palavra-a-palavra → SFX e trilha locais.
-4. Revisão de stills/contato, continuidade e áudio.
+1. Ler `references/pipeline-fase2.md`.
+2. Criar o projeto/composição do EP01; copiar áudios validados para o `public/` do projeto;
+   realinhar cortes finais com `W(key, palavra)`.
+3. Gerar ambência/trilha/sfx locais (síntese própria, sem serviços pagos); legendas palavra a
+   palavra de `vo.json`.
+4. Cenas: stills realistas (referência oficial) → movimento → revisão de continuidade.
 5. Render MP4 1080×1920/30 fps ≤90 s (`--gl=swangle`, Chromium wrapper) → ffprobe → ficha final.
 
-## 12. Decisões registradas
+## 12. Decisões e sinalizações
 
-- Voz Piper `pt_BR-faber-medium` (~155 wpm) — aprovada pelo usuário.
-- Ameaça invisível no EP01; assinatura do silêncio ~1,5 s — aprovados (ajustes v2 #3 e #4).
-- Folha oficial do Bryan versionada em `serie-bryan/referencias/` (sha256 `8dd10801…`).
-- Estilo cinematográfico realista — instrução v3 (ver §13.7).
+- Voz Piper faber 1,5 — aprovada; silêncio 1,5 s — agora **absoluto** (ajustado nesta versão);
+  ameaça invisível — reforçada.
+- **Sinalização persistente:** estilo "realista" (instrução v3) prevaleceu sobre a escolha
+  anterior "ilustração" (§13.7 da v3) — confirmar na autorização final.
+- wpm efetivo 142 (com pausas) — se preferir mais ágil, pedir recalibragem (`--length-scale`
+  menor) antes da autorização.
+- Cidade provisória; estranho ambíguo; títulos provisórios; props (lâmpada acesa, bicicleta,
+  celular sem sinal) — mantidos como propostos.
 
-## 13. Pontos sinalizados para validação
+## 13. Registro de ajustes
 
-1. **Cidade/região:** provisória (bíblia §9) — não fixada.
-2. **Estranho da rua:** desconhecido ambígulo, sem nome; se tiver função futura, dizer agora.
-3. **Props propostos:** bicicleta caída, lâmpada acesa no andar de cima, celular sem sinal.
-4. **Diálogos na mesma voz da narração** (limitação do Piper) — alternativa: cortar as 2 falas.
-5. **Contraponto visual do silêncio** (queda de saturação ~10% por 1,5 s em S4) — proposta nova.
-6. **Títulos** (série e episódio) provisórios.
-7. **SINALIZAÇÃO DE CONFLITO:** na consulta anterior você escolheu "**ilustração**"; nesta mensagem
-   pediu "**estilo cinematográfico realista**". Tratei a instrução **mais recente como válida**
-   (realista). Se a intenção era manter a ilustração, corrigir na aprovação.
-
-## 14. Registro de ajustes
-
-**v2 (6 ajustes do usuário):** S5 sem regra ("Medo sem nome") · S6 misterioso · criatura invisível
-em todos os frames · silêncio 1,5 s mantido · aparência de Bryan literal · duração recalculada
-(78 → 80 s).
-
-**v3 (desenvolvimento final):** narração 1ª pessoa confirmada · diálogos naturais/curtos ·
-suspense crescente · faixa 75–85 s validada (80,0 s) · origem/regras não reveladas ·
-**planejamento visual detalhado das 6 cenas** (cenário/iluminação, posição/expressão, câmera,
-movimentos corporais, efeitos visuais, efeitos sonoros, transições) · estilo realista · referência
-oficial aplicada · áudio consolidado (Piper + trilha discreta + silêncio 1,5 s) · **novo final**:
-"Bryan percebe que algo terrível aconteceu, sem explicar o fenômeno" (substitui a frase v2 do S6 —
-sinalizado §13.7 e §2).
+**v2:** S5 sem regra · S6 misterioso · criatura invisível · silêncio 1,5 s · aparência literal ·
+duração recalculada. **v3:** planejamento visual detalhado · estilo realista · faixa 75–85 ·
+novo final. **v4 (esta versão):** ① **sincronização real** Piper executada — durações individuais
+medidas, distribuição corrigida (S2 −1 s, S3 +1 s, S6 +0,5 s → **80,5 s** ∈ 75–85); ② **S4 com
+silêncio absoluto de 1,500 s** — S4 dividida em s4a/s4b/s4c para que nenhum áudio exista na
+janela; ③ **invisibilidade da ameaça** estendida a olhos/sombras/reflexos/qualquer
+representação. Restante da direção preservado.
