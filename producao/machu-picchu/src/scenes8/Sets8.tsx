@@ -147,7 +147,7 @@ export const Pedreira8: React.FC = () => {
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null}
       />
-      <Walker pts={[[-1.4, 0.05, -3.0], [-7.6, 0.05, 0.8]]} u={shuttleOf(frame + 130, 230)} color="#96492f" mode="carry" ph={0.9} rate={0.95} skin="#c98d5a" opacity={clamp(cut * 4 - 0.3, 0, 1)} />
+      <Walker pts={[[0.6, 0.05, -2.8], [2.8, 0.05, 1.8]]} u={shuttleOf(frame + 130, 230)} color="#96492f" mode="carry" ph={0.9} rate={0.95} skin="#c98d5a" opacity={clamp(cut * 4 - 0.3, 0, 1)} />
       <Walker pts={[[2.6, 0.05, -3.4], [2.6, 0.05, -3.4]]} u={0} color="#7a4a22" mode="photo" ph={0.4} rate={0.4} opacity={clamp(cut * 4, 0, 1)} />
       <Walker pts={[[-11, 0.05, 6.5], [11, 0.05, 7.5]]} u={clamp(frame / 360, 0, 1)} color="#4a3a2a" mode="walk" ph={0.15} rate={1.1} />
       {/* lascas pipocam no corte; pó opaco sobe e some */}
@@ -182,7 +182,7 @@ export const Pedreira8: React.FC = () => {
       <Instanced
         items={[0, 1, 2].map((i) => {
           const k = clamp((cut - 0.39 - i * 0.19) * 8, 0, 1);
-          return { p: [-6.6 + (i % 2) * 0.9, 0.25 * k, 1.6 + Math.floor(i / 2) * 0.8], s: [0.8 * k, 0.5 * k, 0.7 * k], r: [0, i * 0.7, 0], c: "#c9bfa8" };
+          return { p: [2.4 + (i % 2) * 0.9, 0.25 * k, 1.6 + Math.floor(i / 2) * 0.8], s: [0.8 * k, 0.5 * k, 0.7 * k], r: [0, i * 0.7, 0], c: "#c9bfa8" };
         })}
         geometry={UNIT_BOX} material={mat("#ffffff")} color={null} shadow
       />
@@ -206,7 +206,7 @@ export const Pedreira8: React.FC = () => {
 /* ------------------------------------------------------------ 3 · a viagem */
 const BRIDGE_N: Vec3[] = [[-12, 0.15, -1.1], [-8, 0.15, -1.1], [-7.6, 0.55, -1.1], [-3.4, 0.55, -1.1], [-3, 0.15, -1.1], [1, 0.15, -1.1]];
 const BRIDGE_S: Vec3[] = [[1, 0.15, 1.1], [-3, 0.15, 1.1], [-3.4, 0.55, 1.1], [-7.6, 0.55, 1.1], [-8, 0.15, 1.1], [-12, 0.15, 1.1]];
-const RETIRO: Vec3[] = [[-1.2, 0.05, -3.4], [-4.2, 0.05, -1.4], [-6.6, 0.05, 1.6]];
+const RETIRO: Vec3[] = [[0.3, 0.05, -3.0], [1.6, 0.05, -0.8], [2.8, 0.05, 1.8]];
 const DRAG: Vec3[] = [
   [-16, 0.35, 0], [-13, 0.35, 0], [-10, 0.35, 0], [-7, 0.35, 0],
   [-4, 0.35, 0], [-1, 0.35, 0], [2, 0.35, 0], [5, 0.35, 0],
