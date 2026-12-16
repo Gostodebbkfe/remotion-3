@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EP01 — O dia em que tudo parou · Entrega</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0a0c0e; color: #e8ecef;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 36px 24px 10px; text-align: center;
+    background: radial-gradient(ellipse 90% 70% at 50% 0%, #14202b 0%, #0a0c0e 70%);
+  }
+  h1 { margin: 0; font-size: 28px; letter-spacing: 6px; font-weight: 800; }
+  .sub { color: #9aa3ab; letter-spacing: 3px; font-size: 14px; margin-top: 8px; }
+  .amber { color: #e8c46a; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  .player {
+    background: #000; border: 1px solid #232a30; border-radius: 14px;
+    overflow: hidden; margin: 22px auto; max-width: 540px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  }
+  video { width: 100%; display: block; background: #000; }
+  h2 { font-size: 17px; letter-spacing: 3px; color: #cfd6db; margin: 34px 0 12px;
+       border-bottom: 1px solid #232a30; padding-bottom: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #232a30; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #12171b; color: #9aa3ab; font-weight: 600; width: 34%; }
+  td.ok { color: #7fd48a; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .card { background: #101418; border: 1px solid #232a30; border-radius: 10px; overflow: hidden; }
+  .card img { width: 100%; display: block; }
+  .card .cap { padding: 8px 10px; font-size: 12.5px; color: #b8c0c6; }
+  .card .cap b { color: #e8c46a; font-weight: 700; }
+  .note { background: #12171b; border-left: 3px solid #8a6d3b; padding: 12px 16px;
+          font-size: 13.5px; color: #b8c0c6; border-radius: 0 8px 8px 0; margin-top: 18px; }
+  a { color: #8fc7ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QUANDO O MUNDO FECHOU OS OLHOS</h1>
+  <div class="sub">EP01 · <span class="amber">O DIA EM QUE TUDO PAROU</span> — ENTREGA FINAL</div>
+</header>
+<main>
+  <div class="player">
+    <video controls preload="metadata" poster="stills/f0090.png" src="ep01-final.mp4"></video>
+  </div>
+
+  <h2>RELATÓRIO DE VALIDAÇÃO (verificações executadas)</h2>
+  <table>
+    <tr><th>Parâmetro</th><th>Resultado medido</th></tr>
+    <tr><td>Duração total</td><td class="ok">80,500 s = 2415 frames @ 30 fps — dentro da faixa 75–85 s e &lt; 90 s ✓</td></tr>
+    <tr><td>Resolução</td><td class="ok">1080 × 1920 (vertical 9:16) ✓</td></tr>
+    <tr><td>FPS</td><td class="ok">30/1 ✓</td></tr>
+    <tr><td>Vídeo</td><td class="ok">H.264 · 2415 frames (ffprobe nb_frames) ✓</td></tr>
+    <tr><td>Áudio</td><td class="ok">AAC · 48 kHz · estéreo · 80,512 s ✓</td></tr>
+    <tr><td>Silêncio absoluto [47,7–49,2 s]<br/>(frames globais [1431,1476))</td><td class="ok">extraído do MP4 final: 72.000 amostras, <b>0 não-zero</b> → silêncio digital absoluto (pico 0 = −∞ dBFS) ✓</td></tr>
+    <tr><td>Picos quentes / clipping</td><td class="ok">pico geral −3,44 dBFS · 0 amostras ≥ −0,1 dBFS ✓</td></tr>
+    <tr><td>Silêncio audível no second 48 (audiocheck)</td><td class="ok">rms −180,0 dB · peak −180,0 dB ✓</td></tr>
+    <tr><td>Narração</td><td class="ok">8 clipes Piper <i>pt_BR-faber-medium</i> (142 wpm) presentes (energia em 2–78 s) ✓</td></tr>
+    <tr><td>Diálogos</td><td class="ok">"Alô? … Alguém aí?" (~31–35 s) e "Ei! Você está bem?" (~49,4–51,4 s) ✓</td></tr>
+    <tr><td>Trilha discreta só a partir de S5</td><td class="ok">drone entra em 58,0 s (frame 1740), some às 2385; antes só ambiência ✓</td></tr>
+    <tr><td>Ameaça invisível</td><td class="ok">nenhuma criatura/silhueta/olhos/reflexo nos 12 stills revisados nem no vídeo ✓</td></tr>
+    <tr><td>Bryan (aparência oficial)</td><td class="ok">mesma identidade visual nos 6 shots com rosto; expressões aprovadas por cena ✓</td></tr>
+  </table>
+
+  <div class="note">
+    Honestidade da validação: o agente não tem audição — as verificações de áudio foram
+    <b>numéricas</b> (ffprobe, extração da janela de silêncio com contagem de amostras, audiocheck
+    de RMS/pico por segundo). A revisão de escuta humana é recomendada como último passo.
+    Os clipes da narração são os reais do Piper; efeitos, cama e trilha são procedurais (100% originais).
+  </div>
+
+  <h2>STILLS DE REVISÃO (12 · uma amostra por segmento)</h2>
+  <div class="grid">
+    <div class="card"><img src="stills/f0090.png" alt="S1"><div class="cap"><b>S1 · O despertar</b> — 00:00–00:12 · fade-in do preto</div></div>
+    <div class="card"><img src="stills/f0300.png" alt="S1"><div class="cap"><b>S1</b> — push-in final da cena</div></div>
+    <div class="card"><img src="stills/f0450.png" alt="S2"><div class="cap"><b>S2 · A rua vazia</b> — OTS da cortina · legenda "buzina."</div></div>
+    <div class="card"><img src="stills/f0700.png" alt="S2"><div class="cap"><b>S2</b> — rua brasileira vazia, sem pessoas</div></div>
+    <div class="card"><img src="stills/f0900.png" alt="S3"><div class="cap"><b>S3 · Os sons da noite</b> — insert "SEM SINAL"</div></div>
+    <div class="card"><img src="stills/f1100.png" alt="S3"><div class="cap"><b>S3</b> — diálogo: "Alguém" (aí?)</div></div>
+    <div class="card"><img src="stills/f1350.png" alt="S4"><div class="cap"><b>S4 · A pessoa na calçada</b> — antes do silêncio</div></div>
+    <div class="card"><img src="stills/f1450.png" alt="S4"><div class="cap"><b>S4 · Silêncio absoluto</b> (47,7–49,2 s) — sem legenda, mundo congela</div></div>
+    <div class="card"><img src="stills/f1600.png" alt="S4"><div class="cap"><b>S4</b> — Bryan recua: "para nada"</div></div>
+    <div class="card"><img src="stills/f1900.png" alt="S5"><div class="cap"><b>S5 · Medo sem nome</b> — "ele viu." (sem regra revelada)</div></div>
+    <div class="card"><img src="stills/f2200.png" alt="S6"><div class="cap"><b>S6 · Fecho</b> — push-in no olho</div></div>
+    <div class="card"><img src="stills/f2380.png" alt="S6"><div class="cap"><b>S6</b> — cartela final (252–315)</div></div>
+  </div>
+
+  <p style="margin-top:22px; font-size:13.5px; color:#9aa3ab;">
+    Folha de contato completa (4×3): <a href="stills/folha-contato.png">folha-contato.png</a> ·
+    Download direto do vídeo: <a href="ep01-final.mp4">ep01-final.mp4</a> (146,8 MB)
+  </p>
+</main>
+</body>
+</html>

@@ -1,11 +1,10 @@
 # production-status — EP01 "O dia em que tudo parou"
 
-**Status: SINCRONIZAÇÃO REAL CONCLUÍDA E VALIDADA — AGUARDANDO AUTORIZAÇÃO FINAL para produção
-(cenas/animação/MP4).**
+**Status: CONCLUÍDO — EP01 PRODUZIDO, RENDERIZADO E VALIDADO (MP4 entregue).**
 
 **Histórico:** v1 `253b61d` → v2 `975db17` (6 ajustes) → referência `402b27d` → v3 `83e5a3a`
-(planejamento detalhado) → **v4** — sincronização real Piper + silêncio absoluto + invisibilidade
-reforçada.
+(planejamento detalhado) → v4 `afd640f` (sincronização real Piper + silêncio absoluto) →
+**produção final executada sob autorização explícita do usuário** (abaixo).
 
 ## O que foi FEITO nesta iteração (executado)
 
@@ -43,23 +42,45 @@ reforçada.
 - `productions/serie-bryan-ep01/vo-lines.json` — texto exato enviado ao TTS (versionado).
 - `roteiro.md` v4 e `scene-plan.ts` v4 — tempos reais, âncoras e guarda do silêncio.
 
-## NÃO executado (bloqueado até a autorização final)
+## PRODUÇÃO FINAL (executada sob autorização do usuário — ordem de 6 passos)
 
-- ❌ MP4/render; ❌ stills/animação; ❌ ambência/trilha/sfx (`status: "planned"`);
-- ❌ nenhum arquivo técnico original alterado (`voiceover_piper.py`, `prepare_vo.py`,
-  `voiceover.py`, composições intactos).
+1. **Ambientes e trilha** ✅ — `scripts/serie_audio.py` (procedural, numpy/scipy) → 11 arquivos
+   em `examples/poco-artesiano/public/audio/` (cama 82 s, 9 sfx, drone 24 s), todos pico
+   −1,0 dBFS; narração Piper (8 wavs) movida para `public/audio/vo/`.
+2. **Cenas com aparência oficial do Bryan** ✅ — composição `Ep01Bryan` em
+   `examples/poco-artesiano/src/Root.tsx` + módulo `src/ep01/` (config, scenes, Captions
+   palavra-a-palavra de `voData.ts`, Soundtrack com automação da cama, Ep01Main com
+   grade/vinheta/grão); 9 stills fotográficos (768×1376) em `public/ep01/` com referência
+   oficial nos 6 shots de rosto; `npx tsc --noEmit` ✅.
+3. **Stills de revisão** ✅ — 12 frames-chave via `npx remotion still` → folha de contato;
+   inspeção visual executada (legendas conferidas frame a frame contra simulação: f0090/f0450/
+   f0475/f0500/f0900/f1100/f1450/f1600/f1900/f2380 todos corretos).
+4. **Continuidade visual/áudio/sincronização** ✅ — cortes secos confirmados, silêncio visual
+   na janela (sem legenda), inserção do celular em S3, cartela em S6 252–315, enquadramentos
+   sem cortes de cabeça; sincronização = anchors do v4 (nunca alterados).
+5. **Render MP4** ✅ — `npx remotion render Ep01Bryan out/ep01-final.mp4 --gl=swangle
+   --concurrency=2 --crf=17` → **exit 0, 2415/2415 frames, 146,8 MB**. (Primeira renderização
+   `out/ep01.mp4` revelou 3 amostras de ringing do AAC no boundary do silêncio (−63,5 dBFS);
+   causa = degrau de ganho da cama no frame 1431 → `bedVol` reescrito com keyframes suaves
+   chegando a 0 no frame 1429; re-render `ep01-final.mp4` com silêncio 100% digital.)
+6. **Validação ffprobe/audiocheck** ✅ (somente checks executados):
+   - duração **80,500 s** · **1080×1920** · **30/1 fps** · **2415 frames** · H.264 + AAC 48 kHz
+     estéreo · dentro de 75–85 s e < 90 s.
+   - **janela [47,7–49,2 s) extraída do MP4 final: 72.000 amostras, 0 não-zero → silêncio
+     digital absoluto** ✅ (fix do degrau validado).
+   - audiocheck: pico **−3,44 dBFS**, **0 amostras ≥ −0,1 dBFS** (sem clipping); segundo 48 =
+     −180 dB; narração presente antes (47 s) e depois (49 s).
+   - diálogo s3 ~31–35 s e s4b ~49,4–51,4 s com energia de fala; trilha (drone) só ≥ 58 s.
 
-## Pendências
+**Entrega:** `/tmp/voice-sample/ep01/` servido em **:3031/ep01/** — página com player,
+relatório de validação e galeria dos 12 stills (cópia da página também em
+`productions/serie-bryan-ep01/player-page.html`). O MP4 final permanece em
+`examples/poco-artesiano/out/ep01-final.mp4` (gerado, não versionado); áudios e stills gerados
+seguem o `.gitignore` do repositório.
 
-1. **AUTORIZAÇÃO FINAL do usuário** para iniciar a produção (cenas → áudio ambiente → MP4).
-2. Confirmar na autorização: estilo realista (prevaleceu sobre a escolha anterior "ilustração")
-   e ritmo 142 wpm (ou recalibragem de `--length-scale`).
-3. Imagem do Bryan: ✅ recebida e versionada.
+**Arquivos técnicos originais: NENHUM alterado** (`voiceover_piper.py`, `prepare_vo.py`,
+`voiceover.py`, `sfx.py`, `music.py`, `sheet.py`, `stills.mjs`, composições originais intactos;
+`PocoArtesiano` inalterado). Nada de serviços pagos; nada publicado.
 
-## Próximos passos SOMENTE após autorização final
-
-1. Ler `references/pipeline-fase2.md`.
-2. Montar a composição do EP01; levar os áudios validados ao `public/` do projeto; realinhar
-   com âncoras `W(key, palavra)`.
-3. Gerar ambência/trilha/sfx locais; legendas de `vo.json`.
-4. Cenas realistas (referência oficial) → revisão → MP4 ≤90 s → ffprobe → `CONCLUÍDO`.
+**Honestidade:** o agente não ouve áudio — validação de áudio foi 100% numérica
+(ffprobe/extração de amostras/audiocheck); escuta humana recomendada como confirmação final.

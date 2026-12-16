@@ -18,5 +18,10 @@ out/
 # Artefatos de execução do Python (os .pyc originais do ZIP já rastreados permanecem)
 __pycache__/
 
-# Narração TTS gerada na raiz (recriável: voiceover_piper.py + prepare_vo.py; o vo.json fica em src/data/)
-public/audio/vo/
+# Áudio gerado na raiz (recriável: voiceover_piper.py + prepare_vo.py + serie_audio.py;
+# o vo.json fica em src/data/)
+public/audio/
+
+# Áudio gerado/copiado no projeto exemplo para a composição Ep01Bryan (recriável pelos
+# mesmos scripts acima — staging para staticFile)
+examples/poco-artesiano/public/audio/
