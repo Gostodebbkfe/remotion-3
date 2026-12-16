@@ -29,7 +29,7 @@ export const Soundtrack: React.FC = () => {
       <Audio src={staticFile("audio/ambience/bed.wav")} volume={bedVol} />
       {NARR.map((e) => (
         <Sequence key={e.key} from={e.at}>
-          <Audio src={staticFile(`audio/vo/${e.key}.wav`)} volume={1} />
+          <Audio src={staticFile(`ep01/vo/${e.key}.wav`)} volume={1} />
         </Sequence>
       ))}
       {SFX.map((s, i) => (

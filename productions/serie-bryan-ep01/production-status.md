@@ -46,7 +46,9 @@
 
 1. **Ambientes e trilha** ✅ — `scripts/serie_audio.py` (procedural, numpy/scipy) → 11 arquivos
    em `examples/poco-artesiano/public/audio/` (cama 82 s, 9 sfx, drone 24 s), todos pico
-   −1,0 dBFS; narração Piper (8 wavs) movida para `public/audio/vo/`.
+   −1,0 dBFS; narração Piper (8 wavs) movida para `examples/poco-artesiano/public/ep01/vo/`
+   (namespace isolado: o template PocoArtesiano espera `public/audio/vo/s1..s8` — usar os
+   mesmos paths causava overlap no `<Track name="Narração">` e modal de erro no Studio).
 2. **Cenas com aparência oficial do Bryan** ✅ — composição `Ep01Bryan` em
    `examples/poco-artesiano/src/Root.tsx` + módulo `src/ep01/` (config, scenes, Captions
    palavra-a-palavra de `voData.ts`, Soundtrack com automação da cama, Ep01Main com
