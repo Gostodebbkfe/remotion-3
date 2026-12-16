@@ -1,0 +1,323 @@
+// SetsB.tsx — 8 sets do Burj Khalifa (low-poly, 1 u ≈ 30 m, torre ~28 u).
+import { Instanced, UNIT_BOX, UNIT_CYLINDER, UNIT_CONE, type Instance } from "../components/Instanced";
+import { Walker, mat, useGFrame } from "../scenes6/setlib";
+import * as THREE from "three";
+import { clamp, rand } from "../utils/animation";
+import { trackB } from "../data/scenesB";
+
+const SAND = "#e3cf9e";
+const SAND_D = "#d4bc85";
+const GLASS = "#a9cfe0";
+const GLASS_L = "#c6e0ea";
+const STEEL = "#8a8f96";
+const CONC = "#c9c4b8";
+const TIERS = 16;
+const MATW = mat("#ffffff");
+const BASIC_LIT = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+const Box: React.FC<{ items: Instance[] }> = ({ items }) => <Instanced items={items} geometry={UNIT_BOX} material={MATW} color={null} />;
+
+/** Torre em Y com recuos em espiral: núcleo + 3 asas por fiada; asa (t%3) recua mais. */
+const towerItems = (grow: number, lights = -1): Instance[] => {
+  const items: Instance[] = [];
+  for (let t = 0; t < TIERS; t++) {
+    const ap = clamp(grow * (TIERS + 2) - t, 0, 1);
+    if (ap <= 0.02) continue;
+    const y = t * 1.5 + 0.75;
+    const night = lights >= 0;
+    items.push({ p: [0, y, 0], s: [2.2, 1.5 * ap, 2.2], r: [0, 0, 0], c: night ? "#2c3350" : t % 2 ? GLASS_L : GLASS });
+    for (let w = 0; w < 3; w++) {
+      const drop = t % 3 === w ? 2.6 : 0;
+      const L = 7 - t * 0.36 - drop;
+      if (L < 0.9) continue;
+      const a = (w * 2 * Math.PI) / 3 + Math.PI / 6;
+      const off = L / 2 + 0.9;
+      const lit = night && (t * 3 + w) % 4 < lights * 2.2;
+      items.push({
+        p: [Math.sin(a) * off, y, Math.cos(a) * off], s: [1.7, 1.5 * ap, L], r: [0, a, 0],
+        c: night ? (lit ? "#ffd98a" : "#3a4160") : w === 1 ? GLASS : GLASS_L,
+      });
+    }
+  }
+  return items;
+};
+
+const spireItem = (grow: number, extra = 0): Instance => ({ p: [0, TIERS * 1.5 + 2 + extra * 2, 0], s: [0.34, 4 + extra * 4, 0.34], r: [0, 0, 0], c: STEEL });
+
+const Desert = ({ r = 60 }: { r?: number }) => (
+  <group>
+    <mesh geometry={UNIT_CYLINDER} material={mat(SAND)} position={[0, -0.5, 0]} scale={[r, 1, r]} receiveShadow />
+    {[[-24, -30, 5], [26, -34, 6], [-34, 12, 4], [30, 16, 5]].map(([x, z, s], i) => (
+      <mesh key={i} geometry={UNIT_CONE} material={mat(SAND_D)} position={[x, 0.2, z]} scale={[s * 2.4, s * 0.5, s * 1.6]} rotation={[0, i * 0.7, 0]} receiveShadow />
+    ))}
+  </group>
+);
+
+/* ------------------------------------------------------------ 1 · a agulha */
+export const AgulhaB: React.FC = () => {
+  const frame = useGFrame(0);
+  const grow = clamp(trackB("grow.t", frame, 0), 0, 1);
+  const city: Instance[] = [];
+  for (let i = 0; i < 26; i++) {
+    const h = 1.4 + rand(`c${i}`) * 4.2;
+    city.push({ p: [-30 + i * 2.4 + rand(`x${i}`) * 1.4, h / 2, -36 - rand(`z${i}`) * 10], s: [1.5, h, 1.5], r: [0, rand(`r${i}`) * 0.6, 0], c: i % 3 ? "#dccfb2" : "#cfc0a0" });
+  }
+  return (
+    <group>
+      <Desert />
+      <Box items={city} />
+      <Box items={[...towerItems(grow), ...(grow > 0.97 ? [spireItem(grow)] : [])]} />
+      {[0, 1].map((k) => {
+        const x = Math.sin(frame * 0.012 + k * 2.4) * 10;
+        return <mesh key={k} geometry={UNIT_BOX} position={[x, 11 + k * 5.5, 6 - k * 2]} scale={[13, 1.5, 3.2]}>
+          <meshStandardMaterial color="#ffffff" transparent opacity={0.5 - k * 0.12} roughness={1} />
+        </mesh>;
+      })}
+      <Walker pts={[[-7, 0.05, 8], [-4, 0.05, 9]]} u={clamp(frame / 300, 0, 1)} color="#e8e2d2" mode="walk" ph={0.2} rate={0.9} skin="#8a5a30" />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 2 · fundações */
+export const FundacoesB: React.FC = () => {
+  const frame = useGFrame(1);
+  const piles = clamp(trackB("piles.t", frame, 0), 0, 1);
+  const raft = clamp(trackB("raft.t", frame, 0), 0, 1);
+  const items: Instance[] = [];
+  for (let cx = 0; cx < 7; cx++) {
+    for (let cz = 0; cz < 3; cz++) {
+      const ap = clamp(piles * 1.5 - cx * 0.06 - cz * 0.04, 0, 1);
+      if (ap <= 0.02) continue;
+      items.push({ p: [-5.1 + cx * 1.7, -4 * ap, -2.2 + cz * 2.2], s: [0.26, 8 * ap, 0.26], r: [0, 0, 0], c: "#9aa0a6" });
+    }
+  }
+  return (
+    <group>
+      {/* chão de areia com abertura retangular sobre o poço */}
+      <mesh geometry={UNIT_BOX} material={mat(SAND)} position={[-23.3, -0.5, 0]} scale={[33.4, 1, 80]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={mat(SAND)} position={[23.3, -0.5, 0]} scale={[33.4, 1, 80]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={mat(SAND)} position={[0, -0.5, -21.9]} scale={[13.2, 1, 36.2]} receiveShadow />
+      <mesh geometry={UNIT_BOX} material={mat(SAND)} position={[0, -0.5, 21.9]} scale={[13.2, 1, 36.2]} receiveShadow />
+      {[[-24, -30, 5], [26, -34, 6], [-34, 12, 4], [30, 16, 5]].map(([x, z, s2], i) => (
+        <mesh key={i} geometry={UNIT_CONE} material={mat(SAND_D)} position={[x, 0.2, z]} scale={[s2 * 2.4, s2 * 0.5, s2 * 1.6]} rotation={[0, i * 0.7, 0]} receiveShadow />
+      ))}
+      <mesh geometry={UNIT_BOX} material={mat("#4a3f2e")} position={[0, -8.6, 0]} scale={[13.2, 0.6, 7.4]} />
+      {/* poço de escavação: paredes em corte */}
+      {[[-6.6, 0, 0, 0.5, 9, 7.6], [6.6, 0, 0, 0.5, 9, 7.6], [0, 0, -3.9, 13.6, 9, 0.5], [0, 0, 3.9, 13.6, 9, 0.5]].map(([x, y, z, sx, sy, sz], i) => (
+        <mesh key={i} geometry={UNIT_BOX} material={mat(i % 2 ? SAND_D : "#c8ae7c")} position={[x, -4.5 + y, z]} scale={[sx, sy, sz]} receiveShadow />
+      ))}
+      <mesh geometry={UNIT_BOX} material={mat("#b39a6c")} position={[0, -8.9, 0]} scale={[13.4, 0.5, 7.6]} receiveShadow />
+      <Box items={items} />
+      {raft > 0.02 ? (
+        <mesh geometry={UNIT_BOX} material={mat(CONC)} position={[0, -8.2, 0]} scale={[12.4 * raft, 1.1, 6.8 * raft]} castShadow receiveShadow />
+      ) : null}
+      {/* betoneira + trabalhadores na borda */}
+      <group position={[-9.5, 0, 5.4]}>
+        <mesh geometry={UNIT_BOX} material={mat("#d8b23a")} position={[0, 0.8, 0]} scale={[3.4, 1.2, 1.6]} castShadow />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#c2c8cc")} position={[-0.4, 1.7, 0]} rotation={[0, 0, 0.5]} scale={[0.7, 2.2, 0.7]} castShadow />
+        <mesh geometry={UNIT_BOX} material={mat("#e8a13a")} position={[1.9, 1.1, 0]} scale={[1, 1.1, 1.5]} castShadow />
+      </group>
+      <Walker pts={[[-8.2, 0.05, 3.4], [-8.2, 0.05, 3.4]]} u={0} color="#e8a13a" mode="hammer" ph={0.2} moving={1} rate={0.5} skin="#8a5a30" />
+      <Walker pts={[[-9.4, 0.05, 4.6], [-9.4, 0.05, 4.6]]} u={0} color="#3a6a5a" mode="carry" ph={0.6} rate={0.6} skin="#c98d5a" />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 3 · a bomba recorde */
+export const BombaB: React.FC = () => {
+  const frame = useGFrame(2);
+  const climb = clamp(trackB("climb.t", frame, 0), 0, 1);
+  const bucket = clamp(trackB("bucket.t", frame, 0), 0, 1);
+  const grow = 0.42 + climb * 0.3;
+  const topY = grow * TIERS * 1.5;
+  const hop = (bucket * 6) % 1;
+  return (
+    <group>
+      <Desert r={44} />
+      <Box items={towerItems(grow)} />
+      {/* forma que salta: anel laranja na fiada do topo */}
+      <group position={[0, topY + 0.4, 0]}>
+        {[[0, 0, 2.6, 5.4, 0.9, 0.4], [0, 0, -2.6, 5.4, 0.9, 0.4], [2.6, 0, 0, 0.4, 0.9, 5.4], [-2.6, 0, 0, 0.4, 0.9, 5.4]].map(([x, y, z, sx, sy, sz], i) => (
+          <mesh key={i} geometry={UNIT_BOX} material={mat("#e8a13a")} position={[x, y, z]} scale={[sx, sy, sz]} castShadow />
+        ))}
+        <Walker pts={[[-1.4, 0.5, 1.6], [-1.4, 0.5, 1.6]]} u={0} color="#e8a13a" mode="hammer" ph={0.2} moving={1} rate={0.55} skin="#8a5a30" />
+        <Walker pts={[[1.4, 0.5, -1.6], [1.4, 0.5, -1.6]]} u={0} color="#3a6a5a" mode="hammer" ph={0.7} moving={1} rate={0.45} skin="#c98d5a" />
+      </group>
+      {/* guindaste no topo */}
+      <group position={[3.4, topY, 0]}>
+        <mesh geometry={UNIT_CYLINDER} material={mat(STEEL)} position={[0, 3, 0]} scale={[0.22, 6, 0.22]} castShadow />
+        <mesh geometry={UNIT_BOX} material={mat("#d8b23a")} position={[-3, 5.9, 0]} scale={[11, 0.35, 0.5]} castShadow />
+        <mesh geometry={UNIT_BOX} material={mat("#d8b23a")} position={[2.4, 5.5, 0]} scale={[2.4, 0.8, 0.9]} castShadow />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[-6.5, 4.2, 0]} scale={[0.05, 3.4, 0.05]} />
+      </group>
+      {/* linha de bombeamento + balde que sobe */}
+      <mesh geometry={UNIT_CYLINDER} material={mat("#7a7f84")} position={[-3.4, topY / 2, 2.4]} scale={[0.12, topY, 0.12]} />
+      <mesh geometry={UNIT_BOX} material={mat(CONC)} position={[-3.4, 1 + hop * (topY - 1), 2.4]} scale={[0.7, 0.7, 0.7]} castShadow />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 4 · flor de três pétalas */
+export const FlorB: React.FC = () => {
+  const frame = useGFrame(3);
+  const wings = clamp(trackB("wings.t", frame, 0), 0, 1);
+  return (
+    <group>
+      <Desert r={40} />
+      <Box items={[...towerItems(wings), ...(wings > 0.97 ? [spireItem(wings)] : [])]} />
+      {/* rajadas: filetes que contornam a torre */}
+      {[0, 1, 2, 3].map((k) => {
+        const u = ((frame * 0.006 + k * 0.25) % 1);
+        const x = -26 + u * 52;
+        return (
+          <mesh key={k} geometry={UNIT_BOX} position={[x, 6 + k * 4.5, -4 + k * 2]} rotation={[0, 0.25, 0.04 * (k - 1.5)]} scale={[9, 0.14, 0.14]}>
+            <meshStandardMaterial color="#ffffff" transparent opacity={0.35} roughness={1} />
+          </mesh>
+        );
+      })}
+      {/* setas da planta: três asas no chão */}
+      {[0, 1, 2].map((w) => {
+        const a = (w * 2 * Math.PI) / 3 + Math.PI / 6;
+        return <mesh key={w} geometry={UNIT_BOX} material={mat("#ffffff")} position={[Math.sin(a) * 12, 0.06, Math.cos(a) * 12]} rotation={[0, a, 0]} scale={[2.2, 0.1, 7]} />;
+      })}
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 5 · pele de vidro */
+export const PeleB: React.FC = () => {
+  const frame = useGFrame(4);
+  const gond = clamp(trackB("gond.t", frame, 0), 0, 1);
+  const panels: Instance[] = [];
+  for (let c = 0; c < 7; c++) {
+    for (let r = 0; r < 9; r++) {
+      panels.push({ p: [(c - 3) * 1.62, 1.6 + r * 1.74, 0], s: [1.44, 1.58, 0.14], r: [0, 0, 0], c: (c + r) % 2 ? GLASS : GLASS_L });
+    }
+  }
+  const mull: Instance[] = [];
+  for (let c = 0; c < 8; c++) mull.push({ p: [(c - 3.5) * 1.62, 8.6, -0.06], s: [0.16, 15.8, 0.2], r: [0, 0, 0], c: STEEL });
+  for (let r = 0; r < 10; r++) mull.push({ p: [0, 0.75 + r * 1.74, -0.06], s: [11.4, 0.14, 0.2], r: [0, 0, 0], c: STEEL });
+  const gy = 15.5 - gond * 10;
+  const glint = ((frame * 0.14) % 16) - 8;
+  return (
+    <group>
+      <mesh geometry={UNIT_BOX} material={mat("#a9bcc6")} position={[0, 8.6, -1.4]} scale={[12, 16.4, 2]} />
+      <Box items={panels} />
+      <Box items={mull} />
+      <mesh geometry={UNIT_BOX} position={[glint, 8.6, 0.3]} scale={[0.7, 16.4, 0.1]} rotation={[0, 0, 0.06]}>
+        <meshStandardMaterial color="#ffffff" transparent opacity={0.3} roughness={0.2} metalness={0.4} />
+      </mesh>
+      {/* gôndola com dois limpadores */}
+      <group position={[1.2, gy, 0.9]}>
+        <mesh geometry={UNIT_BOX} material={mat("#3a6a8a")} position={[0, 0, 0]} scale={[2.6, 0.3, 1]} castShadow />
+        <mesh geometry={UNIT_BOX} material={mat(STEEL)} position={[0, 0.5, -0.45]} scale={[2.6, 0.7, 0.08]} />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[-1.1, (16.6 - gy) / 2 + 0.4, 0]} scale={[0.04, 16.6 - gy, 0.04]} />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[1.1, (16.6 - gy) / 2 + 0.4, 0]} scale={[0.04, 16.6 - gy, 0.04]} />
+        <Walker pts={[[-0.6, 0.2, 0.1], [-0.6, 0.2, 0.1]]} u={0} color="#e8a13a" mode="hammer" ph={0.3} moving={1} rate={0.5} skin="#8a5a30" />
+        <Walker pts={[[0.6, 0.2, 0.1], [0.6, 0.2, 0.1]]} u={0} color="#3a6a5a" mode="hammer" ph={0.8} moving={1} rate={0.42} skin="#c98d5a" />
+      </group>
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 6 · recordes */
+export const RecordesB: React.FC = () => {
+  const frame = useGFrame(5);
+  const bars = clamp(trackB("bars.t", frame, 0), 0, 1);
+  const spire = clamp(trackB("spire.t", frame, 0), 0, 1);
+  const e = clamp(bars * 3, 0, 1); // eiffel
+  const m = clamp(bars * 3 - 1, 0, 1); // empire
+  const b = clamp(bars * 3 - 2, 0, 1); // burj
+  const eiffel: Instance[] = e > 0.02 ? [
+    ...([[-1.7, -1.7, 0.1, 0.1], [1.7, -1.7, -0.1, 0.1], [-1.7, 1.7, 0.1, -0.1], [1.7, 1.7, -0.1, -0.1]] as const).map(([x, z, rx, rz]) => ({ p: [x * e, 2.5 * e, z * e] as [number, number, number], s: [0.45 * e, 5.2 * e, 0.45 * e] as [number, number, number], r: [rx, 0, rz] as [number, number, number], c: "#8a6a4a" })),
+    { p: [0, 5.0 * e, 0], s: [5.0 * e, 0.4 * e, 5.0 * e], r: [0, 0, 0], c: "#96754f" },
+    { p: [0, 6.9 * e, 0], s: [2.2 * e, 3.6 * e, 2.2 * e], r: [0, 0.7854, 0], c: "#96754f" },
+    { p: [0, 8.8 * e, 0], s: [2.6 * e, 0.3 * e, 2.6 * e], r: [0, 0, 0], c: "#a2805a" },
+    { p: [0, 9.8 * e, 0], s: [0.9 * e, 2.0 * e, 0.9 * e], r: [0, 0.7854, 0], c: "#a2805a" },
+    { p: [0, 11.2 * e, 0], s: [0.14, 1.6 * e, 0.14], r: [0, 0, 0], c: STEEL },
+  ] : [];
+  const empire: Instance[] = m > 0.02 ? [
+    { p: [0, 2.4 * m, 0], s: [4.6 * m, 4.8 * m, 3.6 * m], r: [0, 0, 0], c: CONC },
+    { p: [0, 6.4 * m, 0], s: [3.4 * m, 3.6 * m, 2.8 * m], r: [0, 0, 0], c: "#d4cfc2" },
+    { p: [0, 9.4 * m, 0], s: [2.2 * m, 2.6 * m, 2 * m], r: [0, 0, 0], c: CONC },
+    { p: [0, 11.6 * m, 0], s: [1.2 * m, 1.8 * m, 1.2 * m], r: [0, 0, 0], c: "#d4cfc2" },
+    { p: [0, 13.4 * m, 0], s: [0.14, 2 * m, 0.14], r: [0, 0, 0], c: STEEL },
+  ] : [];
+  const burj = towerItems(b).map((it) => ({ ...it, p: [it.p[0], it.p[1], it.p[2]] as [number, number, number] }));
+  return (
+    <group>
+      <Desert r={50} />
+      <group position={[-4.2, 0, 3.5]} scale={[0.8, 0.8, 0.8]}>
+        <Box items={eiffel} />
+      </group>
+      <group position={[0, 0, 0]} scale={[0.8, 0.8, 0.8]}>
+        <Box items={empire} />
+      </group>
+      <group position={[4.0, 0, -5]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0.5, 0]}>
+        <Box items={[...burj, ...(b > 0.97 ? [{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }] : [])]} />
+      </group>
+      <Walker pts={[[2, 0.05, 8], [5, 0.05, 9]]} u={clamp(frame / 300, 0, 1)} color="#7a3850" mode="walk" ph={0.4} rate={0.9} skin="#8a5a30" />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 7 · a estreia */
+export const EstreiaB: React.FC = () => {
+  const frame = useGFrame(6);
+  const lights = clamp(trackB("lights.t", frame, 0), 0, 1);
+  const city: Instance[] = [];
+  for (let i = 0; i < 22; i++) {
+    const h = 1 + rand(`n${i}`) * 3;
+    city.push({ p: [-28 + i * 2.7, h / 2, -34 - rand(`nz${i}`) * 8], s: [1.4, h, 1.4], r: [0, 0, 0], c: (i * 7) % 3 ? "#f6c96a" : "#3a3f5c" });
+  }
+  const fw: Instance[] = [];
+  for (let bI = 0; bI < 3; bI++) {
+    const ph = (frame / 64 + bI * 0.37) % 1;
+    if (ph > 0.55) continue;
+    const rr = ph * 11;
+    const cy = 16 + bI * 4.2;
+    const cx = [-7, 5, -1][bI];
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * Math.PI * 2;
+      fw.push({ p: [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.8, -5], s: [0.36, 0.36, 0.36], r: [0, 0, 0], c: ["#f6c96a", "#e86a5a", "#8ab4f0"][bI] });
+    }
+  }
+  return (
+    <group>
+      <mesh geometry={UNIT_CYLINDER} material={mat("#6a5f4a")} position={[0, -0.5, 0]} scale={[60, 1, 60]} receiveShadow />
+      <Box items={city} />
+      <Box items={towerItems(1, lights).filter((it) => it.c !== "#ffd98a")} />
+      <Instanced items={[...towerItems(1, lights).filter((it) => it.c === "#ffd98a"), spireItem(1)]} geometry={UNIT_BOX} material={BASIC_LIT} color={null} />
+      <Box items={fw} />
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------ 8 · hoje */
+export const HojeB: React.FC = () => {
+  const frame = useGFrame(7);
+  const elev = clamp(trackB("elev.t", frame, 0), 0, 1);
+  const jets: Instance[] = [];
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const hgt = 1 + Math.abs(Math.sin(frame * 0.12 + i * 0.9)) * 2.6;
+    jets.push({ p: [Math.cos(a) * 6.4, 0.5 + hgt / 2, 8 + Math.sin(a) * 3.4], s: [0.12, hgt, 0.12], r: [0, 0, 0], c: "#bfe6f2" });
+  }
+  return (
+    <group>
+      <Desert r={54} />
+      <Box items={[...towerItems(1), spireItem(1)]} />
+      {/* podio + espelho d'agua + fonte */}
+      <mesh geometry={UNIT_BOX} material={mat("#d8d2c4")} position={[0, 0.3, 4]} scale={[18, 0.6, 14]} receiveShadow />
+      <mesh geometry={UNIT_CYLINDER} material={mat("#7fc4d8")} position={[0, 0.66, 8]} scale={[7, 0.16, 4.2]} />
+      <Box items={jets} />
+      {/* elevador externo subindo */}
+      <mesh geometry={UNIT_BOX} material={mat("#e8e4da")} position={[2.2, 1 + elev * 22, 2.6]} scale={[0.6, 1, 0.5]} castShadow />
+      <mesh geometry={UNIT_BOX} position={[2.2, (1 + elev * 22) / 2, 2.6]} scale={[0.08, 1 + elev * 22, 0.08]}>
+        <meshStandardMaterial color="#ffffff" transparent opacity={0.35} />
+      </mesh>
+      <Walker pts={[[-6, 0.65, 9], [6, 0.65, 10]]} u={clamp(frame / 320, 0, 1)} color="#7a3850" mode="walk" ph={0.2} rate={1.0} skin="#8a5a30" />
+      <Walker pts={[[7, 0.65, 7], [-5, 0.65, 6]]} u={clamp(frame / 340, 0, 1)} color="#38507a" mode="walk" ph={0.6} rate={0.95} skin="#c98d5a" />
+      <Walker pts={[[-9, 0.05, 12], [-6, 0.05, 13]]} u={clamp(frame / 300, 0, 1)} color="#3a6a5a" mode="photo" ph={0.4} rate={0.8} skin="#9c6b3a" />
+    </group>
+  );
+};

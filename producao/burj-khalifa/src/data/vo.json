@@ -1,0 +1,1180 @@
+{
+ "s1": {
+  "text": "No deserto de Dubai, uma agulha de aço e vidro atravessa as nuvens: oitocentos e vinte e oito metros. Como o Burj Khalifa ficou de pé onde nada crescia?",
+  "seconds": 10.502,
+  "words": [
+   {
+    "text": "No",
+    "start": 0.06,
+    "end": 0.274
+   },
+   {
+    "text": "deserto",
+    "start": 0.274,
+    "end": 0.757
+   },
+   {
+    "text": "de",
+    "start": 0.757,
+    "end": 0.971
+   },
+   {
+    "text": "Dubai,",
+    "start": 0.971,
+    "end": 1.32
+   },
+   {
+    "text": "uma",
+    "start": 1.54,
+    "end": 1.886
+   },
+   {
+    "text": "agulha",
+    "start": 1.886,
+    "end": 2.232
+   },
+   {
+    "text": "de",
+    "start": 2.232,
+    "end": 2.445
+   },
+   {
+    "text": "aço",
+    "start": 2.445,
+    "end": 2.791
+   },
+   {
+    "text": "e",
+    "start": 2.791,
+    "end": 3.003
+   },
+   {
+    "text": "vidro",
+    "start": 3.003,
+    "end": 3.349
+   },
+   {
+    "text": "atravessa",
+    "start": 3.349,
+    "end": 3.961
+   },
+   {
+    "text": "as",
+    "start": 3.961,
+    "end": 4.174
+   },
+   {
+    "text": "nuvens:",
+    "start": 4.174,
+    "end": 4.52
+   },
+   {
+    "text": "oitocentos",
+    "start": 4.75,
+    "end": 5.402
+   },
+   {
+    "text": "e",
+    "start": 5.402,
+    "end": 5.628
+   },
+   {
+    "text": "vinte",
+    "start": 5.628,
+    "end": 5.997
+   },
+   {
+    "text": "e",
+    "start": 5.997,
+    "end": 6.223
+   },
+   {
+    "text": "oito",
+    "start": 6.223,
+    "end": 6.592
+   },
+   {
+    "text": "metros.",
+    "start": 6.592,
+    "end": 6.96
+   },
+   {
+    "text": "Como",
+    "start": 7.3,
+    "end": 7.655
+   },
+   {
+    "text": "o",
+    "start": 7.655,
+    "end": 7.873
+   },
+   {
+    "text": "Burj",
+    "start": 7.873,
+    "end": 8.092
+   },
+   {
+    "text": "Khalifa",
+    "start": 8.092,
+    "end": 8.583
+   },
+   {
+    "text": "ficou",
+    "start": 8.583,
+    "end": 8.938
+   },
+   {
+    "text": "de",
+    "start": 8.938,
+    "end": 9.157
+   },
+   {
+    "text": "pé",
+    "start": 9.157,
+    "end": 9.375
+   },
+   {
+    "text": "onde",
+    "start": 9.375,
+    "end": 9.73
+   },
+   {
+    "text": "nada",
+    "start": 9.73,
+    "end": 10.085
+   },
+   {
+    "text": "crescia?",
+    "start": 10.085,
+    "end": 10.44
+   }
+  ]
+ },
+ "s2": {
+  "text": "Tudo começa embaixo: cento e noventa e quatro estacas a cinquenta metros, numa areia que mente, e um raft de concreto derramado de uma vez, sem emendas.",
+  "seconds": 9.883,
+  "words": [
+   {
+    "text": "Tudo",
+    "start": 0.06,
+    "end": 0.381
+   },
+   {
+    "text": "começa",
+    "start": 0.381,
+    "end": 0.826
+   },
+   {
+    "text": "embaixo:",
+    "start": 0.826,
+    "end": 1.27
+   },
+   {
+    "text": "cento",
+    "start": 1.48,
+    "end": 1.813
+   },
+   {
+    "text": "e",
+    "start": 1.813,
+    "end": 2.018
+   },
+   {
+    "text": "noventa",
+    "start": 2.018,
+    "end": 2.48
+   },
+   {
+    "text": "e",
+    "start": 2.48,
+    "end": 2.685
+   },
+   {
+    "text": "quatro",
+    "start": 2.685,
+    "end": 3.018
+   },
+   {
+    "text": "estacas",
+    "start": 3.018,
+    "end": 3.48
+   },
+   {
+    "text": "a",
+    "start": 3.48,
+    "end": 3.685
+   },
+   {
+    "text": "cinquenta",
+    "start": 3.685,
+    "end": 4.147
+   },
+   {
+    "text": "metros,",
+    "start": 4.147,
+    "end": 4.48
+   },
+   {
+    "text": "numa",
+    "start": 4.68,
+    "end": 5.015
+   },
+   {
+    "text": "areia",
+    "start": 5.015,
+    "end": 5.349
+   },
+   {
+    "text": "que",
+    "start": 5.349,
+    "end": 5.555
+   },
+   {
+    "text": "mente,",
+    "start": 5.555,
+    "end": 5.89
+   },
+   {
+    "text": "e",
+    "start": 6.14,
+    "end": 6.353
+   },
+   {
+    "text": "um",
+    "start": 6.353,
+    "end": 6.565
+   },
+   {
+    "text": "raft",
+    "start": 6.565,
+    "end": 6.778
+   },
+   {
+    "text": "de",
+    "start": 6.778,
+    "end": 6.99
+   },
+   {
+    "text": "concreto",
+    "start": 6.99,
+    "end": 7.468
+   },
+   {
+    "text": "derramado",
+    "start": 7.468,
+    "end": 8.08
+   },
+   {
+    "text": "de",
+    "start": 8.08,
+    "end": 8.292
+   },
+   {
+    "text": "uma",
+    "start": 8.292,
+    "end": 8.637
+   },
+   {
+    "text": "vez,",
+    "start": 8.637,
+    "end": 8.85
+   },
+   {
+    "text": "sem",
+    "start": 8.95,
+    "end": 9.224
+   },
+   {
+    "text": "emendas.",
+    "start": 9.224,
+    "end": 9.84
+   }
+  ]
+ },
+ "s3": {
+  "text": "A subida é um recorde: concreto bombeado a seiscentos e um metros, mais alto que qualquer bomba já levou. Forma que salta, guindaste que escala, núcleo que puxa.",
+  "seconds": 11.462,
+  "words": [
+   {
+    "text": "A",
+    "start": 0.06,
+    "end": 0.253
+   },
+   {
+    "text": "subida",
+    "start": 0.253,
+    "end": 0.688
+   },
+   {
+    "text": "é",
+    "start": 0.688,
+    "end": 0.882
+   },
+   {
+    "text": "um",
+    "start": 0.882,
+    "end": 1.075
+   },
+   {
+    "text": "recorde:",
+    "start": 1.075,
+    "end": 1.51
+   },
+   {
+    "text": "concreto",
+    "start": 1.87,
+    "end": 2.436
+   },
+   {
+    "text": "bombeado",
+    "start": 2.436,
+    "end": 3.001
+   },
+   {
+    "text": "a",
+    "start": 3.001,
+    "end": 3.253
+   },
+   {
+    "text": "seiscentos",
+    "start": 3.253,
+    "end": 3.819
+   },
+   {
+    "text": "e",
+    "start": 3.819,
+    "end": 4.07
+   },
+   {
+    "text": "um",
+    "start": 4.07,
+    "end": 4.321
+   },
+   {
+    "text": "metros,",
+    "start": 4.321,
+    "end": 4.73
+   },
+   {
+    "text": "mais",
+    "start": 4.95,
+    "end": 5.155
+   },
+   {
+    "text": "alto",
+    "start": 5.155,
+    "end": 5.489
+   },
+   {
+    "text": "que",
+    "start": 5.489,
+    "end": 5.694
+   },
+   {
+    "text": "qualquer",
+    "start": 5.694,
+    "end": 6.028
+   },
+   {
+    "text": "bomba",
+    "start": 6.028,
+    "end": 6.361
+   },
+   {
+    "text": "já",
+    "start": 6.361,
+    "end": 6.566
+   },
+   {
+    "text": "levou.",
+    "start": 6.566,
+    "end": 6.9
+   },
+   {
+    "text": "Forma",
+    "start": 7.25,
+    "end": 7.659
+   },
+   {
+    "text": "que",
+    "start": 7.659,
+    "end": 7.911
+   },
+   {
+    "text": "salta,",
+    "start": 7.911,
+    "end": 8.32
+   },
+   {
+    "text": "guindaste",
+    "start": 8.62,
+    "end": 9.201
+   },
+   {
+    "text": "que",
+    "start": 9.201,
+    "end": 9.459
+   },
+   {
+    "text": "escala,",
+    "start": 9.459,
+    "end": 10.04
+   },
+   {
+    "text": "núcleo",
+    "start": 10.28,
+    "end": 10.708
+   },
+   {
+    "text": "que",
+    "start": 10.708,
+    "end": 10.972
+   },
+   {
+    "text": "puxa.",
+    "start": 10.972,
+    "end": 11.4
+   }
+  ]
+ },
+ "s4": {
+  "text": "Vista de cima, uma flor de três pétalas: as asas recuam em espiral conforme o prédio sobe, confundindo o vento. Em túnel de vento, a torre aprendeu a dançar.",
+  "seconds": 11.476,
+  "words": [
+   {
+    "text": "Vista",
+    "start": 0.05,
+    "end": 0.417
+   },
+   {
+    "text": "de",
+    "start": 0.417,
+    "end": 0.643
+   },
+   {
+    "text": "cima,",
+    "start": 0.643,
+    "end": 1.01
+   },
+   {
+    "text": "uma",
+    "start": 1.35,
+    "end": 1.773
+   },
+   {
+    "text": "flor",
+    "start": 1.773,
+    "end": 2.033
+   },
+   {
+    "text": "de",
+    "start": 2.033,
+    "end": 2.294
+   },
+   {
+    "text": "três",
+    "start": 2.294,
+    "end": 2.554
+   },
+   {
+    "text": "pétalas:",
+    "start": 2.554,
+    "end": 3.14
+   },
+   {
+    "text": "as",
+    "start": 3.48,
+    "end": 3.711
+   },
+   {
+    "text": "asas",
+    "start": 3.711,
+    "end": 4.086
+   },
+   {
+    "text": "recuam",
+    "start": 4.086,
+    "end": 4.461
+   },
+   {
+    "text": "em",
+    "start": 4.461,
+    "end": 4.691
+   },
+   {
+    "text": "espiral",
+    "start": 4.691,
+    "end": 5.21
+   },
+   {
+    "text": "conforme",
+    "start": 5.21,
+    "end": 5.729
+   },
+   {
+    "text": "o",
+    "start": 5.729,
+    "end": 5.96
+   },
+   {
+    "text": "prédio",
+    "start": 5.96,
+    "end": 6.335
+   },
+   {
+    "text": "sobe,",
+    "start": 6.335,
+    "end": 6.71
+   },
+   {
+    "text": "confundindo",
+    "start": 6.9,
+    "end": 7.512
+   },
+   {
+    "text": "o",
+    "start": 7.512,
+    "end": 7.724
+   },
+   {
+    "text": "vento.",
+    "start": 7.724,
+    "end": 8.07
+   },
+   {
+    "text": "Em",
+    "start": 8.41,
+    "end": 8.61
+   },
+   {
+    "text": "túnel",
+    "start": 8.61,
+    "end": 8.935
+   },
+   {
+    "text": "de",
+    "start": 8.935,
+    "end": 9.135
+   },
+   {
+    "text": "vento,",
+    "start": 9.135,
+    "end": 9.46
+   },
+   {
+    "text": "a",
+    "start": 9.68,
+    "end": 9.912
+   },
+   {
+    "text": "torre",
+    "start": 9.912,
+    "end": 10.289
+   },
+   {
+    "text": "aprendeu",
+    "start": 10.289,
+    "end": 10.811
+   },
+   {
+    "text": "a",
+    "start": 10.811,
+    "end": 11.043
+   },
+   {
+    "text": "dançar.",
+    "start": 11.043,
+    "end": 11.42
+   }
+  ]
+ },
+ "s5": {
+  "text": "Por fora, vinte e seis mil painéis de vidro vestem o alumínio que reflete um sol de cinquenta graus. Gondolas sobem e descem limpando um céu que virou espelho.",
+  "seconds": 10.763,
+  "words": [
+   {
+    "text": "Por",
+    "start": 0.06,
+    "end": 0.33
+   },
+   {
+    "text": "fora,",
+    "start": 0.33,
+    "end": 0.77
+   },
+   {
+    "text": "vinte",
+    "start": 1.0,
+    "end": 1.377
+   },
+   {
+    "text": "e",
+    "start": 1.377,
+    "end": 1.609
+   },
+   {
+    "text": "seis",
+    "start": 1.609,
+    "end": 1.841
+   },
+   {
+    "text": "mil",
+    "start": 1.841,
+    "end": 2.073
+   },
+   {
+    "text": "painéis",
+    "start": 2.073,
+    "end": 2.45
+   },
+   {
+    "text": "de",
+    "start": 2.45,
+    "end": 2.682
+   },
+   {
+    "text": "vidro",
+    "start": 2.682,
+    "end": 3.059
+   },
+   {
+    "text": "vestem",
+    "start": 3.059,
+    "end": 3.436
+   },
+   {
+    "text": "o",
+    "start": 3.436,
+    "end": 3.668
+   },
+   {
+    "text": "alumínio",
+    "start": 3.668,
+    "end": 4.336
+   },
+   {
+    "text": "que",
+    "start": 4.336,
+    "end": 4.568
+   },
+   {
+    "text": "reflete",
+    "start": 4.568,
+    "end": 5.09
+   },
+   {
+    "text": "um",
+    "start": 5.09,
+    "end": 5.322
+   },
+   {
+    "text": "sol",
+    "start": 5.322,
+    "end": 5.554
+   },
+   {
+    "text": "de",
+    "start": 5.554,
+    "end": 5.786
+   },
+   {
+    "text": "cinquenta",
+    "start": 5.786,
+    "end": 6.308
+   },
+   {
+    "text": "graus.",
+    "start": 6.308,
+    "end": 6.54
+   },
+   {
+    "text": "Gondolas",
+    "start": 6.88,
+    "end": 7.432
+   },
+   {
+    "text": "sobem",
+    "start": 7.432,
+    "end": 7.83
+   },
+   {
+    "text": "e",
+    "start": 7.83,
+    "end": 8.075
+   },
+   {
+    "text": "descem",
+    "start": 8.075,
+    "end": 8.473
+   },
+   {
+    "text": "limpando",
+    "start": 8.473,
+    "end": 9.025
+   },
+   {
+    "text": "um",
+    "start": 9.025,
+    "end": 9.27
+   },
+   {
+    "text": "céu",
+    "start": 9.27,
+    "end": 9.515
+   },
+   {
+    "text": "que",
+    "start": 9.515,
+    "end": 9.76
+   },
+   {
+    "text": "virou",
+    "start": 9.76,
+    "end": 10.158
+   },
+   {
+    "text": "espelho.",
+    "start": 10.158,
+    "end": 10.71
+   }
+  ]
+ },
+ "s6": {
+  "text": "No topo, um pináculo de aço selou o número mágico: oitocentos e vinte e oito metros. Duas vezes e meia a Torre Eiffel, de pé sobre a areia.",
+  "seconds": 9.821,
+  "words": [
+   {
+    "text": "No",
+    "start": 0.05,
+    "end": 0.309
+   },
+   {
+    "text": "topo,",
+    "start": 0.309,
+    "end": 0.73
+   },
+   {
+    "text": "um",
+    "start": 0.94,
+    "end": 1.135
+   },
+   {
+    "text": "pináculo",
+    "start": 1.135,
+    "end": 1.697
+   },
+   {
+    "text": "de",
+    "start": 1.697,
+    "end": 1.892
+   },
+   {
+    "text": "aço",
+    "start": 1.892,
+    "end": 2.209
+   },
+   {
+    "text": "selou",
+    "start": 2.209,
+    "end": 2.526
+   },
+   {
+    "text": "o",
+    "start": 2.526,
+    "end": 2.721
+   },
+   {
+    "text": "número",
+    "start": 2.721,
+    "end": 3.161
+   },
+   {
+    "text": "mágico:",
+    "start": 3.161,
+    "end": 3.6
+   },
+   {
+    "text": "oitocentos",
+    "start": 3.84,
+    "end": 4.462
+   },
+   {
+    "text": "e",
+    "start": 4.462,
+    "end": 4.679
+   },
+   {
+    "text": "vinte",
+    "start": 4.679,
+    "end": 5.03
+   },
+   {
+    "text": "e",
+    "start": 5.03,
+    "end": 5.247
+   },
+   {
+    "text": "oito",
+    "start": 5.247,
+    "end": 5.598
+   },
+   {
+    "text": "metros.",
+    "start": 5.598,
+    "end": 5.95
+   },
+   {
+    "text": "Duas",
+    "start": 6.3,
+    "end": 6.524
+   },
+   {
+    "text": "vezes",
+    "start": 6.524,
+    "end": 6.889
+   },
+   {
+    "text": "e",
+    "start": 6.889,
+    "end": 7.113
+   },
+   {
+    "text": "meia",
+    "start": 7.113,
+    "end": 7.337
+   },
+   {
+    "text": "a",
+    "start": 7.337,
+    "end": 7.561
+   },
+   {
+    "text": "Torre",
+    "start": 7.561,
+    "end": 7.926
+   },
+   {
+    "text": "Eiffel,",
+    "start": 7.926,
+    "end": 8.29
+   },
+   {
+    "text": "de",
+    "start": 8.5,
+    "end": 8.705
+   },
+   {
+    "text": "pé",
+    "start": 8.705,
+    "end": 8.91
+   },
+   {
+    "text": "sobre",
+    "start": 8.91,
+    "end": 9.242
+   },
+   {
+    "text": "a",
+    "start": 9.242,
+    "end": 9.447
+   },
+   {
+    "text": "areia.",
+    "start": 9.447,
+    "end": 9.78
+   }
+  ]
+ },
+ "s7": {
+  "text": "Em quatro de janeiro de dois mil e dez, as luzes acendem e o nome muda: Burj Dubai vira Burj Khalifa, homenagem a quem pagou a conta quando o mundo travou.",
+  "seconds": 10.419,
+  "words": [
+   {
+    "text": "Em",
+    "start": 0.06,
+    "end": 0.254
+   },
+   {
+    "text": "quatro",
+    "start": 0.254,
+    "end": 0.569
+   },
+   {
+    "text": "de",
+    "start": 0.569,
+    "end": 0.763
+   },
+   {
+    "text": "janeiro",
+    "start": 0.763,
+    "end": 1.2
+   },
+   {
+    "text": "de",
+    "start": 1.2,
+    "end": 1.394
+   },
+   {
+    "text": "dois",
+    "start": 1.394,
+    "end": 1.588
+   },
+   {
+    "text": "mil",
+    "start": 1.588,
+    "end": 1.782
+   },
+   {
+    "text": "e",
+    "start": 1.782,
+    "end": 1.976
+   },
+   {
+    "text": "dez,",
+    "start": 1.976,
+    "end": 2.17
+   },
+   {
+    "text": "as",
+    "start": 2.38,
+    "end": 2.718
+   },
+   {
+    "text": "luzes",
+    "start": 2.718,
+    "end": 3.267
+   },
+   {
+    "text": "acendem",
+    "start": 3.267,
+    "end": 4.027
+   },
+   {
+    "text": "e",
+    "start": 4.027,
+    "end": 4.364
+   },
+   {
+    "text": "o",
+    "start": 4.364,
+    "end": 4.702
+   },
+   {
+    "text": "nome",
+    "start": 4.702,
+    "end": 5.251
+   },
+   {
+    "text": "muda:",
+    "start": 5.251,
+    "end": 5.8
+   },
+   {
+    "text": "Burj",
+    "start": 5.96,
+    "end": 6.137
+   },
+   {
+    "text": "Dubai",
+    "start": 6.137,
+    "end": 6.426
+   },
+   {
+    "text": "vira",
+    "start": 6.426,
+    "end": 6.714
+   },
+   {
+    "text": "Burj",
+    "start": 6.714,
+    "end": 6.891
+   },
+   {
+    "text": "Khalifa,",
+    "start": 6.891,
+    "end": 7.29
+   },
+   {
+    "text": "homenagem",
+    "start": 7.64,
+    "end": 8.161
+   },
+   {
+    "text": "a",
+    "start": 8.161,
+    "end": 8.343
+   },
+   {
+    "text": "quem",
+    "start": 8.343,
+    "end": 8.524
+   },
+   {
+    "text": "pagou",
+    "start": 8.524,
+    "end": 8.819
+   },
+   {
+    "text": "a",
+    "start": 8.819,
+    "end": 9.0
+   },
+   {
+    "text": "conta",
+    "start": 9.0,
+    "end": 9.295
+   },
+   {
+    "text": "quando",
+    "start": 9.295,
+    "end": 9.589
+   },
+   {
+    "text": "o",
+    "start": 9.589,
+    "end": 9.771
+   },
+   {
+    "text": "mundo",
+    "start": 9.771,
+    "end": 10.065
+   },
+   {
+    "text": "travou.",
+    "start": 10.065,
+    "end": 10.36
+   }
+  ]
+ },
+ "s8": {
+  "text": "Hoje, elevadores a dez metros por segundo levam o mundo ao centésimo quadragésimo oitavo andar. Lá embaixo, a fonte dança. Nunca foi sorte: foi engenharia.",
+  "seconds": 11.569,
+  "words": [
+   {
+    "text": "Hoje,",
+    "start": 0.05,
+    "end": 0.48
+   },
+   {
+    "text": "elevadores",
+    "start": 0.72,
+    "end": 1.527
+   },
+   {
+    "text": "a",
+    "start": 1.527,
+    "end": 1.757
+   },
+   {
+    "text": "dez",
+    "start": 1.757,
+    "end": 1.988
+   },
+   {
+    "text": "metros",
+    "start": 1.988,
+    "end": 2.362
+   },
+   {
+    "text": "por",
+    "start": 2.362,
+    "end": 2.593
+   },
+   {
+    "text": "segundo",
+    "start": 2.593,
+    "end": 2.967
+   },
+   {
+    "text": "levam",
+    "start": 2.967,
+    "end": 3.342
+   },
+   {
+    "text": "o",
+    "start": 3.342,
+    "end": 3.572
+   },
+   {
+    "text": "mundo",
+    "start": 3.572,
+    "end": 3.947
+   },
+   {
+    "text": "ao",
+    "start": 3.947,
+    "end": 4.177
+   },
+   {
+    "text": "centésimo",
+    "start": 4.177,
+    "end": 4.84
+   },
+   {
+    "text": "quadragésimo",
+    "start": 4.84,
+    "end": 5.647
+   },
+   {
+    "text": "oitavo",
+    "start": 5.647,
+    "end": 6.165
+   },
+   {
+    "text": "andar.",
+    "start": 6.165,
+    "end": 6.54
+   },
+   {
+    "text": "Lá",
+    "start": 6.92,
+    "end": 7.129
+   },
+   {
+    "text": "embaixo,",
+    "start": 7.129,
+    "end": 7.6
+   },
+   {
+    "text": "a",
+    "start": 7.82,
+    "end": 8.076
+   },
+   {
+    "text": "fonte",
+    "start": 8.076,
+    "end": 8.493
+   },
+   {
+    "text": "dança.",
+    "start": 8.493,
+    "end": 8.91
+   },
+   {
+    "text": "Nunca",
+    "start": 9.26,
+    "end": 9.619
+   },
+   {
+    "text": "foi",
+    "start": 9.619,
+    "end": 9.841
+   },
+   {
+    "text": "sorte:",
+    "start": 9.841,
+    "end": 10.2
+   },
+   {
+    "text": "foi",
+    "start": 10.43,
+    "end": 10.709
+   },
+   {
+    "text": "engenharia.",
+    "start": 10.709,
+    "end": 11.51
+   }
+  ]
+ }
+}
