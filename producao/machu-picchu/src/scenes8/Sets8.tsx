@@ -105,7 +105,6 @@ export const Crista8: React.FC = () => {
         </group>
       ) : null}
       <Walker pts={[[-6, 2.27, -10.2], [6, 2.27, -10.2]]} u={shuttleOf(frame, 340)} color="#7a4a22" mode="walk" ph={0.3} rate={1.2} opacity={clamp(cityOn * 6, 0, 1)} />
-          <Walker pts={[[-6.4, 2.27, -10.9], [-1.5, 2.27, -11.1]]} u={shuttleOf(frame + 90, 260)} color="#8f3b2c" mode="carry" ph={0.7} rate={1.0} skin="#8a5a30" opacity={clamp((frame - 110) / 20, 0, 1)} />
       <Birds8 frame={frame} y={15} n={3} />
       <Foreground8 seed="c8f" />
     </group>
@@ -525,7 +524,7 @@ const CityCore8: React.FC<{ frame: number; veg: number; abandono: boolean; flow:
         <Llama p={[-4, 0.12, 7]} yaw={-0.9} grazing frame={frame} />
         <Llama p={[-6.5, 0.12, 8.4]} yaw={-0.4} grazing frame={0} />
         <Walker pts={[[-4, 1.26, 0.6], [-16, 1.26, 0.6]]} u={shuttleOf(frame, 280)} color="#7a4a22" mode="hammer" ph={0.4} rate={1.3} />
-        <Walker pts={[[3.5, 0.12, 0.5], [7.5, 0.12, -2.6]]} u={shuttleOf(frame + 90, 320)} color="#8f3b2c" mode="carry" ph={0.8} rate={1.1} skin="#8a5a30" />
+        <Walker pts={[[2.4, 0.12, 6.8], [3.6, 0.12, 1.4]]} u={shuttleOf(frame + 90, 320)} color="#8f3b2c" mode="carry" ph={0.8} rate={1.1} skin="#8a5a30" />
       </group>
     )}
   </group>
