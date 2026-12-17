@@ -14,6 +14,20 @@ const CONC = "#c9c4b8";
 const TIERS = 16;
 const MATW = mat("#ffffff");
 const shuttle01 = (u: number) => 1 - Math.abs(1 - 2 * (u % 1));
+/** stop-&-go: figura caminha entre estacoes e TRABALHA em cada uma (ida-e-volta continua, sem teleport). */
+const stopGo = (f: number, period: number, stops: number, duty = 0.42) => {
+  const legs = Math.max(1, stops - 1);
+  const t = f / period;
+  const seg = Math.floor(t);
+  const c = t - seg;
+  const walking = c < duty;
+  const prog = walking ? c / duty : 1;
+  const s = seg % legs;
+  const cyc = Math.floor(seg / legs);
+  const u = cyc % 2 === 0 ? (s + prog) / legs : 1 - (s + prog) / legs;
+  const moving = walking ? clamp(Math.min(c, duty - c) / 0.08, 0, 1) : 0;
+  return { u: clamp(u, 0, 1), walking, moving };
+};
 const BASIC_LIT = new THREE.MeshBasicMaterial({ color: "#ffffff" });
 const Box: React.FC<{ items: Instance[] }> = ({ items }) => <Instanced items={items} geometry={UNIT_BOX} material={MATW} color={null} />;
 
@@ -122,7 +136,8 @@ export const AgulhaB: React.FC = () => {
         </mesh>;
       })}
       {grow > 0.97 ? <Beacon frame={frame} y={TIERS * 1.5 + 4.3} /> : null}
-      <Walker pts={[[-7, 0.05, 8], [-4, 0.05, 9]]} u={clamp(frame / 300, 0, 1)} color="#e8e2d2" mode="walk" ph={0.2} rate={0.9} skin="#8a5a30" />
+      <Walker pts={[[-9, 0.05, 8], [4, 0.05, 10.5]]} u={clamp(frame / 345, 0, 1)} color="#e8e2d2" mode="walk" ph={0.2} rate={0.9} skin="#8a5a30" />
+      <Walker pts={[[7, 0.05, 13], [-6, 0.05, 14]]} u={clamp(frame / 360, 0, 1)} color="#7a5a3a" mode="walk" ph={0.7} rate={0.85} skin="#c98d5a" />
     </group>
   );
 };
@@ -183,8 +198,9 @@ export const FundacoesB: React.FC = () => {
         <mesh geometry={UNIT_CYLINDER} material={mat("#c2c8cc")} position={[-0.4, 1.7, 0]} rotation={[0, 0, 0.5]} scale={[0.7, 2.2, 0.7]} castShadow />
         <mesh geometry={UNIT_BOX} material={mat("#e8a13a")} position={[1.9, 1.1, 0]} scale={[1, 1.1, 1.5]} castShadow />
       </group>
-      <Walker pts={[[-8.2, 0.05, 3.4], [-8.2, 0.05, 3.4]]} u={0} color="#e8a13a" mode="hammer" ph={0.2} moving={1} rate={0.5} skin="#8a5a30" />
-      <Walker pts={[[-9.4, 0.05, 4.6], [-9.4, 0.05, 4.6]]} u={0} color="#3a6a5a" mode="carry" ph={0.6} rate={0.6} skin="#c98d5a" />
+      {(() => { const g = stopGo(frame, 110, 4); return <Walker pts={[[-5, 0.05, 4.6], [-1.6, 0.05, 4.6], [1.8, 0.05, 4.6], [5, 0.05, 4.6]]} u={g.u} color="#e8a13a" mode={g.walking ? "walk" : "hammer"} ph={0.2} moving={g.moving} rate={0.9} skin="#8a5a30" />; })()}
+      <Walker pts={[[-9.3, 0.05, 5.2], [-5.2, 0.05, 4.6]]} u={shuttle01(frame / 150)} color="#3a6a5a" mode="carry" ph={0.6} moving={1} rate={0.8} skin="#c98d5a" />
+      {(() => { const g = stopGo(frame + 55, 160, 2); return <Walker pts={[[8.4, 0.05, 5.6], [6.2, 0.05, 6.8]]} u={g.u} color="#38507a" mode={g.walking ? "walk" : "photo"} ph={0.4} moving={g.moving} rate={0.85} skin="#9c6b3a" />; })()}
     </group>
   );
 };
@@ -206,8 +222,9 @@ export const BombaB: React.FC = () => {
         {[[0, 0, 2.6, 5.4, 0.9, 0.4], [0, 0, -2.6, 5.4, 0.9, 0.4], [2.6, 0, 0, 0.4, 0.9, 5.4], [-2.6, 0, 0, 0.4, 0.9, 5.4]].map(([x, y, z, sx, sy, sz], i) => (
           <mesh key={i} geometry={UNIT_BOX} material={mat("#e8a13a")} position={[x, y, z]} scale={[sx, sy, sz]} castShadow />
         ))}
-        <Walker pts={[[-1.4, 0.5, 1.6], [-1.4, 0.5, 1.6]]} u={0} color="#e8a13a" mode="hammer" ph={0.2} moving={1} rate={0.55} skin="#8a5a30" />
-        <Walker pts={[[1.4, 0.5, -1.6], [1.4, 0.5, -1.6]]} u={0} color="#3a6a5a" mode="hammer" ph={0.7} moving={1} rate={0.45} skin="#c98d5a" />
+        {(() => { const g = stopGo(frame, 120, 3); return <Walker pts={[[-1.6, 0.5, 1.6], [0, 0.5, 1.6], [1.6, 0.5, 1.6]]} u={g.u} color="#e8a13a" mode={g.walking ? "walk" : "hammer"} ph={0.2} moving={g.moving} rate={0.8} skin="#8a5a30" />; })()}
+        {(() => { const g = stopGo(frame + 70, 130, 3); return <Walker pts={[[1.6, 0.5, -1.6], [0, 0.5, -1.6], [-1.6, 0.5, -1.6]]} u={g.u} color="#3a6a5a" mode={g.walking ? "walk" : "hammer"} ph={0.7} moving={g.moving} rate={0.75} skin="#c98d5a" />; })()}
+        {(() => { const g = stopGo(frame + 30, 90, 2); return <Walker pts={[[-3.0, 0.5, 1.9], [-2.2, 0.5, 2.6]]} u={g.u} color="#38507a" mode={g.walking ? "walk" : "photo"} ph={0.5} moving={g.moving} rate={0.8} skin="#9c6b3a" />; })()}
       </group>
       {/* guindaste no topo */}
       <group position={[3.4, topY, 0]}>
@@ -310,10 +327,10 @@ export const PeleB: React.FC = () => {
           <meshStandardMaterial color="#eaf6fa" transparent opacity={0.4} roughness={0.15} metalness={0.3} />
         </mesh>
       ))}
-      <group position={[-3.2, 13.4, 0.9]}>
+      <group position={[-3.2, 13.4 - gond * 3.2, 0.9]}>
         <mesh geometry={UNIT_BOX} material={mat("#3a6a8a")} position={[0, 0, 0]} scale={[1.7, 0.28, 0.9]} castShadow />
-        <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[0, (16.6 - 13.4) / 2 + 0.4, 0]} scale={[0.04, 16.6 - 13.4, 0.04]} />
-        <Walker pts={[[0, 0.18, 0.1], [0, 0.18, 0.1]]} u={0} color="#e8a13a" mode="hammer" ph={0.5} moving={1} rate={0.46} skin="#b5793f" />
+        <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[0, (16.6 - (13.4 - gond * 3.2)) / 2 + 0.4, 0]} scale={[0.04, 16.6 - (13.4 - gond * 3.2), 0.04]} />
+        {(() => { const g = stopGo(frame, 95, 2); return <Walker pts={[[-0.5, 0.18, 0.1], [0.5, 0.18, 0.1]]} u={g.u} color="#e8a13a" mode={g.walking ? "walk" : "hammer"} ph={0.5} moving={g.moving} rate={0.7} skin="#b5793f" />; })()}
       </group>
       {/* gôndola com dois limpadores */}
       <group position={[1.2, gy, 0.9]}>
@@ -321,8 +338,8 @@ export const PeleB: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={mat(STEEL)} position={[0, 0.5, -0.45]} scale={[2.6, 0.7, 0.08]} />
         <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[-1.1, (16.6 - gy) / 2 + 0.4, 0]} scale={[0.04, 16.6 - gy, 0.04]} />
         <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[1.1, (16.6 - gy) / 2 + 0.4, 0]} scale={[0.04, 16.6 - gy, 0.04]} />
-        <Walker pts={[[-0.6, 0.2, 0.1], [-0.6, 0.2, 0.1]]} u={0} color="#e8a13a" mode="hammer" ph={0.3} moving={1} rate={0.5} skin="#8a5a30" />
-        <Walker pts={[[0.6, 0.2, 0.1], [0.6, 0.2, 0.1]]} u={0} color="#3a6a5a" mode="hammer" ph={0.8} moving={1} rate={0.42} skin="#c98d5a" />
+        {(() => { const g = stopGo(frame, 105, 3); return <Walker pts={[[-0.9, 0.2, 0.1], [0, 0.2, 0.1], [0.9, 0.2, 0.1]]} u={g.u} color="#e8a13a" mode={g.walking ? "walk" : "hammer"} ph={0.3} moving={g.moving} rate={0.75} skin="#8a5a30" />; })()}
+        {(() => { const g = stopGo(frame + 60, 115, 3); return <Walker pts={[[0.9, 0.2, 0.1], [0, 0.2, 0.1], [-0.9, 0.2, 0.1]]} u={g.u} color="#3a6a5a" mode={g.walking ? "walk" : "hammer"} ph={0.8} moving={g.moving} rate={0.7} skin="#c98d5a" />; })()}
       </group>
     </group>
   );
@@ -381,7 +398,8 @@ export const RecordesB: React.FC = () => {
         <Box items={[...burj, ...(b > 0.97 ? [{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }] : [])]} />
         {b > 0.97 ? <mesh geometry={UNIT_BOX} material={mat("#8ab4f0")} position={[0.3, TIERS * 1.5 + 4.4 + spire * 4, 0]} scale={[0.5, 0.3, 0.05]} /> : null}
       </group>
-      <Walker pts={[[2, 0.05, 8], [5, 0.05, 9]]} u={clamp(frame / 300, 0, 1)} color="#7a3850" mode="walk" ph={0.4} rate={0.9} skin="#8a5a30" />
+      <Walker pts={[[-4, 0.05, 8], [6, 0.05, 10]]} u={clamp(frame / 320, 0, 1)} color="#7a3850" mode="walk" ph={0.4} rate={0.9} skin="#8a5a30" />
+      {(() => { const g = stopGo(frame + 40, 150, 3); return <Walker pts={[[-6, 0.05, 11], [-2, 0.05, 12], [2, 0.05, 11.5]]} u={g.u} color="#38507a" mode={g.walking ? "walk" : "photo"} ph={0.6} moving={g.moving} rate={0.85} skin="#c98d5a" />; })()}
     </group>
   );
 };
@@ -417,8 +435,10 @@ export const EstreiaB: React.FC = () => {
       </mesh>
       <Box items={towerItems(1, lights).filter((it) => it.c !== "#ffd98a")} />
       {Array.from({ length: 9 }, (_, i) => (
-        <group key={i} position={[-9 + i * 2.3, 0, 9 + (i % 3) * 1.8]}>
+        <group key={i} position={[-9 + i * 2.3, Math.max(0, Math.sin(frame * 0.14 + i * 1.7)) * 0.16, 9 + (i % 3) * 1.8]} rotation={[0, 0, Math.sin(frame * 0.1 + i) * 0.05]}>
           <mesh geometry={UNIT_BOX} material={mat("#20242e")} position={[0, 0.5, 0]} scale={[0.32, 1.0, 0.24]} />
+          <mesh geometry={UNIT_BOX} material={mat("#20242e")} position={[-0.24, 1.05, 0]} scale={[0.08, 0.5, 0.08]} rotation={[0, 0, 0.6 + Math.sin(frame * 0.18 + i) * 0.3]} />
+          <mesh geometry={UNIT_BOX} material={mat("#20242e")} position={[0.24, 1.05, 0]} scale={[0.08, 0.5, 0.08]} rotation={[0, 0, -0.6 - Math.sin(frame * 0.18 + i + 1) * 0.3]} />
           {i % 3 === 0 ? <mesh geometry={UNIT_BOX} position={[0.12, 0.95, 0.14]} scale={[0.1, 0.16, 0.04]}>
             <meshBasicMaterial color="#cfe4ff" />
           </mesh> : null}
@@ -482,9 +502,10 @@ export const HojeB: React.FC = () => {
       <mesh geometry={UNIT_BOX} position={[2.2, (1 + elev * 22) / 2, 2.6]} scale={[0.08, 1 + elev * 22, 0.08]}>
         <meshStandardMaterial color="#ffffff" transparent opacity={0.35} />
       </mesh>
-      <Walker pts={[[-6, 0.65, 9], [6, 0.65, 10]]} u={clamp(frame / 320, 0, 1)} color="#7a3850" mode="walk" ph={0.2} rate={1.0} skin="#8a5a30" />
-      <Walker pts={[[7, 0.65, 7], [-5, 0.65, 6]]} u={clamp(frame / 340, 0, 1)} color="#38507a" mode="walk" ph={0.6} rate={0.95} skin="#c98d5a" />
-      <Walker pts={[[-9, 0.05, 12], [-6, 0.05, 13]]} u={clamp(frame / 300, 0, 1)} color="#3a6a5a" mode="photo" ph={0.4} rate={0.8} skin="#9c6b3a" />
+      <Walker pts={[[-7, 0.65, 9], [7, 0.65, 10.5]]} u={shuttle01(frame / 330)} color="#7a3850" mode="walk" ph={0.2} rate={1.0} skin="#8a5a30" />
+      <Walker pts={[[8, 0.65, 7], [-6, 0.65, 6]]} u={shuttle01(frame / 360 + 0.35)} color="#38507a" mode="walk" ph={0.6} rate={0.95} skin="#c98d5a" />
+      {(() => { const g = stopGo(frame + 25, 130, 3); return <Walker pts={[[-9, 0.05, 12], [-5, 0.05, 13], [-1, 0.05, 12.4]]} u={g.u} color="#3a6a5a" mode={g.walking ? "walk" : "photo"} ph={0.4} moving={g.moving} rate={0.8} skin="#9c6b3a" />; })()}
+      <Walker pts={[[4, 0.65, 12], [-4, 0.65, 12.6]]} u={shuttle01(frame / 150)} color="#e8b23a" mode="walk" ph={0.9} rate={1.25} skin="#8a5a30" />
     </group>
   );
 };
