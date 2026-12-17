@@ -45,3 +45,7 @@ The approved reference is the user-provided contact sheet showing:
 - [ ] User approves model and set previews.
 - [ ] 15-second animation test is delivered and reviewed.
 - [ ] No full EP01 production without explicit approval.
+
+
+## Approved reference image in this branch
+The approved PNG is stored at [`references/bryan-approved-style.png`](../references/bryan-approved-style.png). Use this exact image as the primary visual reference when preparing the Arena task; do not substitute a recreation or a text-only description.
