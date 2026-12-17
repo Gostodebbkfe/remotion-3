@@ -1,0 +1,29 @@
+# Dependências e artefatos de build/render
+node_modules/
+build/
+dist/
+out/
+
+# Segredos (ex.: chave do ElevenLabs em .env)
+.env
+
+# Ambiente local de ferramentas do sandbox: binários e espelho de fontes
+# (recriáveis via .tools/setup-env.sh — não versionar)
+.tools/node_modules/
+.tools/gstatic-mirror/
+.tools/gstatic.crt
+.tools/gstatic.key
+.tools/piper-voices/
+
+# Artefatos de execução do Python (os .pyc originais do ZIP já rastreados permanecem)
+__pycache__/
+
+# Áudio gerado na raiz (recriável: voiceover_piper.py + prepare_vo.py + serie_audio.py;
+# o vo.json fica em src/data/)
+public/audio/
+
+# Áudio gerado/copiado no projeto exemplo para a composição Ep01Bryan (recriável pelos
+# mesmos scripts acima — staging para staticFile). A narração do EP01 vive em
+# public/ep01/vo/ (namespace separado do template, que espera public/audio/vo/s1..s8).
+examples/poco-artesiano/public/audio/
+examples/poco-artesiano/public/ep01/vo/
