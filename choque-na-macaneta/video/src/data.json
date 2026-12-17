@@ -1,0 +1,236 @@
+{
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.495
+    },
+    {
+      "start": 3.495,
+      "end": 8.342
+    },
+    {
+      "start": 8.342,
+      "end": 16.248
+    },
+    {
+      "start": 16.248,
+      "end": 23.616
+    },
+    {
+      "start": 23.616,
+      "end": 28.9
+    },
+    {
+      "start": 28.9,
+      "end": 36.355
+    },
+    {
+      "start": 36.355,
+      "end": 43.083
+    },
+    {
+      "start": 43.083,
+      "end": 50.15
+    }
+  ],
+  "caps": [
+    {
+      "start": 0.22,
+      "end": 0.74,
+      "text": "Ai!"
+    },
+    {
+      "start": 1.16,
+      "end": 3.05,
+      "text": "Por que eu levei choque na maçaneta?"
+    },
+    {
+      "start": 3.73,
+      "end": 4.87,
+      "text": "Parece mágica,"
+    },
+    {
+      "start": 5.14,
+      "end": 7.98,
+      "text": "mas a resposta pode estar debaixo dos seus pés!"
+    },
+    {
+      "start": 8.55,
+      "end": 9.94,
+      "text": "Ao andar pelo tapete,"
+    },
+    {
+      "start": 10.17,
+      "end": 13.16,
+      "text": "o contato com seus pés pode transferir elétrons,"
+    },
+    {
+      "start": 13.44,
+      "end": 15.8,
+      "text": "pequenas partículas com carga elétrica."
+    },
+    {
+      "start": 16.49,
+      "end": 19.32,
+      "text": "Aí seu corpo acumula eletricidade estática."
+    },
+    {
+      "start": 19.77,
+      "end": 23.2,
+      "text": "Quando o ar está seco, essa carga pode ficar ali por mais tempo."
+    },
+    {
+      "start": 23.87,
+      "end": 27.1,
+      "text": "Mas quando seu dedo chega perto da maçaneta de metal,"
+    },
+    {
+      "start": 27.37,
+      "end": 28.47,
+      "text": "acontece isto!"
+    },
+    {
+      "start": 29.16,
+      "end": 33.9,
+      "text": "Uma faísca minúscula pode pular pelo ar e redistribuir a carga."
+    },
+    {
+      "start": 34.23,
+      "end": 36.0,
+      "text": "É esse estalinho que você sente!"
+    },
+    {
+      "start": 36.57,
+      "end": 38.0,
+      "text": "Quer diminuir os sustos?"
+    },
+    {
+      "start": 38.3,
+      "end": 42.7,
+      "text": "Evite arrastar os pés e mantenha a umidade do ambiente moderada."
+    },
+    {
+      "start": 43.3,
+      "end": 44.21,
+      "text": "Mas atenção!"
+    },
+    {
+      "start": 44.58,
+      "end": 47.36,
+      "text": "Esse choque estático não é igual ao da tomada."
+    },
+    {
+      "start": 47.72,
+      "end": 49.8,
+      "text": "Nunca toque em fios expostos!"
+    }
+  ],
+  "frames": 1505,
+  "speech": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.684,
+    0.724,
+    0.766,
+    0.877,
+    0.736,
+    0.99,
+    1.0,
+    0.718,
+    0.329,
+    0.052,
+    0.028,
+    0.005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.871,
+    0.497,
+    0.101,
+    0.0,
+    0.013,
+    0.188,
+    0.412,
+    1.0,
+    0.892,
+    0.658,
+    0.888,
+    0.807,
+    0.367,
+    0.004,
+    1.0,
+    0.996,
+    1.0,
+    0.295,
+    0.92,
+    1.0,
+    1.0,
+    0.657,
+    0.658,
+    0.513,
+    0.867,
+    1.0,
+    0.567,
+    0.26,
+    0.056,
+    0.094,
+    0.124,
+    0.545,
+    0.815,
+    0.975,
+    0.805,
+    0.544,
+    1.0,
+    0.75,
+    0.765,
+    0.829,
+    0.518,
+    0.698,
+    1.0,
+    0.561,
+    0.797,
+    1.0,
+    1.0,
+    0.97,
+    0.33,
+    0.0,
+    0.022,
+    0.379,
+    0.262,
+    0.087,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

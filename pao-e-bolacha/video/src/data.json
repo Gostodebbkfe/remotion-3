@@ -1,0 +1,157 @@
+{
+  "scenes": [
+    {
+      "start": 0,
+      "end": 7.933
+    },
+    {
+      "start": 7.933,
+      "end": 15.081
+    },
+    {
+      "start": 15.081,
+      "end": 22.908
+    },
+    {
+      "start": 22.908,
+      "end": 34.095
+    },
+    {
+      "start": 34.095,
+      "end": 42.909
+    },
+    {
+      "start": 42.909,
+      "end": 50.61
+    },
+    {
+      "start": 50.61,
+      "end": 58.139
+    },
+    {
+      "start": 58.139,
+      "end": 67.078
+    },
+    {
+      "start": 67.078,
+      "end": 75.98
+    },
+    {
+      "start": 75.98,
+      "end": 86.061
+    }
+  ],
+  "caps": [
+    {
+      "start": 0,
+      "end": 0.178,
+      "text": "Ué!"
+    },
+    {
+      "start": 0.218,
+      "end": 3.744,
+      "text": "Ontem esse pão estava macio e a bolacha crocante."
+    },
+    {
+      "start": 3.784,
+      "end": 7.673,
+      "text": "Por que agora o pão ficou duro e a bolacha ficou mole?"
+    },
+    {
+      "start": 7.933,
+      "end": 11.873,
+      "text": "Os dois mudam com o tempo, mas por motivos diferentes."
+    },
+    {
+      "start": 11.913,
+      "end": 14.821,
+      "text": "Vamos olhar primeiro para dentro do pão."
+    },
+    {
+      "start": 15.081,
+      "end": 20.183,
+      "text": "Quando a massa assa, o amido absorve água e sua estrutura se desorganiza."
+    },
+    {
+      "start": 20.223,
+      "end": 22.648,
+      "text": "É parte do que deixa o miolo macio."
+    },
+    {
+      "start": 22.908,
+      "end": 28.236,
+      "text": "Depois que o pão esfria, as cadeias de amido começam a se reorganizar."
+    },
+    {
+      "start": 28.276,
+      "end": 30.997,
+      "text": "Aos poucos, o miolo fica mais firme."
+    },
+    {
+      "start": 31.037,
+      "end": 33.835,
+      "text": "Esse processo se chama retrogradação."
+    },
+    {
+      "start": 34.095,
+      "end": 38.761,
+      "text": "A água também pode mudar de lugar dentro do pão ou escapar para o ar."
+    },
+    {
+      "start": 38.801,
+      "end": 42.649,
+      "text": "Mas ele pode endurecer mesmo quando quase não perde água."
+    },
+    {
+      "start": 42.909,
+      "end": 45.803,
+      "text": "Já uma bolacha crocante começa bem seca."
+    },
+    {
+      "start": 45.843,
+      "end": 50.35,
+      "text": "Se ficar exposta em um ambiente úmido, ela absorve água do ar."
+    },
+    {
+      "start": 50.61,
+      "end": 54.044,
+      "text": "Essa umidade deixa a estrutura menos quebradiça."
+    },
+    {
+      "start": 54.084,
+      "end": 57.879,
+      "text": "Por isso, em vez de fazer aquele creque, ela amolece."
+    },
+    {
+      "start": 58.139,
+      "end": 62.758,
+      "text": "Para conservar a crocância, guarde as bolachas em um pote bem fechado."
+    },
+    {
+      "start": 62.798,
+      "end": 66.818,
+      "text": "Já o pão pode ser embalado e congelado para durar mais tempo."
+    },
+    {
+      "start": 67.078,
+      "end": 73.038,
+      "text": "Aquecer o pão pode amaciar o miolo por um tempo, mas não recupera alimento estragado."
+    },
+    {
+      "start": 73.078,
+      "end": 75.72,
+      "text": "Se tiver mofo, descarte o pão inteiro."
+    },
+    {
+      "start": 75.98,
+      "end": 83.126,
+      "text": "Então é isso: no pão, o amido se reorganiza; na bolacha crocante, a umidade do ar pode entrar."
+    },
+    {
+      "start": 83.166,
+      "end": 85.801,
+      "text": "Mesma cozinha, mudanças diferentes!"
+    }
+  ],
+  "frames": 2582
+}

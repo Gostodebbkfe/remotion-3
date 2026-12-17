@@ -1,0 +1,1 @@
+import React from 'react';import {Composition} from 'remotion';import {SunFilm} from './SunFilm';import data from './data.json';export const RemotionRoot:React.FC=()=> <Composition id="PorDoSol" component={SunFilm} width={1080} height={1920} fps={30} durationInFrames={data.frames}/>;

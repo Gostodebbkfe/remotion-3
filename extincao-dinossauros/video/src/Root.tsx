@@ -1,0 +1,1 @@
+import React from 'react';import {Composition} from 'remotion';import {DinoFilm} from './DinoFilm';import data from './data.json';export const RemotionRoot:React.FC=()=> <Composition id="ExtincaoDinossauros" component={DinoFilm} width={1080} height={1920} fps={30} durationInFrames={data.frames}/>;
