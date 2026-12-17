@@ -35,6 +35,8 @@ export type WalkerModelProps = {
   pointSky?: number;
   bathTowel?: boolean;
   inspectHand?: number;
+  careAction?: number;
+  careTime?: number;
   ballAction?: number;
   shower?: boolean;
   mirrorWipe?: number;
@@ -81,6 +83,7 @@ const WipeArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shou
 
 const InspectArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shoulder=new THREE.Vector3(.315,.46,0),elbow=new THREE.Vector3(.33,.18,0).lerp(new THREE.Vector3(.42,.34,.12),amount),wrist=new THREE.Vector3(.34,-.06,0).lerp(new THREE.Vector3(.45,.57,.16),amount);const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}><cylinderGeometry args={[r,r*.93,a.distanceTo(b),10]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.088,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.066)}<mesh position={elbow}><sphereGeometry args={[.06,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.05)}<group position={wrist}><mesh position={[0,.035,0]} scale={[.065,.07,.025]}><sphereGeometry args={[1,12,9]}/><meshStandardMaterial color={skin}/></mesh>{[-.037,-.012,.012,.037].map((x,i)=><mesh key={i} position={[x,.105+(i===1||i===2?.006:0),0]}><capsuleGeometry args={[.010,.037,4,8]}/><meshStandardMaterial color={skin}/></mesh>)}<mesh position={[-.065,.045,0]} rotation={[0,0,.8]}><capsuleGeometry args={[.012,.04,4,8]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
 const BallArm:React.FC<{time:number;breath:number;skin:string}>=({time,breath,skin})=>{const e=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},reach=e((time-.35)/1.8),grip=e((time-2.1)/1.15),lift=e((time-3.5)/2),shoulder=new THREE.Vector3(.315,.46,0),wrist=new THREE.Vector3(.37,.03,.03).lerp(new THREE.Vector3(.69,.04-breath,.13),reach).add(new THREE.Vector3(0,.27*lift,0)),elbow=shoulder.clone().lerp(wrist,.48).add(new THREE.Vector3(-.03,-.12,.04));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.88,r,d.length(),12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><sphereGeometry args={[.065,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.057)}<group position={wrist}><mesh position={[.04,0,0]} scale={[.085,.065,.038]}><sphereGeometry args={[1,18,12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>{[0,1,2,3].map(i=>{const x=.045+i*.032,y=.055+grip*.058,z=.025+i*.028;return <group key={i}><mesh position={[x,y,z]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.012,.040,5,10]}/><meshStandardMaterial color={skin}/></mesh></group>})}<mesh position={[.075,-.065-grip*.035,.065]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.016,.07,5,10]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
+const CareArm:React.FC<{mode:number;time:number;jacket:string;skin:string}>=({mode,time,jacket,skin})=>{const shoulder=new THREE.Vector3(-.315,.46,0),wave=mode===1?.035*Math.sin(time*6):0,reach=Math.min(1,Math.max(0,time/.7)),target=new THREE.Vector3(.42+wave,.45,.22),rest=new THREE.Vector3(-.35,.02,0),wrist=rest.clone().lerp(target,reach),elbow=shoulder.clone().lerp(wrist,.45).add(new THREE.Vector3(-.06,-.10,.22));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{const d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.87,r,d.length(),10]}/><meshStandardMaterial color={jacket} roughness={.8}/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,10,8]}/><meshStandardMaterial color={jacket}/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><sphereGeometry args={[.063,10,8]}/><meshStandardMaterial color={jacket}/></mesh>{bone(elbow,wrist,.055)}<mesh position={wrist}><sphereGeometry args={[.063,14,10]}/><meshStandardMaterial color={skin}/></mesh>{mode===2&&<group position={[wrist.x+.05,wrist.y-.015,wrist.z+.035]} rotation={[0,0,-.35]}><mesh><boxGeometry args={[.16,.09,.05]}/><meshStandardMaterial color="#eefbfa" roughness={.9}/></mesh>{[-.04,0,.04].map((x,i)=><mesh key={i} position={[x,0,.027]}><boxGeometry args={[.005,.075,.005]}/><meshBasicMaterial color="#b5dce6"/></mesh>)}</group>}</group>};
 export const WalkerModel: React.FC<WalkerModelProps> = ({
   variant = "heroA",
   position = [0, 0, 0],
@@ -97,6 +100,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   pointSky = 0,
   bathTowel: bathTowelProp = false,
   inspectHand = 0,
+  careAction = 0,
+  careTime = 0,
   ballAction = -1,
   shower = false,
   mirrorWipe = -1,
@@ -509,7 +514,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          {fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {careAction > 0 ? <CareArm mode={careAction} time={careTime} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <dodecahedronGeometry args={[0.092, 0]} />
               <meshStandardMaterial color={jacket} roughness={0.84} flatShading />
