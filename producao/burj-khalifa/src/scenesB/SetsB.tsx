@@ -129,7 +129,7 @@ export const BombaB: React.FC = () => {
   const bucket = clamp(trackB("bucket.t", frame, 0), 0, 1);
   const grow = 0.42 + climb * 0.3;
   const topY = grow * TIERS * 1.5;
-  const hop = (bucket * 6) % 1;
+  const hop = bucket; // subida única do balde (sem wrap = sem teleport)
   return (
     <group>
       <Desert r={44} />
