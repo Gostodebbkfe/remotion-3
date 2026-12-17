@@ -2,7 +2,7 @@ from pathlib import Path
 import json,numpy as np,soundfile as sf
 p=Path(__file__).resolve().parents[2];sr=24000
 parts=[['Ué! Se ainda é dia,','por que a Lua está no céu?','Ela não aparece só de noite?'],['A Lua não tem horário marcado','para aparecer.','Ela está sempre orbitando a Terra','e reflete a luz do Sol.','Conforme a Terra gira','e a Lua se desloca em sua órbita,','ela pode ficar acima do horizonte','durante o dia ou durante a noite.','Quando está no céu de dia,','a Lua costuma ser mais discreta','porque a luz do Sol ilumina a atmosfera,','deixando o céu azul e brilhante.','Mesmo assim, a superfície lunar','reflete luz suficiente','para que possamos enxergá-la muitas vezes.','Na Lua nova, ela fica perto','da direção do Sol','e sua face iluminada está voltada','para o outro lado,','por isso é difícil vê-la.','Já perto da Lua cheia,','ela geralmente nasce','perto do pôr do sol','e aparece mais à noite.','Então, da próxima vez','que olhar para o céu de dia,','procure a Lua:','ela pode estar lá,','mesmo com o Sol brilhando!']]
-chunks=[np.zeros(int(2.8*sr),dtype="float32")];caps=[];cursor=2.8
+chunks=[np.zeros(int(.35*sr),dtype="float32")];caps=[];cursor=.35
 for i,lines in enumerate(parts):
  x,s=sf.read(p/'audio'/f'{i+1:02}.wav',dtype='float32');assert s==sr
  if i:chunks.append(np.zeros(int(.4*sr),dtype='float32'));cursor+=.4
