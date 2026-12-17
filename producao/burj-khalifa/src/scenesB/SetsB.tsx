@@ -1,6 +1,7 @@
 // SetsB.tsx — 8 sets do Burj Khalifa (low-poly, 1 u ≈ 30 m, torre ~28 u).
 import { Instanced, UNIT_BOX, UNIT_CYLINDER, UNIT_CONE, type Instance } from "../components/Instanced";
 import { Walker, mat, useGFrame } from "../scenes6/setlib";
+import { facadeTex, sandTex } from "../components/textures";
 import * as THREE from "three";
 import { clamp, rand } from "../utils/animation";
 import { trackB } from "../data/scenesB";
@@ -9,10 +10,16 @@ const SAND = "#e3cf9e";
 const SAND_D = "#d4bc85";
 const GLASS = "#a9cfe0";
 const GLASS_L = "#c6e0ea";
-const STEEL = "#8a8f96";
+const STEEL = "#aeb4bb";
 const CONC = "#c9c4b8";
 const TIERS = 16;
 const MATW = mat("#ffffff");
+/** Vidro de cortina fisico: reflexo IBL do ceu da cena + clearcoat + textura de fachada (munhoes/spandrel). */
+const GLASSMAT = new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: facadeTex() ?? undefined, metalness: 0.3, roughness: 0.16, clearcoat: 0.5, clearcoatRoughness: 0.18, envMapIntensity: 1.5, flatShading: true });
+/** Aco inox do pinaculo/mastros/munhoes longos: metal puro com reflexo do environment. */
+const STEELMAT = new THREE.MeshStandardMaterial({ color: "#e6eaee", metalness: 0.9, roughness: 0.25, envMapIntensity: 1.4, flatShading: true });
+const BoxG: React.FC<{ items: Instance[] }> = ({ items }) => <Instanced items={items} geometry={UNIT_BOX} material={GLASSMAT} color={null} />;
+const BoxS: React.FC<{ items: Instance[] }> = ({ items }) => <Instanced items={items} geometry={UNIT_BOX} material={STEELMAT} color={null} />;
 const shuttle01 = (u: number) => 1 - Math.abs(1 - 2 * (u % 1));
 /** stop-&-go: figura caminha entre estacoes e TRABALHA em cada uma (ida-e-volta continua, sem teleport). */
 const stopGo = (f: number, period: number, stops: number, duty = 0.42) => {
@@ -103,9 +110,10 @@ const Beacon: React.FC<{ frame: number; y: number }> = ({ frame, y }) => (
   </mesh>
 );
 
+const SANDMAT = mat(SAND, { map: sandTex(SAND, 10) ?? undefined });
 const Desert = ({ r = 60 }: { r?: number }) => (
   <group>
-    <mesh geometry={UNIT_CYLINDER} material={mat(SAND)} position={[0, -0.5, 0]} scale={[r, 1, r]} receiveShadow />
+    <mesh geometry={UNIT_CYLINDER} material={SANDMAT} position={[0, -0.5, 0]} scale={[r, 1, r]} receiveShadow />
     {[[-24, -30, 5], [26, -34, 6], [-34, 12, 4], [30, 16, 5]].map(([x, z, s], i) => (
       <mesh key={i} geometry={UNIT_CONE} material={mat(SAND_D)} position={[x, 0.2, z]} scale={[s * 2.4, s * 0.5, s * 1.6]} rotation={[0, i * 0.7, 0]} receiveShadow />
     ))}
@@ -128,7 +136,8 @@ export const AgulhaB: React.FC = () => {
       <Box items={scatterItems("s1", 26, 30)} />
       <Birds frame={frame} />
       <Box items={city} />
-      <Box items={[...towerItems(grow), ...(grow > 0.97 ? [spireItem(grow)] : [])]} />
+      <BoxG items={towerItems(grow)} />
+      {grow > 0.97 ? <BoxS items={[spireItem(grow)]} /> : null}
       {[0, 1].map((k) => {
         const x = Math.sin(frame * 0.012 + k * 2.4) * 10;
         return <mesh key={k} geometry={UNIT_BOX} position={[x, 11 + k * 5.5, 6 - k * 2]} scale={[13, 1.5, 3.2]}>
@@ -216,7 +225,7 @@ export const BombaB: React.FC = () => {
   return (
     <group>
       <Desert r={44} />
-      <Box items={towerItems(grow)} />
+      <BoxG items={towerItems(grow)} />
       {/* forma que salta: anel laranja na fiada do topo */}
       <group position={[0, topY + 0.4, 0]}>
         {[[0, 0, 2.6, 5.4, 0.9, 0.4], [0, 0, -2.6, 5.4, 0.9, 0.4], [2.6, 0, 0, 0.4, 0.9, 5.4], [-2.6, 0, 0, 0.4, 0.9, 5.4]].map(([x, y, z, sx, sy, sz], i) => (
@@ -228,7 +237,7 @@ export const BombaB: React.FC = () => {
       </group>
       {/* guindaste no topo */}
       <group position={[3.4, topY, 0]}>
-        <mesh geometry={UNIT_CYLINDER} material={mat(STEEL)} position={[0, 3, 0]} scale={[0.22, 6, 0.22]} castShadow />
+        <mesh geometry={UNIT_CYLINDER} material={STEELMAT} position={[0, 3, 0]} scale={[0.22, 6, 0.22]} castShadow />
         <mesh geometry={UNIT_BOX} material={mat("#d8b23a")} position={[-3, 5.9, 0]} scale={[11, 0.35, 0.5]} castShadow />
         <mesh geometry={UNIT_BOX} material={mat("#d8b23a")} position={[2.4, 5.5, 0]} scale={[2.4, 0.8, 0.9]} castShadow />
         <mesh geometry={UNIT_CYLINDER} material={mat("#44484c")} position={[-6.5, 4.2, 0]} scale={[0.05, 3.4, 0.05]} />
@@ -259,7 +268,8 @@ export const FlorB: React.FC = () => {
   return (
     <group>
       <Desert r={40} />
-      <Box items={[...towerItems(wings), ...(wings > 0.97 ? [spireItem(wings)] : [])]} />
+      <BoxG items={towerItems(wings)} />
+      {wings > 0.97 ? <BoxS items={[spireItem(wings)]} /> : null}
       {/* rajadas: filetes que contornam a torre */}
       {[0, 1, 2, 3].map((k) => {
         const u = ((frame * 0.006 + k * 0.25) % 1);
@@ -317,8 +327,8 @@ export const PeleB: React.FC = () => {
   return (
     <group>
       <mesh geometry={UNIT_BOX} material={mat("#a9bcc6")} position={[0, 8.6, -1.4]} scale={[12, 16.4, 2]} />
-      <Box items={panels} />
-      <Box items={mull} />
+      <BoxG items={panels} />
+      <BoxS items={mull} />
       <mesh geometry={UNIT_BOX} position={[glint, 8.6, 0.3]} scale={[0.7, 16.4, 0.1]} rotation={[0, 0, 0.06]}>
         <meshStandardMaterial color="#ffffff" transparent opacity={0.3} roughness={0.2} metalness={0.4} />
       </mesh>
@@ -395,7 +405,8 @@ export const RecordesB: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={mat("#e8e4da")} position={[0.3, 15.1 * m, 0]} scale={[0.5, 0.3, 0.05]} />
       </group>
       <group position={[4.0, 0, -5]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0.5, 0]}>
-        <Box items={[...burj, ...(b > 0.97 ? [{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }] : [])]} />
+        <BoxG items={burj} />
+        {b > 0.97 ? <BoxS items={[{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }]} /> : null}
         {b > 0.97 ? <mesh geometry={UNIT_BOX} material={mat("#8ab4f0")} position={[0.3, TIERS * 1.5 + 4.4 + spire * 4, 0]} scale={[0.5, 0.3, 0.05]} /> : null}
       </group>
       <Walker pts={[[-4, 0.05, 8], [6, 0.05, 10]]} u={clamp(frame / 320, 0, 1)} color="#7a3850" mode="walk" ph={0.4} rate={0.9} skin="#8a5a30" />
@@ -433,7 +444,7 @@ export const EstreiaB: React.FC = () => {
       <mesh geometry={UNIT_CYLINDER} position={[0, TIERS * 1.5 + 10, 0]} scale={[0.09, 14, 0.09]}>
         <meshBasicMaterial color="#9ab4f0" transparent opacity={0.35 + 0.2 * Math.sin(frame * 0.1)} />
       </mesh>
-      <Box items={towerItems(1, lights).filter((it) => it.c !== "#ffd98a")} />
+      <BoxG items={towerItems(1, lights).filter((it) => it.c !== "#ffd98a")} />
       {Array.from({ length: 9 }, (_, i) => (
         <group key={i} position={[-9 + i * 2.3, Math.max(0, Math.sin(frame * 0.14 + i * 1.7)) * 0.16, 9 + (i % 3) * 1.8]} rotation={[0, 0, Math.sin(frame * 0.1 + i) * 0.05]}>
           <mesh geometry={UNIT_BOX} material={mat("#20242e")} position={[0, 0.5, 0]} scale={[0.32, 1.0, 0.24]} />
@@ -463,7 +474,8 @@ export const HojeB: React.FC = () => {
   return (
     <group>
       <Desert r={54} />
-      <Box items={[...towerItems(1), spireItem(1)]} />
+      <BoxG items={towerItems(1)} />
+      <BoxS items={[spireItem(1)]} />
       {/* podio + espelho d'agua + fonte */}
       <mesh geometry={UNIT_BOX} material={mat("#d8d2c4")} position={[0, 0.3, 4]} scale={[18, 0.6, 14]} receiveShadow />
       <mesh geometry={UNIT_CYLINDER} material={mat("#7fc4d8")} position={[0, 0.66, 8]} scale={[7, 0.16, 4.2]} />

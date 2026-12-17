@@ -163,3 +163,61 @@ export const courseModTex = (repeat = 3): THREE.CanvasTexture | null => {
   cache.set(key, t);
   return t;
 };
+
+/** Cortina de vidro do Burj: munhoes verticais + bandas de spandrel + rastros de reflexo/sujidade. */
+export const facadeTex = (): THREE.CanvasTexture | null => {
+  const key = "facade1";
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#f8fbfd";
+  ctx.fillRect(0, 0, 256, 256);
+  let h = 42;
+  const rnd = () => ((h = (h * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 34; i++) {
+    const x = rnd() * 256;
+    const w = 2 + rnd() * 6;
+    ctx.fillStyle = rnd() > 0.45 ? "rgba(255,255,255,0.22)" : "rgba(150,175,188,0.07)";
+    ctx.fillRect(x, 0, w, 256);
+  }
+  for (let x = 0; x < 256; x += 16) {
+    ctx.fillStyle = "rgba(104,124,136,0.26)";
+    ctx.fillRect(x, 0, 1.5, 256);
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.fillRect(x + 1.5, 0, 1, 256);
+  }
+  for (let y = 0; y < 256; y += 32) {
+    ctx.fillStyle = "rgba(158,172,182,0.24)";
+    ctx.fillRect(0, y, 256, 4);
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fillRect(0, y + 4, 256, 1);
+  }
+  noise(ctx, 256, 120, ["#ffffff", "#e8f1f5", "#d9e7ec"], 0.5, 1.6, 9);
+  const t = finish(c, 1);
+  cache.set(key, t);
+  return t;
+};
+
+/** Areia do deserto com ripple de vento. */
+export const sandTex = (base: string, repeat = 8): THREE.CanvasTexture | null => {
+  const key = `sand${base}${repeat}`;
+  if (cache.has(key)) return cache.get(key) ?? null;
+  const c = canvas(256);
+  if (!c) { cache.set(key, null); return null; }
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+  noise(ctx, 256, 70, ["#00000018", "#ffffff20", base], 2, 8, 5);
+  ctx.strokeStyle = "rgba(120,96,60,0.16)";
+  ctx.lineWidth = 2;
+  for (let y = 6; y < 256; y += 14) {
+    ctx.beginPath();
+    for (let x = 0; x <= 256; x += 8) ctx.lineTo(x, y + Math.sin((x + y * 3) * 0.09) * 2.4);
+    ctx.stroke();
+  }
+  noise(ctx, 256, 220, ["#c9ab74", "#e6d3a8", "#b3946a"], 0.4, 1.2, 21);
+  const t = finish(c, repeat);
+  cache.set(key, t);
+  return t;
+};

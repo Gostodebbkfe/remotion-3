@@ -1,7 +1,10 @@
 // commonB.tsx — núcleo do Burj: canvas 1×+MSAA por cena, céu desértico por cena
 // (amanhecer dourado → meio-dia cru → pôr do sol → noite da estreia → manhã azul),
 // sol em disco, véu de areia/calor, grade e fade finais.
+import { useLayoutEffect } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
 import { clamp } from "../utils/animation";
 import { DURATION } from "../utils/timing";
 import { scenesB, type ScenePlanB } from "../data/scenesB";
@@ -74,12 +77,60 @@ export const SceneBackdropB: React.FC<{ i: number; g: number }> = ({ i, g }) => 
   );
 };
 
+
+/** Environment map IBL por cena: o vidro/metal refletem o ceu daquele horario (PMREM de um equirect procedural). */
+export const EnvB: React.FC<{ i: number }> = ({ i }) => {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  useLayoutEffect(() => {
+    const cols = MOODS[i];
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 128;
+    const ctx = c.getContext("2d")!;
+    const gr = ctx.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, cols[0]);
+    gr.addColorStop(0.48, cols[1]);
+    gr.addColorStop(0.52, cols[2]);
+    gr.addColorStop(1, cols[2]);
+    ctx.fillStyle = gr;
+    ctx.fillRect(0, 0, 256, 128);
+    const sx = i === 5 ? 60 : 170;
+    const rg = ctx.createRadialGradient(sx, 44, 2, sx, 44, 30);
+    rg.addColorStop(0, i === 6 ? "rgba(190,205,255,0.5)" : "rgba(255,250,225,0.95)");
+    rg.addColorStop(1, "rgba(255,250,225,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, 256, 128);
+    const tex = new THREE.Texture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const rt = pmrem.fromEquirectangular(tex);
+    scene.environment = rt.texture;
+    scene.environmentIntensity = 0.5;
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (Array.isArray(m)) m.forEach((x) => (x.needsUpdate = true));
+      else if (m) m.needsUpdate = true;
+    });
+    return () => {
+      scene.environment = null;
+      rt.dispose();
+      pmrem.dispose();
+      tex.dispose();
+    };
+  }, [gl, scene, i]);
+  return null;
+};
+
 export const SceneSetB: React.FC<{ i: number; op: number; g: number; children: React.ReactNode }> = ({ i, op, g, children }) => {
   return (
     <AbsoluteFill style={{ opacity: op }}>
       <SceneBackdropB i={i} g={g} />
       <SsaaCanvas>
         <SceneCameraB i={i} />
+        <EnvB i={i} />
         <LightingB night={NIGHT[i]} />
         {children}
       </SsaaCanvas>
