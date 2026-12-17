@@ -1,168 +1,252 @@
 {
   "caps": [
     {
-      "start": 0.02,
-      "end": 1.26,
+      "start": 2.82,
+      "end": 4.06,
       "text": "Ué! Se ainda é dia,"
     },
     {
-      "start": 1.28,
-      "end": 3.92,
+      "start": 4.08,
+      "end": 6.72,
       "text": "por que a Lua está no céu?"
     },
     {
-      "start": 3.94,
-      "end": 6.27,
+      "start": 6.74,
+      "end": 9.07,
       "text": "Ela não aparece só de noite?"
     },
     {
-      "start": 6.74,
-      "end": 9.06,
+      "start": 9.54,
+      "end": 11.86,
       "text": "A Lua não tem horário marcado"
     },
     {
-      "start": 9.08,
-      "end": 10.04,
+      "start": 11.88,
+      "end": 12.84,
       "text": "para aparecer."
     },
     {
-      "start": 10.06,
-      "end": 12.32,
+      "start": 12.86,
+      "end": 15.12,
       "text": "Ela está sempre orbitando a Terra"
     },
     {
-      "start": 12.34,
-      "end": 14.08,
+      "start": 15.14,
+      "end": 16.88,
       "text": "e reflete a luz do Sol."
     },
     {
-      "start": 14.1,
-      "end": 15.42,
+      "start": 16.9,
+      "end": 18.22,
       "text": "Conforme a Terra gira"
     },
     {
-      "start": 15.44,
-      "end": 17.96,
+      "start": 18.24,
+      "end": 20.76,
       "text": "e a Lua se desloca em sua órbita,"
     },
     {
-      "start": 17.98,
-      "end": 20.28,
+      "start": 20.78,
+      "end": 23.08,
       "text": "ela pode ficar acima do horizonte"
     },
     {
-      "start": 20.3,
-      "end": 22.62,
+      "start": 23.1,
+      "end": 25.42,
       "text": "durante o dia ou durante a noite."
     },
     {
-      "start": 22.64,
-      "end": 24.4,
+      "start": 25.44,
+      "end": 27.2,
       "text": "Quando está no céu de dia,"
     },
     {
-      "start": 24.42,
-      "end": 26.82,
+      "start": 27.22,
+      "end": 29.62,
       "text": "a Lua costuma ser mais discreta"
     },
     {
-      "start": 26.84,
-      "end": 29.62,
+      "start": 29.64,
+      "end": 32.42,
       "text": "porque a luz do Sol ilumina a atmosfera,"
     },
     {
-      "start": 29.64,
-      "end": 32.02,
+      "start": 32.44,
+      "end": 34.82,
       "text": "deixando o céu azul e brilhante."
     },
     {
-      "start": 32.04,
-      "end": 34.0,
+      "start": 34.84,
+      "end": 36.8,
       "text": "Mesmo assim, a superfície lunar"
     },
     {
-      "start": 34.02,
-      "end": 35.66,
+      "start": 36.82,
+      "end": 38.46,
       "text": "reflete luz suficiente"
     },
     {
-      "start": 35.68,
-      "end": 39.1,
+      "start": 38.48,
+      "end": 41.9,
       "text": "para que possamos enxergá-la muitas vezes."
     },
     {
-      "start": 39.12,
-      "end": 40.84,
+      "start": 41.92,
+      "end": 43.64,
       "text": "Na Lua nova, ela fica perto"
     },
     {
-      "start": 40.86,
-      "end": 42.36,
+      "start": 43.66,
+      "end": 45.16,
       "text": "da direção do Sol"
     },
     {
-      "start": 42.38,
-      "end": 44.48,
+      "start": 45.18,
+      "end": 47.28,
       "text": "e sua face iluminada está voltada"
     },
     {
-      "start": 44.5,
-      "end": 45.62,
+      "start": 47.3,
+      "end": 48.42,
       "text": "para o outro lado,"
     },
     {
-      "start": 45.64,
-      "end": 47.66,
+      "start": 48.44,
+      "end": 50.46,
       "text": "por isso é difícil vê-la."
     },
     {
-      "start": 47.68,
-      "end": 49.3,
+      "start": 50.48,
+      "end": 52.1,
       "text": "Já perto da Lua cheia,"
     },
     {
-      "start": 49.32,
-      "end": 50.62,
+      "start": 52.12,
+      "end": 53.42,
       "text": "ela geralmente nasce"
     },
     {
-      "start": 50.64,
-      "end": 52.0,
+      "start": 53.44,
+      "end": 54.8,
       "text": "perto do pôr do sol"
     },
     {
-      "start": 52.02,
-      "end": 53.84,
+      "start": 54.82,
+      "end": 56.64,
       "text": "e aparece mais à noite."
     },
     {
-      "start": 53.86,
-      "end": 54.92,
+      "start": 56.66,
+      "end": 57.72,
       "text": "Então, da próxima vez"
     },
     {
-      "start": 54.94,
-      "end": 57.02,
+      "start": 57.74,
+      "end": 59.82,
       "text": "que olhar para o céu de dia,"
     },
     {
-      "start": 57.04,
-      "end": 58.06,
+      "start": 59.84,
+      "end": 60.86,
       "text": "procure a Lua:"
     },
     {
-      "start": 58.08,
-      "end": 59.04,
+      "start": 60.88,
+      "end": 61.84,
       "text": "ela pode estar lá,"
     },
     {
-      "start": 59.06,
-      "end": 61.07,
+      "start": 61.86,
+      "end": 63.87,
       "text": "mesmo com o Sol brilhando!"
     }
   ],
-  "frames": 1852,
+  "frames": 1936,
   "speech": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
