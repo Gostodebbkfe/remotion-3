@@ -47,7 +47,6 @@ const towerItems = (grow: number, lights = -1): Instance[] => {
     const y = t * 1.5 + 0.75;
     const night = lights >= 0;
     items.push({ p: [0, y, 0], s: [2.2, 1.5 * ap, 2.2], r: [0, 0, 0], c: night ? "#2c3350" : ["#a9cfe0", "#c6e0ea", "#9fc4d6"][t % 3] });
-    if (t % 4 === 3) items.push({ p: [0, y + 0.68, 0], s: [2.42, 0.16, 2.42], r: [0, 0, 0], c: night ? "#4a5578" : "#e6ecec" });
     for (let w = 0; w < 3; w++) {
       const drop = t % 3 === w ? 2.6 : 0;
       const L = 7 - t * 0.36 - drop;
@@ -65,6 +64,58 @@ const towerItems = (grow: number, lights = -1): Instance[] => {
 };
 
 const spireItem = (grow: number, extra = 0): Instance => ({ p: [0, TIERS * 1.5 + 2 + extra * 2, 0], s: [0.34, 4 + extra * 4, 0.34], r: [0, 0, 0], c: STEEL });
+
+/** Definicao estrutural: fascia por fiada, lâminas de inox nas arestas das asas, nose-fin nas pontas,
+ *  cantos do nucleo e pavimento mecanico a cada 8 fiadas — o Y deixa de ser "blocos lisos". */
+const towerTrim = (grow: number, lights = -1): { g: Instance[]; s: Instance[] } => {
+  const g: Instance[] = [];
+  const s: Instance[] = [];
+  const night = lights >= 0;
+  const fascia = night ? "#4a5578" : "#dfe5e8"; // aco apenas em pecas HORIZONTAIS (topo reflete o ceu)
+  const blade = night ? "#333a58" : "#8fb8cc"; // fins verticais na familia do vidro (metal lateral espelhava a areia)
+  const nose = night ? "#39405e" : "#9fc0d2";
+  const mech = night ? "#333a58" : "#aebfc7";
+  for (let t = 0; t < TIERS; t++) {
+    const ap = clamp(grow * (TIERS + 2) - t, 0, 1);
+    if (ap <= 0.02) continue;
+    const y = t * 1.5 + 0.75;
+    const h = 1.5 * ap;
+    const yt = y + h / 2 - 0.07;
+    s.push({ p: [0, yt, 0], s: [2.36, 0.14, 2.36], r: [0, 0, 0], c: fascia });
+    if (t % 8 === 7) g.push({ p: [0, y, 0], s: [2.5, h, 2.5], r: [0, 0, 0], c: mech });
+    for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const)
+      g.push({ p: [sx * 1.12, y, sz * 1.12], s: [0.14, h, 0.14], r: [0, 0, 0], c: blade });
+    for (let w = 0; w < 3; w++) {
+      const drop = t % 3 === w ? 2.6 : 0;
+      const L = 7 - t * 0.36 - drop;
+      if (L < 0.9) continue;
+      const a = (w * 2 * Math.PI) / 3 + Math.PI / 6;
+      const off = L / 2 + 0.9;
+      const sa = Math.sin(a);
+      const ca = Math.cos(a);
+      s.push({ p: [sa * off, yt, ca * off], s: [1.82, 0.14, L + 0.12], r: [0, a, 0], c: fascia });
+      for (const sd of [-0.88, 0.88] as const)
+        g.push({ p: [sa * off + ca * sd, y, ca * off - sa * sd], s: [0.1, h, L], r: [0, a, 0], c: blade });
+      const tip = L + 0.95;
+      g.push({ p: [sa * tip, y, ca * tip], s: [0.42, h, 0.42], r: [0, a, 0], c: nose });
+      s.push({ p: [sa * tip, yt + 0.1, ca * tip], s: [0.5, 0.18, 0.5], r: [0, a, 0], c: fascia });
+    }
+  }
+  return { g, s };
+};
+
+/** Aneis telescopicos do pinaculo (base larga -> agulha), como o mastro real em segmentos. */
+const spireSegs = (grow: number, extra = 0, lights = -1): Instance[] => {
+  const c = lights >= 0 ? "#4a5578" : "#d9dee2";
+  const y0 = TIERS * 1.5;
+  return [
+    { p: [0, y0 + 0.3 + extra, 0], s: [0.7, 0.5, 0.7], r: [0, 0, 0], c },
+    { p: [0, y0 + 1.2 + extra * 1.2, 0], s: [0.55, 0.35, 0.55], r: [0, 0, 0], c },
+    { p: [0, y0 + 2.6 + extra * 2, 0], s: [0.45, 0.3, 0.45], r: [0, 0, 0], c },
+    { p: [0, y0 + 3.6 + extra * 3, 0], s: [0.3, 0.26, 0.3], r: [0, 0, 0], c },
+    { p: [0, y0 + 4.8 + extra * 4, 0], s: [0.07, 1.8, 0.07], r: [0, 0, 0], c },
+  ];
+};
 
 const Dunes: React.FC = () => (
   <group>
@@ -136,8 +187,9 @@ export const AgulhaB: React.FC = () => {
       <Box items={scatterItems("s1", 26, 30)} />
       <Birds frame={frame} />
       <Box items={city} />
-      <BoxG items={towerItems(grow)} />
-      {grow > 0.97 ? <BoxS items={[spireItem(grow)]} /> : null}
+      <BoxG items={[...towerItems(grow), ...towerTrim(grow).g]} />
+      <BoxS items={towerTrim(grow).s} />
+      {grow > 0.97 ? <BoxS items={[spireItem(grow), ...spireSegs(grow)]} /> : null}
       {[0, 1].map((k) => {
         const x = Math.sin(frame * 0.012 + k * 2.4) * 10;
         return <mesh key={k} geometry={UNIT_BOX} position={[x, 11 + k * 5.5, 6 - k * 2]} scale={[13, 1.5, 3.2]}>
@@ -225,7 +277,8 @@ export const BombaB: React.FC = () => {
   return (
     <group>
       <Desert r={44} />
-      <BoxG items={towerItems(grow)} />
+      <BoxG items={[...towerItems(grow), ...towerTrim(grow).g]} />
+      <BoxS items={towerTrim(grow).s} />
       {/* forma que salta: anel laranja na fiada do topo */}
       <group position={[0, topY + 0.4, 0]}>
         {[[0, 0, 2.6, 5.4, 0.9, 0.4], [0, 0, -2.6, 5.4, 0.9, 0.4], [2.6, 0, 0, 0.4, 0.9, 5.4], [-2.6, 0, 0, 0.4, 0.9, 5.4]].map(([x, y, z, sx, sy, sz], i) => (
@@ -268,8 +321,9 @@ export const FlorB: React.FC = () => {
   return (
     <group>
       <Desert r={40} />
-      <BoxG items={towerItems(wings)} />
-      {wings > 0.97 ? <BoxS items={[spireItem(wings)]} /> : null}
+      <BoxG items={[...towerItems(wings), ...towerTrim(wings).g]} />
+      <BoxS items={towerTrim(wings).s} />
+      {wings > 0.97 ? <BoxS items={[spireItem(wings), ...spireSegs(wings)]} /> : null}
       {/* rajadas: filetes que contornam a torre */}
       {[0, 1, 2, 3].map((k) => {
         const u = ((frame * 0.006 + k * 0.25) % 1);
@@ -405,8 +459,9 @@ export const RecordesB: React.FC = () => {
         <mesh geometry={UNIT_BOX} material={mat("#e8e4da")} position={[0.3, 15.1 * m, 0]} scale={[0.5, 0.3, 0.05]} />
       </group>
       <group position={[4.0, 0, -5]} scale={[0.8, 0.8, 0.8]} rotation={[0, 0.5, 0]}>
-        <BoxG items={burj} />
-        {b > 0.97 ? <BoxS items={[{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }]} /> : null}
+        <BoxG items={[...burj, ...towerTrim(b).g]} />
+        <BoxS items={towerTrim(b).s} />
+        {b > 0.97 ? <BoxS items={[{ ...spireItem(b, spire * 0.5), p: [0, TIERS * 1.5 + 2 + spire * 2, 0] as [number, number, number] }, ...spireSegs(b, spire * 0.5)]} /> : null}
         {b > 0.97 ? <mesh geometry={UNIT_BOX} material={mat("#8ab4f0")} position={[0.3, TIERS * 1.5 + 4.4 + spire * 4, 0]} scale={[0.5, 0.3, 0.05]} /> : null}
       </group>
       <Walker pts={[[-4, 0.05, 8], [6, 0.05, 10]]} u={clamp(frame / 320, 0, 1)} color="#7a3850" mode="walk" ph={0.4} rate={0.9} skin="#8a5a30" />
@@ -444,7 +499,8 @@ export const EstreiaB: React.FC = () => {
       <mesh geometry={UNIT_CYLINDER} position={[0, TIERS * 1.5 + 10, 0]} scale={[0.09, 14, 0.09]}>
         <meshBasicMaterial color="#9ab4f0" transparent opacity={0.35 + 0.2 * Math.sin(frame * 0.1)} />
       </mesh>
-      <BoxG items={towerItems(1, lights).filter((it) => it.c !== "#ffd98a")} />
+      <BoxG items={[...towerItems(1, lights).filter((it) => it.c !== "#ffd98a"), ...towerTrim(1, lights).g]} />
+      <BoxS items={[...towerTrim(1, lights).s, ...spireSegs(1, 0, lights)]} />
       {Array.from({ length: 9 }, (_, i) => (
         <group key={i} position={[-9 + i * 2.3, Math.max(0, Math.sin(frame * 0.14 + i * 1.7)) * 0.16, 9 + (i % 3) * 1.8]} rotation={[0, 0, Math.sin(frame * 0.1 + i) * 0.05]}>
           <mesh geometry={UNIT_BOX} material={mat("#20242e")} position={[0, 0.5, 0]} scale={[0.32, 1.0, 0.24]} />
@@ -474,8 +530,8 @@ export const HojeB: React.FC = () => {
   return (
     <group>
       <Desert r={54} />
-      <BoxG items={towerItems(1)} />
-      <BoxS items={[spireItem(1)]} />
+      <BoxG items={[...towerItems(1), ...towerTrim(1).g]} />
+      <BoxS items={[...towerTrim(1).s, ...spireSegs(1)]} />
       {/* podio + espelho d'agua + fonte */}
       <mesh geometry={UNIT_BOX} material={mat("#d8d2c4")} position={[0, 0.3, 4]} scale={[18, 0.6, 14]} receiveShadow />
       <mesh geometry={UNIT_CYLINDER} material={mat("#7fc4d8")} position={[0, 0.66, 8]} scale={[7, 0.16, 4.2]} />
