@@ -87,7 +87,7 @@ export const scenesB: ScenePlanB[] = [
   mk(6, "estreia", "s7", [lin("lights.t", 8, 200, 0, 1)],
     [
       badge("4 JAN 2010 · A ESTREIA", "info", W("s7", 3), { subtitle: "foguetes sobre o deserto" }),
-      badge("BURJ DUBAI → BURJ KHALIFA", "positive", W("s7", 14), { subtitle: "homenagem ao xeque Khalifa" }),
+      badge("DE BURJ DUBAI A BURJ KHALIFA", "positive", W("s7", 14), { subtitle: "homenagem ao xeque Khalifa" }),
     ],
     ["janelas acendendo", "fogo de artifício"], "noite: push-in"),
   mk(7, "hoje", "s8", [lin("elev.t", 24, 210, 0, 1, "in")],
