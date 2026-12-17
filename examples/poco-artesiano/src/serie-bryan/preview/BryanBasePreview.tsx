@@ -7,7 +7,7 @@ import { useThree } from "@react-three/fiber";
 import React from "react";
 import { BryanModel } from "../model/bryan-model";
 import type { BryanPose } from "../model/bryan-model";
-import { Room, Curtain } from "../scene/room";
+import { Room, Curtain, Window } from "../scene/room";
 import { LightsScene } from "../scene/lights";
 import { EXPRESSIONS } from "../expressions/expressions";
 import { staticView, POSE_TURNA, POSE_T, POSE_CORTINA } from "../rig/rig";
@@ -33,10 +33,10 @@ const fullbody: Cam = { pos: [0, 0.98, 2.6], target: [0, 0.93, 0], fov: 45 };
 export const SHOTS: Record<string, ShotDef> = {
   // ——— turnaround: mesmo modelo girando sob luz fixa ———
   "turn-front": { env: "studio", cam: fullbody, bg: "#0d1119", view: TURNA_VIEW },
-  "turn-left": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.95, 0], -Math.PI / 2) },
-  "turn-right": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.95, 0], Math.PI / 2) },
-  "turn-back": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.95, 0], Math.PI) },
-  "turn-34": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.95, 0], -0.6) },
+  "turn-left": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], -Math.PI / 2) },
+  "turn-right": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], Math.PI / 2) },
+  "turn-back": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], Math.PI) },
+  "turn-34": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], -0.6) },
   // ——— expressões (closeup de rosto) ———
   "expr-neutro": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.neutro) },
   "expr-sono": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.sono) },
@@ -70,7 +70,37 @@ export const SHOTS: Record<string, ShotDef> = {
     curtainLen: 1,
     gripR: 1,
     cam: { pos: [0.6, 1.5, 1.95], target: [2.2, 1.4, 0.55], fov: 50 },
-    view: staticView(POSE_CORTINA, [1.7, 0.95, 0.8], 1.25),
+    view: staticView(POSE_CORTINA, [1.7, 0.875, 0.8], 1.25),
+  },
+  // ——— REVISÃO ARTISUAL — novas prévias obrigatórias (não reutiliza as antigas) ———
+  "rev-front": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA) },
+  "rev-profile": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], -Math.PI / 2) },
+  "rev-back": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], Math.PI) },
+  "rev-34": { env: "studio", cam: fullbody, bg: "#0d1119", view: staticView(POSE_TURNA, [0, 0.875, 0], -0.6) },
+  "rev-expr-neutro": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.neutro) },
+  "rev-expr-cansada": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.sono) },
+  "rev-expr-bocejo": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.bocejo) },
+  "rev-expr-preocupado": { env: "studio", cam: closeup, bg: "#0d1119", view: staticView(EXPRESSIONS.preocupado) },
+    "rev-quarto": {
+    env: "room",
+    bg: "#0b111c",
+    curtainLen: 1,
+    cam: { pos: [-1.6, 1.65, 1.85], target: [2.45, 1.18, 0.05], fov: 68 },
+  },
+  "rev-bryan-quarto": {
+    env: "room",
+    bg: "#0b111c",
+    curtainLen: 1,
+    cam: { pos: [0.35, 1.5, 1.62], target: [-1.0, 1.02, 0.35], fov: 56 },
+    view: staticView({ ...P_STAND, ...EX_NEUTRO } as BryanPose, [-1.05, 0.875, 0.5], 0.45),
+  },
+  "rev-bryan-cortina": {
+    env: "room",
+    bg: "#0b111c",
+    curtainLen: 1,
+    gripR: 1,
+    cam: { pos: [0.6, 1.5, 1.95], target: [2.2, 1.4, 0.55], fov: 50 },
+    view: staticView(POSE_CORTINA, [1.7, 0.875, 0.8], 1.25),
   },
 };
 
@@ -119,6 +149,7 @@ export const BryanBasePreview: React.FC<{ shot?: string }> = ({ shot = "turn-fro
             <fogExp2 attach="fog" args={["#131b2a", 0.035]} />
             <LightsScene />
             <Room />
+            <Window />
             <Curtain lenVar={def.curtainLen ?? 1} />
           </>
         )}

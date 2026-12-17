@@ -3,7 +3,23 @@ import React from "react";
 import { Euler, Quaternion, SphereGeometry, Vector2, Vector3 } from "three";
 import { ik2 } from "../../ep01-3d/math";
 import type { BryanView } from "../../ep01-3d/bryan";
-import { DIM } from "../../ep01-3d/bryan";
+// DIM LOCAL — proporções cartoon da revisão artística (não usar o DIM de
+// ep01-3d/bryan, que pertence às versões v1–v4 preservadas): pernas mais
+// curtas, ombros levemente mais largos, braços compactos.
+// Contrato: rootY de pé = hipY =0.875 (alvos de pé em MUNDO, y=0.075).
+const DIM = {
+  hipY: 0.875,
+  hipHalf: 0.1,
+  thigh: 0.4,
+  shin: 0.395,
+  ankleH: 0.075,
+  spineY: 0.1,
+  shoulderY: 0.3,
+  shoulderX: 0.21,
+  upper: 0.285,
+  fore: 0.255,
+  headR: 0.125,
+};
 import type { Pose } from "../../ep01-3d/poses";
 
 // ————— BRYAN · MODELO 3D CANÔNICO (serie-bryan/3d-base) —————
@@ -29,12 +45,12 @@ const C = {
   hair: "#5b3d24",
   hairDark: "#4a331f",
   hairLight: "#6d4c2e",
-  hoodie: "#24272e",
-  hoodieDark: "#1b1e24",
+  hoodie: "#282b33",
+  hoodieDark: "#1e2127",
   hoodieRib: "#333944",
-  jeans: "#8a6c46",
-  jeansDark: "#6b5233",
-  jeansLite: "#9c8256",
+  jeans: "#a08557",
+  jeansDark: "#7f6642",
+  jeansLite: "#b59b6d",
   shoe: "#1b1c20",
   shoeSole: "#e8e9ec",
   shoeDark: "#eceef2",
@@ -170,10 +186,11 @@ const TUFTS: { p: [number, number, number]; rot: [number, number, number]; s: nu
   const r = rand(515151);
   const R = 0.112;
   const rows = [
-    { phi: 0.42, n: 5 },
-    { phi: 0.72, n: 7 },
-    { phi: 1.02, n: 8 },
-    { phi: 1.3, n: 8 },
+    { phi: 0.4, n: 6 },
+    { phi: 0.7, n: 8 },
+    { phi: 1.0, n: 9 },
+    { phi: 1.28, n: 9 },
+    { phi: 1.46, n: 8 },
   ];
   const up = new Vector3(0, 1, 0);
   for (const row of rows) {
@@ -183,8 +200,9 @@ const TUFTS: { p: [number, number, number]; rot: [number, number, number]; s: nu
       const sx = Math.sin(row.phi) * Math.cos(th);
       const sy = Math.cos(row.phi);
       const sz = Math.sin(row.phi) * Math.sin(th);
-      if (sz > 0.4 && sy < 0.6) continue;
-      if (Math.abs(sx * R) > 0.085 && sy < 0.18) continue;
+      // franja: só exclui a janela do rosto (frontal baixo, centro)
+      if (sz > 0.62 && sy < 0.22 && Math.abs(sx) < 0.55) continue;
+      if (Math.abs(sx * R) > 0.085 && sy < 0.14) continue;
       const dir = new Vector3(sx, sy, sz).normalize();
       const q = new Quaternion().setFromUnitVectors(up, dir);
       const e = new Euler().setFromQuaternion(q);
@@ -193,7 +211,7 @@ const TUFTS: { p: [number, number, number]; rot: [number, number, number]; s: nu
       out.push({
         p: [sx * R, sy * R, sz * R],
         rot: [e.x, e.y, e.z],
-        s: 0.75 + r() * 0.7,
+        s: 0.85 + r() * 0.85,
         c: Math.floor(r() * 3),
       });
     }
@@ -236,33 +254,33 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
 
       {/* olhos */}
       {[[-1, lidL], [1, lidR]].map(([side, lid], i) => (
-        <group key={i} position={[side as number * 0.049, 0.014, 0.0755]}>
+        <group key={i} position={[side as number * 0.048, 0.013, 0.0735]}>
           <mesh scale={[eyeS, eyeS, 0.9]}>
-            <sphereGeometry args={[0.0315, 10, 7]} />
+            <sphereGeometry args={[0.027, 10, 7]} />
             {F(C.eyeWhite, 0.65)}
           </mesh>
           <group rotation={[(p.eyePitch ?? 0), (p.eyeYaw ?? 0), 0]}>
             <mesh position={[0, 0, 0.019]} scale={[eyeS, eyeS, 1]}>
-              <sphereGeometry args={[0.0165, 8, 6]} />
+              <sphereGeometry args={[0.0152, 8, 6]} />
               {F(C.iris, 0.6)}
             </mesh>
             <mesh position={[0, 0, 0.028]}>
-              <sphereGeometry args={[0.007, 6, 5]} />
+              <sphereGeometry args={[0.0064, 6, 5]} />
               {F(C.pupil, 0.5)}
             </mesh>
             <mesh position={[-0.006, 0.007, 0.033]}>
-              <sphereGeometry args={[0.0042, 5, 4]} />
+              <sphereGeometry args={[0.0034, 5, 4]} />
               <meshBasicMaterial color="#ffffff" />
             </mesh>
           </group>
           {/* pálpebra (cap faceted) */}
           <group rotation={[(lid as number) * 2.4 - 0.9, 0, 0]}>
             <mesh scale={[1.07, 1.1, 0.95]}>
-              <sphereGeometry args={[0.0355, 10, 7, 0, Math.PI * 2, 0, 1.5]} />
+              <sphereGeometry args={[0.0308, 10, 7, 0, Math.PI * 2, 0, 1.5]} />
               <meshStandardMaterial color={C.skin} roughness={0.85} flatShading side={2} />
             </mesh>
             <mesh position={[0, 0.012, 0.030]}>
-              <boxGeometry args={[0.058, 0.011, 0.010]} />
+              <boxGeometry args={[0.051, 0.010, 0.010]} />
               {F(C.lash, 0.95)}
             </mesh>
           </group>
@@ -293,7 +311,7 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
           rotation={[0, 0, (side as number) * (tilt as number)]}
           castShadow
         >
-          <boxGeometry args={[0.054, 0.015, 0.016]} />
+          <boxGeometry args={[0.05, 0.013, 0.015]} />
           {F(C.brow, 1)}
         </mesh>
       ))}
@@ -304,7 +322,7 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
           rotation={[0, 0, (side as number) * ((tilt as number) + 0.5)]}
           castShadow
         >
-          <boxGeometry args={[0.03, 0.012, 0.015]} />
+          <boxGeometry args={[0.027, 0.010, 0.014]} />
           {F(C.brow, 1)}
         </mesh>
       ))}
@@ -312,7 +330,7 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
       {/* nariz: pirâmide baixa (5 lados) */}
       <group position={[0, -0.02, 0.098]} rotation={[0.5, 0, 0]}>
         <mesh scale={[0.9, 1, 0.85]}>
-          <coneGeometry args={[0.021, 0.046, 5]} />
+          <coneGeometry args={[0.018, 0.04, 5]} />
           {F(C.skin, 0.85)}
         </mesh>
       </group>
@@ -325,13 +343,13 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
 
       {/* boca */}
       <group position={[0, -0.074, 0.083]} rotation={[-0.1, 0, 0]}>
-        <mesh scale={[0.052 * wide, Math.max(0.006, 0.056 * open), 0.024]}>
+        <mesh scale={[0.05 * wide, Math.max(0.006, 0.054 * open), 0.024]}>
           <sphereGeometry args={[1, 10, 7]} />
           {F(C.mouth, 0.85)}
         </mesh>
         {open > 0.12 && (
           <mesh position={[0, 0.03 * open + 0.002, 0.011]} scale={[wide, Math.min(1, open * 1.5), 1]}>
-            <boxGeometry args={[0.06, 0.015, 0.014]} />
+            <boxGeometry args={[0.057, 0.014, 0.014]} />
             {F(C.teeth, 0.55)}
           </mesh>
         )}
@@ -365,14 +383,14 @@ const Head: React.FC<{ p: BryanPose }> = ({ p }) => {
 // ————— cabelo: cap faceted + cachos chunky —————
 const HairCap: React.FC = () => {
   const geom = React.useMemo(() => {
-    const g = new SphereGeometry(0.126, 16, 9, 0, Math.PI * 2, 0, 1.45);
+    const g = new SphereGeometry(0.132, 16, 9, 0, Math.PI * 2, 0, 1.48);
     const pos = g.attributes.position as { count: number; getX: (i: number) => number; getY: (i: number) => number; getZ: (i: number) => number; setXYZ: (i: number, x: number, y: number, z: number) => void };
     const v = new Vector3();
     for (let i = 0; i < pos.count; i++) {
       v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
       const n = v.clone().normalize();
       const b = (Math.sin(v.x * 34 + 1.3) + Math.sin(v.y * 29 + 2.1) + Math.sin(v.z * 37 + 0.6)) / 3;
-      v.addScaledVector(n, b * 0.016);
+      v.addScaledVector(n, b * 0.019);
       pos.setXYZ(i, v.x, v.y, v.z);
     }
     g.computeVertexNormals();
@@ -388,20 +406,20 @@ const Hair: React.FC<{ jiggle: number }> = ({ jiggle }) => (
       <meshStandardMaterial color={C.hair} roughness={1} flatShading />
     </mesh>
     {LUMPS.map((l, i) => (
-      <mesh key={`l${i}`} position={l.p} rotation={l.r} scale={l.s / 0.03} castShadow>
+      <mesh key={`l${i}`} position={l.p} rotation={l.r} scale={l.s / 0.026} castShadow>
         <icosahedronGeometry args={[0.03, 0]} />
         {F(HAIR_COLORS[l.c], 1)}
       </mesh>
     ))}
     {CURLS.map((cu, i) => (
       <mesh key={`c${i}`} position={cu.p} rotation={cu.r} scale={cu.s} castShadow>
-        <torusGeometry args={[0.023, 0.013, 6, 8, Math.PI * 1.7]} />
+        <torusGeometry args={[0.026, 0.015, 6, 8, Math.PI * 1.7]} />
         {F(HAIR_COLORS[cu.c], 1)}
       </mesh>
     ))}
     {TUFTS.map((t, i) => (
       <mesh key={`t${i}`} position={t.p} rotation={t.rot} scale={[t.s, t.s * (0.9 + (i % 3) * 0.25), t.s]} castShadow>
-        <coneGeometry args={[0.034, 0.1, 5]} />
+        <coneGeometry args={[0.048, 0.14, 5]} />
         {F(HAIR_COLORS[t.c], 1)}
       </mesh>
     ))}
@@ -538,7 +556,7 @@ const Leg: React.FC<{
     <group rotation={[0, 0, ik.abd]}>
       <group rotation={[ik.root, 0, 0]}>
         <mesh position={[0, -DIM.thigh / 2 + 0.01, 0]} castShadow>
-          <cylinderGeometry args={[0.085, 0.068, DIM.thigh - 0.05, 7]} />
+          <cylinderGeometry args={[0.09, 0.072, DIM.thigh - 0.05, 7]} />
           <meshStandardMaterial color={C.jeans} roughness={1} flatShading />
         </mesh>
         <mesh position={[Math.sign(hipX) * 0.077, -DIM.thigh / 2 + 0.01, 0]}>
@@ -547,10 +565,10 @@ const Leg: React.FC<{
         </mesh>
         <group position={[0, -DIM.thigh, 0]}>
           {/* dobra do joelho */}
-          <Fold r={0.066} tube={0.010} color={C.jeans} />
+          <Fold r={0.065} tube={0.007} color={C.jeans} />
           <group rotation={[ik.mid, 0, 0]}>
             <mesh position={[0, -DIM.shin / 2, 0]} castShadow>
-              <cylinderGeometry args={[0.063, 0.052, DIM.shin - 0.04, 7]} />
+              <cylinderGeometry args={[0.067, 0.055, DIM.shin - 0.04, 7]} />
               <meshStandardMaterial color={C.jeans} roughness={1} flatShading />
             </mesh>
             <group position={[0, -DIM.shin, 0]}>
@@ -561,20 +579,20 @@ const Leg: React.FC<{
               </mesh>
               <group rotation={[-(ik.root + ik.mid) + roll, 0, 0]}>
                 {/* sapato chunky: sola + corpo + bico */}
-                <RoundedBox args={[0.11, 0.032, 0.26]} radius={0.008} smoothness={1}
-                  position={[0, -0.058, 0.046]} castShadow>
+                <RoundedBox args={[0.115, 0.05, 0.27]} radius={0.01} smoothness={1}
+                  position={[0, -0.05, 0.046]} castShadow>
                   <meshStandardMaterial color={C.shoeSole} roughness={0.8} flatShading />
                 </RoundedBox>
-                <RoundedBox args={[0.1, 0.07, 0.24]} radius={0.014} smoothness={1}
-                  position={[0, -0.028, 0.042]} castShadow>
+                <RoundedBox args={[0.104, 0.072, 0.24]} radius={0.014} smoothness={1}
+                  position={[0, -0.02, 0.042]} castShadow>
                   <meshStandardMaterial color={C.shoe} roughness={0.8} flatShading />
                 </RoundedBox>
-                <mesh position={[0, -0.036, 0.15]} scale={[0.86, 0.7, 0.55]} castShadow>
+                <mesh position={[0, -0.03, 0.15]} scale={[0.86, 0.7, 0.55]} castShadow>
                   <icosahedronGeometry args={[0.052, 0]} />
                   <meshStandardMaterial color={C.shoe} roughness={0.8} flatShading />
                 </mesh>
                 {[0.02, 0.055, 0.09].map((z, i) => (
-                  <mesh key={i} position={[0, -0.004 - i * 0.005, 0.02 + z]} rotation={[0.5, 0, 0]}>
+                  <mesh key={i} position={[0, 0.004 - i * 0.005, 0.02 + z]} rotation={[0.5, 0, 0]}>
                     <boxGeometry args={[0.05, 0.007, 0.016]} />
                     {F(C.shoeDark, 0.95)}
                   </mesh>
@@ -628,7 +646,7 @@ export const BryanModel: React.FC<{
       <group position={[0, DIM.spineY, 0]} rotation={[pose.spine, pose.spineYaw, pose.spineRoll]}>
         {/* hoodie: tronco cônico único */}
         <mesh position={[0, 0.2, 0]} scale={[1, 1, 0.7]} castShadow>
-          <cylinderGeometry args={[0.195, 0.168, 0.44, 9]} />
+          <cylinderGeometry args={[0.205, 0.17, 0.45, 9]} />
           <meshStandardMaterial color={C.hoodie} roughness={1} flatShading />
         </mesh>
         {/* barra de boloira (ribana) */}
@@ -653,18 +671,18 @@ export const BryanModel: React.FC<{
           <meshStandardMaterial color={C.hoodieRib} roughness={1} flatShading />
         </mesh>
         {/* capuz atrás do pescoço */}
-        <mesh position={[0, 0.4, -0.135]} rotation={[0.5, 0, 0]} castShadow>
-          <boxGeometry args={[0.24, 0.15, 0.11]} />
+        <mesh position={[0, 0.415, -0.14]} rotation={[0.5, 0, 0]} castShadow>
+          <boxGeometry args={[0.26, 0.16, 0.12]} />
           <meshStandardMaterial color={C.hoodieDark} roughness={1} flatShading />
         </mesh>
         {/* cordões */}
         {[-0.034, 0.034].map((x) => (
           <group key={x}>
-            <mesh position={[x, 0.3, 0.14]} rotation={[0.12, 0, 0]} castShadow>
-              <cylinderGeometry args={[0.0065, 0.0055, 0.15, 5]} />
+            <mesh position={[x, 0.3, 0.145]} rotation={[0.1, 0, 0]} castShadow>
+              <cylinderGeometry args={[0.007, 0.006, 0.19, 5]} />
               {F("#eceef2", 0.95)}
             </mesh>
-            <mesh position={[x, 0.224, 0.15]}>
+            <mesh position={[x, 0.2, 0.156]}>
               <icosahedronGeometry args={[0.0075, 0]} />
               {F("#8f939a", 0.7)}
             </mesh>
@@ -682,7 +700,7 @@ export const BryanModel: React.FC<{
 
         {/* cabeça */}
         <group position={[0, 0.47, 0]} rotation={[pose.headPitch, pose.headYaw, pose.headRoll]}>
-          <group position={[0, 0.09, 0]}>
+          <group position={[0, 0.085, 0]} scale={1.07}>
             <Head p={pose} />
             <Hair jiggle={hairJiggle} />
           </group>

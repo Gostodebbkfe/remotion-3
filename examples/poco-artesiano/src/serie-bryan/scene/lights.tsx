@@ -18,14 +18,14 @@ export const LightsScene: React.FC = () => {
   return (
     <>
       {/* azul noturno ambiente */}
-      <hemisphereLight color="#3a4a6b" groundColor="#33281d" intensity={0.78} />
-      <ambientLight intensity={0.3} color="#46577d" />
+      <hemisphereLight color="#3a4a6b" groundColor="#33281d" intensity={0.72} />
+      <ambientLight intensity={0.26} color="#46577d" />
       {/* KEY: lua azul pela janela (leste) — sombras bem definidas */}
       <directionalLight
         castShadow
         position={[6.5, 5.5, 0.8]}
-        intensity={2.1}
-        color="#8fb2ff"
+        intensity={2.35}
+        color="#96bbff"
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-camera-left={-5.5}
@@ -38,9 +38,9 @@ export const LightsScene: React.FC = () => {
         shadow-normalBias={0.02}
       />
       {/* fill frio suave do sul */}
-      <directionalLight position={[-1.0, 3.0, 6.0]} intensity={0.6} color="#7d9cd0" />
+      <directionalLight position={[-1.0, 3.0, 6.0]} intensity={0.55} color="#7d9cd0" />
       {/* rim QUENTE atrás (oeste) — separa o personagem das paredes frias */}
-      <directionalLight position={[-5.0, 2.6, -2.0]} intensity={0.46} color="#ff9d5c" />
+      <directionalLight position={[-5.0, 2.6, -2.0]} intensity={0.62} color="#ff9d5c" />
       {/* preenchimento frontal suave sob a janela (fase final) */}
       <directionalLight
         position={[2.0 + wob, 2.2, 6.5]}

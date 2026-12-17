@@ -196,9 +196,9 @@ export const Room: React.FC = () => {
         <mesh position={[0.09, 0.7, -0.06]} castShadow>
           <cylinderGeometry args={[0.1, 0.135, 0.13, 6]} />
           <meshStandardMaterial color={M.lampShade} roughness={0.9} flatShading
-            emissive="#ffbb66" emissiveIntensity={0.75} />
+            emissive="#ffbb66" emissiveIntensity={1.0} />
         </mesh>
-        <pointLight position={[0.09, 0.66, -0.06]} intensity={0.75} distance={2.6} decay={2} color="#ffab5e" />
+        <pointLight position={[0.09, 0.66, -0.06]} intensity={1.5} distance={3.4} decay={2} color="#ffab5e" />
       </group>
 
       {/* luminária de canto NO (quente) — acento ao fundo dos planos da cama */}
@@ -214,9 +214,9 @@ export const Room: React.FC = () => {
         <mesh position={[0, 1.62, 0]} castShadow>
           <cylinderGeometry args={[0.17, 0.22, 0.26, 6]} />
           <meshStandardMaterial color="#e6d3ad" roughness={0.95} flatShading
-            emissive="#ffcf8e" emissiveIntensity={0.6} />
+            emissive="#ffcf8e" emissiveIntensity={0.9} />
         </mesh>
-        <pointLight position={[0, 1.55, 0]} intensity={0.6} distance={3.2} decay={2} color="#ffb768" />
+        <pointLight position={[0, 1.55, 0]} intensity={1.15} distance={3.8} decay={2} color="#ffb768" />
       </group>
 
       {/* planta low poly (canto sudoeste da janela) — composição */}
@@ -241,6 +241,57 @@ export const Room: React.FC = () => {
           </mesh>
         ))}
       </group>
+
+      {/* prateleira com livros + vaso (parede norte) — personalidade */}
+      <group position={[0.95, 1.72, -halfD + 0.12]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[1.0, 0.05, 0.22]} />
+          {flat(M.table)}
+        </mesh>
+        {[
+          { x: -0.34, w: 0.07, h: 0.3, c: "#8a4a3b" },
+          { x: -0.26, w: 0.06, h: 0.26, c: "#3f5a74" },
+          { x: -0.19, w: 0.07, h: 0.32, c: "#a5854f" },
+          { x: -0.11, w: 0.05, h: 0.24, c: "#5a6b4a" },
+          { x: -0.045, w: 0.06, h: 0.29, c: "#74485a" },
+        ].map((b, i) => (
+          <mesh key={i} position={[b.x, 0.025 + b.h / 2, 0]} rotation={[0, 0, i === 4 ? -0.12 : 0]} castShadow>
+            <boxGeometry args={[b.w, b.h, 0.16]} />
+            {flat(b.c)}
+          </mesh>
+        ))}
+        <mesh position={[0.16, 0.06, 0]} rotation={[0, 0.15, 0]} castShadow>
+          <boxGeometry args={[0.3, 0.07, 0.15]} />
+          {flat("#3f5a74")}
+        </mesh>
+        <mesh position={[0.16, 0.105, 0.01]} rotation={[0, -0.1, 0]} castShadow>
+          <boxGeometry args={[0.26, 0.05, 0.14]} />
+          {flat("#a5854f")}
+        </mesh>
+        <group position={[0.38, 0.025, 0]}>
+          <mesh position={[0, 0.06, 0]} castShadow>
+            <cylinderGeometry args={[0.05, 0.04, 0.12, 6]} />
+            {flat(M.pot)}
+          </mesh>
+          {[0.5, -0.6, 0.2].map((r, i) => (
+            <mesh key={i} position={[i === 1 ? -0.03 : 0.02, 0.16 + i * 0.03, 0]} rotation={[0.2, 0, r]} castShadow>
+              <coneGeometry args={[0.045, 0.14, 5]} />
+              {flat(i % 2 ? M.leaf : "#456e4c")}
+            </mesh>
+          ))}
+        </group>
+      </group>
+
+      {/* bilhetes fixados (parede oeste) */}
+      {[
+        { y: 1.5, z: 1.42, r: 0.08, c: "#d8d3c4" },
+        { y: 1.95, z: 1.5, r: -0.1, c: "#c9d4de" },
+      ].map((n, i) => (
+        <mesh key={i} position={[-halfW + 0.03, n.y, n.z]} rotation={[0, Math.PI / 2, n.r]}>
+          <planeGeometry args={[0.16, 0.2]} />
+          <meshStandardMaterial color={n.c} roughness={1} flatShading side={2} />
+        </mesh>
+      ))}
 
       {/* porta na parede norte (com painéis) */}
       <group position={[-0.9, 0, -halfD + 0.03]}>
@@ -325,8 +376,8 @@ export const Window: React.FC = () => {
         <meshStandardMaterial color="#0e1522" roughness={1} flatShading />
       </mesh>
       {/* lua (disco) */}
-      <mesh position={[halfW + 1.65, 2.6, -1.4]} rotation={[0, -Math.PI / 2, 0]}>
-        <circleGeometry args={[0.28, 8]} />
+      <mesh position={[halfW + 1.65, 1.95, 0.7]} rotation={[0, -Math.PI / 2, 0]}>
+        <circleGeometry args={[0.34, 8]} />
         <meshBasicMaterial color="#eef0da" />
       </mesh>
       {/* estrelas */}
@@ -341,7 +392,7 @@ export const Window: React.FC = () => {
       {/* prédios com janelas acesas (caixas) */}
       {[
         { z: -1.9, h: 3.2, w: 1.5, x: 0.95 },
-        { z: 0.5, h: 4.3, w: 1.8, x: 1.15 },
+        { z: 0.5, h: 1.6, w: 1.8, x: 1.15 },
         { z: 2.7, h: 2.7, w: 1.3, x: 1.0 },
         { z: -3.6, h: 4.8, w: 1.6, x: 1.3 },
         { z: 4.3, h: 3.7, w: 1.7, x: 1.25 },
@@ -356,7 +407,7 @@ export const Window: React.FC = () => {
           ]
             .filter((w) => w[1] > 0.4)
             .map((w, j) => (
-              <mesh key={j} position={[w[0] * 0.7, w[1], -0.46]} rotation={[0, Math.PI, 0]}>
+              <mesh key={j} position={[-b.w / 2 - 0.01, w[1], w[0] * 0.7]} rotation={[0, -Math.PI / 2, 0]}>
                 <planeGeometry args={[0.24, 0.32]} />
                 <meshBasicMaterial color={j % 3 ? "#e8c47a" : "#bcd4f2"} />
               </mesh>
@@ -364,11 +415,33 @@ export const Window: React.FC = () => {
         </group>
       ))}
 
-      {/* moldura chanfrada + cruz + mullions duplos */}
-      <mesh position={[halfW, cy, cz]} rotation={[0, -Math.PI / 2, 0]}>
-        <planeGeometry args={[wz + 0.12, wh + 0.12]} />
-        {flat(M.trim)}
-      </mesh>
+      {/* janelas acesas distantes (leem como cidade atrás do vidro) */}
+      {[
+        [3.9, 1.42, 0.62, 0.2, 0.28],
+        [3.9, 1.08, 0.95, 0.16, 0.22],
+        [3.9, 1.66, 1.05, 0.18, 0.24],
+        [3.9, 1.2, 0.68, 0.14, 0.2],
+      ].map((q, i) => (
+        <mesh key={`lw${i}`} position={[q[0], q[1], q[2]]} rotation={[0, -Math.PI / 2, 0]}>
+          <planeGeometry args={[q[3], q[4]]} />
+          <meshBasicMaterial color={i % 2 ? "#e8c47a" : "#f0d79a"} />
+        </mesh>
+      ))}
+
+      {/* moldura: 4 barras em volta da abertura (abertura livre p/ a cidade) */}
+      {(
+        [
+          [cz, y1 + 0.035, wz + 0.12, 0.07, "t"],
+          [cz, y0 - 0.035, wz + 0.12, 0.07, "b"],
+          [z0 - 0.035, cy, 0.07, wh + 0.12, "n"],
+          [z1 + 0.035, cy, 0.07, wh + 0.12, "s"],
+        ] as [number, number, number, number, string][]
+      ).map((f) => (
+        <mesh key={f[4]} position={[halfW, f[1], f[0]]} rotation={[0, -Math.PI / 2, 0]}>
+          <planeGeometry args={[f[2], f[3]]} />
+          {flat(M.trim)}
+        </mesh>
+      ))}
       <mesh position={[halfW - 0.02, cy, cz]} rotation={[0, -Math.PI / 2, 0]}>
         <planeGeometry args={[wz - 0.08, wh - 0.08]} />
         <meshStandardMaterial color="#8fb2d8" roughness={0.3} metalness={0.15} flatShading

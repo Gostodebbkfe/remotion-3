@@ -10,9 +10,9 @@ export const FOOT_STAND_L: FootState = { target: [0.095, 0.075, -0.04], roll: 0 
 export const FOOT_STAND_R: FootState = { target: [-0.085, 0.075, 0.02], roll: 0 };
 
 /** Pé no chão, olhos frontais — base do turnaround. */
-// rootPos y = 0.95 (altura do quadril de pé) — mesmo contrato do anim v4;
-// y=0 faria as pernas explodirem (alvo de pé em world − quadril).
-export const staticView = (pose: Pose, rootPos: [number, number, number] = [0, 0.95, 0], rootYaw = 0): BryanView => ({
+// rootPos y = 0.875 = altura do quadril de pé NOVA (proporções cartoon:
+// pernas curtas DIM local thigh0.40+shin0.395). y=0 explodiria as pernas.
+export const staticView = (pose: Pose, rootPos: [number, number, number] = [0, 0.875, 0], rootYaw = 0): BryanView => ({
   rootPos,
   rootYaw,
   rootPitch: 0,
