@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import React, {useMemo} from "react";
 import { PALETTE } from "../../theme";
 import { clamp, lerp } from "../../utils/animation";
@@ -6,6 +7,8 @@ import { clamp, lerp } from "../../utils/animation";
 // Personagem 3D low-poly detalhado (walkerA = herói do gancho; walkerB = observador oposto).
 // Orientação local: frente = +z, cima = +y, esquerda do personagem = +x.
 // Origem y = 0 na sola dos tênis (altura total ≈ 1.98 u3d antes de `scale`).
+
+const RoundedGeom:React.FC<{size:[number,number,number];radius?:number}>=({size,radius=.025})=>{const geometry=useMemo(()=>new RoundedBoxGeometry(size[0],size[1],size[2],4,Math.min(radius,...size.map(x=>x/2-.0005))),[size[0],size[1],size[2],radius]);return <primitive object={geometry} attach="geometry"/>};
 
 export type WalkerVariant = "heroA" | "walkerB";
 
@@ -182,50 +185,50 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {/* Coxa */}
           <mesh position={[0, -0.19, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.105, 0.092, 0.38, 7]} />
-            <meshStandardMaterial color={pants} roughness={0.9} flatShading />
+            <meshStandardMaterial color={pants} roughness={0.9} />
           </mesh>
           {/* Bolso cargo lateral */}
           <mesh position={[0.095, -0.2, 0.01]} castShadow>
             <boxGeometry args={[0.04, 0.13, 0.11]} />
-            <meshStandardMaterial color={pantsCuff} roughness={0.9} flatShading />
+            <meshStandardMaterial color={pantsCuff} roughness={0.9} />
           </mesh>
           {/* Joelho + Canela + Tênis */}
           <group position={[0, -0.37, 0]} rotation={[kneeL, 0, 0]}>
             <mesh position={[0, -0.16, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.088, 0.074, 0.33, 7]} />
-              <meshStandardMaterial color={pants} roughness={0.9} flatShading />
+              <meshStandardMaterial color={pants} roughness={0.9} />
             </mesh>
             {/* Barra dobrada da calça */}
             <mesh position={[0, -0.31, 0]} castShadow>
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
-              <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
+              <meshStandardMaterial color={pantsCuff} roughness={0.88} />
             </mesh>
             {/* Tênis detalhado */}
             {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
               {/* Sola branca */}
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
-                <meshStandardMaterial color="#f1f5f9" roughness={0.75} flatShading />
+                <meshStandardMaterial color="#f1f5f9" roughness={0.75} />
               </mesh>
               {/* Cabedal */}
               <mesh position={[0, 0.032, -0.01]} castShadow>
                 <boxGeometry args={[0.142, 0.08, 0.25]} />
-                <meshStandardMaterial color={shoe} roughness={0.8} flatShading />
+                <meshStandardMaterial color={shoe} roughness={0.8} />
               </mesh>
               {/* Biqueira branca arredondada */}
               <mesh position={[0, 0.022, 0.125]} castShadow>
                 <boxGeometry args={[0.138, 0.055, 0.075]} />
-                <meshStandardMaterial color="#e2e8f0" roughness={0.75} flatShading />
+                <meshStandardMaterial color="#e2e8f0" roughness={0.75} />
               </mesh>
               {/* Cadarços */}
               <mesh position={[0, 0.076, 0.045]}>
                 <boxGeometry args={[0.085, 0.014, 0.08]} />
-                <meshStandardMaterial color="#ffffff" roughness={0.7} flatShading />
+                <meshStandardMaterial color="#ffffff" roughness={0.7} />
               </mesh>
               {/* Língua / contraforte */}
               <mesh position={[0, 0.07, -0.095]} castShadow>
                 <boxGeometry args={[0.12, 0.05, 0.06]} />
-                <meshStandardMaterial color="#ffffff" roughness={0.8} flatShading />
+                <meshStandardMaterial color="#ffffff" roughness={0.8} />
               </mesh>
             </group>}
           </group>
@@ -235,41 +238,41 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         <group position={[-stanceX, 0.78, 0]} rotation={[strideR, 0, lerp(0, -0.04, cur)]}>
           <mesh position={[0, -0.19, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.105, 0.092, 0.38, 7]} />
-            <meshStandardMaterial color={pants} roughness={0.9} flatShading />
+            <meshStandardMaterial color={pants} roughness={0.9} />
           </mesh>
           <mesh position={[-0.095, -0.2, 0.01]} castShadow>
             <boxGeometry args={[0.04, 0.13, 0.11]} />
-            <meshStandardMaterial color={pantsCuff} roughness={0.9} flatShading />
+            <meshStandardMaterial color={pantsCuff} roughness={0.9} />
           </mesh>
           <group position={[0, -0.37, 0]} rotation={[kneeR, 0, 0]}>
             <mesh position={[0, -0.16, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.088, 0.074, 0.33, 7]} />
-              <meshStandardMaterial color={pants} roughness={0.9} flatShading />
+              <meshStandardMaterial color={pants} roughness={0.9} />
             </mesh>
             <mesh position={[0, -0.31, 0]} castShadow>
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
-              <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
+              <meshStandardMaterial color={pantsCuff} roughness={0.88} />
             </mesh>
             {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
-                <meshStandardMaterial color="#f1f5f9" roughness={0.75} flatShading />
+                <meshStandardMaterial color="#f1f5f9" roughness={0.75} />
               </mesh>
               <mesh position={[0, 0.032, -0.01]} castShadow>
                 <boxGeometry args={[0.142, 0.08, 0.25]} />
-                <meshStandardMaterial color={shoe} roughness={0.8} flatShading />
+                <meshStandardMaterial color={shoe} roughness={0.8} />
               </mesh>
               <mesh position={[0, 0.022, 0.125]} castShadow>
                 <boxGeometry args={[0.138, 0.055, 0.075]} />
-                <meshStandardMaterial color="#e2e8f0" roughness={0.75} flatShading />
+                <meshStandardMaterial color="#e2e8f0" roughness={0.75} />
               </mesh>
               <mesh position={[0, 0.076, 0.045]}>
                 <boxGeometry args={[0.085, 0.014, 0.08]} />
-                <meshStandardMaterial color="#ffffff" roughness={0.7} flatShading />
+                <meshStandardMaterial color="#ffffff" roughness={0.7} />
               </mesh>
               <mesh position={[0, 0.07, -0.095]} castShadow>
                 <boxGeometry args={[0.12, 0.05, 0.06]} />
-                <meshStandardMaterial color="#ffffff" roughness={0.8} flatShading />
+                <meshStandardMaterial color="#ffffff" roughness={0.8} />
               </mesh>
             </group>}
           </group>
@@ -279,21 +282,21 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         {/* ==================== QUADRIL / CINTURA ==================== */}
         <mesh position={[0, 0.79, 0]} castShadow receiveShadow>
           <boxGeometry args={[0.42, 0.15, 0.25]} />
-          <meshStandardMaterial color={pants} roughness={0.9} flatShading />
+          <meshStandardMaterial color={pants} roughness={0.9} />
         </mesh>
         {/* Cinto com fivela */}
         <mesh position={[0, 0.855, 0]}>
           <boxGeometry args={[0.44, 0.05, 0.27]} />
-          <meshStandardMaterial color="#1a1f2b" roughness={0.7} flatShading />
+          <meshStandardMaterial color="#1a1f2b" roughness={0.7} />
         </mesh>
         <mesh position={[0, 0.855, 0.14]}>
           <boxGeometry args={[0.085, 0.056, 0.02]} />
-          <meshStandardMaterial color="#d8e0ec" roughness={0.45} metalness={0.3} flatShading />
+          <meshStandardMaterial color="#d8e0ec" roughness={0.45} metalness={0.3} />
         </mesh>
 
         </>}
         {bathTowel && !shower && <group position={[0,.69,.005]}>
-          <mesh castShadow><cylinderGeometry args={[.258,.29,.55,10]} /><meshStandardMaterial color="#f3f6ef" roughness={1} flatShading /></mesh>
+          <mesh castShadow><cylinderGeometry args={[.258,.29,.55,10]} /><meshStandardMaterial color="#f3f6ef" roughness={1} /></mesh>
           <mesh position={[0,.235,0]}><cylinderGeometry args={[.265,.265,.075,10]}/><meshStandardMaterial color="#d7e8e3" roughness={1} flatShading/></mesh>
           <mesh position={[.105,-.005,.255]} rotation={[0,0,-.06]}><boxGeometry args={[.20,.44,.028]}/><meshStandardMaterial color="#e3efeb" roughness={1} flatShading/></mesh>
           <mesh position={[0,-.205,.272]}><boxGeometry args={[.42,.022,.012]}/><meshStandardMaterial color="#aad6d0" roughness={1}/></mesh>
@@ -312,57 +315,57 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           </group> : <>
           {/* Barra da camiseta clara por baixo da jaqueta */}
           <mesh position={[0, 0.03, 0.01]} castShadow>
-            <boxGeometry args={[0.45, 0.07, 0.28]} />
-            <meshStandardMaterial color="#f5f3ea" roughness={0.88} flatShading />
+            <RoundedGeom size={[0.45, 0.07, 0.28]} radius={.025}/>
+            <meshStandardMaterial color="#f5f3ea" roughness={0.88} />
           </mesh>
 
           {/* Barra sanfonada inferior da jaqueta */}
           <mesh position={[0, 0.09, 0]} castShadow receiveShadow>
-            <boxGeometry args={[0.49, 0.09, 0.31]} />
-            <meshStandardMaterial color={jacketDark} map={fabric} roughness={0.9} flatShading />
+            <RoundedGeom size={[0.49, 0.09, 0.31]} radius={.025}/>
+            <meshStandardMaterial color={jacketDark} map={fabric} roughness={0.9} />
           </mesh>
 
           {/* Corpo principal da parka/moletom (trapézio esculpido em 2 faixas) */}
           <mesh position={[0, 0.32, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.26, 0.28, 0.42, 8]} />
-            <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+            <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
           </mesh>
           {/* Peitoral / ombros mais estruturados */}
           <mesh position={[0, 0.43, 0]} castShadow receiveShadow>
-            <boxGeometry args={[0.52, 0.22, 0.31]} />
-            <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+            <RoundedGeom size={[0.52, 0.22, 0.31]} radius={.025}/>
+            <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
           </mesh>
           {/* Faixa de cor contrastante no peito */}
           <mesh position={[0, 0.36, 0.005]} castShadow>
             <boxGeometry args={[0.505, 0.065, 0.32]} />
-            <meshStandardMaterial color={jacketTrim} roughness={0.8} flatShading />
+            <meshStandardMaterial color={jacketTrim} roughness={0.8} />
           </mesh>
 
           {/* Camiseta interna visível no V do zíper + zíper metálico */}
           <mesh position={[0, 0.46, 0.155]}>
             <boxGeometry args={[0.085, 0.14, 0.025]} />
-            <meshStandardMaterial color="#f5f3ea" roughness={0.88} flatShading />
+            <meshStandardMaterial color="#f5f3ea" roughness={0.88} />
           </mesh>
           <mesh position={[0, 0.24, 0.162]}>
             <boxGeometry args={[0.028, 0.34, 0.02]} />
-            <meshStandardMaterial color="#dce6f2" roughness={0.5} metalness={0.25} flatShading />
+            <meshStandardMaterial color="#dce6f2" roughness={0.5} metalness={0.25} />
           </mesh>
           {/* Puxador do zíper */}
           <mesh position={[0, 0.39, 0.178]}>
             <boxGeometry args={[0.028, 0.045, 0.016]} />
-            <meshStandardMaterial color="#ffd166" roughness={0.4} flatShading />
+            <meshStandardMaterial color="#ffd166" roughness={0.4} />
           </mesh>
 
           {/* Bolsos frontais com aba */}
           {[-0.145, 0.145].map((bx, i) => (
             <group key={i} position={[bx, 0.18, 0.158]}>
               <mesh castShadow>
-                <boxGeometry args={[0.13, 0.12, 0.036]} />
-                <meshStandardMaterial color={jacketDark} roughness={0.86} flatShading />
+                <RoundedGeom size={[0.13, 0.12, 0.036]} radius={.025}/>
+                <meshStandardMaterial color={jacketDark} roughness={0.86} />
               </mesh>
               <mesh position={[0, 0.048, 0.012]}>
                 <boxGeometry args={[0.138, 0.032, 0.028]} />
-                <meshStandardMaterial color={jacketTrim} roughness={0.8} flatShading />
+                <meshStandardMaterial color={jacketTrim} roughness={0.8} />
               </mesh>
             </group>
           ))}
@@ -378,7 +381,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {/* Capuz dobrado nas costas da gola */}
           <mesh position={[0, 0.51, -0.14]} rotation={[0.45, 0, 0]} castShadow>
             <cylinderGeometry args={[0.17, 0.19, 0.16, 7]} />
-            <meshStandardMaterial color={jacketDark} roughness={0.86} flatShading />
+            <meshStandardMaterial color={jacketDark} roughness={0.86} />
           </mesh>
 
           {/* Cachecol amarelo quentinho (herói A) / gola esportiva (walker B) */}
@@ -386,27 +389,27 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             <group position={[0, 0.545, 0.01]}>
               <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
                 <torusGeometry args={[0.155, 0.062, 6, 10]} />
-                <meshStandardMaterial color={PALETTE.walkerAScarf} map={fabric} roughness={0.9} flatShading />
+                <meshStandardMaterial color={PALETTE.walkerAScarf} map={fabric} roughness={0.9} />
               </mesh>
               {/* Listrinha do cachecol */}
               <mesh position={[0.11, -0.02, 0.14]} rotation={[0.18, 0.25, -0.12 + scarfSway * 0.4]} castShadow>
-                <boxGeometry args={[0.11, 0.24, 0.045]} />
-                <meshStandardMaterial color={PALETTE.walkerAScarf} map={fabric} roughness={0.9} flatShading />
+                <RoundedGeom size={[0.11, 0.24, 0.045]} radius={.018}/>
+                <meshStandardMaterial color={PALETTE.walkerAScarf} map={fabric} roughness={0.9} />
               </mesh>
               <mesh position={[0.115, -0.1, 0.155]} rotation={[0.18, 0.25, -0.12 + scarfSway * 0.4]}>
                 <boxGeometry args={[0.114, 0.04, 0.048]} />
-                <meshStandardMaterial color="#ffffff" roughness={0.85} flatShading />
+                <meshStandardMaterial color="#ffffff" roughness={0.85} />
               </mesh>
               {/* Ponta de trás balançando na brisa */}
               <mesh position={[-0.1, -0.05, -0.16]} rotation={[-0.35 - scarfSway, -0.2, 0.15]} castShadow>
-                <boxGeometry args={[0.1, 0.22, 0.04]} />
-                <meshStandardMaterial color="#e0b20b" roughness={0.88} flatShading />
+                <RoundedGeom size={[0.1, 0.22, 0.04]} radius={.016}/>
+                <meshStandardMaterial color="#e0b20b" roughness={0.88} />
               </mesh>
             </group>
           ) : (
             <mesh position={[0, 0.535, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
               <torusGeometry args={[0.145, 0.052, 6, 10]} />
-              <meshStandardMaterial color="#ffffff" roughness={0.85} flatShading />
+              <meshStandardMaterial color="#ffffff" roughness={0.85} />
             </mesh>
           )}
 
@@ -414,51 +417,51 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           <group position={[0, 0.3, -0.23]}>
             {/* Corpo principal */}
             <mesh castShadow receiveShadow>
-              <boxGeometry args={[0.36, 0.4, 0.18]} />
-              <meshStandardMaterial color={pack} roughness={0.86} flatShading />
+              <RoundedGeom size={[0.36, 0.4, 0.18]} radius={.025}/>
+              <meshStandardMaterial color={pack} roughness={0.86} />
             </mesh>
             {/* Tampa superior chanfrada */}
             <mesh position={[0, 0.17, -0.01]} rotation={[0.18, 0, 0]} castShadow>
-              <boxGeometry args={[0.375, 0.11, 0.2]} />
-              <meshStandardMaterial color={pack} roughness={0.84} flatShading />
+              <RoundedGeom size={[0.375, 0.11, 0.2]} radius={.025}/>
+              <meshStandardMaterial color={pack} roughness={0.84} />
             </mesh>
             {/* Bolso frontal da mochila */}
             <mesh position={[0, -0.07, -0.105]} castShadow>
               <boxGeometry args={[0.27, 0.18, 0.07]} />
-              <meshStandardMaterial color={packAccent} roughness={0.86} flatShading />
+              <meshStandardMaterial color={packAccent} roughness={0.86} />
             </mesh>
             {/* Fivelas / tiras de couro */}
             {[-0.095, 0.095].map((sx, i) => (
               <group key={i} position={[sx, 0.06, -0.102]}>
                 <mesh>
                   <boxGeometry args={[0.036, 0.22, 0.022]} />
-                  <meshStandardMaterial color="#5c3828" roughness={0.85} flatShading />
+                  <meshStandardMaterial color="#5c3828" roughness={0.85} />
                 </mesh>
                 <mesh position={[0, -0.03, -0.012]}>
                   <boxGeometry args={[0.044, 0.032, 0.018]} />
-                  <meshStandardMaterial color="#ffd166" roughness={0.4} flatShading />
+                  <meshStandardMaterial color="#ffd166" roughness={0.4} />
                 </mesh>
               </group>
             ))}
             {/* Alça de mão no topo */}
             <mesh position={[0, 0.255, 0.02]}>
               <torusGeometry args={[0.05, 0.015, 5, 8, Math.PI]} />
-              <meshStandardMaterial color="#5c3828" roughness={0.85} flatShading />
+              <meshStandardMaterial color="#5c3828" roughness={0.85} />
             </mesh>
             {/* Garrafinha de água no bolso lateral (detalhe charmoso!) */}
             <mesh position={[0.205, -0.03, 0]} castShadow>
               <cylinderGeometry args={[0.038, 0.036, 0.15, 7]} />
-              <meshStandardMaterial color="#2ec4b6" roughness={0.55} flatShading />
+              <meshStandardMaterial color="#2ec4b6" roughness={0.55} />
             </mesh>
             <mesh position={[0.205, 0.055, 0]}>
               <cylinderGeometry args={[0.025, 0.032, 0.03, 7]} />
-              <meshStandardMaterial color="#f8fafc" roughness={0.6} flatShading />
+              <meshStandardMaterial color="#f8fafc" roughness={0.6} />
             </mesh>
             {/* Patch bordado lunar */}
             {isA ? (
               <mesh position={[0, -0.06, -0.144]}>
                 <cylinderGeometry args={[0.042, 0.042, 0.01, 8]} />
-                <meshStandardMaterial color="#fff3b0" emissive="#ffd166" emissiveIntensity={0.2} roughness={0.7} flatShading />
+                <meshStandardMaterial color="#fff3b0" emissive="#ffd166" emissiveIntensity={0.2} roughness={0.7} />
               </mesh>
             ) : null}
           </group>
@@ -468,11 +471,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             <group key={i}>
               <mesh position={[ax, 0.34, 0.158]} castShadow>
                 <boxGeometry args={[0.055, 0.38, 0.028]} />
-                <meshStandardMaterial color="#5c3828" roughness={0.88} flatShading />
+                <meshStandardMaterial color="#5c3828" roughness={0.88} />
               </mesh>
               <mesh position={[ax, 0.535, 0]} castShadow>
                 <boxGeometry args={[0.058, 0.032, 0.34]} />
-                <meshStandardMaterial color="#5c3828" roughness={0.88} flatShading />
+                <meshStandardMaterial color="#5c3828" roughness={0.88} />
               </mesh>
             </group>
           ))}
@@ -492,33 +495,33 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           <group position={[0.315, 0.46, 0]} rotation={[armLShoulderX, 0, armLShoulderZ]}>
             {/* Ombro */}
             <mesh castShadow>
-              <dodecahedronGeometry args={[0.092, 0]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+              <sphereGeometry args={[0.092, 20, 14]} />
+              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
             </mesh>
             {/* Braço superior */}
             <mesh position={[0, -0.15, 0]} castShadow>
               <cylinderGeometry args={[0.078, 0.068, 0.27, 7]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
             </mesh>
             {/* Cotovelo + Antebraço + Mão */}
             <group position={[0, -0.28, 0]} rotation={[armLElbowX, 0, 0]}>
               <mesh position={[0, -0.12, 0]} castShadow>
                 <cylinderGeometry args={[0.066, 0.056, 0.24, 7]} />
-                <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+                <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
               </mesh>
               {/* Punho */}
               <mesh position={[0, -0.23, 0]}>
                 <cylinderGeometry args={[0.062, 0.058, 0.05, 7]} />
-                <meshStandardMaterial color={jacketDark} roughness={0.88} flatShading />
+                <meshStandardMaterial color={jacketDark} roughness={0.88} />
               </mesh>
               {/* Mão + polegar */}
               <mesh position={[0, -0.295, 0.01]} castShadow>
-                <dodecahedronGeometry args={[0.062, 0]} />
-                <meshStandardMaterial color={skin} roughness={0.85} flatShading />
+                <sphereGeometry args={[0.062, 20, 14]} />
+                <meshStandardMaterial color={skin} roughness={0.85} />
               </mesh>
               <mesh position={[-0.04, -0.28, 0.045]}>
                 <boxGeometry args={[0.028, 0.045, 0.03]} />
-                <meshStandardMaterial color={skinShade} roughness={0.85} flatShading />
+                <meshStandardMaterial color={skinShade} roughness={0.85} />
               </mesh>
             </group>
           </group>
@@ -528,29 +531,29 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
           {careAction > 0 ? <CareArm mode={careAction} time={careTime} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
-              <dodecahedronGeometry args={[0.092, 0]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+              <sphereGeometry args={[0.092, 20, 14]} />
+              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
             </mesh>
             <mesh position={[0, -0.15, 0]} castShadow>
               <cylinderGeometry args={[0.078, 0.068, 0.27, 7]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
             </mesh>
             <group position={[0, -0.28, 0]} rotation={[armRElbowX, 0, 0]}>
               <mesh position={[0, -0.12, 0]} castShadow>
                 <cylinderGeometry args={[0.066, 0.056, 0.24, 7]} />
-                <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} flatShading />
+                <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
               </mesh>
               <mesh position={[0, -0.23, 0]}>
                 <cylinderGeometry args={[0.062, 0.058, 0.05, 7]} />
-                <meshStandardMaterial color={jacketDark} roughness={0.88} flatShading />
+                <meshStandardMaterial color={jacketDark} roughness={0.88} />
               </mesh>
               <mesh position={[0, -0.295, 0.01]} castShadow>
-                <dodecahedronGeometry args={[0.062, 0]} />
-                <meshStandardMaterial color={skin} roughness={0.85} flatShading />
+                <sphereGeometry args={[0.062, 20, 14]} />
+                <meshStandardMaterial color={skin} roughness={0.85} />
               </mesh>
               <mesh position={[0.04, -0.28, 0.045]}>
                 <boxGeometry args={[0.028, 0.045, 0.03]} />
-                <meshStandardMaterial color={skinShade} roughness={0.85} flatShading />
+                <meshStandardMaterial color={skinShade} roughness={0.85} />
               </mesh>
             </group>
           </group>
@@ -560,7 +563,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {/* ==================== PESCOÇO + CABEÇA EXPRESSIVA ==================== */}
           <mesh position={[0, 0.6, 0]} castShadow>
             <cylinderGeometry args={[0.078, 0.088, 0.14, 7]} />
-            <meshStandardMaterial color={skinShade} roughness={0.86} flatShading />
+            <meshStandardMaterial color={skinShade} roughness={0.86} />
           </mesh>
 
           <group position={[0, 0.66, 0]} rotation={[headRx, headRy, headRz]}>
@@ -573,15 +576,15 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             {/* Orelhas */}
             {[-0.24, 0.24].map((ex, i) => (
               <mesh key={i} position={[ex, 0.19, -0.01]} scale={[0.45, 0.72, 0.55]} castShadow>
-                <dodecahedronGeometry args={[0.085, 0]} />
-                <meshStandardMaterial color={skinShade} roughness={0.84} flatShading />
+                <sphereGeometry args={[0.085, 20, 14]} />
+                <meshStandardMaterial color={skinShade} roughness={0.84} />
               </mesh>
             ))}
 
             {/* Nariz facetado */}
             <mesh position={[0, 0.18, 0.25]} rotation={[0.35, 0, 0]} castShadow>
-              <coneGeometry args={[0.036, 0.08, 8]} />
-              <meshStandardMaterial color={skinShade} roughness={0.82} flatShading />
+              <sphereGeometry args={[0.027, 20, 16]} />
+              <meshStandardMaterial color={skinShade} roughness={0.82} />
             </mesh>
 
             {/* Bochechas coradas sutis */}
@@ -622,11 +625,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
             <mesh position={[0.09, 0.305 + cur * 0.028, 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
-              <meshStandardMaterial color={hair} roughness={0.9} flatShading />
+              <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
             <mesh position={[-0.09, 0.302 + cur * 0.006, 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
-              <meshStandardMaterial color={hair} roughness={0.9} flatShading />
+              <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
 
             {/* The lower jaw drops as the yawn opens and rises as it closes. */}
@@ -641,43 +644,43 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
             {/* ==================== CABELO LOW-POLY ESCULPIDO ==================== */}
             {/* Calota principal */}
-            <mesh position={[0, 0.295, -0.025]} scale={[1.08, 0.92, 1.09]} castShadow>
-              <icosahedronGeometry args={[0.255, 1]} />
-              <meshStandardMaterial color={hair} roughness={0.92} flatShading />
+            <mesh position={[0, 0.31, -0.065]} scale={[1.08, 0.92, 1.02]} castShadow>
+              <sphereGeometry args={[0.255, 32, 24]} />
+              <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
             {/* Parte traseira / nuca */}
             <mesh position={[0, 0.16, -0.14]} scale={[0.98, 0.88, 0.65]} castShadow>
-              <dodecahedronGeometry args={[0.23, 0]} />
-              <meshStandardMaterial color={hair} roughness={0.92} flatShading />
+              <sphereGeometry args={[0.23, 28, 20]} />
+              <meshStandardMaterial color={hair} roughness={0.92} />
             </mesh>
             {/* Costeletas / mechas laterais */}
             <mesh position={[0.21, 0.24, 0.05]} rotation={[0.1, 0, -0.18]} castShadow>
-              <boxGeometry args={[0.085, 0.17, 0.14]} />
-              <meshStandardMaterial color={hair} roughness={0.92} flatShading />
+              <RoundedGeom size={[0.085, 0.17, 0.14]} radius={.035}/>
+              <meshStandardMaterial color={hair} roughness={0.92} />
             </mesh>
             <mesh position={[-0.21, 0.24, 0.05]} rotation={[0.1, 0, 0.18]} castShadow>
-              <boxGeometry args={[0.085, 0.17, 0.14]} />
-              <meshStandardMaterial color={hair} roughness={0.92} flatShading />
+              <RoundedGeom size={[0.085, 0.17, 0.14]} radius={.035}/>
+              <meshStandardMaterial color={hair} roughness={0.92} />
             </mesh>
 
             {isA ? (
               /* Topete + franja texturizada em 4 mechas para walkerA (herói do gancho) */
               <group>
-                <mesh position={[0.05, 0.41, 0.16]} rotation={[0.55, 0.2, -0.25]} castShadow>
-                  <coneGeometry args={[0.11, 0.24, 5]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} flatShading />
+                <mesh position={[0.05, 0.36, 0.16]} rotation={[0.55, 0.2, -0.25]} scale={[.09,.09,.055]} castShadow>
+                  <sphereGeometry args={[1, 24, 18]} />
+                  <meshStandardMaterial color={hair} roughness={0.9} />
                 </mesh>
-                <mesh position={[-0.08, 0.4, 0.17]} rotation={[0.62, -0.25, 0.22]} castShadow>
-                  <coneGeometry args={[0.095, 0.2, 5]} />
-                  <meshStandardMaterial color="#3c2e28" roughness={0.9} flatShading />
+                <mesh position={[-0.08, 0.36, 0.17]} rotation={[0.62, -0.25, 0.22]} scale={[.08,.08,.055]} castShadow>
+                  <sphereGeometry args={[1, 24, 18]} />
+                  <meshStandardMaterial color={hair} roughness={0.9} />
                 </mesh>
-                <mesh position={[0.15, 0.36, 0.14]} rotation={[0.42, 0.3, -0.45]} castShadow>
-                  <coneGeometry args={[0.075, 0.16, 5]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} flatShading />
+                <mesh position={[0.15, 0.34, 0.14]} rotation={[0.42, 0.3, -0.45]} scale={[.065,.07,.055]} castShadow>
+                  <sphereGeometry args={[1, 24, 18]} />
+                  <meshStandardMaterial color={hair} roughness={0.9} />
                 </mesh>
-                <mesh position={[0, 0.49, 0.02]} rotation={[-0.2, 0.4, -0.15]} castShadow>
-                  <coneGeometry args={[0.12, 0.16, 5]} />
-                  <meshStandardMaterial color="#3c2e28" roughness={0.9} flatShading />
+                <mesh position={[0, 0.43, 0.02]} rotation={[-0.2, 0.4, -0.15]} scale={[.12,.08,.105]} castShadow>
+                  <sphereGeometry args={[1, 24, 18]} />
+                  <meshStandardMaterial color={hair} roughness={0.9} />
                 </mesh>
               </group>
             ) : (
@@ -685,15 +688,15 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <group position={[0, 0.34, -0.01]} rotation={[-0.18, 0, 0]}>
                 <mesh castShadow>
                   <cylinderGeometry args={[0.245, 0.265, 0.095, 10]} />
-                  <meshStandardMaterial color="#e09f1f" roughness={0.92} flatShading />
+                  <meshStandardMaterial color="#e09f1f" roughness={0.92} />
                 </mesh>
                 <mesh position={[0, 0.1, -0.01]} scale={[1, 0.85, 1]} castShadow>
                   <icosahedronGeometry args={[0.24, 1]} />
-                  <meshStandardMaterial color="#2d9cdb" roughness={0.92} flatShading />
+                  <meshStandardMaterial color="#2d9cdb" roughness={0.92} />
                 </mesh>
                 <mesh position={[0, 0.29, -0.03]} castShadow>
                   <dodecahedronGeometry args={[0.068, 0]} />
-                  <meshStandardMaterial color="#fff1b8" roughness={0.95} flatShading />
+                  <meshStandardMaterial color="#fff1b8" roughness={0.95} />
                 </mesh>
               </group>
             )}
