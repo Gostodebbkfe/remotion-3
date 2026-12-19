@@ -21,3 +21,6 @@ producao/**/storyboard/*
 # Python
 __pycache__/
 *.pyc
+
+# cópias de entrega para o visualizador (binários grandes fora do Git)
+entregas/
