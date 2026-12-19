@@ -10,15 +10,6 @@ import { clamp, lerp } from "../../utils/animation";
 
 const RoundedGeom:React.FC<{size:[number,number,number];radius?:number}>=({size,radius=.025})=>{const geometry=useMemo(()=>new RoundedBoxGeometry(size[0],size[1],size[2],4,Math.min(radius,...size.map(x=>x/2-.0005))),[size[0],size[1],size[2],radius]);return <primitive object={geometry} attach="geometry"/>};
 
-const AnimeHair:React.FC=()=>{const curves=useMemo(()=>[
- [[-.185,.345,.205],[-.15,.38,.205],[-.10,.395,.207],[-.055,.390,.207]],
- [[-.150,.315,.223],[-.12,.348,.228],[-.08,.36,.232],[-.04,.355,.233]],
- [[-.10,.405,.187],[-.05,.43,.192],[.005,.428,.193],[.055,.405,.195]],
- [[-.045,.34,.227],[.00,.365,.235],[.05,.365,.231],[.085,.344,.226]],
- [[.03,.40,.206],[.075,.402,.21],[.12,.385,.21],[.15,.36,.205]],
- [[.09,.32,.225],[.13,.34,.225],[.17,.33,.218],[.185,.305,.21]],
- ].map(p=>new THREE.CatmullRomCurve3(p.map(v=>new THREE.Vector3(...v as [number,number,number])))),[]);return <group>{curves.map((path,i)=><mesh key={i}><tubeGeometry args={[path,32,i===2?.0025:.0016,6,false]}/><meshBasicMaterial color={i===2?'#51413b':'#40332f'}/></mesh>)}</group>};
-
 export type WalkerVariant = "heroA" | "walkerB";
 
 export type WalkerModelProps = {
@@ -164,6 +155,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const skin = isA ? PALETTE.walkerASkin : PALETTE.walkerBSkin;
   const skinShade = isA ? "#dfa87f" : "#c4845a";
   const hair = isA ? PALETTE.walkerAHair : PALETTE.walkerBHair;
+  const hairTexture=useMemo(()=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const c=canvas.getContext('2d')!;c.fillStyle='#e7d7ca';c.fillRect(0,0,512,512);for(let i=0;i<220;i++){const x=(i*97)%560-24;const sway=Math.sin(i*12.37)*22;c.strokeStyle=i%9===0?'rgba(255,249,227,.50)':i%3===0?'rgba(38,21,15,.34)':'rgba(64,38,26,.22)';c.lineWidth=i%9===0?1.7:.7+(i%3)*.24;c.beginPath();c.moveTo(x,-8);c.bezierCurveTo(x+22+sway,140,x-12+sway,310,x+24,520);c.stroke()}const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;tex.wrapT=THREE.RepeatWrapping;tex.needsUpdate=true;return tex},[]);
+
   const pack = isA ? PALETTE.walkerAPack : PALETTE.walkerBPack;
   const packAccent = isA ? "#f4a261" : "#f8c815";
   const eyeIris = isA ? "#1e4b7a" : "#3b2417";
@@ -658,11 +651,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
             <mesh position={[0.09, 0.318 + cur * 0.032, 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
-              <meshStandardMaterial color={hair} roughness={0.9} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
             </mesh>
             <mesh position={[-0.09, 0.315 + cur * 0.006, 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
-              <meshStandardMaterial color={hair} roughness={0.9} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
             </mesh>
 
             {/* The lower jaw drops as the yawn opens and rises as it closes. */}
@@ -675,26 +668,26 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <mesh position={[0, .095, .228]} rotation={[0, 0, Math.PI]}><torusGeometry args={[.036,.009,5,8,Math.PI]}/><meshBasicMaterial color="#7a3e38"/></mesh>
             )}
 
-            <AnimeHair/>
+
             {/* ==================== CABELO LOW-POLY ESCULPIDO ==================== */}
             {/* Calota principal */}
             <mesh position={[0, 0.31, -0.065]} scale={[1.08, 0.92, 1.02]} castShadow>
               <sphereGeometry args={[0.255, 32, 24]} />
-              <meshStandardMaterial color={hair} roughness={0.9} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
             </mesh>
             {/* Parte traseira / nuca */}
             <mesh position={[0, 0.16, -0.14]} scale={[0.98, 0.88, 0.65]} castShadow>
               <sphereGeometry args={[0.23, 28, 20]} />
-              <meshStandardMaterial color={hair} roughness={0.92} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.92} />
             </mesh>
             {/* Costeletas / mechas laterais */}
             <mesh position={[0.21, 0.24, 0.05]} rotation={[0.1, 0, -0.18]} castShadow>
               <RoundedGeom size={[0.085, 0.17, 0.14]} radius={.035}/>
-              <meshStandardMaterial color={hair} roughness={0.92} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.92} />
             </mesh>
             <mesh position={[-0.21, 0.24, 0.05]} rotation={[0.1, 0, 0.18]} castShadow>
               <RoundedGeom size={[0.085, 0.17, 0.14]} radius={.035}/>
-              <meshStandardMaterial color={hair} roughness={0.92} />
+              <meshStandardMaterial color={hair} map={hairTexture} roughness={0.92} />
             </mesh>
 
             {isA ? (
@@ -702,19 +695,19 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <group>
                 <mesh position={[0.05, 0.36, 0.16]} rotation={[0.55, 0.2, -0.25]} scale={[.09,.09,.055]} castShadow>
                   <sphereGeometry args={[1, 24, 18]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} />
+                  <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
                 </mesh>
                 <mesh position={[-0.08, 0.36, 0.17]} rotation={[0.62, -0.25, 0.22]} scale={[.08,.08,.055]} castShadow>
                   <sphereGeometry args={[1, 24, 18]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} />
+                  <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
                 </mesh>
                 <mesh position={[0.15, 0.34, 0.14]} rotation={[0.42, 0.3, -0.45]} scale={[.065,.07,.055]} castShadow>
                   <sphereGeometry args={[1, 24, 18]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} />
+                  <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
                 </mesh>
                 <mesh position={[0, 0.43, 0.02]} rotation={[-0.2, 0.4, -0.15]} scale={[.12,.08,.105]} castShadow>
                   <sphereGeometry args={[1, 24, 18]} />
-                  <meshStandardMaterial color={hair} roughness={0.9} />
+                  <meshStandardMaterial color={hair} map={hairTexture} roughness={0.9} />
                 </mesh>
               </group>
             ) : (
