@@ -44,6 +44,7 @@ export type WalkerModelProps = {
   icePose?: boolean;
   fridgeAction?: number;
   speech?: number;
+  blindfold?: boolean;
 };
 
 const DEG = Math.PI / 180;
@@ -106,6 +107,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   icePose = false,
   fridgeAction = -1,
   speech = 0,
+  blindfold = true,
 }) => {
   if (scale <= 0.002) return null;
 
@@ -602,12 +604,17 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             ))}
 
             {/* Faixa de tecido opaca cobrindo os olhos, amarrada atrás da cabeça. */}
-            <group position={[0,.23,0]}>
+            {blindfold && <group position={[0,.23,0]}>
               <mesh position={[0,0,.24]}><boxGeometry args={[.46,.145,.065]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>
               {[-1,1].map(side=><mesh key={side} position={[side*.235,0,.02]}><boxGeometry args={[.055,.145,.43]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>)}
               <mesh position={[0,0,-.24]}><boxGeometry args={[.47,.14,.04]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>
-              <mesh position={[.10,-.10,-.25]} rotation={[0,0,.25]}><boxGeometry args={[.08,.25,.025]}/><meshStandardMaterial color="#55483a" roughness={1}/></mesh>
-            </group>
+              <mesh position={[0,0,-.27]} scale={[1,.7,.7]}><dodecahedronGeometry args={[.065,0]}/><meshStandardMaterial color="#665747" roughness={1} flatShading/></mesh>
+              <mesh position={[.09,-.11,-.26]} rotation={[0,0,.25]}><boxGeometry args={[.08,.24,.035]}/><meshStandardMaterial color="#55483a" roughness={1}/></mesh>
+              <mesh position={[-.07,-.10,-.26]} rotation={[0,0,-.25]}><boxGeometry args={[.065,.20,.035]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>
+              {[-.047,.047].map((y,i)=><mesh key={i} position={[0,y,.276]}><boxGeometry args={[.44,.008,.006]}/><meshStandardMaterial color="#82705a" roughness={1}/></mesh>)}
+              {Array.from({length:11},(_,i)=><mesh key={i} position={[-.2+i*.04,-.047,.281]} rotation={[0,0,.5]}><boxGeometry args={[.012,.004,.004]}/><meshStandardMaterial color="#baaa8c" roughness={1}/></mesh>)}
+              <mesh position={[.01,.014,.277]} rotation={[0,0,-.03]}><boxGeometry args={[.42,.009,.006]}/><meshStandardMaterial color="#655849" roughness={1}/></mesh>
+            </group>}
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
             <mesh position={[0.09, 0.305 + cur * 0.028, 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
