@@ -88,7 +88,7 @@ const InspectArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const s
 const BallArm:React.FC<{time:number;breath:number;skin:string}>=({time,breath,skin})=>{const e=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},reach=e((time-.35)/1.8),grip=e((time-2.1)/1.15),lift=e((time-3.5)/2),shoulder=new THREE.Vector3(.315,.46,0),wrist=new THREE.Vector3(.37,.03,.03).lerp(new THREE.Vector3(.69,.04-breath,.13),reach).add(new THREE.Vector3(0,.27*lift,0)),elbow=shoulder.clone().lerp(wrist,.48).add(new THREE.Vector3(-.03,-.12,.04));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.88,r,d.length(),12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><sphereGeometry args={[.065,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.057)}<group position={wrist}><mesh position={[.04,0,0]} scale={[.085,.065,.038]}><sphereGeometry args={[1,18,12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>{[0,1,2,3].map(i=>{const x=.045+i*.032,y=.055+grip*.058,z=.025+i*.028;return <group key={i}><mesh position={[x,y,z]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.012,.040,5,10]}/><meshStandardMaterial color={skin}/></mesh></group>})}<mesh position={[.075,-.065-grip*.035,.065]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.016,.07,5,10]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
 const CareBone:React.FC<{a:THREE.Vector3;b:THREE.Vector3;r:number;color:string}>=({a,b,r,color})=>{const d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.9,r,d.length(),12]}/><meshStandardMaterial color={color} roughness={.85}/></mesh>};
 const CareTargetArm:React.FC<{skin:string;jacket:string;mode:number;time:number}>=({skin,jacket,mode,time})=>{
- const shoulder=new THREE.Vector3(.315,.46,0),elbow=new THREE.Vector3(.37,.22,.03),wrist=new THREE.Vector3(.27,.37,.10);
+ const shoulder=new THREE.Vector3(.315,.46,0),elbow=new THREE.Vector3(.37,.22,.03),wrist=new THREE.Vector3(.41,.37,.13);
  const cuff=elbow.clone().lerp(wrist,.24),forearmStart=elbow.clone().lerp(wrist,.29);
  return <group>
   <mesh position={shoulder}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color={jacket}/></mesh>
@@ -97,13 +97,16 @@ const CareTargetArm:React.FC<{skin:string;jacket:string;mode:number;time:number}
   <CareBone a={elbow} b={cuff} r={.069} color={jacket}/>
   <CareBone a={cuff.clone().lerp(elbow,.14)} b={forearmStart} r={.076} color="#146198"/>
   <CareBone a={forearmStart} b={wrist} r={.050} color={skin}/>
-  <mesh position={[.315,.295,.157]} scale={[.029,.019,.006]} rotation={[0,0,.38]}><sphereGeometry args={[1,16,10]}/><meshStandardMaterial color="#db8272" roughness={.9}/></mesh>
-  <mesh position={[.315,.295,.164]} scale={[.009,.007,.004]}><sphereGeometry args={[1,12,8]}/><meshStandardMaterial color="#b85e55"/></mesh>
-  <mesh position={wrist} scale={[.060,.051,.047]}><sphereGeometry args={[1,16,12]}/><meshStandardMaterial color={skin}/></mesh>
-  <mesh position={[.24,.41,.11]} rotation={[0,0,-1.0]}><capsuleGeometry args={[.017,.075,5,9]}/><meshStandardMaterial color={skin}/></mesh>
+  <mesh position={[.39,.295,.165]} scale={[.029,.019,.006]} rotation={[0,0,.38]}><sphereGeometry args={[1,16,10]}/><meshStandardMaterial color="#db8272" roughness={.9}/></mesh>
+  <mesh position={[.39,.295,.172]} scale={[.009,.007,.004]}><sphereGeometry args={[1,12,8]}/><meshStandardMaterial color="#b85e55"/></mesh>
+  <group position={wrist} rotation={[0,0,.20]}>
+   <mesh position={[0,.018,0]} scale={[.043,.050,.029]}><sphereGeometry args={[1,24,16]}/><meshStandardMaterial color={skin}/></mesh>
+   {[-.029,-.010,.010,.029].map((x,i)=>{const len=[.035,.047,.049,.039][i];return <group key={i} position={[x,.052,.004]} rotation={[0,0,(1.5-i)*.07]}><mesh position={[0,len*.28,0]}><capsuleGeometry args={[.009,len,6,12]}/><meshStandardMaterial color={skin}/></mesh></group>})}
+   <mesh position={[-.052,.017,.004]} rotation={[0,0,.90]}><capsuleGeometry args={[.012,.035,6,12]}/><meshStandardMaterial color={skin}/></mesh>
+  </group>
  </group>};
 const CareArm:React.FC<{mode:number;time:number;jacket:string;skin:string}>=({mode,time,jacket,skin})=>{
- const shoulder=new THREE.Vector3(-.315,.46,0),wave=mode===1?.025*Math.sin(time*7):0,reach=Math.min(1,Math.max(0,time/.95)),k=reach*reach*(3-2*reach),target=new THREE.Vector3(.255+wave,.30,.245),rest=new THREE.Vector3(-.32,.06,.13),wrist=rest.clone().lerp(target,k),elbow=shoulder.clone().lerp(wrist,.44).add(new THREE.Vector3(-.06,-.10,.30));
+ const shoulder=new THREE.Vector3(-.315,.46,0),wave=mode===1?.025*Math.sin(time*7):0,reach=Math.min(1,Math.max(0,time/.95)),k=reach*reach*(3-2*reach),target=new THREE.Vector3(.310+wave,.30,.245),rest=new THREE.Vector3(-.32,.06,.13),wrist=rest.clone().lerp(target,k),elbow=shoulder.clone().lerp(wrist,.44).add(new THREE.Vector3(-.06,-.10,.30));
  const sleeveEnd=elbow.clone().lerp(wrist,.87),cuffEnd=elbow.clone().lerp(wrist,.93);
  return <group><mesh position={shoulder}><sphereGeometry args={[.09,16,12]}/><meshStandardMaterial color={jacket}/></mesh><CareBone a={shoulder} b={elbow} r={.073} color={jacket}/><mesh position={elbow}><sphereGeometry args={[.070,16,12]}/><meshStandardMaterial color={jacket}/></mesh><CareBone a={elbow} b={sleeveEnd} r={.061} color={jacket}/><CareBone a={sleeveEnd} b={cuffEnd} r={.066} color="#146198"/>
  <group position={wrist}><mesh position={[.008,0,0]} scale={[.056,.043,.032]}><sphereGeometry args={[1,24,16]}/><meshStandardMaterial color={skin}/></mesh>
