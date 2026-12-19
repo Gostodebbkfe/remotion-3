@@ -539,10 +539,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <meshStandardMaterial color={jacketDark} roughness={0.88} />
               </mesh>
               {/* Mão + polegar */}
-              <mesh position={[0, -0.295, 0.01]} castShadow>
-                <sphereGeometry args={[0.062, 20, 14]} />
+              <mesh position={[0, -0.282, 0.01]} scale={[.049,.049,.035]} castShadow>
+                <sphereGeometry args={[1, 16, 12]} />
                 <meshStandardMaterial color={skin} roughness={0.85} />
               </mesh>
+              {[-.032,-.011,.011,.032].map((x,i)=><mesh key={i} position={[x,-.326-(i===1||i===2?.005:0),.013]}><capsuleGeometry args={[.009,.024,4,8]}/><meshStandardMaterial color={skin} roughness={.85}/></mesh>)}
               <mesh position={[-0.04, -0.28, 0.045]}>
                 <boxGeometry args={[0.028, 0.045, 0.03]} />
                 <meshStandardMaterial color={skinShade} roughness={0.85} />
@@ -571,10 +572,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <cylinderGeometry args={[0.062, 0.058, 0.05, 7]} />
                 <meshStandardMaterial color={jacketDark} roughness={0.88} />
               </mesh>
-              <mesh position={[0, -0.295, 0.01]} castShadow>
-                <sphereGeometry args={[0.062, 20, 14]} />
+              <mesh position={[0, -0.282, 0.01]} scale={[.049,.049,.035]} castShadow>
+                <sphereGeometry args={[1, 16, 12]} />
                 <meshStandardMaterial color={skin} roughness={0.85} />
               </mesh>
+              {[-.032,-.011,.011,.032].map((x,i)=><mesh key={i} position={[x,-.326-(i===1||i===2?.005:0),.013]}><capsuleGeometry args={[.009,.024,4,8]}/><meshStandardMaterial color={skin} roughness={.85}/></mesh>)}
               <mesh position={[0.04, -0.28, 0.045]}>
                 <boxGeometry args={[0.028, 0.045, 0.03]} />
                 <meshStandardMaterial color={skinShade} roughness={0.85} />
