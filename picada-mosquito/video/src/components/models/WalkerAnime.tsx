@@ -10,7 +10,14 @@ import { clamp, lerp } from "../../utils/animation";
 
 const RoundedGeom:React.FC<{size:[number,number,number];radius?:number}>=({size,radius=.025})=>{const geometry=useMemo(()=>new RoundedBoxGeometry(size[0],size[1],size[2],4,Math.min(radius,...size.map(x=>x/2-.0005))),[size[0],size[1],size[2],radius]);return <primitive object={geometry} attach="geometry"/>};
 
-const AnimeHair:React.FC=()=>{const shape=useMemo(()=>{const x=new THREE.Shape();x.moveTo(-.235,.335);x.bezierCurveTo(-.20,.45,.06,.47,.23,.35);x.bezierCurveTo(.24,.31,.23,.275,.208,.263);x.bezierCurveTo(.18,.29,.15,.307,.12,.313);x.bezierCurveTo(.125,.28,.11,.264,.088,.25);x.bezierCurveTo(.07,.278,.045,.30,.012,.31);x.bezierCurveTo(.005,.282,-.02,.26,-.04,.249);x.bezierCurveTo(-.07,.277,-.09,.29,-.12,.30);x.bezierCurveTo(-.135,.277,-.165,.264,-.18,.267);x.bezierCurveTo(-.19,.295,-.22,.303,-.235,.335);return x},[]);const strokes=useMemo(()=>[[[-.19,.35,.260],[-.15,.385,.260],[-.09,.4,.260],[-.035,.395,.260]],[[-.09,.42,.260],[-.025,.43,.260],[.055,.415,.260],[.105,.38,.260]],[[.02,.365,.262],[.07,.36,.262],[.11,.345,.262],[.145,.32,.262]],[[-.18,.325,.262],[-.145,.35,.262],[-.11,.36,.262],[-.075,.355,.262]]].map(points=>new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p as [number,number,number])))),[]);return <group><mesh position={[0,0,.246]}><shapeGeometry args={[shape,16]}/><meshBasicMaterial color="#2e2527" side={THREE.DoubleSide}/></mesh>{strokes.map((curve,i)=><mesh key={i}><tubeGeometry args={[curve,24,i===1?.0032:.002,6,false]}/><meshBasicMaterial color={i===1?'#77564d':'#654941'}/></mesh>)}</group>};
+const AnimeHair:React.FC=()=>{const curves=useMemo(()=>[
+ [[-.185,.345,.205],[-.15,.38,.205],[-.10,.395,.207],[-.055,.390,.207]],
+ [[-.150,.315,.223],[-.12,.348,.228],[-.08,.36,.232],[-.04,.355,.233]],
+ [[-.10,.405,.187],[-.05,.43,.192],[.005,.428,.193],[.055,.405,.195]],
+ [[-.045,.34,.227],[.00,.365,.235],[.05,.365,.231],[.085,.344,.226]],
+ [[.03,.40,.206],[.075,.402,.21],[.12,.385,.21],[.15,.36,.205]],
+ [[.09,.32,.225],[.13,.34,.225],[.17,.33,.218],[.185,.305,.21]],
+ ].map(p=>new THREE.CatmullRomCurve3(p.map(v=>new THREE.Vector3(...v as [number,number,number])))),[]);return <group>{curves.map((path,i)=><mesh key={i}><tubeGeometry args={[path,32,i===2?.0025:.0016,6,false]}/><meshBasicMaterial color={i===2?'#51413b':'#40332f'}/></mesh>)}</group>};
 
 export type WalkerVariant = "heroA" | "walkerB";
 
