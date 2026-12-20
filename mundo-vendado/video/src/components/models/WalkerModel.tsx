@@ -50,6 +50,7 @@ export type WalkerModelProps = {
   noBackpack?: boolean;
   gestureAmount?: number;
   tense?: boolean;
+  longBlondHair?: boolean;
 };
 
 const DEG = Math.PI / 180;
@@ -135,6 +136,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   gestureSide = "both",
   noBackpack = true,
   tense = false,
+  longBlondHair = false,
 }) => {
   if (scale <= 0.002) return null;
 
@@ -148,7 +150,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const shoe = isA ? PALETTE.walkerAShoe : "#3b82f6";
   const skin = isA ? PALETTE.walkerASkin : PALETTE.walkerBSkin;
   const skinShade = isA ? "#dfa87f" : "#c4845a";
-  const hair = isA ? PALETTE.walkerAHair : PALETTE.walkerBHair;
+  const hair = longBlondHair ? "#d8ad4b" : isA ? PALETTE.walkerAHair : PALETTE.walkerBHair;
   const pack = isA ? PALETTE.walkerAPack : PALETTE.walkerBPack;
   const packAccent = isA ? "#f4a261" : "#f8c815";
   const eyeIris = isA ? "#1e4b7a" : "#3b2417";
@@ -672,6 +674,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={hair} roughness={0.92} flatShading />
             </mesh>
 
+            {longBlondHair && <group><mesh position={[0,-.02,-.18]} scale={[1,.95,.45]}><dodecahedronGeometry args={[.32,0]}/><meshStandardMaterial color="#c99b3e" roughness={.94} flatShading/></mesh>{[-1,1].map(side=><group key={side}><mesh position={[side*.205,-.03,.02]} rotation={[0,0,side*.08]}><boxGeometry args={[.11,.48,.16]}/><meshStandardMaterial color="#e1b954" flatShading/></mesh><mesh position={[side*.17,-.24,-.12]} rotation={[0,0,-side*.09]}><boxGeometry args={[.12,.37,.13]}/><meshStandardMaterial color="#c99b3e" flatShading/></mesh></group>)}</group>}
             {isA ? (
               /* Topete + franja texturizada em 4 mechas para walkerA (herói do gancho) */
               <group>
@@ -692,7 +695,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                   <meshStandardMaterial color="#3c2e28" roughness={0.9} flatShading />
                 </mesh>
               </group>
-            ) : (
+            ) : longBlondHair ? null : (
               /* Gorro estilizado para walkerB (fácil distinção em s4!) */
               <group position={[0, 0.34, -0.01]} rotation={[-0.18, 0, 0]}>
                 <mesh castShadow>
