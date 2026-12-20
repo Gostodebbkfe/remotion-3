@@ -45,7 +45,9 @@ export type WalkerModelProps = {
   fridgeAction?: number;
   speech?: number;
   blindfold?: boolean;
-  gesture?: "cover" | "reach" | "listen";
+  gesture?: "cover" | "reach" | "listen" | "feel";
+  gestureSide?: "left" | "right" | "both";
+  noBackpack?: boolean;
   gestureAmount?: number;
   tense?: boolean;
 };
@@ -85,12 +87,18 @@ const WipeArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shou
 
 const InspectArm:React.FC<{amount:number;skin:string}>=({amount,skin})=>{const shoulder=new THREE.Vector3(.315,.46,0),elbow=new THREE.Vector3(.33,.18,0).lerp(new THREE.Vector3(.42,.34,.12),amount),wrist=new THREE.Vector3(.34,-.06,0).lerp(new THREE.Vector3(.45,.57,.16),amount);const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}><cylinderGeometry args={[r,r*.93,a.distanceTo(b),10]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.088,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.066)}<mesh position={elbow}><sphereGeometry args={[.06,10,8]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.05)}<group position={wrist}><mesh position={[0,.035,0]} scale={[.065,.07,.025]}><sphereGeometry args={[1,12,9]}/><meshStandardMaterial color={skin}/></mesh>{[-.037,-.012,.012,.037].map((x,i)=><mesh key={i} position={[x,.105+(i===1||i===2?.006:0),0]}><capsuleGeometry args={[.010,.037,4,8]}/><meshStandardMaterial color={skin}/></mesh>)}<mesh position={[-.065,.045,0]} rotation={[0,0,.8]}><capsuleGeometry args={[.012,.04,4,8]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
 const BallArm:React.FC<{time:number;breath:number;skin:string}>=({time,breath,skin})=>{const e=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},reach=e((time-.35)/1.8),grip=e((time-2.1)/1.15),lift=e((time-3.5)/2),shoulder=new THREE.Vector3(.315,.46,0),wrist=new THREE.Vector3(.37,.03,.03).lerp(new THREE.Vector3(.69,.04-breath,.13),reach).add(new THREE.Vector3(0,.27*lift,0)),elbow=shoulder.clone().lerp(wrist,.48).add(new THREE.Vector3(-.03,-.12,.04));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{let d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r*.88,r,d.length(),12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.09,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><sphereGeometry args={[.065,12,10]}/><meshStandardMaterial color={skin}/></mesh>{bone(elbow,wrist,.057)}<group position={wrist}><mesh position={[.04,0,0]} scale={[.085,.065,.038]}><sphereGeometry args={[1,18,12]}/><meshStandardMaterial color={skin} roughness={.8}/></mesh>{[0,1,2,3].map(i=>{const x=.045+i*.032,y=.055+grip*.058,z=.025+i*.028;return <group key={i}><mesh position={[x,y,z]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.012,.040,5,10]}/><meshStandardMaterial color={skin}/></mesh></group>})}<mesh position={[.075,-.065-grip*.035,.065]} rotation={[0,0,-1.05]}><capsuleGeometry args={[.016,.07,5,10]}/><meshStandardMaterial color={skin}/></mesh></group></group>};
+// Individually modelled fingers and mirrored thumbs, connected at the cuff.
+const RelaxedHand:React.FC<{skin:string;side:number}> = ({skin,side}) => <group position={[0,-.285,.01]}>
+ <mesh scale={[.054,.055,.033]}><sphereGeometry args={[1,10,8]}/><meshStandardMaterial color={skin} roughness={.86} flatShading/></mesh>
+ {[-.036,-.012,.012,.036].map((x,i)=><group key={i} position={[x,-.049,0]}><mesh position={[0,-.018,0]}><capsuleGeometry args={[.010,.028,3,7]}/><meshStandardMaterial color={skin} roughness={.88} flatShading/></mesh><mesh position={[0,-.042,.002]}><sphereGeometry args={[.010,7,5]}/><meshStandardMaterial color={skin} roughness={.88} flatShading/></mesh></group>)}
+ <mesh position={[-side*.053,-.008,.017]} rotation={[0,0,-side*.6]}><capsuleGeometry args={[.012,.040,3,7]}/><meshStandardMaterial color={skin} roughness={.88} flatShading/></mesh>
+ </group>;
 // Articulated, sleeved arms: the wrist follows the pose and fingers stay connected.
-const StoryArm:React.FC<{side:number; pose:"cover"|"reach"|"listen"; amount:number; jacket:string; skin:string}>=({side,pose,amount,jacket,skin})=>{
+const StoryArm:React.FC<{side:number; pose:"cover"|"reach"|"listen"|"feel"; amount:number; jacket:string; skin:string}>=({side,pose,amount,jacket,skin})=>{
  const a=Math.max(0,Math.min(1,amount));
  const shoulder=new THREE.Vector3(side*.315,.46,0);
  const rest=new THREE.Vector3(side*.35,-.06,.05);
- const goal=pose==='cover'?new THREE.Vector3(side*.11,.86,.31):pose==='listen'?new THREE.Vector3(side*.26,.83,.10):new THREE.Vector3(side*.65,.27,.16);
+ const goal=pose==='cover'?new THREE.Vector3(side*.11,.86,.31):pose==='listen'?new THREE.Vector3(side*.26,.83,.10):pose==='feel'?new THREE.Vector3(side*.22,.36,.47):new THREE.Vector3(side*.65,.27,.16);
  const wrist=rest.clone().lerp(goal,a);
  const elbow=shoulder.clone().lerp(wrist,.5).add(new THREE.Vector3(side*.07,-.09,.06));
  const bone=(p:THREE.Vector3,q:THREE.Vector3,r:number)=>{const d=q.clone().sub(p);return <mesh position={p.clone().add(q).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r,r*.9,d.length(),7]}/><meshStandardMaterial color={jacket} roughness={.9} flatShading/></mesh>};
@@ -124,6 +132,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   blindfold = true,
   gesture,
   gestureAmount = 0,
+  gestureSide = "both",
+  noBackpack = true,
   tense = false,
 }) => {
   if (scale <= 0.002) return null;
@@ -412,6 +422,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             </mesh>
           )}
 
+          {!noBackpack && <>
           {/* ==================== MOCHILA DETALHADA ==================== */}
           <group position={[0, 0.3, -0.23]}>
             {/* Corpo principal */}
@@ -478,10 +489,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               </mesh>
             </group>
           ))}
+          </>}
 
           </>}
           {/* ==================== BRAÇO ESQUERDO ==================== */}
-          {gesture ? <StoryArm side={1} pose={gesture} amount={gestureAmount} jacket={jacket} skin={skin}/> : ballAction >= 0 ? <BallArm time={ballAction} breath={breath} skin={skin}/> : inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
+          {gesture && gestureSide !== "right" ? <StoryArm side={1} pose={gesture} amount={gestureAmount} jacket={jacket} skin={skin}/> : ballAction >= 0 ? <BallArm time={ballAction} breath={breath} skin={skin}/> : inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
             {/* The ice-holding arm is attached at the original shoulder. */}
             <mesh position={[0,0,0]}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
             <mesh position={[.095,-.055,0]} rotation={[0,0,-2.10]}><cylinderGeometry args={[.074,.066,.23,7]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
@@ -513,22 +525,14 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <cylinderGeometry args={[0.062, 0.058, 0.05, 7]} />
                 <meshStandardMaterial color={jacketDark} roughness={0.88} flatShading />
               </mesh>
-              {/* Mão + polegar */}
-              <mesh position={[0, -0.295, 0.01]} castShadow>
-                <dodecahedronGeometry args={[0.062, 0]} />
-                <meshStandardMaterial color={skin} roughness={0.85} flatShading />
-              </mesh>
-              <mesh position={[-0.04, -0.28, 0.045]}>
-                <boxGeometry args={[0.028, 0.045, 0.03]} />
-                <meshStandardMaterial color={skinShade} roughness={0.85} flatShading />
-              </mesh>
+              <RelaxedHand skin={skin} side={1}/>
             </group>
           </group>
 
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          {gesture ? <StoryArm side={-1} pose={gesture} amount={gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {gesture && gestureSide !== "left" ? <StoryArm side={-1} pose={gesture} amount={gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <dodecahedronGeometry args={[0.092, 0]} />
               <meshStandardMaterial color={jacket} roughness={0.84} flatShading />
@@ -546,14 +550,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 <cylinderGeometry args={[0.062, 0.058, 0.05, 7]} />
                 <meshStandardMaterial color={jacketDark} roughness={0.88} flatShading />
               </mesh>
-              <mesh position={[0, -0.295, 0.01]} castShadow>
-                <dodecahedronGeometry args={[0.062, 0]} />
-                <meshStandardMaterial color={skin} roughness={0.85} flatShading />
-              </mesh>
-              <mesh position={[0.04, -0.28, 0.045]}>
-                <boxGeometry args={[0.028, 0.045, 0.03]} />
-                <meshStandardMaterial color={skinShade} roughness={0.85} flatShading />
-              </mesh>
+              <RelaxedHand skin={skin} side={-1}/>
             </group>
           </group>
 

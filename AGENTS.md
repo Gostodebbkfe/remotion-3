@@ -11,3 +11,5 @@ O usuário aprovou o estilo **low poly** e pediu que ele e as demais melhorias a
 - Não incorporar conteúdo ou referências aprendidas do vídeo rejeitado sobre sobressalto ao dormir. Não substituir o estilo aprovado por cel shading, anime ou outro teste sem novo pedido.
 
 Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos sem solicitação.
+
+- Manter Téo sem mochila; dar atenção especial à qualidade da animação e às mãos articuladas, com quatro dedos e polegar, posição natural e contato convincente com objetos.
