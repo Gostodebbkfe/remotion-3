@@ -47,6 +47,8 @@ export type WalkerModelProps = {
   blindfold?: boolean;
   gesture?: "cover" | "reach" | "listen" | "feel";
   gestureSide?: "left" | "right" | "both";
+  otherRightGesture?: "cover" | "reach" | "listen" | "feel";
+  otherRightAmount?: number;
   noBackpack?: boolean;
   gestureAmount?: number;
   tense?: boolean;
@@ -134,6 +136,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   gesture,
   gestureAmount = 0,
   gestureSide = "both",
+  otherRightGesture,
+  otherRightAmount = 0,
   noBackpack = true,
   tense = false,
   longBlondHair = false,
@@ -534,7 +538,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          {gesture && gestureSide !== "left" ? <StoryArm side={-1} pose={gesture} amount={gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {otherRightGesture || (gesture && gestureSide !== "left") ? <StoryArm side={-1} pose={otherRightGesture ?? gesture!} amount={otherRightGesture ? otherRightAmount : gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <dodecahedronGeometry args={[0.092, 0]} />
               <meshStandardMaterial color={jacket} roughness={0.84} flatShading />
