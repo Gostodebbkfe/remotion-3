@@ -13,6 +13,7 @@ const Camera:React.FC<{t:number}>=({t})=>{const camera=useThree(s=>s.camera);let
  else if(t>=64.2&&t<66.7){x=1.32;y=1.56;z=2.35;tx=1.32;ty=1.0;tz=-.83;}
  else if(t>=59&&t<62){x=1.32;y=1.75;z=3.05;tx=1.32;ty=1.0;tz=-.8;}
  else if(t>=30&&t<41){const k=e(t,30,39);x=-1.65+1.45*k;y=1.9;z=5.8;tx=-1.65+1.45*k;ty=1.25;}
+ else if(t>=69.7){x=-.45;y=1.85;z=9.0;tx=-.45;ty=1.3;}
  else if(t>=46){x=-.1;y=1.85;z=6.0;tx=.08;ty=1.25;}
  camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);camera.updateProjectionMatrix();return null;};
 const Light:React.FC=()=><><color attach="background" args={['#18242a']}/><ambientLight intensity={1.12} color="#aebfbd"/><directionalLight position={[3,6,5]} intensity={1.85} color="#ffe2a8"/><pointLight position={[-2,2,1]} intensity={7} color="#d6a15d" distance={6}/></>;
@@ -20,8 +21,10 @@ const Bird:React.FC<{x:number,t:number,i:number}>=({x,t,i})=>{const panic=i===1?
 const Room:React.FC<{t:number;frame:number}>=({t,frame})=>{
  const walk=e(t,30.5,39),retreat=e(t,69.7,73),speaking=(t>=1&&t<5.1)||(t>=11&&t<16.5)||(t>=22&&t<26.3)||(t>=48&&t<51.1)||(t>=62&&t<63.7);
  const liaSpeaking=(t>=6.8&&t<10)||(t>=18&&t<20.7)||(t>=27&&t<30.3)||(t>=52&&t<55.8);
+ const blue=e(t,69.7,71.4)*(1-e(t,75.3,76));
+ const blueX=-.35-1.35*e(t,69.7,72.8);
  const moving=t>=30.5&&t<39||t>=69.7&&t<73;
- return <><Light/><Box p={[0,-.09,0]} s={[12,.18,12]} c="#544e3e"/><Box p={[0,2.5,-2.6]} s={[9,5,.2]} c="#444b42"/><Box p={[-3.5,2.5,0]} s={[.2,5,5]} c="#3d4740"/>
+ return <><Light/>{blue>0&&<><pointLight position={[blueX,1.8,-1.75]} color="#168cff" intensity={blue*28} distance={5} decay={2}/><pointLight position={[-1.8,.22,-1.95]} color="#006cff" intensity={blue*8} distance={3}/><mesh position={[-2.37,2,-2.17]}><boxGeometry args={[.035,3.05,.025]}/><meshBasicMaterial color="#52c4ff" transparent opacity={blue*.9} toneMapped={false}/></mesh><mesh position={[-1.23,2,-2.17]}><boxGeometry args={[.035,3.05,.025]}/><meshBasicMaterial color="#52c4ff" transparent opacity={blue*.9} toneMapped={false}/></mesh><mesh position={[-1.8,3.55,-2.17]}><boxGeometry args={[1.17,.035,.025]}/><meshBasicMaterial color="#52c4ff" transparent opacity={blue*.9} toneMapped={false}/></mesh></>}<Box p={[0,-.09,0]} s={[12,.18,12]} c="#544e3e"/><Box p={[0,2.5,-2.6]} s={[9,5,.2]} c="#444b42"/><Box p={[-3.5,2.5,0]} s={[.2,5,5]} c="#3d4740"/>
  <Box p={[1.65,2.25,-2.46]} s={[1.65,2.1,.08]} c="#aab8a3"/><Box p={[1.65,2.25,-2.37]} s={[1.42,1.87,.05]} c="#263c3a"/>{[1.5,1.9,2.3,2.7,3.1].map((v,i)=><Box key={i} p={[1.65,v,-2.28]} s={[1.85,.16,.1]} c={i%2?'#72563c':'#604a36'} r={[0,0,i%2?.1:-.08]}/>)}
  <Box p={[-1.8,2,-2.4]} s={[1.3,3.5,.14]} c="#262e2c"/><Box p={[-1.8,2,-2.28]} s={[1.08,3.2,.1]} c="#66513b"/><Box p={[-1.44,1.5,-2.18]} s={[.09,.09,.08]} c="#b4955d"/>
  <Box p={[1.36,.52,-.9]} s={[1.8,.14,.8]} c="#72563d"/><Box p={[.66,.23,-.9]} s={[.12,.5,.66]} c="#514032"/><Box p={[2.07,.23,-.9]} s={[.12,.5,.66]} c="#514032"/>
