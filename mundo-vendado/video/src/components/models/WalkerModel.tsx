@@ -45,9 +45,9 @@ export type WalkerModelProps = {
   fridgeAction?: number;
   speech?: number;
   blindfold?: boolean;
-  gesture?: "cover" | "reach" | "listen" | "feel";
+  gesture?: "cover" | "reach" | "listen" | "feel" | "mouth";
   gestureSide?: "left" | "right" | "both";
-  otherRightGesture?: "cover" | "reach" | "listen" | "feel";
+  otherRightGesture?: "cover" | "reach" | "listen" | "feel" | "mouth";
   otherRightAmount?: number;
   noBackpack?: boolean;
   gestureAmount?: number;
@@ -97,11 +97,11 @@ const RelaxedHand:React.FC<{skin:string;side:number}> = ({skin,side}) => <group 
  <mesh position={[-side*.053,-.008,.017]} rotation={[0,0,-side*.6]}><capsuleGeometry args={[.012,.040,3,7]}/><meshStandardMaterial color={skin} roughness={.88} flatShading/></mesh>
  </group>;
 // Articulated, sleeved arms: the wrist follows the pose and fingers stay connected.
-const StoryArm:React.FC<{side:number; pose:"cover"|"reach"|"listen"|"feel"; amount:number; jacket:string; skin:string}>=({side,pose,amount,jacket,skin})=>{
+const StoryArm:React.FC<{side:number; pose:"cover"|"reach"|"listen"|"feel"|"mouth"; amount:number; jacket:string; skin:string}>=({side,pose,amount,jacket,skin})=>{
  const a=Math.max(0,Math.min(1,amount));
  const shoulder=new THREE.Vector3(side*.315,.46,0);
  const rest=new THREE.Vector3(side*.35,-.06,.05);
- const goal=pose==='cover'?new THREE.Vector3(side*.11,.86,.31):pose==='listen'?new THREE.Vector3(side*.26,.83,.10):pose==='feel'?new THREE.Vector3(side*.22,.36,.47):new THREE.Vector3(side*.65,.27,.16);
+ const goal=pose==='mouth'?new THREE.Vector3(side*.10,.68,.35):pose==='cover'?new THREE.Vector3(side*.11,.86,.31):pose==='listen'?new THREE.Vector3(side*.26,.83,.10):pose==='feel'?new THREE.Vector3(side*.22,.36,.47):new THREE.Vector3(side*.65,.27,.16);
  const wrist=rest.clone().lerp(goal,a);
  const elbow=shoulder.clone().lerp(wrist,.5).add(new THREE.Vector3(side*.07,-.09,.06));
  const bone=(p:THREE.Vector3,q:THREE.Vector3,r:number)=>{const d=q.clone().sub(p);return <mesh position={p.clone().add(q).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r,r*.9,d.length(),7]}/><meshStandardMaterial color={jacket} roughness={.9} flatShading/></mesh>};
