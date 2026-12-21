@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "TEMAS VARIADOS"
+  },
+  "intro": {
+    "frames": 148,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "CASA",
+          "text": "QUANTAS PESSOAS FORMAM UMA DUPLA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "1"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas pessoas formam uma dupla?"
+        },
+        {
+          "category": "CORPO",
+          "text": "QUAL É A COR DO SANGUE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AZUL"
+            },
+            {
+              "key": "B",
+              "text": "VERDE"
+            },
+            {
+              "key": "C",
+              "text": "VERMELHO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é a cor do sangue?"
+        },
+        {
+          "category": "BRINQUEDO",
+          "text": "QUANTAS CORES TEM UM CUBO MÁGICO COMUM?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "6"
+            },
+            {
+              "key": "C",
+              "text": "8"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas cores tem um cubo mágico comum?"
+        },
+        {
+          "category": "FRUTAS",
+          "text": "QUAL DESTAS FRUTAS TEM A SEMENTE POR FORA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MAÇÃ"
+            },
+            {
+              "key": "B",
+              "text": "MORANGO"
+            },
+            {
+              "key": "C",
+              "text": "PERA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual destas frutas tem a semente por fora?"
+        },
+        {
+          "category": "TRANSPORTE",
+          "text": "QUANTAS RODAS TEM UM PATINETE COMUM?",
+          "options": [
+            {
+              "key": "A",
+              "text": "2"
+            },
+            {
+              "key": "B",
+              "text": "4"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quantas rodas tem um patinete comum?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "MUNDO",
+          "text": "QUAL É A CAPITAL DO JAPÃO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "TÓQUIO"
+            },
+            {
+              "key": "B",
+              "text": "PEQUIM"
+            },
+            {
+              "key": "C",
+              "text": "SEUL"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a capital do Japão?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL RIO ATRAVESSA O EGITO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "NILO"
+            },
+            {
+              "key": "B",
+              "text": "AMAZONAS"
+            },
+            {
+              "key": "C",
+              "text": "DANÚBIO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual rio atravessa o Egito?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUEM FOI O PRIMEIRO HOMEM A IR AO ESPAÇO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "NEIL ARMSTRONG"
+            },
+            {
+              "key": "B",
+              "text": "YURI GAGARIN"
+            },
+            {
+              "key": "C",
+              "text": "BUZZ ALDRIN"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quem foi o primeiro homem a ir ao espaço?"
+        },
+        {
+          "category": "ARTE",
+          "text": "QUEM PINTOU O QUADRO O GRITO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "VAN GOGH"
+            },
+            {
+              "key": "B",
+              "text": "PICASSO"
+            },
+            {
+              "key": "C",
+              "text": "EDVARD MUNCH"
+            }
+          ],
+          "answer": "C",
+          "vo": "Quem pintou o quadro O Grito?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUEM ESCREVEU A ORIGEM DAS ESPÉCIES?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CHARLES DARWIN"
+            },
+            {
+              "key": "B",
+              "text": "LAMARCK"
+            },
+            {
+              "key": "C",
+              "text": "NEWTON"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem escreveu A Origem das Espécies?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 115,
+      "cardIn": 7,
+      "timerFrames": 90,
+      "timerSeconds": 3.0,
+      "tickEvery": 30,
+      "questions": [
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL PLANETA É CHAMADO DE ESTRELA D'ALVA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "MARTE"
+            },
+            {
+              "key": "B",
+              "text": "VÊNUS"
+            },
+            {
+              "key": "C",
+              "text": "JÚPITER"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual planeta é chamado de Estrela d'Alva?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL ELEMENTO É O MAIS ABUNDANTE NO CORPO HUMANO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "OXIGÊNIO"
+            },
+            {
+              "key": "B",
+              "text": "CARBONO"
+            },
+            {
+              "key": "C",
+              "text": "FERRO"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual elemento é o mais abundante no corpo humano?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL É A VELOCIDADE APROXIMADA DA LUZ?",
+          "options": [
+            {
+              "key": "A",
+              "text": "300 KM POR SEGUNDO"
+            },
+            {
+              "key": "B",
+              "text": "3 MIL KM POR SEGUNDO"
+            },
+            {
+              "key": "C",
+              "text": "300 MIL KM POR SEGUNDO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é a velocidade aproximada da luz?"
+        },
+        {
+          "category": "QUÍMICA",
+          "text": "QUAL GÁS NOBRE É USADO EM BALÕES DE FESTA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "NEÔNIO"
+            },
+            {
+              "key": "B",
+              "text": "HÉLIO"
+            },
+            {
+              "key": "C",
+              "text": "ARGÔNIO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual gás nobre é usado em balões de festa?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL ANIMAL É O SÍMBOLO DA AUSTRÁLIA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CANGURU"
+            },
+            {
+              "key": "B",
+              "text": "COALA"
+            },
+            {
+              "key": "C",
+              "text": "EMU"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual animal é o símbolo da Austrália?"
+        }
+      ],
+      "transition": {
+        "frames": 78,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 116,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}

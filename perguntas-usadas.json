@@ -14,6 +14,7 @@
     "quiz-curiosidade-geral": "Quiz Curiosidade · Temas Variados (vol. 3)",
     "quiz-curiosidade-geral-2": "Quiz Curiosidade · Temas Variados (vol. 4)",
     "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
+    "quiz-curiosidade-geral-4": "Quiz Curiosidade · Temas Variados (vol. 6)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -144,6 +145,13 @@
       ]
     },
     {
+      "pergunta": "QUAL ANIMAL É O SÍMBOLO DA AUSTRÁLIA?",
+      "chave": "qual animal e o simbolo da australia",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUAL ANIMAL FAZ AU AU?",
       "chave": "qual animal faz au au",
       "videos": [
@@ -198,6 +206,13 @@
       "chave": "qual destas frutas e vermelha por dentro",
       "videos": [
         "quiz-curiosidade-geral-2"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTAS FRUTAS TEM A SEMENTE POR FORA?",
+      "chave": "qual destas frutas tem a semente por fora",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -285,6 +300,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É A CAPITAL DO JAPÃO?",
+      "chave": "qual e a capital do japao",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUAL É A COR DA BANANA MADURA?",
       "chave": "qual e a cor da banana madura",
       "videos": [
@@ -304,6 +326,13 @@
       "chave": "qual e a cor do ceu em um dia limpo",
       "videos": [
         "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A COR DO SANGUE?",
+      "chave": "qual e a cor do sangue",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -374,6 +403,13 @@
       "chave": "qual e a unidade de medida de energia na comida",
       "videos": [
         "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
+      "pergunta": "QUAL É A VELOCIDADE APROXIMADA DA LUZ?",
+      "chave": "qual e a velocidade aproximada da luz",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -553,6 +589,13 @@
       ]
     },
     {
+      "pergunta": "QUAL ELEMENTO É O MAIS ABUNDANTE NO CORPO HUMANO?",
+      "chave": "qual elemento e o mais abundante no corpo humano",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUAL EMPRESA CRIOU O WINDOWS?",
       "chave": "qual empresa criou o windows",
       "videos": [
@@ -592,6 +635,13 @@
       "chave": "qual gas e o mais abundante no ar",
       "videos": [
         "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL GÁS NOBRE É USADO EM BALÕES DE FESTA?",
+      "chave": "qual gas nobre e usado em baloes de festa",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -700,6 +750,13 @@
       ]
     },
     {
+      "pergunta": "QUAL PLANETA É CHAMADO DE ESTRELA D'ALVA?",
+      "chave": "qual planeta e chamado de estrela d alva",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUAL PLANETA É CONHECIDO COMO PLANETA VERMELHO?",
       "chave": "qual planeta e conhecido como planeta vermelho",
       "videos": [
@@ -733,6 +790,13 @@
       "chave": "qual planeta tem os aneis mais visiveis",
       "videos": [
         "quiz-curiosidade-geral-3"
+      ]
+    },
+    {
+      "pergunta": "QUAL RIO ATRAVESSA O EGITO?",
+      "chave": "qual rio atravessa o egito",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -782,6 +846,13 @@
       "chave": "quantas cores tem o semaforo",
       "videos": [
         "quiz-curiosidade-bobas"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS CORES TEM UM CUBO MÁGICO COMUM?",
+      "chave": "quantas cores tem um cubo magico comum",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -877,10 +948,24 @@
       ]
     },
     {
+      "pergunta": "QUANTAS PESSOAS FORMAM UMA DUPLA?",
+      "chave": "quantas pessoas formam uma dupla",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUANTAS RODAS TEM UM CARRO?",
       "chave": "quantas rodas tem um carro",
       "videos": [
         "quiz-do-senku-2"
+      ]
+    },
+    {
+      "pergunta": "QUANTAS RODAS TEM UM PATINETE COMUM?",
+      "chave": "quantas rodas tem um patinete comum",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
@@ -1181,6 +1266,13 @@
       ]
     },
     {
+      "pergunta": "QUEM ESCREVEU A ORIGEM DAS ESPÉCIES?",
+      "chave": "quem escreveu a origem das especies",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUEM ESCREVEU DOM CASMURRO?",
       "chave": "quem escreveu dom casmurro",
       "videos": [
@@ -1195,6 +1287,13 @@
       ]
     },
     {
+      "pergunta": "QUEM FOI O PRIMEIRO HOMEM A IR AO ESPAÇO?",
+      "chave": "quem foi o primeiro homem a ir ao espaco",
+      "videos": [
+        "quiz-curiosidade-geral-4"
+      ]
+    },
+    {
       "pergunta": "QUEM INVENTOU A LÂMPADA ELÉTRICA?",
       "chave": "quem inventou a lampada eletrica",
       "videos": [
@@ -1206,6 +1305,13 @@
       "chave": "quem pintou a mona lisa",
       "videos": [
         "quiz-curiosidade-variados"
+      ]
+    },
+    {
+      "pergunta": "QUEM PINTOU O QUADRO O GRITO?",
+      "chave": "quem pintou o quadro o grito",
+      "videos": [
+        "quiz-curiosidade-geral-4"
       ]
     },
     {
