@@ -53,6 +53,7 @@ export type WalkerModelProps = {
   gestureAmount?: number;
   tense?: boolean;
   longBlondHair?: boolean;
+  sitAmount?: number;
 };
 
 const DEG = Math.PI / 180;
@@ -141,6 +142,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   noBackpack = true,
   tense = false,
   longBlondHair = false,
+  sitAmount = 0,
 }) => {
   if (scale <= 0.002) return null;
 
@@ -163,10 +165,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const amp = clamp(walkAmp, 0, 1.25);
 
   // Ciclo articulado de caminhada (quadril, joelho, ombro, cotovelo, bob vertical)
-  const strideL = Math.sin(walkPhase) * 0.58 * amp;
-  const strideR = -strideL;
-  const kneeL = Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp;
-  const kneeR = Math.max(0, Math.cos(walkPhase)) * 0.52 * amp;
+  const sit = clamp(sitAmount, 0, 1);
+  const strideL = lerp(Math.sin(walkPhase) * 0.58 * amp, -1.35, sit);
+  const strideR = lerp(-Math.sin(walkPhase) * 0.58 * amp, -1.35, sit);
+  const kneeL = lerp(Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit);
+  const kneeR = lerp(Math.max(0, Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit);
   const bob = Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
   const breath = Math.sin(frame * 0.09) * 0.012 + yawn * .018;
   const torsoTwist = Math.sin(walkPhase) * 0.08 * amp;
@@ -202,7 +205,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
       </mesh>}
 
       {/* Raiz do corpo com bob da caminhada */}
-      <group position={[0, bob, 0]}>
+      <group position={[0, bob - .57 * sit, 0]}>
         {/* ==================== PERNA ESQUERDA ==================== */}
         <group position={[stanceX, 0.78, 0]} rotation={[strideL, 0, lerp(0, 0.04, cur)]}>
           {/* Coxa */}
