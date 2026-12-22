@@ -13,4 +13,23 @@ for i,(name,lines) in enumerate(parts):
  bounds.append(dur-.03)
  for j,line in enumerate(lines):caps.append({'start':round(cursor+bounds[j],2),'end':round(cursor+bounds[j+1]-.02,2),'text':line})
  chunks.append(x);cursor+=dur
-chunks.append(np.zeros(int(.6*sr),dtype='float32'));mix=np.concatenate(chunks);frames=int(np.ceil(len(mix)/800));mix=np.pad(mix,(0,frames*800-len(mix)));speech=[round(float(np.clip((np.sqrt(np.mean(mix[i*800:(i+1)*800]**2))-.013)*7,0,1)),3) for i in range(frames)];noise=sosfilt(butter(4,130,fs=sr,output='sos'),np.random.default_rng(123).normal(0,1,int(sr*1.65)));noise=noise/max(abs(noise));env=np.sin(np.linspace(0,np.pi,len(noise)))**1.2;start=int(sr*20);mix[start:start+len(noise)]=np.clip(mix[start:start+len(noise)]+.08*noise*env,-.98,.98);n0=int(.75*sr);small=noise[:n0]*np.sin(np.linspace(0,np.pi,n0))**1.2;mix[int(3*sr):int(3*sr)+n0]+=small*.055;sf.write(p/'video/public/audio/master.wav',mix,sr,subtype='PCM_16');(p/'video/src/data.json').write_text(json.dumps({'caps':caps,'sections':sections,'frames':frames,'speech':speech},ensure_ascii=False,indent=2));print('duration',frames/30);print('\n'.join(f"{i:2d} {c['start']:5.2f} {c['text']}" for i,c in enumerate(caps)))
+chunks.append(np.zeros(int(.6*sr),dtype='float32'))
+mix=np.concatenate(chunks)
+frames=int(np.ceil(len(mix)/800))
+mix=np.pad(mix,(0,frames*800-len(mix)))
+# Lip movement follows narration, not the added sound effect.
+speech=[round(float(np.clip((np.sqrt(np.mean(mix[i*800:(i+1)*800]**2))-.013)*7,0,1)),3) for i in range(frames)]
+# Deterministic layered low-frequency rumble and soft transient for an audible thunder effect.
+rng=np.random.default_rng(123)
+n=int(sr*2.1);times=np.arange(n)/sr
+bass=sosfilt(butter(4,[38,175],btype='bandpass',fs=sr,output='sos'),rng.normal(0,1,n))
+crackle=sosfilt(butter(3,[180,1000],btype='bandpass',fs=sr,output='sos'),rng.normal(0,1,n))
+bass/=max(abs(bass));crackle/=max(abs(crackle))
+envelope=(1-np.exp(-times*15))*np.exp(-times*1.5)*(0.7+0.3*np.sin(times*8)**2)
+thunder=(.19*bass+.075*crackle*np.exp(-times*5))*envelope
+for at,gain in [(3.0,.48),(caps[7]['start']+.35,1.0),(caps[14]['start']+.4,.65)]:
+ start=int(sr*at);end=min(len(mix),start+len(thunder));mix[start:end]=np.clip(mix[start:end]+gain*thunder[:end-start],-.98,.98)
+sf.write(p/'video/public/audio/master.wav',mix,sr,subtype='PCM_16')
+(p/'video/src/data.json').write_text(json.dumps({'caps':caps,'sections':sections,'frames':frames,'speech':speech},ensure_ascii=False,indent=2))
+print('duration',frames/30)
+print('\n'.join(f"{i:2d} {c['start']:5.2f} {c['text']}" for i,c in enumerate(caps)))
