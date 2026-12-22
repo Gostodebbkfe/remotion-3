@@ -1,180 +1,300 @@
 {
   "caps": [
     {
-      "start": 0.22,
-      "end": 2.12,
+      "start": 4.22,
+      "end": 6.12,
       "text": "Por que a gente vê o relâmpago"
     },
     {
-      "start": 2.14,
-      "end": 3.84,
+      "start": 6.14,
+      "end": 7.84,
       "text": "antes de ouvir o trovão?"
     },
     {
-      "start": 3.86,
-      "end": 6.87,
+      "start": 7.86,
+      "end": 10.87,
       "text": "Será que a tempestade tem um botão de atraso?"
     },
     {
-      "start": 7.12,
-      "end": 9.74,
+      "start": 11.12,
+      "end": 13.74,
       "text": "Téo observa uma tempestade"
     },
     {
-      "start": 9.76,
-      "end": 11.7,
+      "start": 13.76,
+      "end": 15.7,
       "text": "de um lugar fechado e seguro."
     },
     {
-      "start": 11.72,
-      "end": 14.58,
+      "start": 15.72,
+      "end": 18.58,
       "text": "De repente, um clarão risca o céu!"
     },
     {
-      "start": 14.6,
-      "end": 17.4,
+      "start": 18.6,
+      "end": 21.4,
       "text": "Alguns segundos depois... bum!"
     },
     {
-      "start": 17.42,
-      "end": 18.48,
+      "start": 21.42,
+      "end": 22.48,
       "text": "Chega o trovão."
     },
     {
-      "start": 18.5,
-      "end": 22.17,
+      "start": 22.5,
+      "end": 26.17,
       "text": "Mas os dois nasceram praticamente juntos."
     },
     {
-      "start": 22.42,
-      "end": 24.38,
+      "start": 26.42,
+      "end": 28.38,
       "text": "O raio aquece o ar ao seu redor"
     },
     {
-      "start": 24.4,
-      "end": 26.06,
+      "start": 28.4,
+      "end": 30.06,
       "text": "de forma muito rápida."
     },
     {
-      "start": 26.08,
-      "end": 28.06,
+      "start": 30.08,
+      "end": 32.06,
       "text": "Esse ar se expande bruscamente,"
     },
     {
-      "start": 28.08,
-      "end": 30.54,
+      "start": 32.08,
+      "end": 34.54,
       "text": "produzindo uma onda de choque"
     },
     {
-      "start": 30.56,
-      "end": 33.34,
+      "start": 34.56,
+      "end": 37.34,
       "text": "que se propaga e chega aos nossos ouvidos"
     },
     {
-      "start": 33.36,
-      "end": 34.36,
+      "start": 37.36,
+      "end": 38.36,
       "text": "como trovão."
     },
     {
-      "start": 34.38,
-      "end": 35.76,
+      "start": 38.38,
+      "end": 39.76,
       "text": "Já o relâmpago é a luz"
     },
     {
-      "start": 35.78,
-      "end": 38.27,
+      "start": 39.78,
+      "end": 42.27,
       "text": "produzida pela descarga elétrica."
     },
     {
-      "start": 38.52,
-      "end": 40.28,
+      "start": 42.52,
+      "end": 44.28,
       "text": "A luz viaja tão rápido"
     },
     {
-      "start": 40.3,
-      "end": 41.54,
+      "start": 44.3,
+      "end": 45.54,
       "text": "que, nessa distância,"
     },
     {
-      "start": 41.56,
-      "end": 44.02,
+      "start": 45.56,
+      "end": 48.02,
       "text": "parece chegar na mesma hora."
     },
     {
-      "start": 44.04,
-      "end": 45.32,
+      "start": 48.04,
+      "end": 49.32,
       "text": "O som também é veloz,"
     },
     {
-      "start": 45.34,
-      "end": 48.28,
+      "start": 49.34,
+      "end": 52.28,
       "text": "mas viaja pelo ar muito mais devagar."
     },
     {
-      "start": 48.3,
-      "end": 50.44,
+      "start": 52.3,
+      "end": 54.44,
       "text": "Por isso ele precisa de mais tempo"
     },
     {
-      "start": 50.46,
-      "end": 52.05,
+      "start": 54.46,
+      "end": 56.05,
       "text": "para chegar até Téo."
     },
     {
-      "start": 52.3,
-      "end": 55.26,
+      "start": 56.3,
+      "end": 59.26,
       "text": "Quanto mais distante estiver a descarga,"
     },
     {
-      "start": 55.28,
-      "end": 57.54,
+      "start": 59.28,
+      "end": 61.54,
       "text": "maior costuma ser o intervalo"
     },
     {
-      "start": 57.56,
-      "end": 59.72,
+      "start": 61.56,
+      "end": 63.72,
       "text": "entre o clarão e o trovão."
     },
     {
-      "start": 59.74,
-      "end": 60.86,
+      "start": 63.74,
+      "end": 64.86,
       "text": "Viu? Não é que o trovão"
     },
     {
-      "start": 60.88,
-      "end": 62.46,
+      "start": 64.88,
+      "end": 66.46,
       "text": "tenha saído atrasado:"
     },
     {
-      "start": 62.48,
-      "end": 64.8,
+      "start": 66.48,
+      "end": 68.8,
       "text": "é a luz que ganhou a corrida!"
     },
     {
-      "start": 64.82,
-      "end": 66.08,
+      "start": 68.82,
+      "end": 70.08,
       "text": "Se ouvir um trovão,"
     },
     {
-      "start": 66.1,
-      "end": 67.72,
+      "start": 70.1,
+      "end": 71.72,
       "text": "procure abrigo seguro"
     },
     {
-      "start": 67.74,
-      "end": 69.71,
+      "start": 71.74,
+      "end": 73.71,
       "text": "e fique longe de janelas."
     }
   ],
   "sections": [
-    0.2,
-    7.1,
-    22.4,
-    38.5,
-    52.28
+    4.2,
+    11.1,
+    26.4,
+    42.5,
+    56.28
   ],
-  "frames": 2111,
+  "frames": 2231,
   "speech": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
