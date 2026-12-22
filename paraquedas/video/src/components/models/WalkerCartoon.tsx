@@ -39,6 +39,7 @@ export type WalkerModelProps = {
   pointShip?: number;
   sitting?: number;
   airPose?: number;
+  landingPose?: number;
   bathTowel?: boolean;
   inspectHand?: number;
   careAction?: number;
@@ -144,6 +145,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   pointShip = 0,
   sitting = 0,
   airPose = 0,
+  landingPose = 0,
   bathTowel: bathTowelProp = false,
   inspectHand = 0,
   careAction = 0,
@@ -222,7 +224,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
       {/* Raiz do corpo com bob da caminhada */}
       <group position={[0, bob, 0]}>
         {/* ==================== PERNA ESQUERDA ==================== */}
-        <group position={[stanceX, 0.78, 0]} rotation={[lerp(strideL, -1.40, sitting), 0, lerp(0, 0.04, cur)]}>
+        <group position={[stanceX, 0.78, 0]} rotation={[lerp(strideL, -1.40, sitting) - .50*landingPose, 0, lerp(0, 0.04, cur)]}>
           {/* Coxa */}
           <mesh position={[0, -0.19, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.105, 0.092, 0.38, 7]} />
@@ -234,7 +236,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             <meshStandardMaterial color={pantsCuff} roughness={0.9} />
           </mesh>
           {/* Joelho + Canela + Tênis */}
-          <group position={[0, -0.37, 0]} rotation={[lerp(kneeL, 1.40, sitting), 0, 0]}>
+          <group position={[0, -0.37, 0]} rotation={[lerp(kneeL, 1.40, sitting) + 1.0*landingPose, 0, 0]}>
             <mesh position={[0, -0.16, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.088, 0.074, 0.33, 7]} />
               <meshStandardMaterial color={pants} roughness={0.9} />
@@ -276,7 +278,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         </group>
 
         {/* ==================== PERNA DIREITA ==================== */}
-        <group position={[-stanceX, 0.78, 0]} rotation={[lerp(strideR, -1.40, sitting), 0, lerp(0, -0.04, cur)]}>
+        <group position={[-stanceX, 0.78, 0]} rotation={[lerp(strideR, -1.40, sitting) - .50*landingPose, 0, lerp(0, -0.04, cur)]}>
           <mesh position={[0, -0.19, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.105, 0.092, 0.38, 7]} />
             <meshStandardMaterial color={pants} roughness={0.9} />
@@ -285,7 +287,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             <boxGeometry args={[0.04, 0.13, 0.11]} />
             <meshStandardMaterial color={pantsCuff} roughness={0.9} />
           </mesh>
-          <group position={[0, -0.37, 0]} rotation={[lerp(kneeR, 1.40, sitting), 0, 0]}>
+          <group position={[0, -0.37, 0]} rotation={[lerp(kneeR, 1.40, sitting) + 1.0*landingPose, 0, 0]}>
             <mesh position={[0, -0.16, 0]} castShadow receiveShadow>
               <cylinderGeometry args={[0.088, 0.074, 0.33, 7]} />
               <meshStandardMaterial color={pants} roughness={0.9} />
