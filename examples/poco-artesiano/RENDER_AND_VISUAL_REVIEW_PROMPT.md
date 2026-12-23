@@ -1,14 +1,17 @@
 # Prompt de execução — renderizar e validar o Poco Artesiano
 
-> Entregue este arquivo à IA que tem acesso ao GitHub e capacidade de executar Remotion/renderizar MP4. Ela deve trabalhar no repositório existente, não reconstruir o projeto.
+> Entregue este arquivo à IA executora com acesso ao GitHub e capacidade de executar Remotion. Ela deve trabalhar no projeto existente e coordenar a revisão visual como parte obrigatória da mesma execução.
 
-## Repositório e escopo
+## Repositório e branch obrigatória
 
-Repositório: https://github.com/Gostodebbkfe/remotion-3
-
+Repositório: https://github.com/Gostodebbkfe/remotion-3  
+Branch de trabalho: `feature/camera-motion-and-visual-critic`  
+PR de referência: https://github.com/Gostodebbkfe/remotion-3/pull/9  
 Projeto: `examples/poco-artesiano`  
 Composição: `PocoArtesiano`  
 Formato esperado: 1080×1920, 30 fps, 45 segundos, 1350 frames.
+
+**Trabalhe na branch indicada, que já contém a movimentação contínua das câmeras e a infraestrutura de crítica visual.** Não crie outra branch se ela estiver disponível. Confirme o nome e o HEAD antes de editar. Não faça push em `main`, não faça merge e não feche o PR #9. Se a branch não existir ou não estiver acessível, pare e informe o bloqueio; não escolha outra silenciosamente.
 
 Leia antes de agir:
 - `README.md`
@@ -17,41 +20,51 @@ Leia antes de agir:
 - `VISUAL_REVIEW_AGENT.md`
 - este prompt.
 
-Use a branch de trabalho atual ou crie uma branch separada. Não faça push direto na branch principal. Preserve a arquitetura, as oito cenas, o roteiro, a narração e os elementos 3D existentes, exceto quando uma correção visual comprovada exigir ajuste.
+Preserve arquitetura, oito cenas, roteiro, narração e elementos 3D, exceto quando uma correção visual comprovada exigir ajuste.
 
-## Etapa 1 — verificar o projeto e renderizar
+## Papéis obrigatórios: dois agentes na mesma execução
 
-1. Confira o estado do Git e leia as alterações existentes antes de modificar arquivos.
+- **Agente 1 — executor/diretor de produção:** você. Inspeciona o projeto, renderiza, captura os quadros, chama o revisor, decide quais correções aplicar e entrega o resultado.
+- **Agente 2 — crítico visual independente:** uma chamada separada a um modelo com visão, com contexto novo e instruções próprias. Ele deve analisar imagens reais do render sem receber previamente as hipóteses, a lista de defeitos ou as correções sugeridas pelo Agente 1.
+
+O Agente 1 deve iniciar o Agente 2 durante a mesma execução, usando `npm run review:critic` e uma chave `OPENAI_API_KEY` autorizada, ou uma ferramenta real de subagente/visão disponível no ambiente. O script existente usa a OpenAI Responses API; essa chamada separada é o mecanismo de revisão por segundo modelo. Configure `VISUAL_REVIEW_MODEL` se necessário para um modelo com visão. Não confunda a chamada do crítico com uma inspeção feita pelo próprio Agente 1.
+
+O Agente 2 recebe a folha de contato, os PNGs selecionados em alta resolução e o contrato de revisão. Não recebe o relatório nem as conclusões do Agente 1 antes de emitir sua crítica. O Agente 1 deve guardar o relatório independente e só depois compará-lo com sua própria inspeção.
+
+Se não houver chave, autorização, conectividade ou modelo com visão, não invente nem simule a crítica. Registre claramente o bloqueio e solicite ao usuário um revisor visual disponível. Não declare o pipeline de dois agentes concluído.
+
+## Etapa 1 — verificar e renderizar
+
+1. Confira o estado do Git, branch, HEAD e alterações existentes. Preserve alterações preexistentes.
 2. Entre em `examples/poco-artesiano`.
 3. Instale dependências com `npm install`.
 4. Rode `npm run lint` e `node scripts/camera-motion-check.mjs`.
-5. Verifique se os arquivos de narração originais existem em `public/audio/vo/s1.wav` até `s8.wav`. Se estiverem ausentes, não apresente silêncio placeholder como narração final; informe a limitação.
+5. Verifique se existem `public/audio/vo/s1.wav` até `s8.wav`. Se estiverem ausentes, não apresente silêncio placeholder como narração final; registre a limitação.
 6. Abra o Remotion Studio e confira a composição `PocoArtesiano`.
-7. Renderize o MP4 completo:
+7. Renderize o MP4 completo, ajustando a concorrência à memória disponível:
    ```bash
-   npx remotion render PocoArtesiano out/poco-artesiano-review.mp4 --gl=angle --concurrency=4 --crf=17
+   npx remotion render PocoArtesiano out/poco-artesiano-review.mp4 --gl=angle --concurrency=2 --crf=17
    ```
 8. Confirme com `ffprobe` que o arquivo existe e é reproduzível, com resolução, fps, duração, frames e áudio esperados. Não declare render concluído se o processo falhar ou o arquivo estiver incompleto.
 
-## Etapa 2 — capturar e inspecionar quadros
+## Etapa 2 — capturar e inspecionar o MP4 real
 
-1. Execute `npm run review:visual`.
-2. Abra `out/visual-review-contact.png` e os PNGs individuais em resolução ampliada.
-3. Além dos stills do timeline, extraia quadros do MP4 final no início, meio e fim de cada cena e imediatamente antes/depois de cada corte. A revisão deve corresponder ao MP4 efetivamente renderizado.
+1. Execute `npm run review:visual` para gerar a folha de contato e os stills de referência.
+2. Extraia também quadros do MP4 final, não apenas da composição/previews: início, meio e fim de cada cena, além dos dois lados de cada corte e momentos de maior movimento.
+3. Abra a folha de contato e amplie os PNGs individuais em resolução nativa.
 4. Inspecione enquadramento, hierarquia, clipping, objetos flutuantes, interseções, z-fighting, escala, materiais, iluminação, contraste, legibilidade, sobreposição de textos/badges/legendas e continuidade entre cenas.
-5. Registre problemas com frame, cena, evidência visual, gravidade e correção mínima. Não invente problemas e separe defeitos objetivos de preferências estéticas.
+5. Registre suas próprias observações em arquivo separado, sem incluí-las na entrada do Agente 2.
 
-## Etapa 3 — crítica independente
+## Etapa 3 — chamar o Agente 2 e comparar críticas
 
-Solicite a um segundo agente/modelo com capacidade de visão uma crítica independente, usando o contrato e o prompt de `VISUAL_REVIEW_AGENT.md`. O revisor deve receber as imagens e o contexto das cenas, não apenas o código.
-
-Se estiver autorizado e houver uma chave configurada, o revisor automatizado do repositório pode ser executado com:
-```bash
-npm run review:critic
-```
-Esse comando usa a OpenAI Responses API e pode gerar custos. Não use chave ou conta sem autorização. Se não houver credencial, conectividade ou modelo com visão, registre o bloqueio e peça ao agente visual disponível para revisar as imagens. Nunca simule a crítica independente.
-
-Leia o relatório completo e compare-o com sua própria inspeção. Aplique somente correções sustentadas por evidência visual.
+1. Depois de gerar os quadros, execute:
+   ```bash
+   npm run review:critic
+   ```
+2. O Agente 2 deve analisar visualmente os quadros recebidos e salvar `out/visual-critic-report.md`.
+3. Só depois de o relatório independente existir, compare-o com a inspeção do Agente 1.
+4. Para cada achado, registre frame, cena, gravidade, evidência, impacto e correção mínima. Diferencie defeito comprovado de preferência subjetiva.
+5. Não aplique automaticamente todas as sugestões: preserve apenas as sustentadas por evidência visual ou impacto didático/funcional.
 
 ## Etapa 4 — no máximo duas rodadas de correção
 
@@ -59,15 +72,15 @@ Leia o relatório completo e compare-o com sua própria inspeção. Aplique some
 - Corrija os defeitos comprovados de maior impacto.
 - Não faça redesign geral nem alterações cosméticas sem justificativa.
 - Rode lint, TypeScript e verificações de movimento.
-- Renderize novamente e inspecione os quadros afetados e as transições.
+- Re-renderize e inspecione os quadros afetados e as transições.
+- Peça ao Agente 2 uma nova crítica independente da versão corrigida, sem revelar previamente a lista de correções.
 
-**Crítica e rodada 2**
-- Peça ao segundo agente uma nova crítica independente da versão corrigida.
-- Aplique apenas correções justificadas que ainda sejam necessárias.
+**Rodada 2 (última)**
+- Aplique somente correções justificadas que ainda sejam necessárias.
 - Re-renderize e revalide os quadros afetados.
 - Pare após essa rodada. Não faça uma terceira rodada.
 
-Se não houver correções comprovadas, não force alterações: documente que a inspeção não encontrou defeitos objetivos relevantes.
+Se não houver correções comprovadas, não force alterações. Se a crítica independente não puder ser executada, não use a segunda rodada como se ela tivesse acontecido; documente a limitação.
 
 ## Etapa 5 — entrega e relatório
 
@@ -76,12 +89,13 @@ Entregue:
 2. Branch e commit exatos.
 3. Lista de arquivos alterados e motivo.
 4. Resultado dos testes e dados medidos pelo ffprobe.
-5. Folha de contato e relatório da crítica independente.
-6. Correções aplicadas em cada rodada e itens rejeitados, com justificativa.
-7. Limitações, especialmente ausência de narração, dependências ou agente visual.
+5. Folha de contato e quadros do MP4.
+6. Relatório independente do Agente 2 e comparação com a inspeção do Agente 1.
+7. Correções aplicadas em cada rodada e itens rejeitados, com justificativa.
+8. Limitações, especialmente narração ausente, credenciais, custos ou falta de modelo com visão.
 
-Não diga que assistiu ao vídeo se só verificou metadados. Não diga que a revisão visual foi concluída sem abrir e inspecionar os quadros. Não faça merge na branch principal sem autorização explícita.
+Não diga que assistiu ao vídeo se só verificou metadados. Não diga que a crítica independente foi concluída sem uma chamada real do Agente 2 e um relatório produzido. Não faça merge na branch principal sem autorização explícita.
 
 ## Critério de aceite
 
-O trabalho só está concluído quando o MP4 final existe, passa nas verificações técnicas e seus quadros foram inspecionados; a crítica independente foi realmente realizada ou a limitação foi claramente registrada; e não foram ultrapassadas duas rodadas de correção.
+O trabalho só está concluído quando o MP4 final existe, passa nas verificações técnicas, seus quadros foram inspecionados e o Agente 2 realizou uma crítica visual independente real (ou a limitação foi claramente registrada). Não ultrapasse duas rodadas de correção.

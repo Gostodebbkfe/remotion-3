@@ -1,15 +1,16 @@
-// Critic visual do MP4: segundo agente com visão via OpenAI Responses API.
+// Crítico visual: segunda chamada independente a um modelo com visão via OpenAI Responses API.
 // Uso: OPENAI_API_KEY=... node scripts/visual-critic.mjs
 // Opcional: VISUAL_REVIEW_MODEL define o modelo com suporte a imagens.
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "out");
 const stillDir = path.join(outDir, "stills");
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) {
-  console.error("Defina OPENAI_API_KEY para executar o agente crítico visual.");
+  console.error("Defina OPENAI_API_KEY para executar o segundo agente crítico visual.");
   process.exit(2);
 }
 const model = process.env.VISUAL_REVIEW_MODEL || "gpt-4.1";
@@ -23,7 +24,8 @@ if (files.length === 0) {
   process.exit(2);
 }
 
-const prompt = `Atue como um diretor de animação 3D extremamente exigente e independente.
+const prompt = `Você é o Agente 2: um diretor de animação 3D extremamente exigente e independente.
+Esta é uma avaliação visual separada. Não receba nem tente inferir as conclusões do agente executor.
 Revise os quadros anexados em ordem cronológica. A primeira imagem é a folha de contato; as demais
 são PNGs individuais em resolução maior. Não elogie por educação e não invente defeitos.
 Para cada problema, informe frame (use o nome do arquivo quando disponível), cena provável, gravidade
@@ -81,5 +83,5 @@ if (!report.trim()) {
 }
 const reportPath = path.join(outDir, "visual-critic-report.md");
 await writeFile(reportPath, report + "\n", "utf8");
-console.log("Relatório do segundo agente salvo em:", reportPath);
+console.log("Relatório independente do Agente 2 salvo em:", reportPath);
 console.log(report);
