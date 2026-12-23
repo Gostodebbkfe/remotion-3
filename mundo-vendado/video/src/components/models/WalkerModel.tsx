@@ -54,6 +54,8 @@ export type WalkerModelProps = {
   tense?: boolean;
   longBlondHair?: boolean;
   sitAmount?: number;
+  blindfoldLift?: number;
+  eyeGlow?: number;
 };
 
 const DEG = Math.PI / 180;
@@ -143,6 +145,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   tense = false,
   longBlondHair = false,
   sitAmount = 0,
+  blindfoldLift = 0,
+  eyeGlow = 0,
 }) => {
   if (scale <= 0.002) return null;
 
@@ -618,6 +622,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                   <sphereGeometry args={[0.019, 8, 8]} />
                   <meshBasicMaterial color="#0b101b" />
                 </mesh>
+                {eyeGlow>0&&<mesh position={[0,0,.045]} scale={[1,1.05,.3]}><sphereGeometry args={[.047,8,8]}/><meshBasicMaterial color="#69eaff" transparent opacity={Math.min(1,eyeGlow)}/></mesh>}
                 {/* Reflexo lunar brilhante */}
                 <mesh position={[0.014, 0.018, 0.038]}>
                   <sphereGeometry args={[0.012, 6, 6]} />
@@ -627,7 +632,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             ))}
 
             {/* Faixa de tecido opaca cobrindo os olhos, amarrada atrás da cabeça. */}
-            {blindfold && <group position={[0,.23,0]}>
+            {blindfold && <group position={[0,.23+Math.max(0,Math.min(1,blindfoldLift))*.48,0]} rotation={[-.3*Math.max(0,Math.min(1,blindfoldLift)),0,0]}>
               <mesh position={[0,0,.24]}><boxGeometry args={[.46,.145,.065]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>
               {[-1,1].map(side=><mesh key={side} position={[side*.235,0,.02]}><boxGeometry args={[.055,.145,.43]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>)}
               <mesh position={[0,0,-.24]}><boxGeometry args={[.47,.14,.04]}/><meshStandardMaterial color="#493f35" roughness={1}/></mesh>
