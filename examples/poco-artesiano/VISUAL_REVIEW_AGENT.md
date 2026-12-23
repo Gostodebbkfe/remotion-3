@@ -11,9 +11,9 @@ Trabalhe na branch `feature/camera-motion-and-visual-critic`, a mesma do PR #9, 
 - **Agente 1 — executor:** renderiza o vídeo, extrai quadros do MP4 real, faz sua própria inspeção, chama o crítico, compara relatórios e implementa correções.
 - **Agente 2 — crítico independente:** uma chamada separada a um modelo com visão, em contexto novo, que recebe imagens e restrições do projeto. Não recebe previamente as conclusões, suspeitas ou correções do Agente 1.
 
-O Agente 1 deve chamar o Agente 2 com `npm run review:critic` e `OPENAI_API_KEY` autorizada (o script usa a OpenAI Responses API), ou por uma ferramenta real de subagentes/visão disponível. O modelo configurável é `VISUAL_REVIEW_MODEL`. A chamada separada do script é o mecanismo de segundo modelo; não descreva uma autoavaliação do Agente 1 como crítica independente.
+O Agente 1 deve iniciar o Agente 2 durante a mesma execução, preferencialmente por ferramenta real de subagentes do próprio ambiente executor, em contexto isolado. Alternativamente, use `npm run review:critic` com `OPENAI_API_KEY` autorizada (o script usa a OpenAI Responses API). O usuário não deve ser orientado a procurar um revisor externo. O modelo configurável é `VISUAL_REVIEW_MODEL`. A chamada separada do script é o mecanismo de segundo modelo; não descreva uma autoavaliação do Agente 1 como crítica independente.
 
-Se credencial, autorização, conectividade ou modelo com visão não estiverem disponíveis, registre o bloqueio e não simule a crítica. A execução não pode ser marcada como revisão independente concluída.
+Se não houver ferramenta de subagentes nem acesso autorizado à API com visão, registre o bloqueio e não simule a crítica; explique que é uma limitação técnica do ambiente executor, não uma tarefa para o usuário resolver procurando alguém. A execução não pode ser marcada como revisão independente concluída.
 
 ## Fluxo obrigatório
 
@@ -24,7 +24,7 @@ Se credencial, autorização, conectividade ou modelo com visão não estiverem 
 5. O Agente 1 chama o Agente 2. Envie a folha de contato, PNGs individuais relevantes, mapa frame/cena/corte, roteiro e restrições. Não envie o relatório nem as hipóteses do Agente 1.
 6. O Agente 2 devolve sua crítica independente. Salve-a em `out/visual-critic-report.md`.
 7. Só então o Agente 1 compara as duas avaliações e decide, com evidências, o que corrigir.
-8. **Rodada 1:** corrija defeitos comprovados de maior impacto; preserve roteiro, ciência, identidade visual, áudio, duração e enquadramentos intencionais. Re-renderize e inspecione.
+8. **Rodada 1:** corrija defeitos comprovados de maior impacto; preserve roteiro, ciência, identidade visual, duração e enquadramentos intencionais. Este pré-render é intencionalmente sem narração; não procure WAVs nem registre ausência de áudio como defeito. Re-renderize e inspecione.
 9. Peça ao Agente 2 uma nova crítica independente da versão corrigida, novamente sem antecipar as conclusões do Agente 1.
 10. **Rodada 2 (última):** aplique somente correções justificadas e valide os quadros afetados. Não inicie uma terceira rodada. Registre pendências remanescentes.
 
