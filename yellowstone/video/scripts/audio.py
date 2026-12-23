@@ -18,6 +18,29 @@ frames=int(np.ceil(len(mix)/800))
 mix=np.pad(mix,(0,frames*800-len(mix)))
 # Lip movement follows narration, not the added sound effect.
 speech=[round(float(np.clip((np.sqrt(np.mean(mix[i*800:(i+1)*800]**2))-.013)*7,0,1)),3) for i in range(frames)]
+# Original subtle score and effects; narration remains in the foreground.
+rng=np.random.default_rng(47)
+n=len(mix); tt=np.arange(n,dtype=np.float32)/sr
+score=np.zeros(n,dtype=np.float32)
+def ramp(a,b): return np.clip((tt-a)/(b-a),0,1)
+# Quiet sustained minor harmony, with a stronger but still restrained hypothetical section.
+envelope=ramp(0,2)*(1-ramp(111,115))*(.48+.52*ramp(67,72)*(1-ramp(96,101)))
+for freq,amp in [(55,.006),(82.407,.0036),(110,.003),(130.813,.0022)]:
+ score+=amp*np.sin(2*np.pi*freq*tt+0.09*np.sin(2*np.pi*.08*tt))*envelope
+# soft heartbeat-like pulses, intensifying only during the hypothetical eruption
+for at in np.arange(67.8,80.0,1.3):
+ for offset in (0,.19):
+  start=int((at+offset)*sr);count=int(.32*sr);x=np.arange(count)/sr
+  score[start:start+count]+=(.020 if offset==0 else .012)*np.sin(2*np.pi*(62*x-24*x*x))*np.exp(-x*13)
+# Low, short rumble at the fictional eruption; filtered noise and a descending tone.
+start=int(72.7*sr);count=int(4.4*sr);x=np.arange(count)/sr
+noise=rng.normal(0,1,count);smooth=np.convolve(noise,np.ones(180)/180,mode='same')
+score[start:start+count]+=(.10*smooth+.012*np.sin(2*np.pi*(48*x-1.8*x*x)))*np.exp(-x*.9)
+# Airy ash/wind texture, faded under the voice.
+start=int(80.5*sr);count=int(11.0*sr);x=np.arange(count)/sr
+noise=rng.normal(0,1,count);smooth=np.convolve(noise,np.ones(24)/24,mode='same')
+score[start:start+count]+=.012*smooth*np.minimum(x/1.5,1)*np.minimum((11-x)/2,1)
+mix=np.clip(mix+score,-.96,.96)
 sf.write(p/'video/public/audio/master.wav',mix,sr,subtype='PCM_16')
 (p/'video/src/data.json').write_text(json.dumps({'caps':caps,'sections':sections,'frames':frames,'speech':speech},ensure_ascii=False,indent=2))
 print('duration',frames/30)
