@@ -20,7 +20,7 @@ Leia antes de agir:
 - `VISUAL_REVIEW_AGENT.md`
 - este prompt.
 
-Preserve arquitetura, oito cenas, roteiro, narração e elementos 3D, exceto quando uma correção visual comprovada exigir ajuste.
+Preserve arquitetura, oito cenas, roteiro e elementos 3D, exceto quando uma correção visual comprovada exigir ajuste. **Este é um pré-render sem narração: áudio e arquivos WAV não fazem parte do escopo nem são critério de bloqueio.**
 
 ## Papéis obrigatórios: dois agentes na mesma execução
 
@@ -39,13 +39,12 @@ Se não houver chave, autorização, conectividade ou modelo com visão, não in
 2. Entre em `examples/poco-artesiano`.
 3. Instale dependências com `npm install`.
 4. Rode `npm run lint` e `node scripts/camera-motion-check.mjs`.
-5. Verifique se existem `public/audio/vo/s1.wav` até `s8.wav`. Se estiverem ausentes, não apresente silêncio placeholder como narração final; registre a limitação.
 6. Abra o Remotion Studio e confira a composição `PocoArtesiano`.
 7. Renderize o MP4 completo, ajustando a concorrência à memória disponível:
    ```bash
    npx remotion render PocoArtesiano out/poco-artesiano-review.mp4 --gl=angle --concurrency=2 --crf=17
    ```
-8. Confirme com `ffprobe` que o arquivo existe e é reproduzível, com resolução, fps, duração, frames e áudio esperados. Não declare render concluído se o processo falhar ou o arquivo estiver incompleto.
+8. Confirme com `ffprobe` que o arquivo existe e é reproduzível, com resolução, fps, duração e frames esperados. Não exija faixa de voz nem arquivos WAV: a ausência de narração é intencional neste pré-render. Não declare render concluído se o processo falhar ou o arquivo estiver incompleto.
 
 ## Etapa 2 — capturar e inspecionar o MP4 real
 
@@ -92,9 +91,9 @@ Entregue:
 5. Folha de contato e quadros do MP4.
 6. Relatório independente do Agente 2 e comparação com a inspeção do Agente 1.
 7. Correções aplicadas em cada rodada e itens rejeitados, com justificativa.
-8. Limitações, especialmente narração ausente, credenciais, custos ou falta de modelo com visão.
+8. Limitações, credenciais, custos ou falta de ferramenta de subagente/modelo com visão. Não liste ausência de WAV/narração como pendência: o pré-render é intencionalmente sem voz.
 
-Não diga que assistiu ao vídeo se só verificou metadados. Não diga que a crítica independente foi concluída sem uma chamada real do Agente 2 e um relatório produzido. Não faça merge na branch principal sem autorização explícita.
+Não exija áudio ou narração para aprovar este pré-render. Não diga que assistiu ao vídeo se só verificou metadados. Não diga que a crítica independente foi concluída sem uma chamada real do Agente 2 e um relatório produzido. Não faça merge na branch principal sem autorização explícita.
 
 ## Critério de aceite
 
