@@ -15,6 +15,7 @@
     "quiz-curiosidade-geral-2": "Quiz Curiosidade · Temas Variados (vol. 4)",
     "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
     "quiz-curiosidade-geral-4": "Quiz Curiosidade · Temas Variados (vol. 6)",
+    "quiz-curiosidade-geral-5": "Quiz Curiosidade · Temas Variados (vol. 7)",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -61,6 +62,13 @@
       ]
     },
     {
+      "pergunta": "EM QUE CONTINENTE FICA O BRASIL?",
+      "chave": "em que continente fica o brasil",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "EM QUE ESTAÇÃO DO ANO AS FOLHAS CAEM?",
       "chave": "em que estacao do ano as folhas caem",
       "videos": [
@@ -72,6 +80,13 @@
       "chave": "em que pais fica a torre eiffel",
       "videos": [
         "quiz-curiosidade-geral"
+      ]
+    },
+    {
+      "pergunta": "EM QUE REGIÃO FICA O ESTADO DA BAHIA?",
+      "chave": "em que regiao fica o estado da bahia",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -174,6 +189,13 @@
       ]
     },
     {
+      "pergunta": "QUAL ANIMAL VIVE MAIS TEMPO?",
+      "chave": "qual animal vive mais tempo",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUAL ANIMAL VIVE NA ÁGUA?",
       "chave": "qual animal vive na agua",
       "videos": [
@@ -188,6 +210,13 @@
       ]
     },
     {
+      "pergunta": "QUAL CIÊNCIA ESTUDA OS FÓSSEIS?",
+      "chave": "qual ciencia estuda os fosseis",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUAL COR SE FORMA MISTURANDO AZUL COM AMARELO?",
       "chave": "qual cor se forma misturando azul com amarelo",
       "videos": [
@@ -199,6 +228,13 @@
       "chave": "qual destas bebidas e feita de uva",
       "videos": [
         "quiz-curiosidade-comida"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTAS CORES É PRIMÁRIA?",
+      "chave": "qual destas cores e primaria",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -241,6 +277,13 @@
       "chave": "qual destes e um peixe",
       "videos": [
         "quiz-curiosidade-comida"
+      ]
+    },
+    {
+      "pergunta": "QUAL DESTES É UM PLANETA ANÃO?",
+      "chave": "qual destes e um planeta anao",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -343,6 +386,13 @@
       ]
     },
     {
+      "pergunta": "QUAL É A ESTAÇÃO MAIS FRIA DO ANO?",
+      "chave": "qual e a estacao mais fria do ano",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUAL É A ESTRELA MAIS PRÓXIMA DO SOL?",
       "chave": "qual e a estrela mais proxima do sol",
       "videos": [
@@ -425,6 +475,13 @@
       "chave": "qual e o animal terrestre mais rapido",
       "videos": [
         "quiz-curiosidade-v1"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O GÁS MAIS ABUNDANTE NA ATMOSFERA?",
+      "chave": "qual e o gas mais abundante na atmosfera",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -516,6 +573,13 @@
       "chave": "qual e o nome do nosso planeta",
       "videos": [
         "quiz-curiosidade-espaco"
+      ]
+    },
+    {
+      "pergunta": "QUAL É O NOME DO PROCESSO QUE AS PLANTAS FAZEM COM A LUZ DO SOL?",
+      "chave": "qual e o nome do processo que as plantas fazem com a luz do sol",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -708,6 +772,13 @@
       ]
     },
     {
+      "pergunta": "QUAL OBJETO SE USA PARA CORTAR PAPEL?",
+      "chave": "qual objeto se usa para cortar papel",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUAL ÓRGÃO FILTRA O SANGUE?",
       "chave": "qual orgao filtra o sangue",
       "videos": [
@@ -733,6 +804,13 @@
       "chave": "qual orgao produz insulina",
       "videos": [
         "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUAL PAÍS TEM O CRISTO REDENTOR?",
+      "chave": "qual pais tem o cristo redentor",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
@@ -1040,6 +1118,13 @@
       ]
     },
     {
+      "pergunta": "QUANTO TEMPO A TERRA LEVA PARA DAR UMA VOLTA NO SOL?",
+      "chave": "quanto tempo a terra leva para dar uma volta no sol",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUANTOS ANOS TEM UM MANDATO DE PRESIDENTE NO BRASIL?",
       "chave": "quantos anos tem um mandato de presidente no brasil",
       "videos": [
@@ -1175,6 +1260,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS MESES TEM O ANO?",
+      "chave": "quantos meses tem o ano",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUANTOS MINUTOS TEM MEIA HORA?",
       "chave": "quantos minutos tem meia hora",
       "videos": [
@@ -1224,6 +1316,13 @@
       ]
     },
     {
+      "pergunta": "QUANTOS SENTIDOS TEM O CORPO HUMANO?",
+      "chave": "quantos sentidos tem o corpo humano",
+      "videos": [
+        "quiz-curiosidade-geral-5"
+      ]
+    },
+    {
       "pergunta": "QUANTOS TEMPOS TEM UMA PARTIDA DE FUTEBOL?",
       "chave": "quantos tempos tem uma partida de futebol",
       "videos": [
@@ -1249,6 +1348,13 @@
       "chave": "quem criou a relatividade",
       "videos": [
         "quiz-do-senku"
+      ]
+    },
+    {
+      "pergunta": "QUEM DESCOBRIU A PENICILINA?",
+      "chave": "quem descobriu a penicilina",
+      "videos": [
+        "quiz-curiosidade-geral-5"
       ]
     },
     {
