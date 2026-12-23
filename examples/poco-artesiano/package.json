@@ -37,7 +37,9 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "review:visual": "node scripts/visual-review.mjs"
+    "review:visual": "node scripts/visual-review.mjs",
+    "review:critic": "node scripts/visual-critic.mjs",
+    "review:all": "npm run review:visual && npm run review:critic"
   },
   "allowScripts": {
     "esbuild": false
