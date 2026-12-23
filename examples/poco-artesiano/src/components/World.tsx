@@ -42,6 +42,7 @@ const PIPE_TO_HOUSE: [number, number, number][] = [
 ];
 
 const DRILL_SCENE = scenes[2];
+const RISING_SCENE = scenes[4];
 
 /** Rotação acumulada da broca (integral de drill.active). */
 const spinAt = (frame: number) => {
@@ -91,6 +92,7 @@ export const World: React.FC = () => {
           <DrillingMachine
             state={{
               drop: track("rig.drop", frame),
+              leaving: frame >= RISING_SCENE.startFrame,
               mast: track("rig.mast", frame),
               depth,
               retract: track("drill.retract", frame),

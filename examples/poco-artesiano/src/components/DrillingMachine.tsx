@@ -14,6 +14,8 @@ const STRING_Z = ZF - 0.03;
 export type RigState = {
   /** 0 = fora de cena, 1 = estacionada (pode passar de 1 no quique da chegada). */
   drop: number;
+  /** true na saída: o caminhão vai embora rodando (em vez de subir pelo ar). */
+  leaving?: boolean;
   /** 0 = torre deitada, 1 = de pé. */
   mast: number;
   /** y da ponta da broca (≤ 0). */
@@ -59,8 +61,10 @@ const Truck: React.FC = () => (
     <Box p={[2.38, 0.79, 1.86]} s={[0.8, 0.06, 0.02]} c={PALETTE.rigDark} />
     {/* base da torre e sapatas */}
     <Box p={[1.45, 0.75, 1.62]} s={[0.36, 0.7, 0.62]} c={PALETTE.rigDark} />
-    <Box p={[1.3, 0.12, 1.02]} s={[0.12, 0.24, 0.12]} c={PALETTE.pipeDark} metal />
-    <Box p={[1.3, 0.12, 1.98]} s={[0.12, 0.24, 0.12]} c={PALETTE.pipeDark} metal />
+    {/* suporte do pivô: prende o pé do mastro à base */}
+    <Box p={[1.36, 1.14, 1.86]} s={[0.26, 0.22, 0.58]} c={PALETTE.rigDark} />
+    <Box p={[1.3, 0.16, 1.02]} s={[0.12, 0.32, 0.12]} c={PALETTE.pipeDark} metal />
+    <Box p={[1.3, 0.16, 1.98]} s={[0.12, 0.32, 0.12]} c={PALETTE.pipeDark} metal />
   </group>
 );
 
@@ -119,9 +123,11 @@ export const Cuttings: React.FC<{ frame: number; depthAt: (frame: number) => num
 };
 
 export const DrillingMachine: React.FC<{ state: RigState }> = ({ state }) => {
-  const { drop, mast, depth, retract, spin } = state;
+  const { drop, leaving = false, mast, depth, retract, spin } = state;
   const entering = clamp(drop * 3, 0, 1);
-  const lift = Math.max(0, 1 - drop) * 3.2;
+  const away = Math.max(0, 1 - drop) * 3.2;
+  const lift = leaving ? 0 : away;
+  const drive = leaving ? away : 0;
   const squash = Math.max(0, drop - 1);
   const frac = clamp(depth / WELL.bottom, 0, 1);
   const carriageY = lerp(lerp(MAST_LEN - 0.35, 0.45, frac), MAST_LEN - 0.35, retract);
@@ -133,7 +139,7 @@ export const DrillingMachine: React.FC<{ state: RigState }> = ({ state }) => {
   if (drop <= 0.001) return null;
   return (
     <group>
-      <group position={[2.3, lift, 1.45]} scale={[entering * (1 + squash * 0.6), entering * (1 - squash * 1.4), entering * (1 + squash * 0.6)]}>
+      <group position={[2.3 + drive, lift, 1.45]} scale={[entering * (1 + squash * 0.6), entering * (1 - squash * 1.4), entering * (1 + squash * 0.6)]}>
         <group position={[-2.3, 0, -1.45]}>
           <Truck />
           <group position={PIVOT} rotation={[0, 0, -(1 - mast) * (Math.PI / 2)]}>

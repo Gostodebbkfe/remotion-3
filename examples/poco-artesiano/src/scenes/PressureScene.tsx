@@ -3,7 +3,7 @@ import { cameraPoseAt } from "../components/CameraController";
 import { WorldLabel } from "../components/WorldLabel";
 import { track } from "../data/scenes";
 import { MATTE, PALETTE } from "../theme";
-import { clamp, lerp, rand, randRange } from "../utils/animation";
+import { clamp, lerp, progress, rand, randRange } from "../utils/animation";
 import { aquiferBottomAt, aquiferTopAt, clayTopAt, surfaceAt, ZF } from "../utils/geology";
 import type { SceneModule, SceneProps } from "./types";
 
@@ -74,9 +74,11 @@ const Stage: React.FC<SceneProps> = ({ scene }) => {
 };
 
 const Overlay: React.FC<SceneProps> = ({ scene }) => {
-  const frame = useCurrentFrame() + scene.startFrame;
+  const local = useCurrentFrame();
+  const frame = local + scene.startFrame;
   const pose = cameraPoseAt(frame);
-  const conf = track("confining.highlight", frame);
+  // os rótulos saem antes do corte (a câmera é contínua: sumir em 1 frame aparece como estalo)
+  const conf = track("confining.highlight", frame) * (1 - progress(local, scene.durationInFrames - 8, scene.durationInFrames - 1));
   const rech = track("recharge.label", frame);
   const x = -0.7;
   return (

@@ -173,7 +173,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "layers.labels", startFrame: W("s2", 5) - 4, endFrame: W("s2", 5) + 10, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "layers.labels", startFrame: s(2.95), endFrame: s(3.25), from: 1, to: 0 },
     ],
-    badges: [{ text: "AQUÍFERO", subtitle: "Água nos poros e fraturas", variant: "positive", appearAt: W("s2", 4), disappearAt: end(1) - 6 }],
+    badges: [{ text: "AQUÍFERO", subtitle: "Água nos poros e fraturas", variant: "positive", appearAt: W("s2", 4), disappearAt: end(1) - 8 }],
     highlights: ["AQUÍFEROS", "ROCHAS", "SEDIMENTOS", "ÁGUA"],
     audio: {
       ...vo("s2"),
@@ -213,7 +213,7 @@ export const scenes: SceneConfig[] = [
     ],
     badges: [
       { text: "ÁGUA INACESSÍVEL", variant: "negative", appearAt: W("s3", 4), disappearAt: W("s3", 9) - 3 },
-      { text: "PERFURAÇÃO", variant: "positive", appearAt: W("s3", 9), disappearAt: end(2) - 4 },
+      { text: "PERFURAÇÃO", variant: "positive", appearAt: W("s3", 9), disappearAt: end(2) - 8 },
     ],
     highlights: ["ÁGUA", "EMBAIXO", "MÁQUINA", "PERFURA", "CAMADA"],
     audio: {
@@ -248,7 +248,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "confining.highlight", startFrame: W("s4", 10) - 3, endFrame: W("s4", 10) + 9, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "aquifer.pressure", startFrame: W("s4", 8) - 6, endFrame: W("s4", 8) + 10, from: 0, to: 1 },
     ],
-    badges: [{ text: "AQUÍFERO CONFINADO", subtitle: "Pressão natural", variant: "positive", appearAt: W("s4", 2), disappearAt: end(3) - 4 }],
+    badges: [{ text: "AQUÍFERO CONFINADO", subtitle: "Pressão natural", variant: "positive", appearAt: W("s4", 2), disappearAt: end(3) - 8 }],
     highlights: ["AQUÍFERO", "CONFINADO", "PRESSÃO", "PERMEÁVEIS"],
     audio: {
       ...vo("s4"),
@@ -278,7 +278,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "aquifer.pressure", startFrame: s(0.2), endFrame: s(1.0), from: 1, to: 0.4 },
       { type: "interpolate", target: "drill.retract", startFrame: 0, endFrame: s(0.45), from: 0, to: 1, easing: "in" },
       { type: "interpolate", target: "rig.drop", startFrame: s(0.5), endFrame: s(1.25), from: 1, to: 0, easing: "in" },
-      { type: "interpolate", target: "casing.install", startFrame: s(0.3), endFrame: s(0.9), from: 0, to: 1, easing: "out" },
+      { type: "interpolate", target: "casing.install", startFrame: s(0.45), endFrame: s(0.9), from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "seal.install", startFrame: s(0.8), endFrame: s(1.25), from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "water.inflow", startFrame: s(1.0), endFrame: s(1.9), from: 0, to: 1 },
       { type: "interpolate", target: "water.level", startFrame: W("s5", 8) - s(0.2), endFrame: s(4.55), from: WELL.bottom, to: WELL.top, easing: "soft" },
@@ -287,8 +287,8 @@ export const scenes: SceneConfig[] = [
       { type: "spring", target: "jet", startFrame: W("s5", 18) - 3, endFrame: end(4), from: 0.55, to: 1, damping: 8 },
     ],
     badges: [
-      { text: "PRESSÃO NATURAL", variant: "positive", appearAt: W("s5", 7), disappearAt: end(4) - 4 },
-      { text: "POÇO JORRANTE", subtitle: "Quando a pressão é suficiente", variant: "info", appearAt: W("s5", 18) - 3, disappearAt: end(4) - 4 },
+      { text: "PRESSÃO NATURAL", variant: "positive", appearAt: W("s5", 7), disappearAt: end(4) - 8 },
+      { text: "POÇO JORRANTE", subtitle: "Quando a pressão é suficiente", variant: "info", appearAt: W("s5", 18) - 3, disappearAt: end(4) - 8 },
     ],
     highlights: ["POÇO", "AQUÍFERO", "PRESSÃO", "ÁGUA", "CIMA", "JORRAR"],
     audio: {
@@ -325,9 +325,9 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "split", startFrame: end(5) - 11, endFrame: end(5), from: 1, to: 0, easing: "in" },
     ],
     badges: [
-      { text: "NEM TODO POÇO JORRA", variant: "negative", appearAt: W("s6", 2), disappearAt: end(5) - 4 },
-      { text: "JORRANTE", variant: "positive", slot: "left", appearAt: s(0.55), disappearAt: end(5) - 4 },
-      { text: "COM BOMBA", variant: "positive", slot: "right", appearAt: W("s6", 15) + 2, disappearAt: end(5) - 4 },
+      { text: "NEM TODO POÇO JORRA", variant: "negative", appearAt: W("s6", 2), disappearAt: end(5) - 8 },
+      { text: "JORRANTE", variant: "positive", slot: "left", appearAt: s(0.55), disappearAt: end(5) - 8 },
+      { text: "COM BOMBA", variant: "positive", slot: "right", appearAt: W("s6", 15) + 2, disappearAt: end(5) - 8 },
     ],
     highlights: ["ATENÇÃO", "JORRA", "SUPERFÍCIE", "BOMBA"],
     audio: {
@@ -360,9 +360,9 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "jet", startFrame: s(0.35), endFrame: s(0.9), from: 1, to: 0, easing: "in" },
       { type: "spring", target: "cap.install", startFrame: s(0.6), endFrame: s(1.8), from: 0, to: 1 },
       { type: "interpolate", target: "casing.highlight", startFrame: W("s7", 1) - 2, endFrame: W("s7", 1) + 8, from: 0, to: 1, easing: "out" },
-      { type: "interpolate", target: "casing.highlight", startFrame: s(2.9), endFrame: s(3.3), from: 1, to: 0 },
+      { type: "interpolate", target: "casing.highlight", startFrame: s(2.4), endFrame: s(2.7), from: 1, to: 0 },
       { type: "interpolate", target: "protection.highlight", startFrame: W("s7", 3) - 2, endFrame: W("s7", 3) + 8, from: 0, to: 1, easing: "out" },
-      { type: "interpolate", target: "protection.highlight", startFrame: s(2.9), endFrame: s(3.3), from: 1, to: 0 },
+      { type: "interpolate", target: "protection.highlight", startFrame: s(2.4), endFrame: s(2.7), from: 1, to: 0 },
       { type: "interpolate", target: "pipe.grow", startFrame: s(1.7), endFrame: s(2.8), from: 0, to: 1, easing: "soft" },
       { type: "interpolate", target: "pipe.flow", startFrame: W("s7", 7), endFrame: W("s7", 7) + s(0.5), from: 0, to: 1 },
       { type: "interpolate", target: "tank.level", startFrame: s(3.7), endFrame: s(5.7), from: 0, to: 0.82, easing: "soft" },
@@ -371,8 +371,8 @@ export const scenes: SceneConfig[] = [
     ],
     badges: [
       { text: "PROTEÇÃO SANITÁRIA", variant: "positive", appearAt: W("s7", 3), disappearAt: W("s7", 12) - 2 },
-      { text: "CAPTAÇÃO", variant: "info", appearAt: W("s7", 7), disappearAt: end(6) - 4 },
-      { text: "RESERVATÓRIO", variant: "positive", appearAt: W("s7", 12), disappearAt: end(6) - 4 },
+      { text: "CAPTAÇÃO", variant: "info", appearAt: W("s7", 7), disappearAt: W("s7", 16) - 8 },
+      { text: "RESERVATÓRIO", variant: "positive", appearAt: W("s7", 12), disappearAt: W("s7", 16) - 8 },
     ],
     highlights: ["REVESTIMENTO", "PROTEÇÃO", "ÁGUA", "RESERVATÓRIO", "CASA"],
     audio: {

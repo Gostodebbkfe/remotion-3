@@ -9,3 +9,7 @@ public/audio/
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Entrega: MP4 e quadros em alta ficam fora do Git (relatório e folhas são versionados).
+entrega/*.mp4
+entrega/quadros-mp4/

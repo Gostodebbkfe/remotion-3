@@ -129,7 +129,9 @@ export const BadgeLayer: React.FC<{ badges: SceneBadge[] }> = ({ badges }) => {
     const { enter, exit } = presence(b);
     const slot = b.slot ?? "center";
     const live = enter > 0.001 && exit < 0.999;
-    const weight = clamp(enter, 0, 1) * (1 - exit);
+    // se o badge de baixo sai no mesmo frame, a pilha não fecha (senão um passa por cima do outro)
+    const leavesTogether = badges.some((o, j) => j > i && (o.slot ?? "center") === "center" && o.disappearAt !== undefined && o.disappearAt === b.disappearAt);
+    const weight = clamp(enter, 0, 1) * (leavesTogether ? 1 : 1 - exit);
     let top = stackY;
     let cx = width / 2;
     if (slot === "center") {

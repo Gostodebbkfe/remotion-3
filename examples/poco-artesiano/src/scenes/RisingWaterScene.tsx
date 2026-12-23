@@ -19,7 +19,7 @@ const Overlay: React.FC<SceneProps> = ({ scene }) => {
   return (
     <>
       <WorldLabel pose={pose} point={[WELL.x - 0.13, (WELL.filterTop + WELL.filterBottom) / 2, ZF]} text="FILTRO" appear={filter} offset={[-200, -240]} accent={PALETTE.waterBright} size={34} />
-      <WorldLabel pose={pose} point={[0.25, headAt(0.25), ZF + 0.3]} text="NÍVEL DA PRESSÃO" appear={track("headLine", frame)} offset={[130, -80]} accent={PALETTE.pressure} />
+      <WorldLabel pose={pose} point={[0.25, headAt(0.25), ZF + 0.3]} text="NÍVEL DA PRESSÃO" appear={track("headLine", frame) * (1 - progress(local, scene.durationInFrames - 8, scene.durationInFrames - 1))} offset={[130, -80]} accent={PALETTE.pressure} />
     </>
   );
 };

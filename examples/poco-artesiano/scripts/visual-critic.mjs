@@ -15,7 +15,7 @@ if (!apiKey) {
 const model = process.env.VISUAL_REVIEW_MODEL || "gpt-4.1";
 const contact = path.join(outDir, "visual-review-contact.png");
 const files = (await readdir(stillDir))
-  .filter((name) => /^f\\d+\\.png$/i.test(name))
+  .filter((name) => /^f\d+\.png$/i.test(name))
   .sort()
   .map((name) => path.join(stillDir, name));
 if (files.length === 0) {

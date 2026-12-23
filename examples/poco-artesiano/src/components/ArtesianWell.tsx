@@ -53,7 +53,7 @@ export const ArtesianWell: React.FC<{ spec: WellSpec; state: WellState; frame: n
   const casing = useHalfRing(casingInner, casingR, -filterTop);
   const sump = useHalfRing(casingInner, casingR, filterBottom - bottom);
   const filterRing = useHalfRing(casingInner, casingR, FILTER_SLOT);
-  const plate = useHalfRing(0, casingR, 0.03);
+  const plate = useHalfRing(0, casingInner, 0.03);
   const seal = useHalfRing(casingR, boreR, -sealBottom);
   const gravelTop = filterTop + 0.35;
   const gravel = useHalfRing(casingR + 0.002, boreR - 0.004, gravelTop - bottom);
@@ -65,7 +65,7 @@ export const ArtesianWell: React.FC<{ spec: WellSpec; state: WellState; frame: n
   return (
     <group position={[x, 0, z]}>
       {/* coluna de revestimento + filtro (desce para dentro do furo na instalação) */}
-      <group position={[0, -drop, 0]}>
+      <group position={[0, drop, 0]}>
         <mesh geometry={casing} position={[0, filterTop, 0]} castShadow receiveShadow>
           <meshStandardMaterial {...METAL} color={PALETTE.pipe} side={DoubleSide} emissive="#fff1b0" emissiveIntensity={cg} />
         </mesh>
@@ -77,7 +77,7 @@ export const ArtesianWell: React.FC<{ spec: WellSpec; state: WellState; frame: n
         <mesh geometry={sump} position={[0, bottom, 0]}>
           <meshStandardMaterial {...METAL} color={PALETTE.pipe} side={DoubleSide} />
         </mesh>
-        <mesh geometry={plate} position={[0, bottom - 0.03, 0]}>
+        <mesh geometry={plate} position={[0, bottom, 0]}>
           <meshStandardMaterial {...METAL} color={PALETTE.pipeDark} />
         </mesh>
         {/* trecho acima do solo: tubo inteiro */}

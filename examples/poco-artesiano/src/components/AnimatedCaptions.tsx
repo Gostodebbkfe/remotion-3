@@ -80,7 +80,8 @@ export const AnimatedCaptions: React.FC = () => {
         alignItems: "center",
         justifyContent: "center",
         flexWrap: "wrap",
-        columnGap: 18,
+        // contorno (11px) + pop da palavra ativa precisam caber no vão, senão as palavras se fundem
+        columnGap: 32,
         opacity: enter * (1 - exit),
         scale: String(interpolate(enter, [0, 1], [0.86, 1])),
       }}
@@ -88,7 +89,7 @@ export const AnimatedCaptions: React.FC = () => {
       {page.words.map((w, i) => {
         const active = frame >= w.from && frame < Math.max(w.to, w.from + 4);
         const spoken = frame >= w.from;
-        const pop = active ? interpolate(frame - w.from, [0, 3, 7], [1, 1.14, 1.08], { extrapolateRight: "clamp" }) : 1;
+        const pop = active ? interpolate(frame - w.from, [0, 3, 7], [1, 1.07, 1.04], { extrapolateRight: "clamp" }) : 1;
         return (
           <span
             key={i}
