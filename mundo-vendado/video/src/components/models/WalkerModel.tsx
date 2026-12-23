@@ -56,6 +56,10 @@ export type WalkerModelProps = {
   sitAmount?: number;
   blindfoldLift?: number;
   eyeGlow?: number;
+  crouchAmount?: number;
+  rightHandTarget?: [number, number, number];
+  rightGrip?: number;
+  rightHandObject?: React.ReactNode;
 };
 
 const DEG = Math.PI / 180;
@@ -77,6 +81,18 @@ const FridgeArm: React.FC<{time:number;breath:number;jacket:string;skin:string;y
  const elbow=shoulder.clone().add(wrist).multiplyScalar(.5).addScaledVector(bend,Math.sqrt(Math.max(.0025,.27*.27-(dist/2)*(dist/2))));
  const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=>{const d=b.clone().sub(a),mid=a.clone().add(b).multiplyScalar(.5);return <mesh position={mid} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r,r*.94,d.length(),8]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>};
  return <group><mesh position={shoulder}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(shoulder,elbow,.072)}<mesh position={elbow}><dodecahedronGeometry args={[.067,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(elbow,wrist,.057)}<group position={wrist} rotation={[0,0,-1.15*ease((time-4.4)/.65)]}><mesh><dodecahedronGeometry args={[.06,0]}/><meshStandardMaterial color={skin} flatShading/></mesh><mesh position={[.04,.015,0]} rotation={[0,0,-1.25]}><cylinderGeometry args={[.018,.018,.10,6]}/><meshStandardMaterial color={skin} flatShading/></mesh>{time>=3.45&&<group position={[.057,.062,-.03]}><mesh><boxGeometry args={[.10,.10,.09]}/><meshStandardMaterial color="#8ed9f3" transparent opacity={.82} roughness={.3} flatShading/></mesh><lineSegments><edgesGeometry args={[new THREE.BoxGeometry(.10,.10,.09)]}/><lineBasicMaterial color="#e5fcff"/></lineSegments></group>}</group></group>;
+};
+
+
+// Bounded two-bone IK: the forearm and upper arm remain anatomically fixed in length.
+const PickupArm: React.FC<{target:[number,number,number];grip:number;jacket:string;skin:string;children?:React.ReactNode}> = ({target,grip,jacket,skin,children}) => {
+  const shoulder=new THREE.Vector3(-.315,.46,0), desired=new THREE.Vector3(...target), delta=desired.clone().sub(shoulder);
+  const length=Math.min(.525,Math.max(.025,delta.length())), dir=delta.normalize();
+  const wrist=shoulder.clone().addScaledVector(dir,length);
+  const bend=new THREE.Vector3(-dir.y,dir.x,0).normalize();
+  const elbow=shoulder.clone().add(wrist).multiplyScalar(.5).addScaledVector(bend,-Math.sqrt(Math.max(0,.27*.27-length*length/4)));
+  const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number)=><mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())}><cylinderGeometry args={[r*.95,r,a.distanceTo(b),8]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>;
+  return <group><mesh position={shoulder}><dodecahedronGeometry args={[.09,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(shoulder,elbow,.073)}<mesh position={elbow}><dodecahedronGeometry args={[.064,0]}/><meshStandardMaterial color={jacket} flatShading/></mesh>{bone(elbow,wrist,.057)}<group position={wrist}><mesh scale={[.07,.055,.04]}><sphereGeometry args={[1,9,7]}/><meshStandardMaterial color={skin} flatShading/></mesh>{[-1.5,-.5,.5,1.5].map(i=><group key={i} position={[i*.025,-.035,.012]} rotation={[grip*.8,0,0]}><mesh position={[0,-.027,0]}><capsuleGeometry args={[.011,.045,3,7]}/><meshStandardMaterial color={skin} flatShading/></mesh></group>)}<mesh position={[-.065,-.02,.025]} rotation={[.4,0,-.65-grip*.25]}><capsuleGeometry args={[.013,.055,3,7]}/><meshStandardMaterial color={skin} flatShading/></mesh>{children}</group></group>;
 };
 
 const LiftArm:React.FC<{time:number;breath:number;jacket:string;skin:string}> = ({time,breath,jacket,skin})=>{
@@ -147,6 +163,10 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   sitAmount = 0,
   blindfoldLift = 0,
   eyeGlow = 0,
+  crouchAmount = 0,
+  rightHandTarget,
+  rightGrip = 0,
+  rightHandObject,
 }) => {
   if (scale <= 0.002) return null;
 
@@ -170,10 +190,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
   // Ciclo articulado de caminhada (quadril, joelho, ombro, cotovelo, bob vertical)
   const sit = clamp(sitAmount, 0, 1);
-  const strideL = lerp(Math.sin(walkPhase) * 0.58 * amp, -1.35, sit);
-  const strideR = lerp(-Math.sin(walkPhase) * 0.58 * amp, -1.35, sit);
-  const kneeL = lerp(Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit);
-  const kneeR = lerp(Math.max(0, Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit);
+  const crouch = clamp(crouchAmount, 0, 1);
+  const strideL = lerp(lerp(Math.sin(walkPhase) * 0.58 * amp, -1.35, sit), -.9, crouch);
+  const strideR = lerp(lerp(-Math.sin(walkPhase) * 0.58 * amp, -1.35, sit), -.9, crouch);
+  const kneeL = lerp(lerp(Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit), 1.8, crouch);
+  const kneeR = lerp(lerp(Math.max(0, Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit), 1.8, crouch);
   const bob = Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
   const breath = Math.sin(frame * 0.09) * 0.012 + yawn * .018;
   const torsoTwist = Math.sin(walkPhase) * 0.08 * amp;
@@ -209,7 +230,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
       </mesh>}
 
       {/* Raiz do corpo com bob da caminhada */}
-      <group position={[0, bob - .57 * sit, 0]}>
+      <group position={[0, bob - .57 * sit - .73*(1-Math.cos(.9*crouch)), 0]}>
         {/* ==================== PERNA ESQUERDA ==================== */}
         <group position={[stanceX, 0.78, 0]} rotation={[strideL, 0, lerp(0, 0.04, cur)]}>
           {/* Coxa */}
@@ -234,7 +255,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
             {/* Tênis detalhado */}
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideL+kneeL)*crouch,0,0]}>
               {/* Sola branca */}
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
@@ -283,7 +304,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideR+kneeR)*crouch,0,0]}>
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
                 <meshStandardMaterial color="#f1f5f9" roughness={0.75} flatShading />
@@ -545,7 +566,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          {otherRightGesture || (gesture && gestureSide !== "left") ? <StoryArm side={-1} pose={otherRightGesture ?? gesture!} amount={otherRightGesture ? otherRightAmount : gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {rightHandTarget ? <PickupArm target={rightHandTarget} grip={rightGrip} jacket={jacket} skin={skin}>{rightHandObject}</PickupArm> : otherRightGesture || (gesture && gestureSide !== "left") ? <StoryArm side={-1} pose={otherRightGesture ?? gesture!} amount={otherRightGesture ? otherRightAmount : gestureAmount} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <dodecahedronGeometry args={[0.092, 0]} />
               <meshStandardMaterial color={jacket} roughness={0.84} flatShading />
