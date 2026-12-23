@@ -1,15 +1,20 @@
 // Crítico visual: segunda chamada independente a um modelo com visão via OpenAI Responses API.
 // Uso: OPENAI_API_KEY=... node scripts/visual-critic.mjs
-// Opcional: VISUAL_REVIEW_MODEL define o modelo com suporte a imagens.
+// Opcional: VISUAL_REVIEW_MODEL define o modelo com suporte a imagens; VISUAL_REVIEW_ROUND informa a rodada.
+// --dry-run monta e resume o pedido sem chave e sem chamar a API.
+// Usa os quadros extraídos do MP4 (out/mp4-frames/fNNNN.png) quando existem; senão, os stills do timeline.
 import { readFile, writeFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "out");
-const stillDir = path.join(outDir, "stills");
+const mp4Dir = path.join(outDir, "mp4-frames");
+const stillDir = existsSync(mp4Dir) ? mp4Dir : path.join(outDir, "stills");
+const dryRun = process.argv.includes("--dry-run");
 const apiKey = process.env.OPENAI_API_KEY;
-if (!apiKey) {
+if (!apiKey && !dryRun) {
   console.error("Defina OPENAI_API_KEY para executar o segundo agente crítico visual.");
   process.exit(2);
 }
@@ -37,7 +42,30 @@ Termine com até cinco correções priorizadas. Responda em português brasileir
 com seção "Problemas comprovados", "Preferências subjetivas" e "Correções priorizadas".
 Se não houver defeito comprovado, diga isso claramente.`;
 
-const contentParts = [{ type: "input_text", text: prompt }];
+// Contexto exigido pelo contrato (VISUAL_REVIEW_AGENT.md): mapa de cenas, roteiro, restrições e rodada.
+// Nada da avaliação do Agente 1 entra aqui.
+const vo = JSON.parse(await readFile(path.join(root, "src/data/vo.json"), "utf8"));
+const gaps = [0.6, 0.55, 0.7, 0.6, 0.6, 0.55, 0.55]; // iguais a src/utils/timing.ts
+const starts = [];
+let t = 0.45;
+["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].forEach((k, i) => {
+  starts.push(i === 0 ? 0 : Math.round((t - 0.25) * 30));
+  t += vo[k].seconds + (gaps[i] ?? 0);
+});
+const sceneOf = (frame) => starts.filter((start) => frame >= start).length;
+const context = `Rodada em avaliação: ${process.env.VISUAL_REVIEW_ROUND || "não informada"}.
+Vídeo: 1080x1920, 30 fps, 1350 frames. Os quadros vêm ${stillDir === mp4Dir ? "do MP4 renderizado" : "do timeline (stills)"}.
+Cenas [início, fim): ${starts.map((s, i) => `cena ${i + 1} = [${s}, ${starts[i + 1] ?? 1350})`).join("; ")}.
+Restrições: não alterar roteiro, narração, duração, conteúdo científico, as oito cenas nem a identidade visual low-poly.
+Você vê quadros parados: julgue movimento apenas pela comparação entre quadros próximos.
+
+ROTEIRO:
+${await readFile(path.join(root, "roteiro.md"), "utf8")}`;
+
+const contentParts = [
+  { type: "input_text", text: prompt },
+  { type: "input_text", text: context },
+];
 try {
   const contactBytes = await readFile(contact);
   contentParts.push({
@@ -48,13 +76,21 @@ try {
 } catch {
   console.warn("Folha de contato ausente; enviando os PNGs individuais.");
 }
-for (const file of files.slice(0, 24)) {
+for (const file of files) {
   const bytes = await readFile(file);
+  const frame = Number(path.basename(file).slice(1, -4));
+  contentParts.push({ type: "input_text", text: `Frame ${frame} (cena ${sceneOf(frame)}):` });
   contentParts.push({
     type: "input_image",
     image_url: `data:image/png;base64,${bytes.toString("base64")}`,
     detail: "high",
   });
+}
+if (dryRun) {
+  const mb = JSON.stringify(contentParts).length / 1e6;
+  console.log(`Pedido montado (não enviado): ${files.length} quadros de ${path.relative(root, stillDir)}, ${mb.toFixed(1)} MB, modelo ${model}.`);
+  console.log(contentParts.filter((part) => part.type === "input_text").map((part) => part.text.slice(0, 700)).join("\n---\n"));
+  process.exit(0);
 }
 const response = await fetch("https://api.openai.com/v1/responses", {
   method: "POST",

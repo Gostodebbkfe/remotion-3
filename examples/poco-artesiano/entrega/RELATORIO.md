@@ -1,12 +1,12 @@
 # Relatório de render e revisão visual — Poço Artesiano
 
-Data: 2026-12-23 · Branch: `arena/0cfe9457-remotion-3` (base `567f1d8`) · Rodadas de correção usadas: **1 de 2**
+Data: 2026-12-23 · Branch: `arena/0cfe9457-remotion-3` (já com o commit `83e8afd` da branch do PR #9) · Rodadas de correção usadas: **1 de 2**
 
 ## Situação
 
 | Etapa | Estado |
 | --- | --- |
-| Render do MP4 completo | Concluído (2 renders: base e rodada 1) |
+| Render do MP4 completo | Concluído (3 renders: base, rodada 1 e este, sobre a branch atualizada) |
 | Verificação técnica | Concluída |
 | Inspeção de quadros do MP4 final pelo agente principal | Concluída |
 | **Crítica independente (segundo agente com visão)** | **NÃO realizada — bloqueada (ver abaixo)** |
@@ -15,7 +15,9 @@ Data: 2026-12-23 · Branch: `arena/0cfe9457-remotion-3` (base `567f1d8`) · Roda
 ## MP4 final
 
 `entrega/poco-artesiano-review.mp4` (fora do Git, 63 MB)
-SHA-256 `86ba75c3804a41fce3c98ffa1b884b100af5c64066c425a8ef0911d7e4260dcc`
+SHA-256 `1d1707d55abae90f97e1ab6721c607aee602bc8ca815a679bd782870840ed4b2`
+
+Substitui o MP4 anterior, perdido quando o ambiente reiniciou. O código do vídeo (`src/`) é o mesmo da rodada 1.
 
 | Medida (ffprobe/ffmpeg) | Valor |
 | --- | --- |
@@ -30,13 +32,15 @@ Comando: `npx remotion render PocoArtesiano out/poco-artesiano-review.mp4 --gl=a
 
 - `npm run lint` (ESLint + TypeScript): sem erros, antes e depois das correções.
 - `node scripts/camera-motion-check.mjs`: OK, sem pausas nem saltos; a câmera não foi alterada.
-- Remotion Studio: composição aberta, 1080×1920, 30 fps, 45 s, sem erros de página.
+- Remotion Studio, na rodada 1: composição aberta, 1080×1920, 30 fps, 45 s, sem erros de página.
 - `npm run review:visual`: 47 quadros. Os mesmos 47 extraídos do MP4 final batem com os stills
-  (diferença média máxima 2,8/255 em miniatura).
+  (diferença média máxima 2,7/255 em tamanho real).
 
 ## Inspeção
 
-Foram abertos mais de 100 quadros do MP4 base e mais de 100 do MP4 final: início, meio e fim de
+Na rodada 1 foram abertos mais de 100 quadros do MP4 base e mais de 100 do MP4 corrigido. Neste render foram
+abertos os 47 quadros da folha, com 8 ampliados (571, 620, 684, 883, 959, 1021, 1092, 1272), sem defeito novo.
+A cobertura inclui início, meio e fim de
 cada cena, os quadros antes e depois de cada corte, e trechos de maior movimento. A maior parte foi vista em
 folhas reduzidas; os pontos suspeitos foram ampliados. Isso é inspeção de quadros: o vídeo não foi assistido
 em tempo real, e o áudio foi medido, não ouvido.
@@ -71,7 +75,7 @@ Comparação: `antes-depois.jpg`.
 
 ## Rodada 2
 
-Não executada. A nova inspeção não encontrou regressão nem defeito relevante restante, e a rodada 2 depende da
+Não executada. A inspeção deste render não encontrou regressão nem defeito relevante restante, e a rodada 2 depende da
 crítica independente. Fica disponível para quando ela existir.
 
 ## Crítica independente: bloqueio
@@ -80,12 +84,17 @@ crítica independente. Fica disponível para quando ela existir.
 - O ambiente também não tem acesso de rede à API da OpenAI.
 - Não há subagente com visão disponível. A crítica **não foi simulada**: as tabelas acima são só do agente principal.
 
-Para realizá-la: enviar `quadros-mp4/` e `folha-de-contato-mp4.jpg` a um revisor com o prompt de
-`VISUAL_REVIEW_AGENT.md`, sem mostrar este relatório antes. Início das cenas (frames): 0, 123, 273, 445, 593, 775, 991, 1193.
+Para realizá-la, há dois caminhos:
 
-O script `visual-critic.mjs` tinha um erro que o impediria de funcionar mesmo com chave: a expressão que
-localiza os PNGs nunca casava. Corrigido, mas não testado contra a API. Ele ainda envia só os 24 primeiros quadros
-em resolução maior (até o frame 593, fim da cena 4); o restante vai apenas na folha de contato.
+1. **Revisor externo com visão:** enviar o conteúdo de `pacote-revisor/` (instruções, roteiro, mapa de cenas, folha e
+   47 quadros). Ele não contém as conclusões do Agente 1; não enviar este relatório nem `antes-depois.jpg`.
+2. **Script:** numa máquina com `OPENAI_API_KEY` **e** acesso a `api.openai.com`, rodar `npm run review:visual` e
+   `npm run review:critic`. Só a chave não basta neste ambiente.
+
+`visual-critic.mjs` enviava só a folha e os 24 primeiros quadros (até o frame 593, fim da cena 4), sem roteiro nem mapa
+de cenas. Agora envia todos os quadros identificados, o contexto e a rodada (`VISUAL_REVIEW_ROUND`), e usa os quadros do
+MP4 quando existem em `out/mp4-frames/`. A montagem do pedido foi testada com `--dry-run`; **a chamada à API não foi
+testada**. Com `SCALE=1` a folha pesa 40 MB e o pedido 74 MB: para a crítica, usar a escala padrão.
 
 ## Limitações
 
@@ -105,5 +114,5 @@ em resolução maior (até o frame 593, fim da cena 4); o restante vai apenas na
 | `src/scenes/FinalScene.tsx` | 5, 8 |
 | `src/data/scenes.ts` | 2, 6, 7, 9 (somente tempos) |
 | `src/components/TechnicalBadge.tsx`, `src/scenes/PressureScene.tsx`, `src/scenes/RisingWaterScene.tsx` | 9 |
-| `scripts/visual-critic.mjs` | Expressão que localiza os PNGs |
+| `scripts/visual-critic.mjs` | Envio de todos os quadros, roteiro, mapa de cenas e rodada; `--dry-run` |
 | `.gitignore` | MP4 e quadros de `entrega/` fora do Git |
