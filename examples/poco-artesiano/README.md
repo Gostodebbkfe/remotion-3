@@ -48,3 +48,21 @@ python scripts/loudnorm.py out/poco-artesiano-raw.mp4 out/poco-artesiano.mp4
   apresentado como possibilidade). Na comparação, o mesmo perfil com nível abaixo do solo precisa de bomba.
 - Esquema construtivo com revestimento, filtro, pré-filtro, cimentação do espaço anelar (selo sanitário)
   e laje de proteção. Nenhuma profundidade ou vazão numérica é afirmada.
+
+
+## Revisão visual obrigatória antes da entrega
+
+A revisão visual não é opcional no fluxo de produção. Depois de renderizar o MP4 candidato, leia
+[`VISUAL_REVIEW.md`](VISUAL_REVIEW.md) e
+[`VISUAL_REVIEW_AGENT.md`](VISUAL_REVIEW_AGENT.md). Execute:
+
+```bash
+node scripts/visual-review.mjs
+```
+
+Inspecione a folha de contato e amplie os PNGs individuais. Em seguida, delegue uma crítica independente
+a um segundo agente com visão, fornecendo os quadros, o contexto das cenas e o contrato do revisor.
+Aplique as correções justificadas, renderize novamente e peça a segunda crítica. O limite é de duas
+rodadas; não faça uma terceira. A revisão só é considerada concluída após inspecionar quadros extraídos
+do MP4 final. Se não houver ferramenta real de segundo agente/visão disponível, registre essa limitação:
+não simule a crítica nem declare a etapa concluída.
