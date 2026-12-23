@@ -66,3 +66,10 @@ Aplique as correções justificadas, renderize novamente e peça a segunda crít
 rodadas; não faça uma terceira. A revisão só é considerada concluída após inspecionar quadros extraídos
 do MP4 final. Se não houver ferramenta real de segundo agente/visão disponível, registre essa limitação:
 não simule a crítica nem declare a etapa concluída.
+
+
+## Entregar a outra IA para renderizar
+
+Se outra IA for executar o render, entregue a ela o prompt completo em
+[`RENDER_AND_VISUAL_REVIEW_PROMPT.md`](RENDER_AND_VISUAL_REVIEW_PROMPT.md). Ele orienta a instalação,
+renderização real do MP4, inspeção dos quadros, crítica independente e até duas rodadas de correção.
