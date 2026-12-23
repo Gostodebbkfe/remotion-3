@@ -1,6 +1,6 @@
 # Status de Produção — Por que o prédio não cai no terremoto
 
-- **Estado atual:** `ENTREGUE — MP4 final normalizado (2026-12-23)`
+- **Estado atual:** `ENTREGUE v2 — MP4 normalizado + correção de z-fighting no corte do solo (2026-12-23)`
 - **Versão do roteiro:** 1.0 aprovada pelo usuário (`roteiro.md`); narração integral apresentada antes da produção.
 - **Entrega:** `predio-no-terremoto.mp4` — 1080×1920 (9:16), 30 fps, **112,0 s / 3360 frames**, H.264 + AAC 48 kHz estéreo, 81,7 MB, loudness −14 LUFS / pico −1,45 dBFS (sem clipping).
 - **Voz:** `voice-00` (10 falas geradas, aparadas com `vo_energy.py`, total de narração 101,27 s; cortes derivados da voz real).
@@ -38,5 +38,6 @@
 
 ## Bloqueios resolvidos na Fase 2
 
+- **v2 (2026-12-23): z-fighting no corte do solo corrigido.** A caixa da camada firme tinha limites iguais (`[bottom+1.6, rockAt(0)]` = [−3,4, −3,4]) — plano degenerado coplano com o topo da rocha, que piscava marrom↔cinza a cada frame (especialmente nos planos amplos das cenas 9–10) e deixava um buraco na camada firme real. Corrigido para `[rockAt(0), softAt(0)]` = [−3,4, −1,8]. Detector de flicker (alternância frame-a-frame): 99,8 s 0,321→0,020; 104,5 s 0,264→0,006; 90,0 s 0,216→0,005 (resto = legendas/setas em movimento). Re-render completo + loudnorm refeito.
 - Cópia do clone do morro veio com `node_modules/zod` incompleto (faltava `v4/core/checks.cjs`) → quebra do webpack (`export 'nonnegative' not found`); re-copiado o pacote inteiro.
-- Entrega de imagens de QA do ambiente embaralhava arquivos; contornada com filmstrips carimbados e extração de frames exatos do MP4 final.
+- Entrega de imagens de QA do ambiente embaralhava arquivos; contornada com filmstrips carimbados, mapas ASCII de flicker e extração de frames exatos do MP4 final.
