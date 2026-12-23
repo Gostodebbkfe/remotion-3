@@ -246,6 +246,21 @@ diga isso na entrega e reporte apenas o que foi medido. Não trate render parcia
 ainda em execução como vídeo concluído. Havendo impedimento real sem alternativa autorizada, salve o
 projeto e o diagnóstico, diga exatamente o que falta e não marque como concluído.
 
+### Revisão visual automatizada por segundo agente (obrigatória)
+
+Antes de declarar um MP4 concluído, execute o fluxo documentado em
+`examples/poco-artesiano/VISUAL_REVIEW.md` e
+`examples/poco-artesiano/VISUAL_REVIEW_AGENT.md`. No projeto de exemplo, use
+`npm run review:all` para capturar quadros e solicitar uma crítica independente a um modelo com visão
+pela OpenAI Responses API. Configure `OPENAI_API_KEY` e, se necessário, `VISUAL_REVIEW_MODEL`.
+Essa chamada externa pode gerar custos; só a execute quando o uso da chave/conta estiver autorizado.
+Leia `out/visual-critic-report.md`, classifique as observações por evidência e impacto e aplique apenas
+correções justificadas. Renderize novamente, extraia/inspecione quadros do MP4 final e execute a segunda
+crítica. Faça no máximo duas rodadas de correção. Nunca simule a crítica independente: sem credencial,
+conectividade ou modelo com visão, registre a limitação e não marque a auditoria como concluída.
+Preserve roteiro, conteúdo científico, duração, narração e identidade visual, salvo defeito comprovado
+e alteração aprovada quando afetar o conteúdo.
+
 ### Entrega final
 
 Entregue o caminho do MP4, os arquivos do projeto, o roteiro aprovado e o comando para renderizar de
