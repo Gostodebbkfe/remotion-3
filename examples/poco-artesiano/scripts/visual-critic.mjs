@@ -48,7 +48,7 @@ try {
 } catch {
   console.warn("Folha de contato ausente; enviando os PNGs individuais.");
 }
-for (const file of files.slice(0, 24)) {
+for (const file of files) {
   const bytes = await readFile(file);
   contentParts.push({
     type: "input_image",
