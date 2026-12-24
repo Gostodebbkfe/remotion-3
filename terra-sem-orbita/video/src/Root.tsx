@@ -1,1 +1,1 @@
-import React from 'react';import {Composition} from 'remotion';import {Film} from './Film';export const RemotionRoot:React.FC=()=> <Composition id="TerraSemOrbita" component={Film} width={1080} height={1920} fps={30} durationInFrames={3000}/>;
+import React from 'react';import {Composition} from 'remotion';import {Film} from './Film';export const RemotionRoot:React.FC=()=> <Composition id="TerraSemOrbita" component={Film} width={1080} height={1920} fps={30} durationInFrames={2688}/>;
