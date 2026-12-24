@@ -11,10 +11,12 @@ function Planet({t,scene}:{t:number;scene:number}){const start=C[16].start,turn=
 function OrbitArrow({t,scene,paused=false}:{t:number;scene:number;paused?:boolean}){
  const start=C[16].start;
  const phase=scene===6?-1.35+.75*Accel(t-C[32].start):scene===2?.6*(Math.min(t,start)+Math.max(0,t-start-1)):.6*t;
- // A horizontal equatorial ellipse, behind the globe: the hidden portions never cut across its surface.
- const rx=2.12,ry=.54,z=-1.65;
- return <group><group position={[0,0,z]} scale={[1,ry/rx,1]}><mesh><ringGeometry args={[rx-.017,rx+.017,128]}/><meshBasicMaterial color="#ffdb8a" transparent opacity={paused?.22:.68} side={THREE.DoubleSide}/></mesh></group>
- {[0,Math.PI/2,Math.PI,Math.PI*1.5].map((offset,i)=>{const a=phase+offset,x=rx*Math.cos(a),y=ry*Math.sin(a),dx=-rx*Math.sin(a),dy=ry*Math.cos(a),angle=Math.atan2(dy,dx)-Math.PI/2;return <mesh key={i} position={[x,y,z+.015]} rotation={[0,0,angle]}><coneGeometry args={[.085,.22,5]}/><meshBasicMaterial color="#ffdc86" transparent opacity={paused?.55:1}/></mesh>})}
+ // A 3D orbit around the vertical axis: the near arc passes visibly in front of the globe.
+ const radius=2.12, tilt=.24;
+ const point=(a:number)=>new THREE.Vector3(radius*Math.cos(a),-radius*tilt*Math.sin(a),radius*Math.sin(a));
+ const curve=useMemo(()=>new THREE.CatmullRomCurve3(Array.from({length:128},(_,i)=>point(i*Math.PI*2/128)),true),[]);
+ return <group><mesh><tubeGeometry args={[curve,128,.022,6,true]}/><meshBasicMaterial color="#ffdb8a" transparent opacity={paused?.22:.85}/></mesh>
+ {[0,Math.PI/2,Math.PI,Math.PI*1.5].map((offset,i)=>{const a=phase+offset,p=point(a),tangent=new THREE.Vector3(-Math.sin(a),-tilt*Math.cos(a),Math.cos(a)).normalize();return <mesh key={i} position={p} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),tangent)}><coneGeometry args={[.11,.3,7]}/><meshBasicMaterial color="#ffdc86" transparent opacity={paused?.55:1}/></mesh>})}
  <Beam a={[0,1.63,-.1]} b={[0,2.10,-.1]} c="#9acbd0" r={.012}/><Beam a={[0,-1.63,-.1]} b={[0,-2.10,-.1]} c="#9acbd0" r={.012}/></group>
 }
 function Laboratory({t,frame}:{t:number;frame:number}){const look=t<C[1].start?0:S((t-C[1].start)/2)*(1-S((t-C[5].start)/1.5));return <><color attach="background" args={['#dbe8e2']}/><Box p={[0,-.15,0]} s={[14,.3,11]} c="#c5b397"/><Box p={[0,2.8,-3]} s={[14,5.6,.2]} c="#e8e7d9"/><Box p={[0,.12,-2.8]} s={[14,.23,.12]} c="#9ebcb2"/>{Array.from({length:14},(_,i)=><Box key={i} p={[-5+i*.8,.01,0]} s={[.015,.008,10]} c="#ae9e87"/>)}<Box p={[-.55,.02,.7]} s={[3.5,.02,2.35]} c="#92b6aa"/><Box p={[1.55,2.55,-2.72]} s={[2.7,1.9,.13]} c="#3e5d68"/><Box p={[1.55,2.55,-2.63]} s={[2.48,1.68,.05]} c="#a8d1d1"/><group position={[1.55,2.55,-2.42]} scale={.36}><Planet t={t} scene={1}/></group><Box p={[-2.55,1.0,-2.4]} s={[.95,1.9,.6]} c="#b99879"/><Box p={[-2.55,2.0,-2.4]} s={[1.15,.1,.7]} c="#e5d9c3"/><Rock p={[-2.55,2.24,-2.4]} s={[.3,.24,.22]} c="#91786c"/><group position={[-.5,0,.8]}><WalkerModel frame={frame} yaw={look*.35} headYawDeg={look*12} curious={.25} speech={t>=C[0].start&&t<C[2].start?(data.speech[frame]||0):0}/></group></>}
