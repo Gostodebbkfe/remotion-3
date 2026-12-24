@@ -13,3 +13,5 @@ O usuário aprovou o estilo **low poly** e pediu que ele e as demais melhorias a
 Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos sem solicitação.
 
 - Manter Téo sem mochila; dar atenção especial à qualidade da animação e às mãos articuladas, com quatro dedos e polegar, posição natural e contato convincente com objetos.
+
+- Para os próximos vídeos, exportar em 1080 × 1920 (vertical 9:16), a 24 quadros por segundo. Não alterar episódios anteriores apenas para mudar a resolução.
