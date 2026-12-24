@@ -1,6 +1,6 @@
 # Status de Produção — Por que a represa não estoura
 
-- **Estado atual:** `ENTREGUE — v1 publicada (MP4 1080×1920@30, 108,0 s, loudnorm −14,07 LUFS)`
+- **Estado atual:** `ENTREGUE — v2 publicada (MP4 1080×1920@30, 108,0 s, loudnorm −14 LUFS; v1 arquivada)`
 - **Versão do roteiro:** 1.0 (`roteiro.md`) — narração integral apresentada antes da produção, conforme a regra de aprovação.
 - **Plano de dados:** `scene-plan.ts` — 10 cenas, 3450 frames (115 s), 240 palavras, 63 cues de efeito, câmera contínua `SH.a`–`SH.i`.
 - **Voz planejada:** `voice-00` (única aprovada pelo usuário; Piper rejeitado). Nenhum serviço pago sem autorização.
@@ -47,3 +47,21 @@
 7. [x] Loudnorm duas passagens → **−14,07 LUFS / −1,41 dBTP**; QA textual de5 frames finais (assinaturas de cor corretas, sem frames pretos).
 
 **Entrega:** `productions/represa-nao-estoura/represa-nao-estoura-v1.mp4` (v1).
+
+
+## v2 — correção de falta de animação durante a narração (2026-12-24)
+
+**Análise (método):** MP4 amostrado a 4 fps, diferença de pixels por zona (mundo × legendas × badges), limiar mundo<1,0. v1 tinha **5 trechos parados = 13,75 s (12,7%)** + ~6 s de movimento imperceptível (total ~17%), sendo o pior s8 (~8 s) e s3 (4,75 s).
+
+**Causa raiz:** poses de continuidade `SH.x` quase idênticas às poses `P.*` (pernas de interpolação de4-9 s virando movimento <1 px/quadro) + animações pontuais com estados segurados + close em superfícies lisas.
+
+**Correções aplicadas:**
+1. **Câmera viva:** novas poses `P.sectionSwing`, `P.case3`, `P.test3`, `P.cta`; `P.sectionClose`/`P.test2`/`P.close10`/`SH.i` reaproximados com Δ real; chaves extras em s3 (W7), s8 (W19), s9 (W17), s10 (W9); easings `linear` nas pernas mortas (sem cauda de `soft`).
+2. **s3:** marcador de **centro de gravidade** (trilhas `cg.show`/`cg.pos`) que desce da seção estreita até a base alargada em `W(17,base)→W(24,no)` — casa com a fala "centro de gravidade no lugar certo".
+3. **s8:** respiração do contorno dourado (`case.show` 1→0,7→1 em4 ciclos) + **3 pulsos de instrumento** (`instr.pulse` em "vigia", "mais", "1.800").
+4. **s9:** **rótulo CHEIA DE MIL ANOS** subindo com `water.level` + **deriva de espuma e brilho da napa** (`spill.phase` 0→0,95).
+5. **s10:** **push-in contínuo** no CTA (chave `P.cta` em "Comenta" + `P.close10` linear até o fim).
+
+**Verificação pós-render (mesma métrica):** **0 trechos parados ≥1,5 s** (v1:5). Janelas-mortas do v1 agora: s3#1 média1,40 · s3#2 1,23 · s8#4 **2,64** · s9#6 1,44 · s10#7 1,25 (todas ≥1,0 na maior parte). Percentis do mundo subiram (p50 1,85→2,78). `tsc` limpo; stills de QA confirmaram CG, rótulo e novos enquadramentos.
+
+**Entrega:** `productions/represa-nao-estoura/represa-nao-estoura-v2.mp4` (v2 — vigente).
