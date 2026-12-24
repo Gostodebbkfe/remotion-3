@@ -1,6 +1,6 @@
 # Status de Produção — Por que a represa não estoura
 
-- **Estado atual:** `AGUARDANDO APROVAÇÃO — Fase 1 concluída (roteiro e plano de cenas prontos; nenhuma voz nem render iniciados)`
+- **Estado atual:** `ENTREGUE — v1 publicada (MP4 1080×1920@30, 108,0 s, loudnorm −14,07 LUFS)`
 - **Versão do roteiro:** 1.0 (`roteiro.md`) — narração integral apresentada antes da produção, conforme a regra de aprovação.
 - **Plano de dados:** `scene-plan.ts` — 10 cenas, 3450 frames (115 s), 240 palavras, 63 cues de efeito, câmera contínua `SH.a`–`SH.i`.
 - **Voz planejada:** `voice-00` (única aprovada pelo usuário; Piper rejeitado). Nenhum serviço pago sem autorização.
@@ -34,3 +34,16 @@
 - `world3d.ts` do terremoto NÃO serve para este tema (mesmo `box()` helper simétrico, mas cenas próprias) — reescrever para o vale cortado, mantendo o anti-z-fighting.
 - `music.py` do morro tem âncoras de seção do terremoto (riser `QUEDA−1.4−(CHUVA−0.4)`) — reancorar nos momentos da represa; duração nova 115 s.
 - Stills de QA saem em escala 0.5 (540×960) — dividir coordenadas por 2 ao amostrar.
+
+
+## Fase 2 — produção (2026-12-24)
+
+1. [x] Clone integral `/tmp/morro` → `/tmp/represa` (node_modules completo).
+2. [x] Narração `voice-00` × 10 (`s1..s10.mp3`); tempos reais em `vo.json` — VO total **100,65 s**; linha do tempo reancorada: **108 s / 3240 frames** (GAPS 0,6 s, fala termina em 106,50 s).
+3. [x] `timing.ts`, `scenes.ts` (10 cenas, 63 cues), `world3d.ts` (vale cortado: reservatório, barragem em seção com soleira/vão/parapeito, cortina+drenos+galeria, piping com filtro, vertedouro com nappe, instrumentação), `Labels.tsx` (rótulos projetados por câmera), `Root.tsx` (id `PorQueARepresaNaoEstoura`).
+4. [x] Trilha `music.wav` 108,0 s reancorada nos momentos da represa (EMPURRA → … → FINAL_HIT).
+5. [x] `tsc --noEmit` limpo; storyboard em 2 lotes de stills + correções (enquadramentos s2/s3/s9-s10, contorno dourado do caso, fade da subpressão, rótulo RESERVATÓRIO); SFX 20/20 existentes.
+6. [x] Render completo 3240/3240 (concurrency 1, gl angle) → `represa-v1.mp4` 46,6 MB.
+7. [x] Loudnorm duas passagens → **−14,07 LUFS / −1,41 dBTP**; QA textual de5 frames finais (assinaturas de cor corretas, sem frames pretos).
+
+**Entrega:** `productions/represa-nao-estoura/represa-nao-estoura-v1.mp4` (v1).
