@@ -16,3 +16,4 @@ Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos se
 
 - Para os próximos vídeos, exportar em 1080 × 1920 (vertical 9:16), a 24 quadros por segundo. Não alterar episódios anteriores apenas para mudar a resolução.
 - Para as próximas prévias de vídeos, renderizar 30 segundos sem áudio. Essa regra é apenas para prévias; os vídeos completos mantêm narração, diálogos e som quando previstos.
+- Na série Mundo Vendado, a única forma de Téo saber que as entidades estão por perto é a luz azul intensa, percebida mesmo com a venda. Passos, ruídos e outros sinais não devem, por si só, revelar a presença delas. As entidades nunca são mostradas.
