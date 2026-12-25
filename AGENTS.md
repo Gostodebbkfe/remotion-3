@@ -15,3 +15,4 @@ Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos se
 - Manter Téo sem mochila; dar atenção especial à qualidade da animação e às mãos articuladas, com quatro dedos e polegar, posição natural e contato convincente com objetos.
 
 - Para os próximos vídeos, exportar em 1080 × 1920 (vertical 9:16), a 24 quadros por segundo. Não alterar episódios anteriores apenas para mudar a resolução.
+- Para as próximas prévias de vídeos, renderizar 30 segundos sem áudio. Essa regra é apenas para prévias; os vídeos completos mantêm narração, diálogos e som quando previstos.
