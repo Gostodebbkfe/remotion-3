@@ -42,11 +42,11 @@ const Confetti: React.FC<{frame: number}> = ({frame}) => (
 export const Finale: React.FC<{frame: number; total: number}> = ({frame, total}) => {
   const {fps} = useVideoConfig();
   const trophy = spring({frame: frame - 2, fps, config: {damping: 9, mass: 0.5, stiffness: 150}});
-  const title = spring({frame: frame - 8, fps, config: {damping: 12, mass: 0.4, stiffness: 220}});
-  const score = snap(frame, 18, 9);
-  const button = snap(frame, 26, 9);
-  const cta = snap(frame, 38, 9);
-  const zoom = 1 + Math.max(0, (frame - 96) / 24) * 0.03;
+  const title = spring({frame: frame - 6, fps, config: {damping: 12, mass: 0.4, stiffness: 220}});
+  const score = snap(frame, 14, 7);
+  const button = snap(frame, 21, 7);
+  const cta = snap(frame, 30, 7);
+  const zoom = 1 + Math.max(0, (frame - 77) / 19) * 0.03;
 
   return (
     <AbsoluteFill style={{transform: `scale(${zoom})`}}>

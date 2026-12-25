@@ -22,7 +22,7 @@ const optionSize = (text: string) => {
 /** Três alternativas A/B/C; a correta acende verde na revelação. */
 export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, frame}) => {
   const {fps} = useVideoConfig();
-  const exit = interpolate(frame, [q.end - 6, q.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const exit = interpolate(frame, [q.end - 5, q.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const revealed = frame >= q.revealStart;
 
   return (

@@ -6,21 +6,23 @@ Status: **entregue** (vídeo 15; 5 perguntas por nível, 15 no total, temas vari
 | --- | --- |
 | Roteiro (15 perguntas A/B/C, 5/5/5, temas misturados) | ✅ |
 | Checagem anti-repetição (`scripts/perguntas.py checar`) | ✅ 15 livres |
-| Gancho padrão (VAMOS VER → COMO VOCÊ SE SAI) | ✅ intro 148 frames |
+| Gancho padrão (VAMOS VER → COMO VOCÊ SE SAI) | ✅ intro 118 frames (4,9 s) |
 | Mascote do GIF (5 poses) | ✅ emblema circular |
 | Marca (QUIZ / CURIOSIDADE / TEMAS VARIADOS) | ✅ |
-| Trilha | ✅ 140 BPM, 71,5 s |
+| Trilha | ✅ 140 BPM, 71,46 s |
 | Narração (19 falas) | ✅ |
-| Mix + master | ✅ 71,500 s |
-| Render H.264 + AAC | ✅ 59,8 MB · 71,500 s · 1080×1920 · 30 fps |
-| Leve / embed / poster | ✅ 28,4 MB · 8,1 MB (540×960) · pôster em 8 s |
+| Mix + master | ✅ 71,458 s (loudness −14 LUFS, pico −1,5 dBTP) |
+| Render H.264 + AAC | ✅ 51,7 MB · 1080×1920 · **24 fps** · 1715 frames = 71,47 s |
+| Leve / embed / poster | ✅ 24,1 MB · 7,2 MB (540×960) · pôster em 8 s |
 | Preview no painel | ✅ `check-preview.mjs` sem erros, readyState 4 |
 | Commit + push | ✅ |
 
 ## Números
 
-- **Timeline:** gancho 0–148 · nível 1 148–723 · chamada 723–801 · nível 2 801–1376 · chamada 1376–1454 · nível 3 1454–2029 · final 2029–2145 = **71,500 s**.
-- **Pergunta:** 115 frames = 7 de entrada + **90 de cronômetro (3,0 s)** + 18 de revelação.
+- **Formato:** 1080 × 1920 (9:16) a **24 fps** — obrigatório a partir deste vídeo (os vídeos 1–14 ficaram em 30 fps).
+- **Timeline (24 fps):** gancho 0–118 · nível 1 118–578 · chamada 578–640 · nível 2 640–1100 · chamada 1100–1162 · nível 3 1162–1622 · final 1622–1715 = **1715 frames = 71,458 s**.
+- **Pergunta:** 92 frames = 6 de entrada + **72 de cronômetro (3,0 s)** + 14 de revelação.
+
 - **Voz:** 19 falas; q09 e q13 ficaram 10–20 ms além da janela (o ataque do acerto cobre) — o resto cabe com folga.
 
 ## Decisões

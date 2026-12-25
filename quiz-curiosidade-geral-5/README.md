@@ -1,6 +1,6 @@
 # Quiz Curiosidade — Temas Variados (vol. 7)
 
-Vídeo de quiz vertical, **71,5 segundos** (15 perguntas de 3 s — 5 por nível), 1080×1920, 30 fps, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
+Vídeo de quiz vertical, **71,5 segundos** (15 perguntas de 3 s — 5 por nível), 1080×1920, **24 fps**, em português brasileiro, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
 
 Referência de linguagem visual: um app de quiz de curiosidades com mascote globo terrestre dentro de um anel dourado, fundo de raios laranja/vermelho com meio-tom, plaquetas brancas com borda dourada e **alternativas A/B/C**.
 
@@ -10,8 +10,8 @@ Entregável: [`video/quiz-curiosidade-geral-5.mp4`](./video/quiz-curiosidade-ger
 
 | Item | Valor |
 | --- | --- |
-| Duração | 2145 frames = **71,500 s** |
-| Formato | 1080 × 1920 (9:16), 30 fps |
+| Duração | 1715 frames = **71,458 s** |
+| Formato | 1080 × 1920 (9:16), **24 fps** |
 | Vídeo | H.264, CRF 22, +faststart |
 | Áudio | AAC 192 kbps, 48 kHz, estéreo |
 | Conteúdo | **15 perguntas (5/5/5)**, 3 níveis, 2 chamadas de nível, temas variados |
@@ -21,15 +21,15 @@ Entregável: [`video/quiz-curiosidade-geral-5.mp4`](./video/quiz-curiosidade-ger
 
 | Bloco | Frames | Tempo | Conteúdo |
 | --- | --- | --- | --- |
-| Gancho | 0–148 | 0–4,9 s | "**Você acha que é curioso o suficiente?**" → **VAMOS VER!** → **COMO VOCÊ SE SAI?** |
-| Nível 1 | 148–723 | 4,9–24,1 s | **5 perguntas**, cronômetro de **3 s** |
-| Chamada 2 | 723–801 | 24,1–26,7 s | "**Está preparado pro nível 2?** Então vamos lá!" |
-| Nível 2 | 801–1376 | 26,7–45,9 s | 5 perguntas |
-| Chamada 3 | 1376–1454 | 45,9–48,5 s | "**Está preparado pro nível 3?** Então vamos lá!" |
-| Nível 3 | 1454–2029 | 48,5–67,6 s | 5 perguntas |
-| Final | 2029–2145 | 67,6–71,5 s | troféu, "VOCÊ CONSEGUIU!", 15/15, jogar novamente |
+| Gancho | 0–118 | 0–4,9 s | "**Você acha que é curioso o suficiente?**" → **VAMOS VER!** → **COMO VOCÊ SE SAI?** |
+| Nível 1 | 118–578 | 4,9–24,1 s | **5 perguntas**, cronômetro de **3 s** |
+| Chamada 2 | 578–640 | 24,1–26,7 s | "**Está preparado pro nível 2?** Então vamos lá!" |
+| Nível 2 | 640–1100 | 26,7–45,8 s | 5 perguntas |
+| Chamada 3 | 1100–1162 | 45,8–48,4 s | "**Está preparado pro nível 3?** Então vamos lá!" |
+| Nível 3 | 1162–1622 | 48,4–67,6 s | 5 perguntas |
+| Final | 1622–1715 | 67,6–71,5 s | troféu, "VOCÊ CONSEGUIU!", 15/15, jogar novamente |
 
-Cada pergunta tem **115 frames (3,83 s)**: 7 de entrada, **90 de cronômetro (3,0 s)** e 18 de revelação.
+Cada pergunta tem **92 frames (3,83 s)**: 6 de entrada, **72 de cronômetro (3,0 s)** e 14 de revelação.
 
 ## As 15 perguntas (A/B/C)
 

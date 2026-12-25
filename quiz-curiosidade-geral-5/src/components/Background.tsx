@@ -25,7 +25,7 @@ export const Background: React.FC<{
 }> = ({palette, burst = 0, speed = 0.45}) => {
   const frame = useCurrentFrame();
   const rot = frame * speed;
-  const pulse = 1 + Math.sin(frame / 9) * 0.004 + burst * 0.05;
+  const pulse = 1 + Math.sin(frame / 7.2) * 0.004 + burst * 0.05;
 
   return (
     <AbsoluteFill style={{background: palette.deep, overflow: 'hidden'}}>

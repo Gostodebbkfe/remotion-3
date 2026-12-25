@@ -48,5 +48,5 @@ Bolha "**VOCÊ ACHA QUE É CURIOSO O SUFICIENTE?**"; estrela **VAMOS VER!** e de
 
 ---
 
-Timeline: gancho 0–148 · nível 1 148–723 · chamada 723–801 · nível 2 801–1376 · chamada 1376–1454 · nível 3 1454–2029 · final 2029–2145.
-Pergunta: **115 frames** = 7 de entrada + **90 de cronômetro (3,0 s)** + 18 de revelação. Total 2145 frames = 71,500 s.
+Timeline (24 fps): gancho 0–118 · nível 1 118–578 · chamada 578–640 · nível 2 640–1100 · chamada 1100–1162 · nível 3 1162–1622 · final 1622–1715.
+Pergunta: **92 frames** = 6 de entrada + **72 de cronômetro (3,0 s)** + 14 de revelação. Total 1715 frames = **71,458 s a 24 fps**.

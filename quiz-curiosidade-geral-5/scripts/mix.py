@@ -15,10 +15,10 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import FINALE_START, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS, sec
+from quiz_timeline import FINALE_START, FPS, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS, sec
 
 SR = 48000
-DUR = TOTAL_FRAMES / 30
+DUR = TOTAL_FRAMES / FPS
 N = int(round(SR * DUR))
 
 AUDIO = ROOT / "public" / "audio"
@@ -42,7 +42,7 @@ def load(path: Path) -> np.ndarray:
 
 
 def place(bus: np.ndarray, sig: np.ndarray, at_frame: float, gain: float = 1.0, pan: float = 0.0) -> None:
-    i = int(round(at_frame / 30 * SR))
+    i = int(round(at_frame / FPS * SR))
     if i >= len(bus):
         return
     if pan:
@@ -82,20 +82,20 @@ def main() -> None:
             return
         sig = load(path)
         place(vo_bus, sig, at, gain)
-        i = int(round(at / 30 * SR))
+        i = int(round(at / FPS * SR))
         j = min(N, i + len(sig) + int(0.10 * SR))
         duck_mask[max(0, i - int(0.02 * SR)) : j] = True
 
     # ---------------- abertura
     cue("whoosh", 0, 0.55)
     cue("stamp", 2, 0.5)
+    cue("pop", 18, 0.55)
     cue("pop", 22, 0.55)
-    cue("pop", 28, 0.55)
-    cue("pop", 34, 0.55)
-    cue("whoosh", 30, 0.45)
-    cue("stamp", 62, 0.8)
-    cue("stinger", 62, 0.35)
-    cue("whoosh", 106, 0.5)
+    cue("pop", 27, 0.55)
+    cue("whoosh", 24, 0.45)
+    cue("stamp", 50, 0.8)
+    cue("stinger", 50, 0.35)
+    cue("whoosh", 85, 0.5)
     voice("intro", 2, 1.3)
 
     # ---------------- perguntas
@@ -116,22 +116,22 @@ def main() -> None:
     # ---------------- chamadas de nível ("está preparado?")
     for tr in TRANSITIONS:
         s0 = tr["start"]
-        cue("stinger", s0 - 45, 0.5)
+        cue("stinger", s0 - 36, 0.5)
         cue("stamp", s0, 0.7)
         cue("pop", s0 + 4, 0.55)
-        cue("pop", s0 + 10, 0.5)
-        cue("stamp", s0 + 30, 0.55)
-        cue("dot", s0 + 40, 0.4)
-        cue("whoosh", s0 + tr["frames"] - 8, 0.45)
+        cue("pop", s0 + 8, 0.5)
+        cue("stamp", s0 + 24, 0.55)
+        cue("dot", s0 + 32, 0.4)
+        cue("whoosh", s0 + tr["frames"] - 6, 0.45)
         voice(f"t{tr['levelId']}", s0 + 2)
 
     # ---------------- final
     cue("victory", FINALE_START + 1, 0.8)
     cue("whoosh", FINALE_START, 0.45)
-    cue("pop", FINALE_START + 8, 0.6)
-    cue("pop", FINALE_START + 18, 0.6)
-    cue("pop", FINALE_START + 24, 0.6)
-    cue("pop", FINALE_START + 36, 0.6)
+    cue("pop", FINALE_START + 6, 0.6)
+    cue("pop", FINALE_START + 14, 0.6)
+    cue("pop", FINALE_START + 19, 0.6)
+    cue("pop", FINALE_START + 29, 0.6)
     voice("finale", FINALE_START + 4)
 
     # ---------------- ducking da trilha

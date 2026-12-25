@@ -18,7 +18,7 @@ from scipy.signal import butter, sosfilt
 
 import imageio_ffmpeg
 
-from quiz_timeline import FINALE_START, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS
+from quiz_timeline import FINALE_START, FPS, INTRO_FRAMES, QUESTIONS, ROOT, TOTAL_FRAMES, TRANSITIONS
 
 SR = 48000
 VO = ROOT / "public" / "audio" / "vo"
@@ -160,11 +160,12 @@ def main() -> None:
 
     # as chamadas de nível precisam caber dentro da tela (2,6 s): acelera sem
     # mudar o tom (atempo) em vez de cortar a última palavra
-    janela_final = (TOTAL_FRAMES - FINALE_START - 5) / 30
-    TARGET = {"intro": round((INTRO_FRAMES - 6) / 30, 2), "t2": 2.42, "t3": 2.42, "finale": round(janela_final, 2)}
+    janela_final = (TOTAL_FRAMES - FINALE_START - 4) / FPS
+    TARGET = {"intro": round((INTRO_FRAMES - 5) / FPS, 2), "t2": round((TRANSITIONS[0]["frames"] - 4) / FPS, 2),
+              "t3": round((TRANSITIONS[1]["frames"] - 4) / FPS, 2), "finale": round(janela_final, 2)}
     # perguntas: a fala precisa terminar antes da revelação (entra 3 frames depois do início)
     for q in QUESTIONS:
-        TARGET[f"q{q['index']:02d}"] = round((q["revealStart"] - q["start"] - 3) / 30, 2)
+        TARGET[f"q{q['index']:02d}"] = round((q["revealStart"] - q["start"] - 3) / FPS, 2)
 
     durations: dict[str, float] = {}
     for name, y in ordered.items():
@@ -191,14 +192,14 @@ def main() -> None:
     slots = {f"q{q['index']:02d}": q for q in QUESTIONS}
     for name, q in slots.items():
         start = q["start"] + 3
-        limit = (q["revealStart"] - start) / 30
+        limit = (q["revealStart"] - start) / FPS
         flag = "ok " if durations[name] <= limit else "passa do reveal"
         print(f"  {name} vo {durations[name]:4.2f}s / {limit:4.2f}s ate o reveal  {flag}")
 
     for t in TRANSITIONS:
         name = f"t{t['levelId']}"
         if name in durations:
-            limit = (t["frames"] - 2) / 30
+            limit = (t["frames"] - 2) / FPS
             flag = "ok " if durations[name] <= limit else "passa da chamada"
             print(f"  {name} vo {durations[name]:4.2f}s / {limit:4.2f}s da chamada  {flag}")
 

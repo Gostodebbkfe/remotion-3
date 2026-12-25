@@ -13,7 +13,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
 
-from quiz_timeline import DURATION, FINALE_START, QUESTIONS, TRANSITIONS, sec
+from quiz_timeline import DURATION, FINALE_START, FPS, QUESTIONS, TRANSITIONS, sec
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "audio" / "music.wav"
 
@@ -243,7 +243,7 @@ for tr in TRANSITIONS:
     place(drums, kick(1.0, 0.5), at)
     place(music, riser(0.45, 1.3), at - 0.75)
     for i in range(8):
-        t_roll = at + i * (tr["frames"] / 30 - 0.4) / 8
+        t_roll = at + i * (tr["frames"] / FPS - 0.4) / 8
         place(drums, snare(0.16 + i * 0.045), t_roll, pan=0.12)
 
 # ---- fanfarra do final

@@ -89,7 +89,7 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
   const {fps} = useVideoConfig();
   const local = frame - q.start;
   const enter = spring({frame: local, fps, config: {damping: 15, mass: 0.35, stiffness: 330}});
-  const exit = interpolate(frame, [q.end - 6, q.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const exit = interpolate(frame, [q.end - 5, q.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const {lines, size} = fitPlate(q.text);
 
   const left = q.timerStart;

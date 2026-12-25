@@ -30,8 +30,8 @@ export const BookIcon: React.FC<{size?: number}> = ({size = 70}) => (
 export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 1}) => {
   const {fps} = useVideoConfig();
   const q = spring({frame: frame - 2, fps, config: {damping: 13, mass: 0.4, stiffness: 190}});
-  const c = spring({frame: frame - 6, fps, config: {damping: 12, mass: 0.45, stiffness: 170}});
-  const tag = snap(frame, 12, 10);
+  const c = spring({frame: frame - 5, fps, config: {damping: 12, mass: 0.45, stiffness: 170}});
+  const tag = snap(frame, 10, 8);
 
   return (
     <div

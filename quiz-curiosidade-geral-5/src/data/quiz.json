@@ -1,5 +1,5 @@
 {
-  "fps": 30,
+  "fps": 24,
   "width": 1080,
   "height": 1920,
   "brand": {
@@ -7,7 +7,7 @@
     "tagline": "TEMAS VARIADOS"
   },
   "intro": {
-    "frames": 148,
+    "frames": 118,
     "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
   },
   "levels": [
@@ -15,11 +15,11 @@
       "id": 1,
       "label": "NÍVEL 1",
       "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 115,
-      "cardIn": 7,
-      "timerFrames": 90,
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
       "timerSeconds": 3.0,
-      "tickEvery": 30,
+      "tickEvery": 24,
       "questions": [
         {
           "category": "CALENDÁRIO",
@@ -127,11 +127,11 @@
       "id": 2,
       "label": "NÍVEL 2",
       "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 115,
-      "cardIn": 7,
-      "timerFrames": 90,
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
       "timerSeconds": 3.0,
-      "tickEvery": 30,
+      "tickEvery": 24,
       "questions": [
         {
           "category": "BRASIL",
@@ -235,7 +235,7 @@
         }
       ],
       "transition": {
-        "frames": 78,
+        "frames": 62,
         "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
         "button": "ENTÃO VAMOS LÁ!",
         "vo": "Está preparado pro nível dois? Então vamos lá!"
@@ -245,11 +245,11 @@
       "id": 3,
       "label": "NÍVEL 3",
       "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
-      "questionFrames": 115,
-      "cardIn": 7,
-      "timerFrames": 90,
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
       "timerSeconds": 3.0,
-      "tickEvery": 30,
+      "tickEvery": 24,
       "questions": [
         {
           "category": "CIÊNCIA",
@@ -353,7 +353,7 @@
         }
       ],
       "transition": {
-        "frames": 78,
+        "frames": 62,
         "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
         "button": "ENTÃO VAMOS LÁ!",
         "vo": "Está preparado pro nível três? Então vamos lá!"
@@ -361,7 +361,7 @@
     }
   ],
   "finale": {
-    "frames": 116,
+    "frames": 93,
     "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
   }
 }

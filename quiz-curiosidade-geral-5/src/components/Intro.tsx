@@ -6,20 +6,20 @@ import {makeBurst, StrokedText} from './Common';
 import {Globe} from './Globe';
 import {Logo} from './Header';
 
-export const OUT = 136;
-/** "Então vamos ver" começa em 2,19 s no clipe → frame 68 (clipe entra no frame 2). */
-export const VAMOS_VER = 72;
-/** "como você se sai em um quiz" começa em 3,12 s → frame 96. */
-export const SE_SAI = 96;
+export const OUT = 109;
+/** "Então vamos ver" começa em 2,19 s no clipe → frame 58 a 24 fps. */
+export const VAMOS_VER = 58;
+/** "como você se sai em um quiz" começa em 3,12 s → frame 77. */
+export const SE_SAI = 77;
 
 /** Gancho: o globo provoca e responde "VAMOS VER!". */
 export const Intro: React.FC<{frame: number}> = ({frame}) => {
   const {fps} = useVideoConfig();
-  const bubble = spring({frame: frame - 8, fps, config: {damping: 11, mass: 0.45, stiffness: 190}});
+  const bubble = spring({frame: frame - 6, fps, config: {damping: 11, mass: 0.45, stiffness: 190}});
   const vamos = spring({frame: frame - VAMOS_VER, fps, config: {damping: 8, mass: 0.35, stiffness: 260}});
-  const troca = interpolate(frame, [SE_SAI - 4, SE_SAI + 4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const line2 = snap(frame, 16, 10);
-  const exit = interpolate(frame, [OUT, OUT + 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const troca = interpolate(frame, [SE_SAI - 3, SE_SAI + 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const line2 = snap(frame, 13, 8);
+  const exit = interpolate(frame, [OUT, OUT + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill style={{opacity: 1 - exit, transform: `scale(${1 + exit * 0.12})`}}>

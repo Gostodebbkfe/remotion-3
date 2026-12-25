@@ -1,6 +1,6 @@
 # remotion-3
 
-Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920, 30 fps, pt-BR.
+Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920, 24 fps (30 fps nos vídeos 1–14), pt-BR.
 
 | Projeto | O que é | Duração |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-geral-2/`](./quiz-curiosidade-geral-2) | **Quiz Curiosidade · Temas Variados (vol. 4)** — 15 perguntas (5 por nível): do folclore ao cinema, passando por mitologia e xadrez | 71,5 s |
 | [`quiz-curiosidade-geral-3/`](./quiz-curiosidade-geral-3) | **Quiz Curiosidade · Temas Variados (vol. 5)** — 15 perguntas (5 por nível): alfabeto, galáxia, Capela Sistina, Beethoven e mais | 71,5 s |
 | [`quiz-curiosidade-geral-4/`](./quiz-curiosidade-geral-4) | **Quiz Curiosidade · Temas Variados (vol. 6)** — 15 perguntas (5 por nível): do cubo mágico ao Gagarin, do Nilo ao hélio | 71,5 s |
-| [`quiz-curiosidade-geral-5/`](./quiz-curiosidade-geral-5) | **Quiz Curiosidade · Temas Variados (vol. 7)** — 15 perguntas (5 por nível): do Cristo Redentor à penicilina, passando por Plutão | 71,5 s |
+| [`quiz-curiosidade-geral-5/`](./quiz-curiosidade-geral-5) | **Quiz Curiosidade · Temas Variados (vol. 7)** — 15 perguntas (5 por nível): do Cristo Redentor à penicilina, passando por Plutão · **primeiro a 24 fps** | 71,5 s |
 | [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série
@@ -27,7 +27,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 2. **5 perguntas por nível — 15 no total.** Mesmo número nos três níveis: 5 + 5 + 5. (Os vídeos 1–9 foram feitos antes desta regra, com 12 perguntas.)
 3. **Temas variados dentro do mesmo vídeo.** Cada vídeo mistura assuntos (bicho, comida, calendário, esporte, corpo, dinheiro…), como no Quiz Curiosidade de temas variados e no de temas bobos. **Só se foca em um único tema quando o pedido é explícito** — foi o caso de Mundo Animal, Espaço, Matemática, Corpo Humano e Comida.
 4. **Nível 1 é o piso; o nível 2 fica ~30% acima** — quem acertou o 1 tem boa chance no 2, mas precisa pensar. O nível 3 dá mais um passo curto.
-5. Sempre 9:16, 1080×1920 e **narração em todas as perguntas**. A duração é livre: o vídeo dura o que as perguntas e a narração pedirem (15 perguntas de 3 s dão ~71,5 s; os vídeos 1–7 fecharam em 60 s com 12 perguntas, e o vídeo 8 tem 12 perguntas de 4 s e 75,5 s).
+5. Sempre 9:16, 1080×1920, **24 quadros por segundo** (obrigatório a partir do vídeo 15; os vídeos 1–14 ficam em 30 fps) e **narração em todas as perguntas**. A duração é livre: o vídeo dura o que as perguntas e a narração pedirem (15 perguntas de 3 s dão ~71,5 s; os vídeos 1–7 fecharam em 60 s com 12 perguntas, e o vídeo 8 tem 12 perguntas de 4 s e 75,5 s).
 6. Final fixo: "Acha que ganhou? Comenta sua pontuação e segue pra revanche!".
 
 Cada projeto é autossuficiente: `npm run preview` sobe o preview na porta 35829, `README.md` explica o pipeline de áudio e o comando de render.

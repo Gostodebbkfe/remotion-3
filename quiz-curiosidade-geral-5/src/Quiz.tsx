@@ -24,7 +24,7 @@ import {paletteFor} from './theme';
 /** Expressão do globo durante uma pergunta: feliz, pânico no último segundo, festa no acerto. */
 const exprFor = (frame: number, timerEnd: number, revealStart: number): Expr => {
   if (frame >= revealStart) return 'shout';
-  if (timerEnd - frame <= 30) return 'shock';
+  if (timerEnd - frame <= 24) return 'shock';
   return 'think';
 };
 
@@ -45,7 +45,7 @@ export const Quiz: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#E01B0C'}}>
       <Fonts />
-      <Background palette={palette} speed={0.4} />
+      <Background palette={palette} speed={0.32} />
 
       {inIntro ? <Intro frame={frame} /> : null}
 

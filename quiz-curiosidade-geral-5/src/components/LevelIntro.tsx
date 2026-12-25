@@ -21,9 +21,9 @@ export const LevelIntro: React.FC<{
 
   const burst = spring({frame: local - 2, fps, config: {damping: 12, mass: 0.6, stiffness: 130}});
   const card = spring({frame: local - 6, fps, config: {damping: 13, mass: 0.4, stiffness: 240}});
-  const seal = snap(frame, start + 30, 9);
-  const sub = snap(frame, start + 40, 9);
-  const exit = interpolate(frame, [end - 9, end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const seal = snap(frame, start + 24, 7);
+  const sub = snap(frame, start + 32, 7);
+  const exit = interpolate(frame, [end - 7, end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <AbsoluteFill style={{opacity: 1 - exit, transform: `scale(${1 + exit * 0.1})`}}>
