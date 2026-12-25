@@ -60,6 +60,7 @@ export type WalkerModelProps = {
   rightHandTarget?: [number, number, number];
   leftHandTarget?: [number, number, number];
   naturalArms?: boolean;
+  torsoAccessory?: React.ReactNode;
   fear?: number;
   rightGrip?: number;
   rightHandObject?: React.ReactNode;
@@ -177,6 +178,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   rightHandTarget,
   leftHandTarget,
   naturalArms = false,
+  torsoAccessory,
   fear = 0,
   rightGrip = 0,
   rightHandObject,
@@ -372,6 +374,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         </group>}
         {/* ==================== TORSO + JAQUETA + MOCHILA + BRAÇOS + CABEÇA ==================== */}
         <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, 0]}>
+          {torsoAccessory}
           {bathTowel ? <group>
             <mesh position={[0,.29,0]} castShadow><cylinderGeometry args={[.24,.25,.46,10]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
             <mesh position={[0,.44,0]} castShadow><boxGeometry args={[.49,.18,.28]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
