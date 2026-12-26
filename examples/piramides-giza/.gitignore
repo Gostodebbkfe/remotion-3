@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Áudio gerado pelos scripts (music.py/sfx.py/voiceover.py+prepare_vo.py):
+# não versionar os WAVs. Veja MOTION_TEST.md.
+public/audio/
+
+# Ignore the output video from Git but not videos you import into src/.
+out

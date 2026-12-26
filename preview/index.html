@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como as pirâmides foram construídas? — vídeo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10121a;
+        --panel: #191c26;
+        --text: #f2efe6;
+        --muted: #9aa0ae;
+        --sand: #e8c98a;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 50% 0%, #1d2233 0%, var(--bg) 60%);
+        color: var(--text);
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 18px 30px;
+      }
+      header { text-align: center; }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 17px;
+        letter-spacing: 0.2px;
+        font-weight: 700;
+      }
+      header p { margin: 0; color: var(--muted); font-size: 13px; }
+      .stage {
+        position: relative;
+        width: min(78vh * 9 / 16, 100%);
+        max-width: 460px;
+        aspect-ratio: 9 / 16;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #000;
+        object-fit: contain;
+      }
+      .status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 24px;
+        background: linear-gradient(180deg, #1b1f2b, #0d0f16);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .status[hidden] { display: none; }
+      .spinner {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 3px solid rgba(232, 201, 138, 0.25);
+        border-top-color: var(--sand);
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(1turn); } }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      a.button:hover { background: #232838; }
+      a.button.primary {
+        background: linear-gradient(180deg, #f0d49a, #dfb35f);
+        color: #2a1d09;
+        border-color: transparent;
+      }
+      .hint {
+        max-width: 460px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      kbd {
+        background: #232838;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 5px;
+        padding: 1px 5px;
+        font: inherit;
+        font-size: 11.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Como as pirâmides foram construídas?</h1>
+      <p>90 s · 1080×1920 · cel shading + low poly</p>
+    </header>
+
+    <div class="stage">
+      <video
+        id="video"
+        controls
+        playsinline
+        preload="metadata"
+        src="/piramides-giza.mp4"
+        type="video/mp4"
+      ></video>
+      <div class="status" id="status">
+        <div class="spinner"></div>
+        <strong style="color: var(--text)">Renderizando o vídeo…</strong>
+        <span>o arquivo aparece aqui automaticamente quando o render terminar</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="button primary" href="/piramides-giza.mp4" download="piramides-giza.mp4">Baixar MP4</a>
+      <a class="button" href="/piramides-giza.mp4" target="_blank" rel="noopener">Abrir em nova guia</a>
+    </div>
+
+    <p class="hint">
+      Clique com o botão direito sobre o vídeo para o menu nativo do navegador:
+      repetir, mostrar todos os controles, salvar frame/vídeo, copiar frame ou endereço,
+      picture-in-picture, transmitir e inspecionar.
+    </p>
+
+    <script>
+      const video = document.getElementById("video");
+      const status = document.getElementById("status");
+
+      const ready = () => {
+        status.hidden = true;
+      };
+      video.addEventListener("loadeddata", ready);
+      video.addEventListener("canplay", ready);
+      video.addEventListener("error", () => {
+        status.hidden = false;
+        status.querySelector("strong").textContent = "Renderizando o vídeo…";
+        // tenta de novo a cada 10 s enquanto o arquivo não existe
+        setTimeout(() => {
+          video.load();
+        }, 10000);
+      });
+    </script>
+  </body>
+</html>
