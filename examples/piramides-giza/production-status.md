@@ -8,9 +8,10 @@
 
 | Arquivo | O que é |
 | --- | --- |
-| `out/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC (loudness normalizada) |
-| `out/piramides-giza-raw.mp4` | mixagem bruta do render, sem `loudnorm` (backup) |
-| `out/stills/`, `out/check*.png`, `out/final-check.png`, `out/review-sheet.png` | stills e folhas de contato da revisão visual |
+| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,0 s, h264 + AAC (loudness normalizada) |
+| `preview/index.html` | página de prévia com `<video controls>` nativo (menu do navegador: salvar frame/vídeo, PiP, copiar endereço) |
+| `preview/server.mjs` | servidor estático com `Range` (206) para a prévia, em `0.0.0.0:33289` |
+| `out/stills/`, `out/check*.png`, `out/final-check.png`, `out/review-sheet.png` | stills e folhas de contato da revisão visual (não versionados) |
 | `roteiro.md` | briefing, cronologia, narração integral, direção de arte, critérios de aceite |
 | `scene-plan.ts` | contrato `VideoConfig` + 12 `ScenePlan` |
 | `src/` | implementação Remotion + React Three Fiber (cel shading + low poly) |
@@ -43,6 +44,26 @@
 
 - `./node_modules/.bin/tsc --noEmit` limpo.
 - `scripts/visual-review.mjs` e `scripts/camera-motion-check.mjs` (`FRAMES=2700`) executados sobre o plano de câmera.
-- `ffprobe` do MP4 final: 1080×1920, 30 fps, **90,10 s**, h264 (yuvj420p) + AAC 48 kHz estéreo, 71 MB.
-- `loudnorm` medido no arquivo final: **−14,24 LUFS** integrado, **−1,35 dBTP**, LRA 2,5.
+- `ffprobe` do MP4 final: 1080×1920, 30 fps, **90,01 s**, h264 (yuvj420p) + AAC 48 kHz estéreo, 82,5 MB.
+- `loudnorm` medido no arquivo final: **−14,16 LUFS** integrado, **−1,35 dBTP**.
 - Conferência de emendas nos cortes 6,27 s / 13,33 s / 34,30 s / 48,67 s (`out/seam-check.png`).
+
+## Recriação do ambiente (sandbox novo)
+
+O sandbox não preserva `node_modules/`, `/tmp`, `public/audio/` (ignorado no git) nem o MP4 anterior. Para reproduzir:
+
+```bash
+npm install --no-audit --no-fund
+npm install --no-save @sparticuz/chromium
+AWS_EXECUTION_ENV=AWS_Lambda_nodejs22.x node -e "require('@sparticuz/chromium').default.executablePath()"
+pip install --break-system-packages numpy scipy soundfile pillow
+bash scripts/setup-espeak.sh          # compila o espeak-ng em /tmp
+python3 scripts/voiceover.py && python3 scripts/prepare_vo.py
+python3 scripts/sfx.py && python3 scripts/music.py
+CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/al2023/lib \
+  npx remotion render src/index.ts PiramidesGiza ../../preview/piramides-giza.mp4 \
+  --gl=swangle --concurrency=2 --browser-executable=/tmp/chromium --crf=20 --x264-preset=veryfast
+node ../../preview/server.mjs         # prévia em http://0.0.0.0:33289
+```
+
+Tempo: áudio ~2 min, render ~1h20 (2 vCPUs, SwiftShader).
