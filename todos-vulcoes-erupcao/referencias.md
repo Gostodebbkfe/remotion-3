@@ -6,3 +6,5 @@
 - USGS: SO₂ na estratosfera pode formar aerossóis de sulfato que refletem luz e resfriam temporariamente; cinzas não permanecem globalmente durante anos da mesma forma: https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate
 
 Cenário de erupção simultânea de vulcões potencialmente ativos em terra é um exercício imaginário, não previsão; diferentes intensidades e durações implicam consequências incertas. Ilustrações são esquemáticas e não definem regiões reais atingidas.
+- Natural Earth, 1:110m land: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson (domínio público). Mapa simplificado usado como referência visual; os marcadores são exemplos de localizações aproximadas, não um mapa completo de todos os vulcões.
+- Smithsonian Global Volcanism Program, referências geográficas de vulcões: https://volcano.si.edu/
