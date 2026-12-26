@@ -1,0 +1,33 @@
+{
+  "name": "piramides-video",
+  "version": "1.0.0",
+  "description": "Vídeo 9:16 cel-shading + low poly: como as pirâmides foram construídas",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Piramides ../entrega/piramides-9x16.mp4 --gl=angle --concurrency=2 --crf=18",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/fonts": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.539",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^133.0.0",
+    "@types/react": "19.2.7",
+    "@types/three": "^0.186.0",
+    "typescript": "5.9.3"
+  }
+}
