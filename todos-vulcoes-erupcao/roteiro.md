@@ -1,0 +1,2 @@
+# E se todos os vulcões entrassem em erupção ao mesmo tempo?
+Gancho com Téo, depois narrativa externa. A hipótese restringe-se a vulcões potencialmente ativos em terra. Mostrar lava, fluxos quentes, cinzas afetando cidades e aviação, e os aerossóis de sulfato refletindo luz solar. Ressaltar que cenários e consequências dependem da intensidade, duração, ventos e gases; não é uma previsão. Narração integral nos arquivos de áudio.
