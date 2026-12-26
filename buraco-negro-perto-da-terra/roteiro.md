@@ -1,2 +1,2 @@
-# E se um buraco negro aparecesse perto da Terra?
-Cinco cenas com narração externa: gancho de Téo; massa e tamanho do horizonte; atração gravitacional sem mito do aspirador; marés e possíveis impactos costeiros; trajetórias dependentes da velocidade e encerramento. O objeto, a cidade e órbitas são esquemáticos. Narração integral consta nos arquivos de áudio.
+# E se um buraco negro aparecesse perto da Terra? — revisão 2
+Cinco cenas com Téo no gancho e narração externa: hipótese de um buraco negro com massa terrestre à distância lunar; marés, inundação costeira, erosão e salinização hipotéticas; possíveis mudanças nas trajetórias da Terra e Lua; visão do Sistema Solar e efeito dependente da distância; conclusão com limites da hipótese. Duração de aproximadamente 90 segundos. Narração completa nos arquivos de áudio v2-01 a v2-05. As cenas, tempo e escalas são ilustrativos e não representam simulações.
