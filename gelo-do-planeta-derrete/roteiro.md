@@ -1,4 +1,4 @@
-# E se toda a neve e o gelo do planeta derretessem? — versão 9
+# E se toda a neve e o gelo do planeta derretessem? — versão 10
 
 1. E se toda a neve e o gelo do planeta derretessem?
 2. Calma, Téo! Imagine essa mudança ao longo de muito tempo. As consequências iriam muito além dos polos.
@@ -23,3 +23,5 @@ Versão 7: o gancho abre com close em Téo sentado num bote salva-vidas; a câme
 Versão 8: animação de subida do nível do mar e avanço sobre o terreno refeita com superfície ondulada, transição rasa, linha de contato com a costa e barco acompanhando a água. As escalas e velocidades seguem ilustrativas.
 
 Versão 9: o globo permanece mais tempo na tela; o escoamento se conecta ao mar sem lacuna; o urso foi refeito e a alteração de correntes é acompanhada de exemplo possível de impacto na pesca, variável por região. Os tempos internos de legendas ainda são estimados.
+
+Versão 10: câmera e terreno permanecem fixos nas cenas do degelo e da inundação; a água possui fluxo animado ao longo do leito e ondulações no mar. O gelo pode diminuir para representar o degelo.
