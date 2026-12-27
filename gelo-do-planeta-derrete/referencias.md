@@ -6,3 +6,7 @@
 - Mapa geográfico ilustrativo Natural Earth, domínio público: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
 
 Os 65 m são uma estimativa da contribuição das duas camadas de gelo, não um mapa ou previsão local e não incluem todas as outras causas de variação do mar. Animações e tempo são esquemáticos; não representam derretimento súbito nem previsão local. Gelo marinho flutuante não é representado como tendo contribuição exatamente nula.
+
+- NOAA: correntes influenciam cadeias alimentares e pesca; efeitos variam conforme a região: https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents
+- IPCC: mudanças oceânicas e de circulação podem afetar ecossistemas, pesca e segurança alimentar; resultados regionais variam: https://www.ipcc.ch/srocc/chapter/chapter-6/
+- A cena da pesca representa uma possibilidade, não uma previsão de colapso ou desaparecimento universal dos peixes.
