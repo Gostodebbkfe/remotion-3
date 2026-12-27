@@ -1,4 +1,4 @@
-# E se toda a neve e o gelo do planeta derretessem? — versão 7
+# E se toda a neve e o gelo do planeta derretessem? — versão 8
 
 1. E se toda a neve e o gelo do planeta derretessem?
 2. Calma, Téo! Imagine essa mudança ao longo de muito tempo. As consequências iriam muito além dos polos.
@@ -18,3 +18,5 @@ Versão 5: revisadas as nove sequências apontadas na análise; representações
 Versão 6: abertura com Téo em close, seguida de animação de gelo diminuindo e avanço gradual da água junto a construções; a cena indica aceleração temporal ilustrativa.
 
 Versão 7: o gancho abre com close em Téo sentado num bote salva-vidas; a câmera recua e revela, em corte esquemático, uma cidade completamente submersa.
+
+Versão 8: animação de subida do nível do mar e avanço sobre o terreno refeita com superfície ondulada, transição rasa, linha de contato com a costa e barco acompanhando a água. As escalas e velocidades seguem ilustrativas.
