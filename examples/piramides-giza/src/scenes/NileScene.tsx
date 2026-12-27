@@ -11,8 +11,8 @@ import { usePose } from "./usePose";
 export const NileScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const river = interpolate(frame, [wordLocal("s4", 4), wordLocal("s4", 4) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const route = interpolate(frame, [wordLocal("s4", 11), wordLocal("s4", 11) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const river = interpolate(frame, [wordLocal("s4", 3), wordLocal("s4", 3) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const route = interpolate(frame, [wordLocal("s4", 10), wordLocal("s4", 10) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <WorldLabel pose={pose} point={[-3.4, 0.1, NILE.z]} text="NILO" appear={river} accent={PALETTE.teal} size={34} offset={[0, -110]} />

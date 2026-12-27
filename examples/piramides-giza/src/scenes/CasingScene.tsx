@@ -11,7 +11,7 @@ import { usePose } from "./usePose";
 export const CasingScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const start = wordLocal("s10", 6);
+  const start = wordLocal("s10", 1);
   const appear = interpolate(frame, [start, start + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <WorldLabel

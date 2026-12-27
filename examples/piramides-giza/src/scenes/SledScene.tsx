@@ -11,8 +11,8 @@ import { usePose } from "./usePose";
 export const SledScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const sled = interpolate(frame, [wordLocal("s5", 6), wordLocal("s5", 6) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const water = interpolate(frame, [wordLocal("s5", 13), wordLocal("s5", 13) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sled = interpolate(frame, [wordLocal("s5", 5), wordLocal("s5", 5) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const water = interpolate(frame, [wordLocal("s5", 9), wordLocal("s5", 9) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const p = pathPoint(0.42, 0.75);
   return (
     <>

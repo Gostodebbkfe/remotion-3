@@ -11,7 +11,7 @@ import { usePose } from "./usePose";
 export const RampScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const start = wordLocal("s6", 10);
+  const start = wordLocal("s6", 6);
   const appear = interpolate(frame, [start, start + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <WorldLabel

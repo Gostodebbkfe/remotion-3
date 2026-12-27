@@ -11,7 +11,7 @@ import { usePose } from "./usePose";
 export const WorkersScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const start = wordLocal("s11", 12);
+  const start = wordLocal("s11", 7);
   const appear = interpolate(frame, [start, start + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <WorldLabel pose={pose} point={[VILLAGE.x, 0.5, VILLAGE.z]} text="aldeia dos trabalhadores" appear={appear} accent={PALETTE.positive} size={28} offset={[0, -130]} />;
 };

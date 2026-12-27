@@ -14,8 +14,8 @@ export const WeightScene: React.FC<SceneProps> = ({ scene }) => {
   const pose = usePose();
   const start = wordLocal("s3", 4) - 4;
   const appear = interpolate(frame, [start, start + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const exit = interpolate(frame, [wordLocal("s3", 11), wordLocal("s3", 12) + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const quarry = interpolate(frame, [wordLocal("s3", 12), wordLocal("s3", 12) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = interpolate(frame, [wordLocal("s3", 8), wordLocal("s3", 9) + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const quarry = interpolate(frame, [wordLocal("s3", 9), wordLocal("s3", 9) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <WorldLabel pose={pose} point={[HERO_BLOCK[0], 0.55, HERO_BLOCK[2]]} text={"2,5 t\npor bloco"} appear={appear * exit} accent={PALETTE.warning} size={34} offset={[10, -150]} />

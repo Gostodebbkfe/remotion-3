@@ -11,8 +11,8 @@ import { usePose } from "./usePose";
 export const InteriorScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const pose = usePose();
-  const chamber = interpolate(frame, [wordLocal("s9", 2), wordLocal("s9", 2) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const beams = interpolate(frame, [wordLocal("s9", 16), wordLocal("s9", 16) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const chamber = interpolate(frame, [wordLocal("s9", 1), wordLocal("s9", 1) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const beams = interpolate(frame, [wordLocal("s9", 13), wordLocal("s9", 13) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <WorldLabel pose={pose} point={[KHUFU.x, KHUFU.height * 0.56, KHUFU.z]} text="câmara do rei" appear={chamber} accent={PALETTE.gold} size={32} offset={[130, -70]} />

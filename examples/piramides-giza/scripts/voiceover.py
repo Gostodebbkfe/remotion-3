@@ -31,21 +31,21 @@ DATA = PREFIX / "share" / "espeak-ng-data"
 
 # Uma fala por cena, exatamente como no roteiro aprovado (12 cenas, 90 s).
 LINES = {
-    "s1": "Como empilhar dois milhões de blocos e formar a maior pirâmide do Egito, sem guindastes?",
-    "s2": "A Grande Pirâmide de Quéops tem cento e quarenta e sete metros de altura e uma base de duzentos e trinta metros.",
-    "s3": "Cada bloco pesa duas toneladas e meia. Sozinho, ninguém levanta. E a pedra nem estava perto da obra.",
-    "s4": "A solução começava no rio Nilo. Barcos levavam os blocos das pedreiras até perto de Gizé.",
-    "s5": "No canteiro, equipes arrastavam os blocos em trenós de madeira sobre areia molhada. A água reduzia o atrito.",
-    "s6": "Mas como subir até o topo? Uma hipótese forte é uma rampa reta de terra e tijolos que crescia junto.",
-    "s7": "Com a pirâmide alta, a rampa ficava gigante. Por isso há outras teorias: rampa em espiral e rampa interna.",
-    "s8": "E o alinhamento perfeito? Mediam com água parada, cordas esticadas e as estrelas, seguindo os pontos cardeais.",
-    "s9": "Por dentro, a câmara do rei usava granito de Assuã, trazido de oitocentos quilômetros. O teto tinha vigas enormes.",
-    "s10": "Por fora, um revestimento branco de calcário de Tura cobria tudo. Era uma pirâmide brilhante, lisa como espelho.",
-    "s11": "Não foram escravos nem alienígenas. Eram trabalhadores pagos, em equipes organizadas, com comida, ferramentas e engenharia.",
-    "s12": "E assim, bloco por bloco, com rio, trenó e rampa, nasceu a maior pirâmide da história. Agora você entende como!",
+    "s1": "Dois milhões de blocos, sem guindastes: como erguer a maior pirâmide do Egito?",
+    "s2": "Quéops tem cento e quarenta e sete metros de altura e duzentos e trinta de base.",
+    "s3": "Cada bloco pesa duas toneladas e meia, e a pedra nem estava perto da obra.",
+    "s4": "A solução vinha do Nilo: barcos traziam os blocos das pedreiras até Gizé.",
+    "s5": "No canteiro, trenós de madeira deslizavam sobre areia molhada: a água cortava o atrito.",
+    "s6": "E como subir? Uma hipótese é uma rampa reta de terra e tijolos, que crescia junto.",
+    "s7": "Alta, a rampa ficava gigante. Daí outras teorias: espiral e rampa interna.",
+    "s8": "E o alinhamento? Usavam água parada, cordas e estrelas para achar os cardeais.",
+    "s9": "Dentro, a câmara do rei tem granito de Assuã, trazido de oitocentos quilômetros, e vigas enormes.",
+    "s10": "Fora, calcário branco de Tura cobria tudo: uma pirâmide lisa como espelho.",
+    "s11": "Não foram escravos: eram trabalhadores pagos, com comida, ferramentas e engenharia.",
+    "s12": "Bloco por bloco, com rio, trenó e rampa, nasceu a maior pirâmide da história.",
 }
 
-# 190 palavras/minuto ≈ 150 ppm efetivos na timeline — didático sem arrastar.
+# Ritmo do espeak (só serve como relógio para alinhar as palavras; a voz final é a neural).
 SPEED = 190
 VOLUME = 100
 VOICE = "pt-br"

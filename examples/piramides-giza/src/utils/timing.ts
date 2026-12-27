@@ -20,9 +20,11 @@ export const VO_KEYS: readonly VoKey[] = ["s1", "s2", "s3", "s4", "s5", "s6", "s
 const FIRST_VO = 0.45;
 /** O corte de cada cena acontece este tanto antes da 1ª sílaba da sua fala. */
 const LEAD = 0.3;
-/** Pausa entre o fim de uma fala e o início da próxima (s1→s2, ..., s11→s12).
- *  Somada à fala de cada cena, dá os ~7,5 s de plano previstos no roteiro. */
-const GAPS = [1.05, 0.95, 1.05, 0.95, 1.05, 0.95, 1.05, 0.95, 1.05, 1.05, 1.0] as const;
+/** Respiro entre falas: o que sobra dos 90 s (descontada a narração e a entrada da
+ *  primeira fala) é dividido igualmente entre os 11 intervalos. Assim a timeline fecha
+ *  exatamente em SECONDS qualquer que seja a duração real da voz. */
+const TOTAL_VO = VO_KEYS.reduce((sum, key) => sum + vo[key].seconds, 0);
+const GAPS = Array.from({ length: VO_KEYS.length - 1 }, () => Math.max(0.4, (SECONDS - FIRST_VO - TOTAL_VO) / (VO_KEYS.length - 1)));
 
 const voStart = {} as Record<VoKey, number>;
 {

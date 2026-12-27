@@ -61,8 +61,8 @@ export const ScaleScene: React.FC<SceneProps> = () => {
   const bracketX = clamp(minX - 70, 150, 420);
   const frontLeft = corners[0];
   const frontRight = corners[1];
-  const hStart = wordLocal("s2", 10) - 6;
-  const bStart = wordLocal("s2", 17) - 6;
+  const hStart = wordLocal("s2", 6) - 6;
+  const bStart = wordLocal("s2", 14) - 6;
   const heightAppear = interpolate(frame, [hStart, hStart + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const baseAppear = interpolate(frame, [bStart, bStart + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (

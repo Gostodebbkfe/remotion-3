@@ -12,8 +12,8 @@ export const AlignScene: React.FC<SceneProps> = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pose = usePose();
-  const water = interpolate(frame, [wordLocal("s8", 5), wordLocal("s8", 5) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const north = interpolate(frame, [wordLocal("s8", 14), wordLocal("s8", 14) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const water = interpolate(frame, [wordLocal("s8", 4), wordLocal("s8", 4) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const north = interpolate(frame, [wordLocal("s8", 11), wordLocal("s8", 11) + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const spin = interpolate(frame, [0, 90], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>

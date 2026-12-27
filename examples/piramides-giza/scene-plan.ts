@@ -157,7 +157,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(0).from,
     durationInFrames: sc(0).durationInFrames,
     voKey: "s1",
-    narration: "Como empilhar dois milhões de blocos e formar a maior pirâmide do Egito, sem guindastes?",
+    narration: "Dois milhões de blocos, sem guindastes: como erguer a maior pirâmide do Egito?",
     camera: {
       projection: "perspective",
       movement: "dolly-in",
@@ -208,7 +208,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(2).from,
     durationInFrames: sc(2).durationInFrames,
     voKey: "s3",
-    narration: "Cada bloco pesa duas toneladas e meia. Sozinho, ninguém levanta. E a pedra nem estava perto da obra.",
+    narration: "Cada bloco pesa duas toneladas e meia, e a pedra nem estava perto da obra.",
     camera: {
       projection: "perspective",
       movement: "tracking",
@@ -265,7 +265,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(4).from,
     durationInFrames: sc(4).durationInFrames,
     voKey: "s5",
-    narration: "No canteiro, equipes arrastavam os blocos em trenós de madeira sobre areia molhada. A água reduzia o atrito.",
+    narration: "No canteiro, trenós de madeira deslizavam sobre areia molhada: a água cortava o atrito.",
     camera: {
       projection: "perspective",
       movement: "tracking",
@@ -292,7 +292,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(5).from,
     durationInFrames: sc(5).durationInFrames,
     voKey: "s6",
-    narration: "Mas como subir até o topo? Uma hipótese forte é uma rampa reta de terra e tijolos que crescia junto.",
+    narration: "E como subir? Uma hipótese é uma rampa reta de terra e tijolos, que crescia junto.",
     camera: {
       projection: "perspective",
       movement: "vertical",
@@ -322,7 +322,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(6).from,
     durationInFrames: sc(6).durationInFrames,
     voKey: "s7",
-    narration: "Com a pirâmide alta, a rampa ficava gigante. Por isso há outras teorias: rampa em espiral e rampa interna.",
+    narration: "Alta, a rampa ficava gigante. Daí outras teorias: espiral e rampa interna.",
     camera: {
       projection: "perspective",
       movement: "dolly-out",
@@ -350,7 +350,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(7).from,
     durationInFrames: sc(7).durationInFrames,
     voKey: "s8",
-    narration: "E o alinhamento perfeito? Mediam com água parada, cordas esticadas e as estrelas, seguindo os pontos cardeais.",
+    narration: "E o alinhamento? Usavam água parada, cordas e estrelas para achar os cardeais.",
     camera: {
       projection: "perspective",
       movement: "orbit",
@@ -376,7 +376,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(8).from,
     durationInFrames: sc(8).durationInFrames,
     voKey: "s9",
-    narration: "Por dentro, a câmara do rei usava granito de Assuã, trazido de oitocentos quilômetros. O teto tinha vigas enormes.",
+    narration: "Dentro, a câmara do rei tem granito de Assuã, trazido de oitocentos quilômetros, e vigas enormes.",
     camera: {
       projection: "perspective",
       movement: "orbit",
@@ -401,7 +401,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(9).from,
     durationInFrames: sc(9).durationInFrames,
     voKey: "s10",
-    narration: "Por fora, um revestimento branco de calcário de Tura cobria tudo. Era uma pirâmide brilhante, lisa como espelho.",
+    narration: "Fora, calcário branco de Tura cobria tudo: uma pirâmide lisa como espelho.",
     camera: {
       projection: "perspective",
       movement: "orbit",
@@ -426,7 +426,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(10).from,
     durationInFrames: sc(10).durationInFrames,
     voKey: "s11",
-    narration: "Não foram escravos nem alienígenas. Eram trabalhadores pagos, em equipes organizadas, com comida, ferramentas e engenharia.",
+    narration: "Não foram escravos: eram trabalhadores pagos, com comida, ferramentas e engenharia.",
     camera: {
       projection: "perspective",
       movement: "tracking",
@@ -455,7 +455,7 @@ export const scenes: ScenePlan[] = [
     startFrame: sc(11).from,
     durationInFrames: sc(11).durationInFrames,
     voKey: "s12",
-    narration: "E assim, bloco por bloco, com rio, trenó e rampa, nasceu a maior pirâmide da história. Agora você entende como!",
+    narration: "Bloco por bloco, com rio, trenó e rampa, nasceu a maior pirâmide da história.",
     camera: {
       projection: "perspective",
       movement: "dolly-out",
