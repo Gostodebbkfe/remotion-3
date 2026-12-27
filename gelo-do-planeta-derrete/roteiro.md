@@ -1,4 +1,4 @@
-# E se toda a neve e o gelo do planeta derretessem? — versão 5
+# E se toda a neve e o gelo do planeta derretessem? — versão 6
 
 1. E se toda a neve e o gelo do planeta derretessem?
 2. Calma, Téo! Imagine essa mudança ao longo de muito tempo. As consequências iriam muito além dos polos.
@@ -14,3 +14,5 @@
 Cada bloco da narração é um arquivo individual. As legendas respeitam os limites desses blocos, mas o tempo das frases dentro de cada bloco é estimado proporcionalmente ao comprimento e não foi confirmado por audição. Os cenários, os efeitos locais, a circulação e as escalas são ilustrativos. A perda das camadas de gelo é uma hipótese extrema e não uma projeção para este século.
 
 Versão 5: revisadas as nove sequências apontadas na análise; representações de nível do mar, circulação e impactos continuam esquemáticas. As legendas foram ajustadas visualmente por trechos, mas não verificadas de ouvido.
+
+Versão 6: abertura com Téo em close, seguida de animação de gelo diminuindo e avanço gradual da água junto a construções; a cena indica aceleração temporal ilustrativa.
