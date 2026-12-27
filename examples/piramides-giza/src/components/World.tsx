@@ -21,10 +21,10 @@ const HeroBlockScene: React.FC<{ strain: number }> = ({ strain }) => {
   const wobble = Math.sin(strain * 12) * 0.01 * strain;
   return (
     <group position={HERO_BLOCK}>
-      <Block position={[0, 0.2, 0]} size={[0.52, 0.4, 0.38]} rotation={[0, 0.12 + wobble, 0]} glow={strain * 0.25} />
+      <Block position={[0, 0.2, 0]} size={[0.52, 0.4, 0.38]} rotation={[0, 0.12 + wobble, 0]} glow={strain * 0.25} map="quarry" />
       {/* marcas de talhadeira deixadas pelos blocos extraídos ao lado */}
-      <Block position={[0.62, 0.11, 0.2]} size={[0.34, 0.22, 0.26]} rotation={[0, -0.3, 0]} />
-      <Block position={[-0.58, 0.09, -0.24]} size={[0.3, 0.18, 0.24]} rotation={[0, 0.4, 0]} />
+      <Block position={[0.62, 0.11, 0.2]} size={[0.34, 0.22, 0.26]} rotation={[0, -0.3, 0]} map="quarry" />
+      <Block position={[-0.58, 0.09, -0.24]} size={[0.3, 0.18, 0.24]} rotation={[0, 0.4, 0]} map="quarry" />
       {/* marcas de arrasto na areia */}
       <Toon color={PALETTE.sandDark} outline={0} position={[0, 0.006, 0.55]} castShadow={false} opacity={0.75}>
         <boxGeometry args={[0.42, 0.006, 0.9]} />

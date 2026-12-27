@@ -16,7 +16,7 @@ export const RampScene: React.FC<SceneProps> = () => {
   return (
     <WorldLabel
       pose={pose}
-      point={[KHUFU.x, 0.7, KHUFU.z + KHUFU.side / 2 + 1.5]}
+      point={[KHUFU.x + KHUFU.side / 2 + 1.5, 0.62, KHUFU.z]}
       text={"rampa de terra\ne tijolos"}
       appear={appear}
       accent={PALETTE.warning}

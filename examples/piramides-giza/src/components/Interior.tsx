@@ -9,15 +9,17 @@ import { Toon } from "./Toon";
 
 export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: number }> = ({ spec, progress, glow }) => {
   const { side, height } = spec;
-  const chamberY = height * 0.56;
-  const chamberH = height * 0.17;
+  // 0,30 e não 0,56: a Câmara do Rei real fica a 43 m de 146 m (~29%) — a 56% ela
+  // aparecia quase no ápice e o corte lia como um templo no topo da pirâmide.
+  const chamberY = height * 0.3;
+  const chamberH = height * 0.13;
   const chambers = Math.min(1, Math.max(0, progress));
   const stone = masonryTexture();
 
   return (
     <group visible={chambers > 0.001}>
       {/* corredor ascendente (da entrada baixa até a galeria) */}
-      <group position={[0, height * 0.16, side * 0.14]} rotation={[-0.46, 0, 0]}>
+      <group position={[0, height * 0.1, side * 0.14]} rotation={[-0.46, 0, 0]}>
         <Toon color={PALETTE.limestoneDeep} map={stone} position={[0, -0.16, 0]} outline={0.02} scale={[0.5, 1, Math.max(0.05, chambers)]}>
           <boxGeometry args={[0.42, 0.06, side * 0.72]} />
         </Toon>
@@ -29,7 +31,7 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
       </group>
 
       {/* Grande Galeria: corredor alto e inclinado, em degraus */}
-      <group position={[0, height * 0.4, -side * 0.04]} rotation={[-0.3, 0, 0]}>
+      <group position={[0, height * 0.2, -side * 0.04]} rotation={[-0.3, 0, 0]}>
         <Toon color={PALETTE.limestone} map={stone} position={[0, -0.12, 0]} outline={0.02} scale={[0.9, 1, Math.max(0.05, chambers)]} emissive={PALETTE.gold} emissiveIntensity={glow * 0.25}>
           <boxGeometry args={[0.6, 0.05, side * 0.44]} />
         </Toon>
@@ -79,7 +81,7 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
       </group>
 
       {/* câmara da rainha (mais baixa, no eixo) */}
-      <group position={[spec.x, height * 0.34, spec.z + side * 0.06]}>
+      <group position={[spec.x, height * 0.16, spec.z + side * 0.06]}>
         <Toon color={PALETTE.limestoneDark} map={stone} position={[0, 0, 0]} outline={0.02} scale={[0.42, chamberH * 0.8, 0.34]} opacity={0.95}>
           <boxGeometry args={[1, 1, 1]} />
         </Toon>
@@ -90,12 +92,12 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
         <Toon
           key={s}
           color={PALETTE.limestoneDeep}
-          position={[spec.x + s * 0.12, height * 0.66, spec.z]}
+          position={[spec.x + s * 0.12, height * 0.4, spec.z]}
           rotation={[0, 0, s * 0.28]}
           outline={0.02}
           scale={[1, Math.max(0.05, chambers), 1]}
         >
-          <boxGeometry args={[0.06, height * 0.3, 0.06]} />
+          <boxGeometry args={[0.06, height * 0.42, 0.06]} />
         </Toon>
       ))}
 

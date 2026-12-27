@@ -4,6 +4,7 @@ import { Soundtrack } from "./audio/Soundtrack";
 import { AnimatedCaptions } from "./components/AnimatedCaptions";
 import { Background } from "./components/Background";
 import { CameraController } from "./components/CameraController";
+import { EndCard } from "./components/EndCard";
 import { Lighting } from "./components/Lighting";
 import { BadgeLayer } from "./components/TechnicalBadge";
 import { World } from "./components/World";
@@ -75,6 +76,7 @@ export const MainSequence: React.FC = () => {
       })}
       <AnimatedCaptions />
       <FadeOut />
+      <EndCard />
       <Soundtrack />
     </AbsoluteFill>
   );

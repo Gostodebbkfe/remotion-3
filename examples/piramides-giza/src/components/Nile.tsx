@@ -76,13 +76,18 @@ export const Nile: React.FC<{ boatProgress: number; cargo: number; boatVisible?:
       >
         <boxGeometry args={[NILE.length, 0.04, NILE.width]} />
       </Toon>
-      {/* brilho da superfície */}
-      <Toon color={PALETTE.waterFoam} outline={0} position={[-3, NILE.y + 0.028, NILE.z - 0.4]} castShadow={false}>
-        <boxGeometry args={[6.5, 0.012, 0.18]} />
-      </Toon>
-      <Toon color={PALETTE.waterFoam} outline={0} position={[6, NILE.y + 0.028, NILE.z + 0.55]} castShadow={false}>
-        <boxGeometry args={[4.2, 0.012, 0.14]} />
-      </Toon>
+      {/* brilho da superfície: trechos curtos e desencontrados (antes eram duas barras
+          brancas contínuas que atravessavam o quadro como vigas) */}
+      {[
+        [-5.6, -0.35, 2.4, 0.5],
+        [-1.9, 0.5, 3.1, 0.42],
+        [2.6, -0.15, 2.2, 0.36],
+        [6.2, 0.6, 2.8, 0.4],
+      ].map(([x, dz, len, op], i) => (
+        <Toon key={i} color={PALETTE.waterFoam} outline={0} position={[x, NILE.y + 0.028, NILE.z + dz]} castShadow={false} opacity={op}>
+          <boxGeometry args={[len, 0.01, 0.1]} />
+        </Toon>
+      ))}
       {/* porto: píer de madeira no início do caminho */}
       <group position={[PATH.from[0], NILE.y + 0.2, PATH.from[2] + 0.9]}>
         <Toon color={PALETTE.wood} outline={0.02}>

@@ -26,22 +26,30 @@ export const Worker: React.FC<{
             <boxGeometry args={[0.06, 0.2, 0.07]} />
           </Toon>
         ))}
-        {/* túnica */}
-        <Toon color={shirt} position={[0, 0.3, 0]} outline={0.035}>
-          <coneGeometry args={[0.115, 0.32, 5]} />
+        {/* tronco: mais estreito na cintura e mais largo nos ombros (o cone puro lia
+            como pino de boliche na multidão) */}
+        <Toon color={shirt} position={[0, 0.31, 0]} outline={0.035}>
+          <cylinderGeometry args={[0.112, 0.082, 0.26, 5]} />
+        </Toon>
+        {/* ombros */}
+        <Toon color={shirt} position={[0, 0.425, 0]} outline={0.03}>
+          <boxGeometry args={[0.245, 0.055, 0.115]} />
         </Toon>
         {/* braços */}
         {[-1, 1].map((s) => (
-          <Toon key={s} color={PALETTE.skin} position={[s * 0.1, 0.34, 0.03]} rotation={[armLift, 0, s * 0.18]} outline={0.035}>
+          <Toon key={s} color={PALETTE.skin} position={[s * 0.115, 0.34, 0.03]} rotation={[armLift, 0, s * 0.18]} outline={0.035}>
             <boxGeometry args={[0.05, 0.22, 0.05]} />
           </Toon>
         ))}
-        {/* cabeça + faixa da equipe */}
-        <Toon color={PALETTE.skin} position={[0, 0.53, 0]} outline={0.035}>
-          <sphereGeometry args={[0.085, 6, 5]} />
+        {/* pescoço + cabeça + turbante da equipe */}
+        <Toon color={PALETTE.skin} position={[0, 0.468, 0]} outline={0.02}>
+          <boxGeometry args={[0.05, 0.03, 0.05]} />
         </Toon>
-        <Toon color={band} position={[0, 0.528, 0]} rotation={[0.06, 0, 0]} outline={0}>
-          <boxGeometry args={[0.142, 0.024, 0.136]} />
+        <Toon color={PALETTE.skin} position={[0, 0.532, 0]} outline={0.035}>
+          <sphereGeometry args={[0.076, 6, 5]} />
+        </Toon>
+        <Toon color={band} position={[0, 0.566, 0]} rotation={[0.05, 0, 0]} outline={0.012}>
+          <sphereGeometry args={[0.075, 6, 4, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
         </Toon>
       </group>
     </group>

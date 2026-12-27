@@ -5,8 +5,13 @@ import { FONT, PALETTE, SAFE } from "../theme";
 import { clamp } from "../utils/animation";
 import { f, VO_KEYS, VO_START, type VoKey } from "../utils/timing";
 
-// Legendas dinâmicas sincronizadas palavra a palavra com a narração (tempos do espeak-ng).
+// Legendas dinâmicas sincronizadas palavra a palavra com a narração.
 // Mostra blocos curtos (estilo Shorts), destaca a palavra falada e colore as palavras-chave.
+//
+// DIREÇÃO: cada palavra é um <span> independente; com contorno de 11 px e scale 1,14 no
+// destaque, o vão do columnGap era comido pelo stroke e as palavras se fundiam
+// ("NEMESTAVAPERTO"). Agora o corpo é menor (54 px), o stroke é de 8 px, o vão é de 30 px
+// e os spans têm whiteSpace:nowrap + flexShrink:0 (nunca encolhem nem quebram).
 
 const KEYWORD_COLOR: Record<string, string> = {
   MILHÕES: "#ffd45e",
@@ -53,7 +58,10 @@ const clean = (w: string) => w.replace(/[.,!?:;]/g, "").toUpperCase();
 type Word = { text: string; from: number; to: number; key: boolean; color: string };
 type Page = { words: Word[]; from: number; to: number };
 
-const MAX_CHARS = 16;
+/** Menos caracteres por bloco = mais ar entre as palavras e leitura de relance. */
+const MAX_CHARS = 13;
+/** Corpo, vão e contorno do bloco de legenda (px na tela 1080x1920). */
+const CAPTION = { fontSize: 54, gap: 30, stroke: 8, height: 220 };
 
 const buildPages = (): Page[] => {
   const pages: Page[] = [];
@@ -94,49 +102,77 @@ export const AnimatedCaptions: React.FC = () => {
   if (!page) return null;
   const t = frame - (page.from - 1);
   const enter = interpolate(t, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const exit = clamp((frame - (page.to - 4)) / 4, 0, 1);
+  const exit = clamp((frame - (page.to - 6)) / 6, 0, 1);
+  const presence = enter * (1 - exit);
   return (
     <div
       style={{
         position: "absolute",
         left: SAFE.side,
         right: SAFE.side,
-        top: SAFE.captionCenterY - 60,
-        height: 120,
+        top: SAFE.captionCenterY - CAPTION.height / 2,
+        height: CAPTION.height,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        flexWrap: "wrap",
-        columnGap: 18,
-        opacity: enter * (1 - exit),
-        scale: String(interpolate(enter, [0, 1], [0.86, 1])),
+        opacity: presence,
+        // o bloco inteiro respira junto: entrada de baixo para cima, sem zoom (o zoom era
+        // o segundo motivo do encavalamento das palavras).
+        translate: `0px ${interpolate(enter, [0, 1], [14, 0])}px`,
       }}
     >
-      {page.words.map((w, i) => {
-        const active = frame >= w.from && frame < Math.max(w.to, w.from + 4);
-        const spoken = frame >= w.from;
-        const pop = active ? interpolate(frame - w.from, [0, 3, 7], [1, 1.14, 1.08], { extrapolateRight: "clamp" }) : 1;
-        return (
-          <span
-            key={i}
-            style={{
-              fontFamily: FONT,
-              fontWeight: 900,
-              fontSize: 66,
-              lineHeight: 1.1,
-              color: w.key ? w.color : spoken ? "#ffffff" : "rgba(255,255,255,0.82)",
-              WebkitTextStroke: `11px ${PALETTE.outline}`,
-              paintOrder: "stroke fill",
-              textShadow: "0 7px 14px rgba(0,0,0,0.45)",
-              display: "inline-block",
-              scale: String(pop),
-              translate: active ? "0px -4px" : "0px 0px",
-            }}
-          >
-            {w.text}
-          </span>
-        );
-      })}
+      {/* véu suave atrás do texto: garante contraste quando a legenda cai sobre areia
+          clara, revestimento branco ou a multidão */}
+      <div
+        style={{
+          position: "absolute",
+          left: -60,
+          right: -60,
+          top: -28,
+          bottom: -28,
+          background: "radial-gradient(closest-side, rgba(22,11,2,0.44) 0%, rgba(22,11,2,0.26) 58%, rgba(22,11,2,0) 100%)",
+          filter: "blur(16px)",
+        }}
+      />
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          columnGap: CAPTION.gap,
+          rowGap: 4,
+        }}
+      >
+        {page.words.map((w, i) => {
+          const active = frame >= w.from && frame < Math.max(w.to, w.from + 4);
+          const spoken = frame >= w.from;
+          const pop = active ? interpolate(frame - w.from, [0, 3, 7], [1, 1.08, 1.03], { extrapolateRight: "clamp" }) : 1;
+          return (
+            <span
+              key={i}
+              style={{
+                fontFamily: FONT,
+                fontWeight: 900,
+                fontSize: CAPTION.fontSize,
+                lineHeight: 1.12,
+                color: w.key ? w.color : spoken ? "#ffffff" : "rgba(255,255,255,0.82)",
+                WebkitTextStroke: `${CAPTION.stroke}px ${PALETTE.outline}`,
+                paintOrder: "stroke fill",
+                textShadow: "0 6px 14px rgba(0,0,0,0.5)",
+                display: "inline-block",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                scale: String(pop),
+                translate: active ? "0px -3px" : "0px 0px",
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 };

@@ -86,8 +86,8 @@ const P = {
   nileBoat: orbit([boatAt(s(2.9))[0], 0.45, boatAt(s(2.9))[2]], 8.4, 4, 23),
   sledHero: orbit(sledAt(0), 5.0, 104, 16),
   sledFollow: orbit(sledAt(s(3.4)), 4.6, 116, 20),
-  rampSide: orbit([2.0, 1.35, 1.2], 22, 4, 18),
-  rampWide: orbit([2.4, 1.45, 1.3], 21, -8, 22),
+  rampSide: orbit([1.25, 1.45, 1.1], 20, 6, 18),
+  rampWide: orbit([1.45, 1.5, 1.2], 19.5, -8, 21),
   hypothesisWide: orbit([2.1, 1.5, 1.3], 23, -4, 25),
   hypothesisSpiral: orbit([0.8, 1.2, 0.9], 18, 88, 20),
   hypothesisInternal: orbit([0.8, 1.35, 0.9], 9, 34, 15),
@@ -96,8 +96,8 @@ const P = {
   skyUp: orbit([0.4, 4.6, 1.6], 17, 14, -16),
   interiorCut: orbit([0.8, 1.45, 0.9], 7.0, 36, 15),
   interiorIn: orbit([0.8, 1.5, 0.9], 6.2, 44, 17),
-  casingWide: orbit([0.8, 1.25, 0.9], 15.5, -24, 18),
-  casingOrbit: orbit([0.8, 1.35, 0.9], 13.5, -38, 22),
+  casingWide: orbit([0.8, 1.5, 0.9], 31, -26, 17),
+  casingOrbit: orbit([0.8, 1.45, 0.9], 31, -34, 19),
   crew: orbit([-1.1, 0.42, 4.2], 6.2, 11, 20),
   crewIn: orbit([-1.3, 0.46, 4.2], 5.4, 22, 23),
   finalWide: orbit([-1.8, 1.6, 0.8], 30, 19, 22),
@@ -121,7 +121,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "final.glow", startFrame: s(5.4), endFrame: end(0), from: 0, to: 0.18, easing: "out" },
     ],
     badges: [
-      { text: "2,3 MILHÕES DE BLOCOS", variant: "info", subtitle: "Sem guindastes", appearAt: s(0.35) },
+      { text: "2,3 MILHÕES DE BLOCOS", variant: "info", subtitle: "Sem guindastes", appearAt: s(0.35), disappearAt: W("s1", 10) - 4 },
       { text: "COMO FOI FEITO?", variant: "warning", icon: "?", appearAt: W("s1", 11), disappearAt: end(0) - 4, size: "large" },
     ],
     highlights: ["MILHÕES", "BLOCOS", "PIRÂMIDE", "GUINDASTES"],
@@ -174,7 +174,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "quarry.glow", startFrame: W("s3", 9), endFrame: W("s3", 9) + 18, from: 0, to: 1, easing: "out" },
     ],
     badges: [
-      { text: "2,5 TONELADAS", variant: "warning", subtitle: "por bloco", appearAt: W("s3", 4) },
+      { text: "2,5 TONELADAS", variant: "warning", subtitle: "por bloco", appearAt: W("s3", 4), disappearAt: W("s3", 8) },
       { text: "PEDRA LONGE DA OBRA", variant: "negative", appearAt: W("s3", 9), disappearAt: end(2) - 3 },
     ],
     highlights: ["BLOCO", "TONELADAS", "PEDRA", "OBRA", "SOZINHO"],
@@ -254,7 +254,7 @@ export const scenes: SceneConfig[] = [
     durationInFrames: sc(5).durationInFrames,
     narration: "E como subir? Uma hipótese é uma rampa reta de terra e tijolos, que crescia junto.",
     camera: preset(key(0, P.rampSide), "orbit"),
-    cameraKeys: [key(0, P.rampSide), key(s(3.2), P.rampWide), key(s(6.2), orbit([3.2, 1.5, 1.5], 20, -14, 26))],
+    cameraKeys: [key(0, P.rampSide), key(s(3.2), P.rampWide), key(s(6.2), orbit([1.9, 1.6, 1.25], 19, -14, 23))],
     visibleObjects: [...WORLD, "straightRamp"],
     animations: [
       { type: "interpolate", target: "ramp.straight", startFrame: W("s6", 6), endFrame: W("s6", 14) + 6, from: 0.18, to: 1, easing: "out" },
@@ -293,7 +293,7 @@ export const scenes: SceneConfig[] = [
     ],
     badges: [
       { text: "RAMPA RETA", subtitle: "Ficaria gigante", variant: "warning", appearAt: W("s7", 4), disappearAt: W("s7", 10) },
-      { text: "ESPIRAL", subtitle: "Voltas em torno da obra", variant: "info", appearAt: W("s7", 10), disappearAt: W("s7", 9) },
+      { text: "ESPIRAL", subtitle: "Voltas em torno da obra", variant: "info", appearAt: W("s7", 7), disappearAt: W("s7", 10) },
       { text: "INTERNA", subtitle: "Corredor que sobe por dentro", variant: "positive", appearAt: W("s7", 9) },
     ],
     highlights: ["RAMPA", "ESPIRAL", "INTERNA", "GIGANTE", "TEORIAS"],
@@ -380,7 +380,10 @@ export const scenes: SceneConfig[] = [
     durationInFrames: sc(9).durationInFrames,
     narration: "Fora, calcário branco de Tura cobria tudo: uma pirâmide lisa como espelho.",
     camera: preset(key(0, P.casingWide), "orbit"),
-    cameraKeys: [key(0, P.casingWide), key(s(3.6), P.casingOrbit), key(s(7.2), orbit([0.8, 1.4, 0.9], 12.5, -50, 25))],
+    // revelação em dois tempos: primeiro a pirâmide branca inteira (o "uau"), depois um
+    // push-in na face polida. Na versão anterior a câmera já abria colada e o plano era
+    // uma parede branca sem forma.
+    cameraKeys: [key(0, P.casingWide), key(s(4.6), P.casingOrbit), key(s(7.4), orbit([0.9, 1.7, 1.0], 19, -52, 24))],
     visibleObjects: [...WORLD, "casing"],
     animations: [
       { type: "interpolate", target: "casing.grow", startFrame: W("s10", 2), endFrame: W("s10", 6) + 10, from: 0, to: 1, easing: "out" },
@@ -450,11 +453,11 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "workers.count", startFrame: 0, endFrame: s(0.8), from: 1, to: 0.55, easing: "out" },
       { type: "interpolate", target: "nile.boat", startFrame: 0, endFrame: end(11), from: 0.1, to: 0.9, easing: "linear" },
       { type: "interpolate", target: "nile.cargo", startFrame: 0, endFrame: s(0.4), from: 1, to: 1 },
-      { type: "interpolate", target: "fade", startFrame: end(11) - 26, endFrame: end(11) - 6, from: 0, to: 1, easing: "linear" },
+      { type: "interpolate", target: "fade", startFrame: end(11) - 44, endFrame: end(11) - 8, from: 0, to: 1, easing: "in" },
     ],
-    badges: [
-      { text: "4.500 ANOS DE PÉ", variant: "positive", subtitle: "A maior pirâmide da história", appearAt: W("s12", 11), size: "large" },
-    ],
+    // o badge final é o cartão de encerramento (src/components/EndCard.tsx), desenhado
+    // acima do fade — aqui a cena não tem badge para não duplicar.
+    badges: [],
     highlights: ["BLOCO", "RIO", "TRENÓ", "RAMPA", "PIRÂMIDE", "HISTÓRIA"],
     audio: {
       ...vo("s12"),

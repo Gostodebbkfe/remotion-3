@@ -75,12 +75,15 @@ export const LIGHTING = {
 export const CAMERA = { fov: 24, near: 0.5, far: 400 } as const;
 
 /** Faixas seguras para Shorts/Reels (px na tela 1080x1920). */
+// Legenda em ~63% da altura: abaixo do miolo da ação e ACIMA da faixa que o Reels/TikTok
+// cobre com nome do perfil, descrição e botões (últimos ~560 px). O valor antigo (1418 =
+// 74%) ficava dentro dessa faixa e era encoberto no feed.
 export const SAFE = {
   top: 250,
   bottom: 1540,
   side: 90,
   badgeTop: 262,
-  captionCenterY: 1418,
+  captionCenterY: 1216,
 } as const;
 
 /** Fundo: céu do deserto (dourado baixo, azul alto). */

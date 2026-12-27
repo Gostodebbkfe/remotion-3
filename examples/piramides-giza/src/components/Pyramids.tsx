@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { PALETTE } from "../theme";
 import type { PyramidSpec } from "../utils/world";
-import { masonryTexture } from "./Textures";
+import { masonryTexture, quarryTexture } from "./Textures";
 import { Toon } from "./Toon";
 
 // Pirâmide low poly montada à mão (BufferGeometry não indexada, uma cor por faceta).
@@ -111,7 +111,7 @@ export const Pyramid: React.FC<PyramidProps> = ({
   spec,
   color = PALETTE.pyramid,
   casing = 0,
-  casingColor = PALETTE.casing,
+  casingColor = "#fffaf0",
   cut = false,
   glow = 0,
   scale = 1,
@@ -128,7 +128,9 @@ export const Pyramid: React.FC<PyramidProps> = ({
         <primitive object={body} attach="geometry" />
       </Toon>
       {step > 0 ? (
-        <Toon color={casingColor} map={stone} outline={0.011} emissive={PALETTE.casing} emissiveIntensity={0.12 + glow * 0.5}>
+        // calcário de Tura polido: SEM textura de juntas (é o "espelho" da narração) e com
+        // emissivo alto — antes ele herdava a alvenaria e lia como pirâmide de papel.
+        <Toon color={casingColor} outline={0.011} emissive={PALETTE.casing} emissiveIntensity={0.22 + glow * 0.55}>
           <primitive object={casingShell(spec, step)} attach="geometry" />
         </Toon>
       ) : null}
@@ -136,7 +138,9 @@ export const Pyramid: React.FC<PyramidProps> = ({
   );
 };
 
-/** Bloco de pedra (unidade de tudo no vídeo). */
+/** Bloco de pedra (unidade de tudo no vídeo).
+ *  `map="quarry"` é o bloco monolítico (o herói de 2,5 t): sem juntas, porque um bloco
+ *  único com 12 tijolinhos desenhados contradizia a narração. */
 export const Block: React.FC<{
   position: [number, number, number];
   size?: [number, number, number];
@@ -144,8 +148,17 @@ export const Block: React.FC<{
   rotation?: [number, number, number];
   outline?: number;
   glow?: number;
-}> = ({ position, size = [0.34, 0.22, 0.24], color = PALETTE.limestone, rotation, outline = 0.03, glow = 0 }) => (
-  <Toon color={color} map={masonryTexture()} position={position} rotation={rotation} outline={outline} emissive={PALETTE.gold} emissiveIntensity={glow}>
+  map?: "masonry" | "quarry";
+}> = ({ position, size = [0.34, 0.22, 0.24], color = PALETTE.limestone, rotation, outline = 0.03, glow = 0, map = "masonry" }) => (
+  <Toon
+    color={color}
+    map={map === "quarry" ? quarryTexture() : masonryTexture()}
+    position={position}
+    rotation={rotation}
+    outline={outline}
+    emissive={PALETTE.gold}
+    emissiveIntensity={glow}
+  >
     <boxGeometry args={size} />
   </Toon>
 );

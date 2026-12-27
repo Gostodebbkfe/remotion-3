@@ -8,7 +8,7 @@
 
 | Arquivo | O que é |
 | --- | --- |
-| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,0 s, h264 + AAC (loudness normalizada) |
+| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC — −14,1 LUFS / −1,25 dBTP (rodada de direção) |
 | `preview/index.html` | página de prévia com `<video controls>` nativo (menu do navegador: salvar frame/vídeo, PiP, copiar endereço) |
 | `preview/server.mjs` | servidor estático com `Range` (206) para a prévia, em `0.0.0.0:33289` |
 | `out/stills/`, `out/check*.png`, `out/final-check.png`, `out/review-sheet.png` | stills e folhas de contato da revisão visual (não versionados) |
@@ -29,6 +29,24 @@
 9. **Render:** `npx remotion render … --gl=swangle --concurrency=2` com Chromium do `@sparticuz/chromium` (o download do Chrome pelo Remotion falha nesta rede). Render completo em ~1h45 (2 vCPUs, SwiftShader).
 10. **Repasse de cenas 2, 6 e 7:** após o render completo, três cenas foram re-renderizadas isoladamente (`--frames=188-399` e `--frames=1029-1459`) e costuradas por corte de frames (`-frames:v` + concat demuxer) mantendo o áudio original contínuo.
 11. **Áudio final:** `loudnorm` de 2 passadas → −14 LUFS integrado, true peak −1,35 dBTP.
+
+## Rodada de direção (crítica rigorosa)
+
+Depois do corte com voz neural foi feita uma revisão de direção (frames amostrados a cada 2 s,
+envelope de áudio a 20 ms, curva de movimento por cena e medição de sincronia das legendas). O
+diagnóstico e o que cada correção resolve estão em **`critica-diretor.md`**. Resumo:
+
+- Legendas: vão entre palavras, corpo e contorno reajustados (as palavras se fundiam), faixa
+  movida de 74% para 63% da altura (dentro da área segura do Reels/TikTok) e véu de contraste.
+- Mixagem: bed mais baixo, ducking mais fundo e ataque rápido → pico dos respiros caiu 3,7 dB.
+- Câmara do rei a 30% da altura (era 56%; a real é ~29%), galeria e poços de ventilação junto.
+- Noite da cena 8 passou a mudar a **luz** (novo `src/utils/sky.ts`), não só o céu.
+- Sol com disco e coroa em vez do borrão bege; alvenaria com junta fina; revestimento de Tura
+  polido e sem juntas; revelação da cena 10 em dois tempos (plano aberto + push-in).
+- Fecho: fade de 4 → 33 frames e **cartão final** (`src/components/EndCard.tsx`) sobre o preto.
+- Câmera da cena 6 reenquadrada; rótulos 3D não saem pela borda nem caem na faixa da legenda.
+- Trabalhadores com ombros; juncos e margem irregular no Nilo; badge "ESPIRAL" (que nunca
+  aparecia) corrigido.
 
 ## Correções relevantes da revisão visual
 

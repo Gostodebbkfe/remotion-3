@@ -56,7 +56,7 @@ export const Sled: React.FC<{
             <boxGeometry args={[SLED_SIZE[0], 0.05, 0.1]} />
           </Toon>
         ))}
-        <Block position={[0, 0.31, 0]} size={[0.46, 0.32, 0.36]} color={PALETTE.limestone} rotation={[0, 0.04, 0]} />
+        <Block position={[0, 0.31, 0]} size={[0.46, 0.32, 0.36]} color={PALETTE.limestone} rotation={[0, 0.04, 0]} map="quarry" />
         {/* cordas até a equipe */}
         {[-1, 1].map((s) => (
           <Toon key={s} color={PALETTE.rope} position={[s * 0.14, 0.14, 0.5]} rotation={[1.32, 0, 0]} outline={0}>

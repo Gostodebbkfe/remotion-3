@@ -87,7 +87,7 @@ export const Plateau: React.FC = () => (
       </Toon>
     ))}
     {/* plinto do diorama: fecha a base e dá peso à miniatura */}
-    <Toon color="#3d2c1e" outline={0} position={[PLATEAU.cx, -2.32, PLATEAU.cz]} castShadow={false}>
+    <Toon color="#5a4330" outline={0} position={[PLATEAU.cx, -2.32, PLATEAU.cz]} castShadow={false}>
       <boxGeometry args={[PLATEAU.w - 0.9, 0.55, PLATEAU.d - 0.9]} />
     </Toon>
     {/* dunas */}
@@ -100,9 +100,37 @@ export const Plateau: React.FC = () => (
     {PALMS.map(([x, z], i) => (
       <Palm key={i} x={x} z={z} h={0.75 + ((i * 7) % 5) * 0.06} />
     ))}
-    {/* margem verde estreita entre a areia e a água */}
-    <Toon color="#7f9450" outline={0} position={[0, -0.2, NILE.z + NILE.width / 2 + 0.4]}>
-      <boxGeometry args={[PLATEAU.w + 6, 0.12, 0.9]} />
-    </Toon>
+    {/* margem do Nilo: faixa estreita e irregular (antes era uma tira verde de 0,9 de
+        profundidade que lia como gramado de campo de golfe) */}
+    {[-1, -0.35, 0.3, 0.95].map((k, i) => (
+      <Toon
+        key={k}
+        color={i % 2 ? "#8a8c52" : "#7a7f47"}
+        outline={0}
+        position={[k * (PLATEAU.w / 2), -0.215, NILE.z + NILE.width / 2 + 0.22 + (i % 2) * 0.1]}
+      >
+        <boxGeometry args={[PLATEAU.w / 2.1, 0.1, 0.34 + (i % 2) * 0.16]} />
+      </Toon>
+    ))}
+    {/* juncos: quebram a linha reta da margem e dão escala às palmeiras */}
+    {Array.from({ length: 22 }).map((_, i) => {
+      const cx = -9.4 + i * 0.88;
+      const h = 0.2 + ((i * 13) % 5) * 0.05;
+      return (
+        <group key={`junco-${i}`} position={[cx, -0.02, NILE.z + NILE.width / 2 + 0.3 + ((i * 7) % 3) * 0.09]}>
+          {[-1, 0, 1].map((j) => (
+            <Toon
+              key={j}
+              color={j === 0 ? PALETTE.palmDark : PALETTE.palm}
+              rotation={[0.16 * j, 0, 0.2 * j + (i % 3) * 0.06]}
+              position={[j * 0.05, 0, 0]}
+              outline={0.008}
+            >
+              <coneGeometry args={[0.028, h * (1 - Math.abs(j) * 0.18), 3]} />
+            </Toon>
+          ))}
+        </group>
+      );
+    })}
   </group>
 );

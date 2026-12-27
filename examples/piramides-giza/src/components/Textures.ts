@@ -26,18 +26,20 @@ export const masonryTexture = () => {
   const tex = make(256, (ctx, s) => {
     const rows = 4;
     const h = s / rows;
-    ctx.fillStyle = "#a08a68";
+    // Junta clara e fina: com junta escura de 4 px a 5,4 px de tela a pirâmide lia como
+    // parede de tijolos (LEGO) em vez de alvenaria de calcário.
+    ctx.fillStyle = "#d8cbae";
     ctx.fillRect(0, 0, s, s);
     for (let r = 0; r < rows; r++) {
       const cols = 4;
       const w = s / cols;
       const offset = r % 2 === 0 ? 0 : w / 2;
       for (let c = -1; c <= cols; c++) {
-        const x = c * w + offset + 2;
-        const y = r * h + 2;
-        const v = 238 + ((r * 7 + c * 13) % 5) * 3;
-        ctx.fillStyle = `rgb(${v}, ${v - 6}, ${v - 16})`;
-        ctx.fillRect(x, y, w - 4, h - 4);
+        const x = c * w + offset + 1;
+        const y = r * h + 1;
+        const v = 246 + ((r * 7 + c * 13) % 4) * 2;
+        ctx.fillStyle = `rgb(${v}, ${v - 5}, ${v - 14})`;
+        ctx.fillRect(x, y, w - 2, h - 2);
       }
     }
   });
@@ -80,5 +82,39 @@ export const waterTexture = () => {
     }
   });
   tex.repeat.set(8, 2);
+  return tex;
+};
+
+/** Face de pedreira: SEM juntas de alvenaria (bloco monolítico recém-extraído), só as
+ *  marcas de talhadeira e a variação de tom de um calcário bruto. */
+export const quarryTexture = () => {
+  const cache = (quarryTexture as unknown as { c?: THREE.Texture }).c;
+  if (cache) return cache;
+  const tex = make(256, (ctx, s) => {
+    ctx.fillStyle = "#f4efdc";
+    ctx.fillRect(0, 0, s, s);
+    // manchas largas de tom (a pedra não é uniforme)
+    for (let i = 0; i < 26; i++) {
+      const x = ((i * 71) % s) + 6;
+      const y = ((i * 129) % s) + 6;
+      const r = 14 + ((i * 17) % 26);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(226,214,182,0.55)" : "rgba(255,252,240,0.5)";
+      ctx.beginPath();
+      ctx.ellipse(x, y, r, r * 0.7, (i % 5) * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // marcas de talhadeira: riscos curtos e paralelos, na diagonal
+    for (let i = 0; i < 40; i++) {
+      const x = ((i * 43) % s) + 8;
+      const y = ((i * 89) % s) + 8;
+      ctx.strokeStyle = i % 4 === 0 ? "rgba(196,180,146,0.55)" : "rgba(206,192,160,0.32)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 16, y - 9);
+      ctx.stroke();
+    }
+  });
+  (quarryTexture as unknown as { c?: THREE.Texture }).c = tex;
   return tex;
 };

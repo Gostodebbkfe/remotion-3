@@ -15,8 +15,8 @@ export const InteriorScene: React.FC<SceneProps> = () => {
   const beams = interpolate(frame, [wordLocal("s9", 13), wordLocal("s9", 13) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
-      <WorldLabel pose={pose} point={[KHUFU.x, KHUFU.height * 0.56, KHUFU.z]} text="câmara do rei" appear={chamber} accent={PALETTE.gold} size={32} offset={[130, -70]} />
-      <WorldLabel pose={pose} point={[KHUFU.x, KHUFU.height * 0.72, KHUFU.z]} text={"5 vigas de granito"} appear={beams} accent={PALETTE.teal} size={30} offset={[120, -150]} />
+      <WorldLabel pose={pose} point={[KHUFU.x, KHUFU.height * 0.3, KHUFU.z]} text="câmara do rei" appear={chamber} accent={PALETTE.gold} size={32} offset={[130, -70]} />
+      <WorldLabel pose={pose} point={[KHUFU.x, KHUFU.height * 0.3 + 0.66, KHUFU.z]} text={"5 vigas de granito"} appear={beams} accent={PALETTE.teal} size={30} offset={[120, -150]} />
     </>
   );
 };

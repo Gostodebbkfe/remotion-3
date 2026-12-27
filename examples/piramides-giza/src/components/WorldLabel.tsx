@@ -1,4 +1,4 @@
-import { FONT, PALETTE } from "../theme";
+import { FONT, PALETTE, SAFE } from "../theme";
 import { clamp, type Vec3 } from "../utils/animation";
 import { HEIGHT, WIDTH } from "../utils/timing";
 import { projectPoint, type CameraPose } from "./CameraController";
@@ -23,8 +23,16 @@ export const WorldLabel: React.FC<WorldLabelProps> = ({ pose, point, text, appea
   const p = projectPoint(pose, point, viewport.width, viewport.height);
   if (!p.visible) return null;
   const a = clamp(appear, 0, 1);
-  const lx = p.x + offset[0] * a;
-  const ly = p.y + offset[1] * a;
+  // largura estimada do balão (a fonte é 800/900 e o texto pode ter 2 linhas): mantém o
+  // rótulo inteiro dentro da área segura em vez de deixá-lo sair pela borda do quadro.
+  const widest = text.split("\n").reduce((m, line) => Math.max(m, line.length), 1) * size * 0.6;
+  const half = Math.min(widest / 2 + size * 0.4, viewport.width / 2 - SAFE.side);
+  const lx = Math.min(Math.max(p.x + offset[0] * a, SAFE.side + half), viewport.width - SAFE.side - half);
+  // A legenda ocupa uma faixa no meio-baixo do quadro: se o rótulo cair nela, ele sobe
+  // (antes os dois se sobrepunham em várias cenas — ver s8, s9 e s11).
+  const band = SAFE.captionCenterY - 130;
+  const raw = p.y + offset[1] * a;
+  const ly = raw > band && raw < SAFE.captionCenterY + 150 ? band : raw;
   const len = Math.hypot(lx - p.x, ly - p.y);
   const ang = (Math.atan2(ly - p.y, lx - p.x) * 180) / Math.PI;
   return (
