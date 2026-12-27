@@ -66,3 +66,15 @@ rodada corrigiu.
 | Duração | 90,10 s | 90,10 s |
 
 Arquivo final: `preview/piramides-giza.mp4` (1080×1920, 30 fps, h264 + AAC 48 kHz estéreo 196 kb/s).
+
+
+## Rodada de construção (pedido do usuário)
+
+- **Pisca-pisca na base** = moiré de textura (juntas de 1 px, `NearestFilter`, sem anisotropia).
+  Corrigido na fonte: filtragem, anisotropia 16, textura 512 px, blocos maiores e sem face
+  inferior coplanar com o platô.
+- **Rig**: pernas/braços com pivô, tronco e cabeça animados, passo com subida de quadril,
+  fases dessincronizadas por posição; `BuildCrew` para a obra.
+- **Narrativa de construção**: pirâmide pronta no gancho → cai a 22% no corte → cresce até fechar
+  em 100% no fim da cena 9 → recebe o revestimento na cena 10. A rampa cresce junto e recolhe na
+  cena 7 (onde as hipóteses tomam o lugar dela).

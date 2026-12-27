@@ -70,12 +70,12 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
             key={i}
             color={i % 2 ? PALETTE.granite : PALETTE.graniteDark}
             map={stone}
-            position={[0, chamberH / 2 + 0.03 + i * 0.062, 0]}
+            position={[0, chamberH / 2 + 0.035 + i * 0.078, 0]}
             outline={0.01}
             emissive={PALETTE.gold}
             emissiveIntensity={glow * (0.3 + i * 0.1)}
           >
-            <boxGeometry args={[0.58, 0.032, 0.48]} />
+            <boxGeometry args={[0.52, 0.026, 0.44]} />
           </Toon>
         ))}
       </group>
@@ -87,20 +87,8 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
         </Toon>
       </group>
 
-      {/* poços de ventilação: dois tubos finos inclinados até as faces */}
-      {[-1, 1].map((s) => (
-        <Toon
-          key={s}
-          color={PALETTE.limestoneDeep}
-          position={[spec.x + s * 0.12, height * 0.4, spec.z]}
-          rotation={[0, 0, s * 0.28]}
-          outline={0.02}
-          scale={[1, Math.max(0.05, chambers), 1]}
-        >
-          <boxGeometry args={[0.06, height * 0.42, 0.06]} />
-        </Toon>
-      ))}
-
+      {/* (os poços de ventilação saíram do corte: em close eles atravessavam a sala como
+          duas estacas e não ajudavam a leitura — a narração fala de câmara, granito e vigas) */}
     </group>
   );
 };

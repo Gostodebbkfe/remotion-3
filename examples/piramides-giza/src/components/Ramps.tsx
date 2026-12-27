@@ -38,8 +38,8 @@ export const wedgeGeometry = (length: number, height: number, width: number) => 
   return geo;
 };
 
-const RAMP_LENGTH = 4.3;
-const RAMP_HEIGHT = 1.2;
+export const RAMP_LENGTH = 4.3;
+export const RAMP_HEIGHT = 1.2;
 
 /** Rampa reta apoiada na face leste de Quéops; o lado alto encosta na pirâmide. */
 export const StraightRamp: React.FC<{ progress: number; blockAt?: number; visible?: boolean }> = ({ progress, blockAt = 0, visible = true }) => {

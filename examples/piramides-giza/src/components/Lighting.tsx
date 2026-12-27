@@ -27,8 +27,8 @@ export const Lighting: React.FC<{ shadowExtent?: number }> = ({ shadowExtent = 1
         shadow-camera-bottom={-shadowExtent}
         shadow-camera-near={1}
         shadow-camera-far={60}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
+        shadow-bias={-0.0007}
+        shadow-normalBias={0.055}
         shadow-radius={4}
       />
       <directionalLight position={LIGHTING.fill.position} intensity={LIGHTING.fill.intensity * (1 + 0.5 * night)} color={fillColor} />

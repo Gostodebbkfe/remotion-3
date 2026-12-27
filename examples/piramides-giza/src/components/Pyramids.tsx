@@ -12,7 +12,7 @@ import { Toon } from "./Toon";
 //    para o plano do interior na cena 9;
 //  - casca de revestimento (frustum) que desce do ápice na cena 10.
 
-const UV_SCALE = 0.85; // 1 tile da textura ≈ 1,25 unidade (≈ 34 m, ~8 fiadas)
+const UV_SCALE = 1.55; // 1 tile ≈ 1,55 unidade: blocos maiores, menos juntas por pixel (menos moiré)
 
 type Faces = { positions: number[]; uvs: number[] };
 
@@ -40,7 +40,7 @@ const build = (faces: Faces) => {
 };
 
 /** Pirâmide de base quadrada. `omit` são as faces laterais 0..3 (0 = z+, 1 = x+). */
-export const pyramidGeometry = (side: number, height: number, omit: number[] = []) => {
+export const pyramidGeometry = (side: number, height: number, omit: number[] = [], withBase = true) => {
   const faces: Faces = { positions: [], uvs: [] };
   const b = baseCorners(side);
   const top = new THREE.Vector3(0, height, 0);
@@ -52,12 +52,44 @@ export const pyramidGeometry = (side: number, height: number, omit: number[] = [
     const q = b[(i + 1) % 4];
     push(faces, p, q, top, [0, 0], [uMax, 0], [uMax / 2, vMax]);
   }
-  // base (para baixo): só quando a pirâmide é fechada
-  if (omit.length === 0) {
+  // base (para baixo): desligada quando a pirâmide é apoiada no platô — a face inferior
+  // ficava coplanar com o topo da areia (y = 0) e brigava por z-buffer na base.
+  if (omit.length === 0 && withBase) {
     push(faces, b[0], b[3], b[2], [0, 0], [0, side / UV_SCALE], [side / UV_SCALE, side / UV_SCALE]);
     push(faces, b[0], b[2], b[1], [0, 0], [side / UV_SCALE, side / UV_SCALE], [side / UV_SCALE, 0]);
   }
   return build(faces);
+};
+
+/** Tronco de pirâmide COM tampa no topo: é a forma da pirâmide em obras — o topo plano
+ *  é onde a equipe assenta os blocos e onde a rampa chega. */
+export const truncatedGeometry = (side: number, height: number, t: number) => {
+  const cut = buildFrustum(side, height, 0, t);
+  // tampa (quad, virada para cima)
+  const h = (side * (1 - t)) / 2;
+  const y = height * t;
+  const uMax = (side * (1 - t)) / UV_SCALE;
+  cut.positions.push(-h, y, h, h, y, h, h, y, -h);
+  cut.positions.push(-h, y, h, h, y, -h, -h, y, -h);
+  cut.uvs.push(0, 0, uMax, 0, uMax, uMax, 0, 0, uMax, uMax, 0, uMax);
+  return build(cut);
+};
+
+/** Mesma malha de frustumGeometry, mas devolvendo os buffers para receber a tampa. */
+const buildFrustum = (side: number, height: number, fromT: number, toT: number): Faces => {
+  const faces: Faces = { positions: [], uvs: [] };
+  const y0 = height * fromT;
+  const y1 = height * toT;
+  const c0 = baseCorners(side * (1 - fromT)).map((v) => v.setY(y0));
+  const c1 = baseCorners(side * (1 - toT)).map((v) => v.setY(y1));
+  const uTop = (side * (1 - toT)) / UV_SCALE;
+  const uBottom = (side * (1 - fromT)) / UV_SCALE;
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    push(faces, c0[i], c0[j], c1[j], [0, 0], [uBottom, 0], [uTop, 1]);
+    push(faces, c0[i], c1[j], c1[i], [0, 0], [uTop, 1], [0, 1]);
+  }
+  return faces;
 };
 
 /** Casca de tronco de pirâmide entre duas alturas relativas (0 = base, 1 = ápice). */
@@ -92,6 +124,8 @@ export type PyramidProps = {
   scale?: number;
   position?: [number, number, number];
   visible?: boolean;
+  /** 0..1 — fração já construída (escala vertical: a base não muda, o topo sobe). */
+  build?: number;
 };
 
 /** Número de degraus do revestimento: a casca "cresce" em 16 faixas discretas,
@@ -117,17 +151,25 @@ export const Pyramid: React.FC<PyramidProps> = ({
   scale = 1,
   position = [spec.x, 0, spec.z],
   visible = true,
+  build = 1,
 }) => {
-  const body = useMemo(() => pyramidGeometry(spec.side, spec.height, cut ? [0, 1] : []), [spec.side, spec.height, cut]);
+  const rising = Math.min(1, Math.max(0, build));
+  // quantizado em 1/48 para a geometria ser memoizada (gerar malha por frame é caro)
+  const stepBuild = Math.round(rising * 48) / 48;
+  const done = stepBuild >= 0.999;
+  const body = useMemo(
+    () => (done ? pyramidGeometry(spec.side, spec.height, cut ? [0, 1] : [], false) : truncatedGeometry(spec.side, spec.height, stepBuild)),
+    [spec.side, spec.height, cut, done, stepBuild],
+  );
   const stone = masonryTexture();
   const covered = Math.max(casing, spec.casingTop);
   const step = Math.min(CASING_STEPS, Math.round(covered * CASING_STEPS));
   return (
-    <group position={position} scale={scale} visible={visible}>
+    <group position={[position[0], position[1] + 0.004, position[2]]} scale={scale} visible={visible && rising > 0.002}>
       <Toon color={color} map={stone} doubleSide={cut} outline={0.022} emissive={PALETTE.sandLight} emissiveIntensity={glow * 0.35}>
         <primitive object={body} attach="geometry" />
       </Toon>
-      {step > 0 ? (
+      {step > 0 && done ? (
         // calcário de Tura polido: SEM textura de juntas (é o "espelho" da narração) e com
         // emissivo alto — antes ele herdava a alvenaria e lia como pirâmide de papel.
         <Toon color={casingColor} outline={0.011} emissive={PALETTE.casing} emissiveIntensity={0.22 + glow * 0.55}>

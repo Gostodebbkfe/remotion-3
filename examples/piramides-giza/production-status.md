@@ -8,7 +8,7 @@
 
 | Arquivo | O que é |
 | --- | --- |
-| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC — −14,1 LUFS / −1,25 dBTP (rodada de direção) |
+| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC — −14,0 LUFS / −1,24 dBTP (rodada de construção) |
 | `preview/index.html` | página de prévia com `<video controls>` nativo (menu do navegador: salvar frame/vídeo, PiP, copiar endereço) |
 | `preview/server.mjs` | servidor estático com `Range` (206) para a prévia, em `0.0.0.0:33289` |
 | `out/stills/`, `out/check*.png`, `out/final-check.png`, `out/review-sheet.png` | stills e folhas de contato da revisão visual (não versionados) |
@@ -29,6 +29,26 @@
 9. **Render:** `npx remotion render … --gl=swangle --concurrency=2` com Chromium do `@sparticuz/chromium` (o download do Chrome pelo Remotion falha nesta rede). Render completo em ~1h45 (2 vCPUs, SwiftShader).
 10. **Repasse de cenas 2, 6 e 7:** após o render completo, três cenas foram re-renderizadas isoladamente (`--frames=188-399` e `--frames=1029-1459`) e costuradas por corte de frames (`-frames:v` + concat demuxer) mantendo o áudio original contínuo.
 11. **Áudio final:** `loudnorm` de 2 passadas → −14 LUFS integrado, true peak −1,35 dBTP.
+
+## Rodada de construção (obra visível)
+
+Três pedidos do usuário, todos implementados:
+
+1. **Textura piscando na base das pirâmides.** Era moiré: `magFilter: NearestFilter` com tile
+   denso (juntas de 1 px) e sem anisotropia. Agora `LinearFilter` + `anisotropy = 16` + mipmap,
+   textura de alvenaria em 512 px com junta de 2 px, `UV_SCALE` 0,85 → 1,55 (blocos maiores,
+   menos juntas por pixel) e a face inferior da pirâmide deixou de ser gerada (ela ficava coplanar
+   com o topo do platô e brigava por z-buffer na base). `shadow-bias`/`normalBias` reajustados.
+2. **Rig dos trabalhadores.** `Worker` deixou de ser estátua: pernas com pivô no quadril, braços
+   com pivô no ombro, tronco inclinando, cabeça girando e corpo subindo no compasso do passo —
+   tudo função pura do frame (`useCurrentFrame`), com fase derivada da posição no mundo (a multidão
+   não anda em sincronia). Poses: `walk`, `carry` (com bloco nas mãos), `pull` (puxada alternada),
+   `stand` (respiração), `measure`, `raise`. Novo `BuildCrew`: gente no patamar, na rampa e no pé.
+3. **Construção depois do gancho.** Nova trilha `build.khufu`: no gancho a pirâmide está pronta;
+   no corte seguinte cai para 22% e cresce até fechar no fim da cena 9. A pirâmide incompleta usa
+   **tronco de pirâmide com tampa** (`truncatedGeometry`) — topo plano onde a equipe assenta blocos —
+   e a rampa reta sobe junto (mesma progressão). Na cena 7 a rampa reta recua para dar lugar à
+   espiral. O interior em corte escala com a construção (a câmara nunca flutua acima do topo).
 
 ## Rodada de direção (crítica rigorosa)
 
@@ -92,3 +112,11 @@ Tempo: áudio ~2 min, render ~1h20 (2 vCPUs, SwiftShader).
 - `scripts/prepare_vo_neural.py` substitui `prepare_vo.py` nessa etapa; `prepare_vo.py` continua no projeto para o fallback offline com espeak.
 - O respiro entre cenas é calculado em `src/utils/timing.ts`: `(90 s − 1,4 s de cauda − 0,45 s de entrada − narração) ÷ 11`, então a timeline fecha em 90 s com qualquer duração de voz.
 - `scripts/remap_anchors.py` traduz as âncoras de palavra (`W("s6", 13)`, `wordLocal("s8", 5)`) quando o texto muda — 156 referências remapeadas nesta troca.
+
+### Notas de render desta rodada
+
+- Render completo (`out/final-v3.mp4`, 132 MB) e, depois dele, a cena 9 foi re-renderizada
+  isolada (`--frames=1732-1987`) para tirar os poços de ventilação, que em close atravessavam a
+  câmara como duas estacas. A costura foi feita em três segmentos (`-frames:v 1732` + segmento novo
+  + `-ss 66.2667`) e concat demuxer, mantendo o áudio contínuo do render completo.
+- Entrega: 63,2 MB · 5 416 kb/s · −14,03 LUFS · −1,24 dBTP · LRA 3,1.

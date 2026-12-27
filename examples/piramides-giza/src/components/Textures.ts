@@ -13,8 +13,12 @@ const make = (size: number, draw: (ctx: CanvasRenderingContext2D, s: number) => 
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.magFilter = THREE.NearestFilter;
+  // NearestFilter no mag + tile denso = juntas de 1 px que "fervilham" na base das
+  // pirâmides (moiré). LinearFilter + anisotropia + mipmap resolvem o pisca-pisca.
+  tex.magFilter = THREE.LinearFilter;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = 16;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 };
@@ -23,7 +27,7 @@ const make = (size: number, draw: (ctx: CanvasRenderingContext2D, s: number) => 
 export const masonryTexture = () => {
   const cache = (masonryTexture as unknown as { c?: THREE.Texture }).c;
   if (cache) return cache;
-  const tex = make(256, (ctx, s) => {
+  const tex = make(512, (ctx, s) => {
     const rows = 4;
     const h = s / rows;
     // Junta clara e fina: com junta escura de 4 px a 5,4 px de tela a pirâmide lia como
@@ -35,11 +39,11 @@ export const masonryTexture = () => {
       const w = s / cols;
       const offset = r % 2 === 0 ? 0 : w / 2;
       for (let c = -1; c <= cols; c++) {
-        const x = c * w + offset + 1;
-        const y = r * h + 1;
+        const x = c * w + offset + 2;
+        const y = r * h + 2;
         const v = 246 + ((r * 7 + c * 13) % 4) * 2;
         ctx.fillStyle = `rgb(${v}, ${v - 5}, ${v - 14})`;
-        ctx.fillRect(x, y, w - 2, h - 2);
+        ctx.fillRect(x, y, w - 4, h - 4);
       }
     }
   });
@@ -90,21 +94,21 @@ export const waterTexture = () => {
 export const quarryTexture = () => {
   const cache = (quarryTexture as unknown as { c?: THREE.Texture }).c;
   if (cache) return cache;
-  const tex = make(256, (ctx, s) => {
+  const tex = make(512, (ctx, s) => {
     ctx.fillStyle = "#f4efdc";
     ctx.fillRect(0, 0, s, s);
     // manchas largas de tom (a pedra não é uniforme)
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 40; i++) {
       const x = ((i * 71) % s) + 6;
       const y = ((i * 129) % s) + 6;
-      const r = 14 + ((i * 17) % 26);
+      const r = 9 + ((i * 17) % 14);
       ctx.fillStyle = i % 3 === 0 ? "rgba(226,214,182,0.55)" : "rgba(255,252,240,0.5)";
       ctx.beginPath();
       ctx.ellipse(x, y, r, r * 0.7, (i % 5) * 0.4, 0, Math.PI * 2);
       ctx.fill();
     }
     // marcas de talhadeira: riscos curtos e paralelos, na diagonal
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 70; i++) {
       const x = ((i * 43) % s) + 8;
       const y = ((i * 89) % s) + 8;
       ctx.strokeStyle = i % 4 === 0 ? "rgba(196,180,146,0.55)" : "rgba(206,192,160,0.32)";
@@ -115,6 +119,7 @@ export const quarryTexture = () => {
       ctx.stroke();
     }
   });
+  tex.repeat.set(1, 1);
   (quarryTexture as unknown as { c?: THREE.Texture }).c = tex;
   return tex;
 };
