@@ -18,8 +18,8 @@
 
 ## Pipeline executado
 
-1. **Roteiro e plano (Fase 1):** `roteiro.md` (12 cenas, 216 palavras, pt-BR didático) e `scene-plan.ts`; aprovados.
-2. **Narração:** espeak-ng local (rede bloqueada para `edge-tts`/Piper) → `public/audio/vo/<key>.wav`; durações reais medidas e devolvidas em `src/data/vo.json` (soma 76,15 s; última fala em 87,7 s). Os cortes das 12 cenas foram recalculados a partir da voz (`LEAD=0.3`, respiros de 0,95–1,05 s).
+1. **Roteiro e plano (Fase 1):** `roteiro.md` (12 cenas, pt-BR didático) e `scene-plan.ts`; aprovados. O texto foi encurtado depois para 165 palavras, mantendo a ordem e os fatos.
+2. **Narração:** voz neural pt-BR gerada no ambiente do agente (`voice/s1..s12.mp3`, versionados) — o `edge-tts` que a skill recomenda é um serviço de nuvem e o egress deste sandbox bloqueia `speech.platform.bing.com` e o Hugging Face, então o espeak-ng havia sido o único recurso offline (voz robótica). O roteiro foi encurtado de 218 para 165 palavras (–24%) para caber em 90 s com voz natural. `scripts/prepare_vo_neural.py` decodifica os clipes, ajusta nível e brilho, apara o silêncio e herda do espeak (`scripts/voiceover.py` → `scripts/out/vo-timings.json`) os tempos por palavra, reescalados para a duração real de cada fala → `public/audio/vo/<key>.wav` + `src/data/vo.json` (soma 75.43 s; respiro de 1,16 s entre cenas; última fala em 88,6 s; cauda de 1,4 s).
 3. **Efeitos:** 28 WAVs sintetizados em `scripts/sfx.py` (`public/audio/sfx/`).
 4. **Trilha:** `scripts/music.py` — 90,0 s, 84 BPM, Fá menor, com `FINAL_HIT` em 86,2 s; mixagem com ducking em `src/audio/Soundtrack.tsx`.
 5. **Mundo 3D:** diorama persistente (`World.tsx`) com platô, rio, pedreira, vila, três pirâmides, trenó, rampas, interior em corte e equipes; cel shading por `MeshToonMaterial` + `gradientMap` de 4 degraus + `flatShading` + contorno por *inverted hull*; FOV 24°, luz dura, sombras.
@@ -67,3 +67,10 @@ node ../../preview/server.mjs         # prévia em http://0.0.0.0:33289
 ```
 
 Tempo: áudio ~2 min, render ~1h20 (2 vCPUs, SwiftShader).
+
+## Troca de voz (espeak → neural)
+
+- Os clipes neurais ficam em `voice/sX.mp3` e são **versionados** (324 KB no total), então a narração pode ser reconstruída sem depender de nenhum serviço externo.
+- `scripts/prepare_vo_neural.py` substitui `prepare_vo.py` nessa etapa; `prepare_vo.py` continua no projeto para o fallback offline com espeak.
+- O respiro entre cenas é calculado em `src/utils/timing.ts`: `(90 s − 1,4 s de cauda − 0,45 s de entrada − narração) ÷ 11`, então a timeline fecha em 90 s com qualquer duração de voz.
+- `scripts/remap_anchors.py` traduz as âncoras de palavra (`W("s6", 13)`, `wordLocal("s8", 5)`) quando o texto muda — 156 referências remapeadas nesta troca.

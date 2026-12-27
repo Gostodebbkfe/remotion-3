@@ -24,7 +24,12 @@ const LEAD = 0.3;
  *  primeira fala) é dividido igualmente entre os 11 intervalos. Assim a timeline fecha
  *  exatamente em SECONDS qualquer que seja a duração real da voz. */
 const TOTAL_VO = VO_KEYS.reduce((sum, key) => sum + vo[key].seconds, 0);
-const GAPS = Array.from({ length: VO_KEYS.length - 1 }, () => Math.max(0.4, (SECONDS - FIRST_VO - TOTAL_VO) / (VO_KEYS.length - 1)));
+/** Respiro no fim do vídeo: a última fala termina antes do corte final. */
+const TAIL = 1.4;
+const GAPS = Array.from(
+  { length: VO_KEYS.length - 1 },
+  () => Math.max(0.4, (SECONDS - TAIL - FIRST_VO - TOTAL_VO) / (VO_KEYS.length - 1)),
+);
 
 const voStart = {} as Record<VoKey, number>;
 {
