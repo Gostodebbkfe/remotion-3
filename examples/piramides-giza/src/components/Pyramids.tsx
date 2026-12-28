@@ -63,8 +63,8 @@ export const pyramidGeometry = (side: number, height: number, omit: number[] = [
 
 /** Tronco de pirâmide COM tampa no topo: é a forma da pirâmide em obras — o topo plano
  *  é onde a equipe assenta os blocos e onde a rampa chega. */
-export const truncatedGeometry = (side: number, height: number, t: number) => {
-  const cut = buildFrustum(side, height, 0, t);
+export const truncatedGeometry = (side: number, height: number, t: number, omit: number[] = []) => {
+  const cut = buildFrustum(side, height, 0, t, omit);
   // tampa (quad, virada para cima)
   const h = (side * (1 - t)) / 2;
   const y = height * t;
@@ -76,7 +76,7 @@ export const truncatedGeometry = (side: number, height: number, t: number) => {
 };
 
 /** Mesma malha de frustumGeometry, mas devolvendo os buffers para receber a tampa. */
-const buildFrustum = (side: number, height: number, fromT: number, toT: number): Faces => {
+const buildFrustum = (side: number, height: number, fromT: number, toT: number, omit: number[] = []): Faces => {
   const faces: Faces = { positions: [], uvs: [] };
   const y0 = height * fromT;
   const y1 = height * toT;
@@ -85,6 +85,7 @@ const buildFrustum = (side: number, height: number, fromT: number, toT: number):
   const uTop = (side * (1 - toT)) / UV_SCALE;
   const uBottom = (side * (1 - fromT)) / UV_SCALE;
   for (let i = 0; i < 4; i++) {
+    if (omit.includes(i)) continue;
     const j = (i + 1) % 4;
     push(faces, c0[i], c0[j], c1[j], [0, 0], [uBottom, 0], [uTop, 1]);
     push(faces, c0[i], c1[j], c1[i], [0, 0], [uTop, 1], [0, 1]);
@@ -120,6 +121,8 @@ export type PyramidProps = {
   casingColor?: string;
   /** Vista de corte: remove as 2 faces voltadas para a câmera. */
   cut?: boolean;
+  /** faces laterais omitidas no corte (0 = z+, 1 = x+, 2 = z−, 3 = x−) */
+  cutFaces?: number[];
   glow?: number;
   scale?: number;
   position?: [number, number, number];
@@ -147,6 +150,7 @@ export const Pyramid: React.FC<PyramidProps> = ({
   casing = 0,
   casingColor = "#fffaf0",
   cut = false,
+  cutFaces = [0, 1],
   glow = 0,
   scale = 1,
   position = [spec.x, 0, spec.z],
@@ -158,8 +162,11 @@ export const Pyramid: React.FC<PyramidProps> = ({
   const stepBuild = Math.round(rising * 48) / 48;
   const done = stepBuild >= 0.999;
   const body = useMemo(
-    () => (done ? pyramidGeometry(spec.side, spec.height, cut ? [0, 1] : [], false) : truncatedGeometry(spec.side, spec.height, stepBuild)),
-    [spec.side, spec.height, cut, done, stepBuild],
+    () => {
+      const omit = cut ? cutFaces : [];
+      return done ? pyramidGeometry(spec.side, spec.height, omit, false) : truncatedGeometry(spec.side, spec.height, stepBuild, omit);
+    },
+    [spec.side, spec.height, cut, cutFaces, done, stepBuild],
   );
   const stone = masonryTexture();
   const covered = Math.max(casing, spec.casingTop);

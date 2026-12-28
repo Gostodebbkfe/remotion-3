@@ -6,7 +6,7 @@ import { clamp } from "../utils/animation";
 import { Alignment } from "./Alignment";
 import { Interior } from "./Interior";
 import { Nile } from "./Nile";
-import { Plateau, Quarry } from "./Plateau";
+import { Plateau, Quarry, SiteMark } from "./Plateau";
 import { Block, Pyramid } from "./Pyramids";
 import { InternalRamp, RAMP_HEIGHT, RAMP_LENGTH, SpiralRamp, StraightRamp } from "./Ramps";
 import { Sled } from "./Sled";
@@ -19,8 +19,10 @@ import { BuildCrew, Crowd, Village, Worker } from "./Workers";
 // de lugar entre cortes — só a câmera se move.
 //
 // CONSTRUÇÃO: a trilha "build.khufu" é a espinha desta versão. No gancho a pirâmide está
-// pronta; no corte seguinte ela cai para ~6% e cresce ao longo das cenas 2–10. A rampa reta
-// sobe junto (mesma progressão) e a equipe de obra aparece enquanto há obra para fazer.
+// pronta; no corte seguinte ela sai de cena (build 0) e o planalto fica vazio, só com o
+// canteiro demarcado. As pedras chegam pelo rio (cena 4) e pelo trenó (cena 5); a rampa reta
+// é levantada primeiro (fim da cena 5 e começo da 6) e só então a pirâmide começa a subir —
+// um segue o outro. Ela fecha em 100% no revestimento (cena 10).
 
 const HeroBlockScene: React.FC<{ strain: number }> = ({ strain }) => {
   const wobble = Math.sin(strain * 12) * 0.01 * strain;
@@ -52,12 +54,13 @@ export const World: React.FC = () => {
   const spiralOn = v("spiralRamp") && internal < 0.5;
 
   const build = clamp(track("build.khufu", frame, 1), 0, 1);
-  // a rampa reta acompanha a obra: 0 na fundação, 1 quando a pirâmide fecha
+  // a rampa reta é a primeira coisa construída: as cenas 5 e 6 têm trilha própria e ela manda
+  // (inclusive para recolher a rampa na cena 7). Sem trilha, a rampa acompanha a obra.
   const rampAuto = clamp((build - 0.24) / 0.7, 0, 1);
-  // se a cena define "ramp.straight", ela manda (inclusive para recolher a rampa na cena 7);
-  // sem track, a rampa cresce junto com a obra.
   const rampTrack = track("ramp.straight", frame, -1);
   const rampProgress = rampTrack >= 0 ? rampTrack : rampAuto;
+  // canteiro demarcado: some assim que a primeira fiada assenta
+  const siteFade = clamp(1 - (build - 0.015) / 0.09, 0, 1);
   const heightNow = KHUFU.height * build;
 
   return (
@@ -69,6 +72,7 @@ export const World: React.FC = () => {
         <Alignment level={track("align.level", frame)} ropes={track("align.ropes", frame)} marks={track("align.marks", frame)} />
       ) : null}
       {v("heroBlock") ? <HeroBlockScene strain={track("block.strain", frame)} /> : null}
+      {v("siteMark") && siteFade > 0.01 ? <SiteMark fade={siteFade} center={[KHUFU.x, KHUFU.z]} side={KHUFU.side} /> : null}
 
       {/* as três pirâmides — crescendo juntas, com pequena defasagem entre elas */}
       {PYRAMIDS.map((spec, i) => (
@@ -77,6 +81,7 @@ export const World: React.FC = () => {
           spec={spec}
           build={clamp(build * 1.14 - i * 0.07, 0, 1)}
           cut={spec.id === "khufu" && cutActive}
+          cutFaces={v("cutBack") ? [2, 3] : [0, 1]}
           casing={v("casing") ? (spec.id === "khufu" ? casing : spec.casingTop) : 0}
           glow={glow * (spec.id === "khufu" ? 1 : 0.6)}
           color={spec.id === "khafre" ? "#e7d3aa" : "#e3cfa5"}
@@ -93,7 +98,7 @@ export const World: React.FC = () => {
       {v("straightRamp") ? <StraightRamp progress={rampProgress} blockAt={track("ramp.block", frame)} /> : null}
       {spiralOn ? (
         <group position={[KHUFU.x, 0, KHUFU.z]}>
-          <SpiralRamp side={KHUFU.side} height={heightNow} progress={track("ramp.spiral", frame)} turns={2.2} width={0.36} />
+          <SpiralRamp side={KHUFU.side} height={Math.max(heightNow, 0.4)} progress={track("ramp.spiral", frame)} turns={2.4} width={0.62} color={PALETTE.brick} />
         </group>
       ) : null}
       {v("internalRamp") ? (
@@ -102,8 +107,8 @@ export const World: React.FC = () => {
         </group>
       ) : null}
 
-      {/* equipe de obra: enquanto a pirâmide não fecha, há gente no patamar e na rampa */}
-      {build > 0.03 && build < 0.97 ? (
+      {/* equipe de obra: aparece quando a rampa começa a subir e some quando a pirâmide fecha */}
+      {build < 0.97 && (build > 0.03 || (v("straightRamp") && rampProgress > 0.05)) ? (
         <BuildCrew
           center={[KHUFU.x, KHUFU.z]}
           side={KHUFU.side}

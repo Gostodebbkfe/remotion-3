@@ -234,9 +234,11 @@ export const BuildCrew: React.FC<{
 
   // patamar atual: anel de construtores em ângulos fixos
   const topAngles = [0.35, 1.5, 2.6, 3.9, 5.1];
+  // sem obra ainda (só a rampa de pé): ninguém no "patamar", que seria o chão
+  const onTop = build > 0.05;
   return (
     <group>
-      {topAngles.slice(0, build > 0.78 ? 2 : 5).map((a, i) => (
+      {(onTop ? topAngles.slice(0, build > 0.78 ? 2 : 5) : []).map((a, i) => (
         <Worker
           key={`top-${i}`}
           position={[cx + Math.cos(a) * ring, topY - 0.01, cz + Math.sin(a) * ring]}
@@ -249,8 +251,12 @@ export const BuildCrew: React.FC<{
         />
       ))}
       {/* blocos recém-chegados no topo */}
-      <Block position={[cx + ring * 0.55, topY + 0.03, cz + ring * 0.3]} size={[0.16, 0.09, 0.12]} rotation={[0, 0.3, 0]} map="quarry" />
-      <Block position={[cx - ring * 0.5, topY + 0.02, cz + ring * 0.45]} size={[0.14, 0.08, 0.11]} rotation={[0, -0.5, 0]} map="quarry" />
+      {onTop ? (
+        <>
+          <Block position={[cx + ring * 0.55, topY + 0.03, cz + ring * 0.3]} size={[0.16, 0.09, 0.12]} rotation={[0, 0.3, 0]} map="quarry" />
+          <Block position={[cx - ring * 0.5, topY + 0.02, cz + ring * 0.45]} size={[0.14, 0.08, 0.11]} rotation={[0, -0.5, 0]} map="quarry" />
+        </>
+      ) : null}
 
       {/* quem sobe a rampa com a carga */}
       {[0.22, 0.45, 0.68, 0.88].map((s, i) =>

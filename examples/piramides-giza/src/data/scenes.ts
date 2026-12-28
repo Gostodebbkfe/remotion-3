@@ -78,24 +78,28 @@ const P = {
   wideOpen: orbit([-0.6, 1.5, 1.6], 33, 22, 19),
   wideMid: orbit([0.0, 1.45, 1.2], 27, 18, 18),
   khufuHero: orbit([0.8, 1.25, 0.9], 19, 14, 17),
-  profileWide: orbit([0.9, 1.0, 0.95], 21, 58, 12),
-  profileClose: orbit([0.9, 1.0, 0.95], 17.5, 70, 13),
+  // cena 2: o planalto ainda vazio, só com a base demarcada (a pirâmide não existe)
+  siteWide: orbit([1.3, 0.72, 1.7], 8.5, 26, 5),
+  siteClose: orbit([2.4, 0.64, 2.6], 5.6, 40, 4),
+  siteOrbit: orbit([0.9, 0.35, 1.0], 13.5, 66, 24),
   blockClose: orbit([5.2, 0.45, 1.4], 4.4, 28, 14),
   quarryWide: orbit([6.0, 0.8, -3.2], 9.5, 30, 20),
   nileWide: orbit([boatAt(0)[0], 0.2, boatAt(0)[2]], 10.5, 4, 26),
   nileBoat: orbit([boatAt(s(2.9))[0], 0.45, boatAt(s(2.9))[2]], 8.4, 4, 23),
   sledHero: orbit(sledAt(0), 5.0, 104, 16),
   sledFollow: orbit(sledAt(s(3.4)), 4.6, 116, 20),
-  rampSide: orbit([1.25, 1.45, 1.1], 20, 6, 18),
-  rampWide: orbit([1.45, 1.5, 1.2], 19.5, -8, 21),
-  hypothesisWide: orbit([2.3, 1.15, 1.2], 37, -22, 29),
-  hypothesisSpiral: orbit([0.8, 1.25, 0.9], 24, 86, 19),
-  hypothesisInternal: orbit([0.8, 1.35, 0.9], 9, 34, 15),
-  basin: orbit([4.15, 0.35, 4.05], 7.6, 22, 20),
-  basinWide: orbit([3.9, 0.6, 3.8], 9.2, 14, 21),
-  skyUp: orbit([0.4, 4.6, 1.6], 17, 14, -16),
-  interiorCut: orbit([0.9, 1.05, 0.95], 11.5, 32, 17),
-  interiorIn: orbit([0.9, 1.1, 0.95], 10, 42, 19),
+  // a rampa é a protagonista da cena 6: primeiro do pé dela, olhando ao longo da subida,
+  // depois um plano largo que mostra a obra começando atrás
+  rampSide: orbit([3.2, 1.15, 0.9], 4.8, 90, -8),
+  rampWide: orbit([4.3, 0.9, 0.9], 12.5, 26, 14),
+  hypothesisWide: orbit([1.6, 1.0, 1.0], 30, -34, 16),
+  hypothesisSpiral: orbit([0.9, 0.9, 0.9], 27, -108, 20),
+  hypothesisInternal: orbit([0.7, 0.78, 0.9], 9.5, -128, 12),
+  basin: orbit([4.15, 0.5, 4.05], 10.5, 22, 20),
+  basinWide: orbit([3.9, 0.7, 3.8], 12.5, 14, 21),
+  skyUp: orbit([0.4, 3.2, 1.5], 14, 14, -8),
+  interiorCut: orbit([0.9, 0.72, 0.95], 7.8, 34, 10),
+  interiorIn: orbit([0.88, 0.68, 0.95], 5.6, 44, 12),
   casingWide: orbit([0.8, 1.45, 0.9], 26, -26, 11),
   casingOrbit: orbit([0.8, 1.45, 0.9], 30, -34, 14),
   crew: orbit([-1.1, 0.42, 4.2], 6.2, 11, 20),
@@ -142,13 +146,13 @@ export const scenes: SceneConfig[] = [
     startFrame: sc(1).from,
     durationInFrames: sc(1).durationInFrames,
     narration: "Quéops tem cento e quarenta e sete metros de altura e duzentos e trinta de base.",
-    camera: preset(key(0, P.profileWide), "orbit"),
-    cameraKeys: [key(0, P.profileWide), key(s(3.4), P.profileClose), key(s(6.9), orbit([0.9, 1.05, 0.95], 16, 78, 14))],
-    visibleObjects: [...WORLD],
+    camera: preset(key(0, P.siteWide), "orbit"),
+    cameraKeys: [key(0, P.siteWide), key(s(3.4), P.siteClose), key(s(5.4), P.siteOrbit), key(s(7.2), orbit([0.9, 0.62, 1.0], 12.5, 82, 18))],
+    visibleObjects: [...WORLD, "siteMark"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(1), from: 0.22, to: 0.34, easing: "linear" },
+      // construção: no gancho a pirâmide está pronta; o corte a tira de cena e o planalto
+      // fica vazio (só o canteiro demarcado). Ela só volta a existir depois da rampa.
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(1), from: 0, to: 0, easing: "linear" },
       { type: "interpolate", target: "pyramid.glow", startFrame: W("s2", 9), endFrame: W("s2", 9) + 16, from: 0, to: 0.5, easing: "out" },
       { type: "interpolate", target: "pyramid.glow", startFrame: W("s2", 11), endFrame: W("s2", 11) + 14, from: 0.5, to: 0, easing: "out" },
     ],
@@ -171,11 +175,9 @@ export const scenes: SceneConfig[] = [
     narration: "Cada bloco pesa duas toneladas e meia, e a pedra nem estava perto da obra.",
     camera: preset(key(0, P.blockClose), "dolly-out"),
     cameraKeys: [key(0, P.blockClose), key(s(3.6), orbit([5.2, 0.48, 1.4], 4.8, 18, 16)), key(s(6.3), P.quarryWide)],
-    visibleObjects: [...WORLD, "heroBlock", "quarry", "straightRamp"],
+    visibleObjects: [...WORLD, "heroBlock", "quarry", "straightRamp", "siteMark"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(2), from: 0.34, to: 0.46, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(2), from: 0, to: 0, easing: "linear" },
       { type: "interpolate", target: "block.strain", startFrame: W("s3", 6), endFrame: W("s3", 7) + 6, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "block.strain", startFrame: W("s3", 7), endFrame: W("s3", 7) + 10, from: 1, to: 0.2 },
       { type: "interpolate", target: "quarry.glow", startFrame: W("s3", 9), endFrame: W("s3", 9) + 18, from: 0, to: 1, easing: "out" },
@@ -205,11 +207,9 @@ export const scenes: SceneConfig[] = [
     narration: "A solução vinha do Nilo: barcos traziam os blocos das pedreiras até Gizé.",
     camera: preset(key(0, P.nileWide), "tracking"),
     cameraKeys: [key(0, P.nileWide), key(s(2.9), P.nileBoat), key(s(5.4), orbit([boatAt(s(5.4))[0], 0.5, boatAt(s(5.4))[2]], 11, 8, 34))],
-    visibleObjects: [...WORLD, "boat", "quarry"],
+    visibleObjects: [...WORLD, "boat", "quarry", "siteMark"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(3), from: 0.46, to: 0.58, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(3), from: 0, to: 0, easing: "linear" },
       { type: "interpolate", target: "nile.boat", startFrame: 0, endFrame: end(3), from: 0.12, to: 0.78, easing: "linear" },
       { type: "interpolate", target: "nile.cargo", startFrame: W("s4", 7), endFrame: W("s4", 8) + 12, from: 0.3, to: 1, easing: "out" },
       { type: "interpolate", target: "quarry.glow", startFrame: W("s4", 9), endFrame: W("s4", 10) + 10, from: 0.6, to: 0, easing: "out" },
@@ -234,11 +234,11 @@ export const scenes: SceneConfig[] = [
     narration: "No canteiro, trenós de madeira deslizavam sobre areia molhada: a água cortava o atrito.",
     camera: preset(key(0, P.sledHero), "tracking"),
     cameraKeys: [key(0, P.sledHero), key(s(3.3), P.sledFollow), key(s(6.4), orbit(sledAt(s(6.4)), 4.8, 132, 22))],
-    visibleObjects: [...WORLD, "sled", "straightRamp"],
+    visibleObjects: [...WORLD, "sled", "straightRamp", "siteMark"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(4), from: 0.58, to: 0.7, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(4), from: 0, to: 0, easing: "linear" },
+      // primeiro a rampa: as pedras chegam (trenó) e a terraplenagem começa no canteiro
+      { type: "interpolate", target: "ramp.straight", startFrame: W("s5", 4), endFrame: end(4), from: 0.02, to: 0.5, easing: "linear" },
       { type: "interpolate", target: "sled.roll", startFrame: W("s5", 2), endFrame: W("s5", 6), from: 0.1, to: 0.66, easing: "linear" },
       { type: "interpolate", target: "sand.wet", startFrame: W("s5", 7), endFrame: W("s5", 8) + 8, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "wet.glow", startFrame: W("s5", 10), endFrame: W("s5", 11) + 12, from: 0, to: 1, easing: "out" },
@@ -267,13 +267,13 @@ export const scenes: SceneConfig[] = [
     durationInFrames: sc(5).durationInFrames,
     narration: "E como subir? Uma hipótese é uma rampa reta de terra e tijolos, que crescia junto.",
     camera: preset(key(0, P.rampSide), "orbit"),
-    cameraKeys: [key(0, P.rampSide), key(s(3.2), P.rampWide), key(s(6.2), orbit([1.9, 1.6, 1.25], 19, -14, 23))],
-    visibleObjects: [...WORLD, "straightRamp"],
+    cameraKeys: [key(0, P.rampSide), key(s(2.6), P.rampWide), key(s(5.2), orbit([3.0, 1.0, 0.95], 13, -14, 15)), key(s(7.4), orbit([2.6, 1.15, 1.0], 14.5, -30, 17))],
+    visibleObjects: [...WORLD, "straightRamp", "siteMark"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(5), from: 0.7, to: 0.82, easing: "linear" },
-      { type: "interpolate", target: "ramp.straight", startFrame: W("s6", 6), endFrame: W("s6", 14) + 6, from: 0.18, to: 1, easing: "out" },
+      // a rampa fecha primeiro (vem dos 50% do fim da cena 5)...
+      { type: "interpolate", target: "ramp.straight", startFrame: 0, endFrame: W("s6", 5), from: 0.5, to: 1, easing: "out" },
+      // ...e só depois de pé a pirâmide começa a crescer: um segue o outro
+      { type: "interpolate", target: "build.khufu", startFrame: W("s6", 6), endFrame: end(5), from: 0, to: 0.3, easing: "linear" },
       { type: "interpolate", target: "ramp.block", startFrame: W("s6", 9), endFrame: W("s6", 14) + 12, from: 0, to: 0.92, easing: "linear" },
     ],
     badges: [
@@ -299,12 +299,13 @@ export const scenes: SceneConfig[] = [
     durationInFrames: sc(6).durationInFrames,
     narration: "Alta, a rampa ficava gigante. Daí outras teorias: espiral e rampa interna.",
     camera: preset(key(0, P.hypothesisWide), "orbit"),
-    cameraKeys: [key(0, P.hypothesisWide), key(s(3.4), P.hypothesisSpiral), key(s(6.2), P.hypothesisInternal)],
-    visibleObjects: [...WORLD, "straightRamp", "spiralRamp", "internalRamp", "cutKhufu"],
+    // a câmera contorna a obra pelo oeste: no leste fica a rampa reta, que gigante tapava
+    // o quadro inteiro. O corte da rampa interna abre as faces de -z/-x, que é o lado de onde
+    // a câmera chega no fim da cena.
+    cameraKeys: [key(0, P.hypothesisWide), key(s(2.6), orbit([1.4, 1.0, 1.0], 23, -78, 18)), key(s(4.6), P.hypothesisSpiral), key(s(6.6), P.hypothesisInternal), key(end(6) - 3, P.hypothesisInternal)],
+    visibleObjects: [...WORLD, "straightRamp", "spiralRamp", "internalRamp", "cutKhufu", "cutBack"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(6), from: 0.82, to: 0.9, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(6), from: 0.3, to: 0.55, easing: "linear" },
       { type: "interpolate", target: "ramp.straight", startFrame: 0, endFrame: W("s7", 4), from: 1, to: 1 },
       // a rampa reta "ficaria gigante": mostra e recolhe quando a espiral entra em cena
       { type: "interpolate", target: "ramp.straight", startFrame: W("s7", 4), endFrame: W("s7", 7), from: 1, to: 0, easing: "in" },
@@ -337,12 +338,12 @@ export const scenes: SceneConfig[] = [
     durationInFrames: sc(7).durationInFrames,
     narration: "E o alinhamento? Usavam água parada, cordas e estrelas para achar os cardeais.",
     camera: preset(key(0, P.basin), "dolly-out"),
-    cameraKeys: [key(0, P.basin), key(s(2.6), P.basinWide), key(s(4.6), orbit([1.6, 2.4, 1.4], 15, 20, -4)), key(s(7.6), P.skyUp)],
+    // cuidado: as chaves precisam cair DENTRO da cena — a antiga key(s(7.6)) caía em 1755,
+    // já na cena 9, e puxava a câmera para o céu em cima do corte do interior
+    cameraKeys: [key(0, P.basin), key(s(2.6), P.basinWide), key(s(4.4), orbit([1.6, 2.4, 1.4], 15, 20, -4)), key(end(7) - 26, P.skyUp), key(end(7) - 8, orbit([0.9, 1.1, 0.95], 11, 28, 11))],
     visibleObjects: [...WORLD, "alignment", "stars"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(7), from: 0.9, to: 0.95, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(7), from: 0.55, to: 0.75, easing: "linear" },
       { type: "interpolate", target: "align.level", startFrame: W("s8", 4), endFrame: W("s8", 5) + 10, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "align.ropes", startFrame: W("s8", 6), endFrame: W("s8", 7) + 10, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "stars.opacity", startFrame: W("s8", 8), endFrame: W("s8", 8) + 18, from: 0, to: 1, easing: "out" },
@@ -377,9 +378,7 @@ export const scenes: SceneConfig[] = [
     cameraKeys: [key(0, P.interiorCut), key(s(3.5), P.interiorIn), key(s(6.9), orbit([0.8, 1.6, 0.9], 5.8, 50, 19))],
     visibleObjects: [...WORLD, "interior", "cutKhufu"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(8), from: 0.95, to: 0.99, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(8), from: 0.75, to: 0.92, easing: "linear" },
       { type: "interpolate", target: "cut.open", startFrame: W("s9", 0), endFrame: W("s9", 1) + 14, from: 0.15, to: 1, easing: "out" },
       { type: "interpolate", target: "interior.glow", startFrame: W("s9", 5), endFrame: W("s9", 8) + 8, from: 0, to: 0.75, easing: "out" },
       { type: "interpolate", target: "beams.glow", startFrame: W("s9", 13), endFrame: W("s9", 15) + 10, from: 0, to: 1, easing: "out" },
@@ -413,9 +412,7 @@ export const scenes: SceneConfig[] = [
     cameraKeys: [key(0, P.casingWide), key(s(4.6), P.casingOrbit), key(s(7.4), orbit([0.9, 1.7, 1.0], 19, -52, 24))],
     visibleObjects: [...WORLD, "casing"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
-      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(9), from: 0.99, to: 1, easing: "linear" },
+      { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(9), from: 0.92, to: 1, easing: "linear" },
       { type: "interpolate", target: "casing.grow", startFrame: W("s10", 2), endFrame: W("s10", 6) + 10, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "casing.shine", startFrame: W("s10", 8), endFrame: W("s10", 9) + 12, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "final.glow", startFrame: W("s10", 9), endFrame: end(9), from: 0, to: 0.35, easing: "out" },
@@ -446,8 +443,6 @@ export const scenes: SceneConfig[] = [
     cameraKeys: [key(0, P.crew), key(s(4.1), P.crewIn), key(s(8.2), orbit([-1.4, 0.5, 4.3], 6.6, 32, 26))],
     visibleObjects: [...WORLD, "workers", "village"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
       { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(10), from: 1, to: 1, easing: "linear" },
       { type: "interpolate", target: "workers.count", startFrame: W("s11", 3), endFrame: W("s11", 7) + 16, from: 0.15, to: 1, easing: "out" },
       { type: "interpolate", target: "village.scale", startFrame: 0, endFrame: s(1.4), from: 0.7, to: 1, easing: "out" },
@@ -482,8 +477,6 @@ export const scenes: SceneConfig[] = [
     cameraKeys: [key(0, P.finalWide), key(s(4.3), P.finalOut), key(s(9.3), orbit([-2.4, 1.9, 0.5], 40, 27, 26))],
     visibleObjects: [...WORLD, "casing", "workers", "village", "boat"],
     animations: [
-      // construção: no gancho a pirâmide está pronta; o corte seguinte a derruba para as
-      // primeiras camadas e ela sobe até fechar em 100% no revestimento (cena 10).
       { type: "interpolate", target: "build.khufu", startFrame: 0, endFrame: end(11), from: 1, to: 1, easing: "linear" },
       { type: "interpolate", target: "final.glow", startFrame: W("s12", 8), endFrame: W("s12", 13) + 10, from: 0.45, to: 1, easing: "out" },
       { type: "interpolate", target: "workers.count", startFrame: 0, endFrame: s(0.8), from: 1, to: 0.55, easing: "out" },

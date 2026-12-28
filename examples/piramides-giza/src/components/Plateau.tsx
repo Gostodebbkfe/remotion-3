@@ -2,6 +2,7 @@ import { PALETTE } from "../theme";
 import { NILE, PLATEAU, QUARRY } from "../utils/world";
 import { masonryTexture, sandTexture } from "./Textures";
 import { Toon } from "./Toon";
+import { Worker } from "./Workers";
 
 // O planalto de Gizé como um "diorama" cortado: topo de areia, três estratos de rocha
 // visíveis na borda e dunas low poly em volta. Tudo estático — o que se move é a câmera.
@@ -134,3 +135,72 @@ export const Plateau: React.FC = () => (
     })}
   </group>
 );
+
+/** Canteiro antes da obra: a base de 230 m demarcada com cordas e estacas, as diagonais
+ *  marcando o ápice, pilhas de blocos recém-chegados e dois trabalhadores medindo.
+ *  Some conforme a pirâmide sobe (prop `fade`). */
+export const SiteMark: React.FC<{ fade: number; center: [number, number]; side: number }> = ({ fade, center, side }) => {
+  const [cx, cz] = center;
+  const h = side / 2;
+  const corners: [number, number][] = [
+    [cx - h, cz - h],
+    [cx + h, cz - h],
+    [cx + h, cz + h],
+    [cx - h, cz + h],
+  ];
+  const ropeY = 0.018;
+  return (
+    <group>
+      {/* cordas do perímetro */}
+      {corners.map(([x, z], i) => {
+        const [nx, nz] = corners[(i + 1) % 4];
+        const len = Math.hypot(nx - x, nz - z);
+        const ang = Math.atan2(nx - x, nz - z);
+        return (
+          <Toon key={`rope${i}`} color={PALETTE.earthDark} outline={0} position={[(x + nx) / 2, ropeY, (z + nz) / 2]} rotation={[0, ang - Math.PI / 2, 0]} opacity={fade} castShadow={false}>
+            <boxGeometry args={[len, 0.022, 0.05]} />
+          </Toon>
+        );
+      })}
+      {/* diagonais: o cruzamento marca onde fica o ápice */}
+      {[0, 1].map((i) => {
+        const [ax, az] = corners[i];
+        const [bx, bz] = corners[(i + 2) % 4];
+        const len = Math.hypot(bx - ax, bz - az);
+        const ang = Math.atan2(bx - ax, bz - az);
+        return (
+          <Toon key={`diag${i}`} color={PALETTE.sandShadow} outline={0} position={[(ax + bx) / 2, ropeY - 0.004, (az + bz) / 2]} rotation={[0, ang - Math.PI / 2, 0]} opacity={fade * 0.75} castShadow={false}>
+            <boxGeometry args={[len, 0.014, 0.04]} />
+          </Toon>
+        );
+      })}
+      {/* estacas dos cantos */}
+      {corners.map(([x, z], i) => (
+        <group key={`stake${i}`} position={[x, 0, z]}>
+          <Toon color={PALETTE.woodDark} position={[0, 0.15, 0]} outline={0.012} opacity={fade}>
+            <cylinderGeometry args={[0.018, 0.024, 0.26, 5]} />
+          </Toon>
+          <Toon color={PALETTE.brick} position={[0, 0.31, 0]} outline={0.012} opacity={fade}>
+            <boxGeometry args={[0.13, 0.05, 0.025]} />
+          </Toon>
+        </group>
+      ))}
+      {/* pilhas de blocos no canto leste do canteiro (as pedras que acabaram de chegar) */}
+      {([[cx + h + 0.6, cz + h + 0.3, 0.25] as const, [cx + h + 0.3, cz + h + 1.0, 0.85] as const, [cx + h + 1.35, cz + h - 0.15, 0.5] as const]).map(([px, pz, rot], k) => (
+        <group key={`pile${k}`} position={[px, 0, pz]} rotation={[0, rot, 0]}>
+          {[0, 1, 2].map((n) =>
+            [0, 1].map((m) => (
+              <Toon key={`b${n}${m}`} color={PALETTE.limestone} map={masonryTexture()} outline={0.012} opacity={fade} position={[(m - 0.5) * 0.25 + (n % 2) * 0.04, 0.08 + n * 0.15, 0]} rotation={[0, (n % 2 ? 0.12 : -0.08) + m * 0.03, 0]}>
+                <boxGeometry args={[0.24, 0.14, 0.19]} />
+              </Toon>
+            )),
+          )}
+        </group>
+      ))}
+      {/* dois trabalhadores marcando o canto */}
+      <Worker position={[cx + h + 0.15, 0, cz + h + 0.55]} rotation={[0, 2.5, 0]} pose="measure" scale={0.55} band={PALETTE.info} />
+      <Worker position={[cx + h + 0.5, 0, cz + h + 0.15]} rotation={[0, 2.1, 0]} pose="carry" scale={0.55} band={PALETTE.woodDark} load />
+      <Worker position={[cx - h + 0.5, 0, cz - h + 0.45]} rotation={[0, 0.6, 0]} pose="pull" scale={0.55} band={PALETTE.woodDark} />
+    </group>
+  );
+};

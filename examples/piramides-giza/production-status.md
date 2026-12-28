@@ -8,7 +8,7 @@
 
 | Arquivo | O que é |
 | --- | --- |
-| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC — −14,0 LUFS / −1,24 dBTP (rodada de construção) |
+| `preview/piramides-giza.mp4` | vídeo final 1080×1920, 90,1 s, h264 + AAC — −14,08 LUFS / −1,25 dBTP (rodada da ordem da obra) |
 | `preview/index.html` | página de prévia com `<video controls>` nativo (menu do navegador: salvar frame/vídeo, PiP, copiar endereço) |
 | `preview/server.mjs` | servidor estático com `Range` (206) para a prévia, em `0.0.0.0:33289` |
 | `out/stills/`, `out/check*.png`, `out/final-check.png`, `out/review-sheet.png` | stills e folhas de contato da revisão visual (não versionados) |
@@ -113,6 +113,30 @@ Tempo: áudio ~2 min, render ~1h20 (2 vCPUs, SwiftShader).
 - O respiro entre cenas é calculado em `src/utils/timing.ts`: `(90 s − 1,4 s de cauda − 0,45 s de entrada − narração) ÷ 11`, então a timeline fecha em 90 s com qualquer duração de voz.
 - `scripts/remap_anchors.py` traduz as âncoras de palavra (`W("s6", 13)`, `wordLocal("s8", 5)`) quando o texto muda — 156 referências remapeadas nesta troca.
 
+
+## Rodada: a ordem da obra (pedido do usuário)
+
+A construção passou a seguir a causalidade da narrativa, não o relógio:
+
+| momento | o que está em cena |
+| --- | --- |
+| gancho (cena 1) | as três pirâmides prontas |
+| cenas 2–4 | **nenhuma pirâmide**: o planalto tem só o canteiro demarcado (cordas, estacas, cotas de 147 m e 230 m, pilhas de blocos) |
+| cena 5 | as pedras chegam (trenó) e a **rampa reta começa a ser levantada** |
+| cena 6 | a rampa fecha em 100% e **só então** a pirâmide começa a subir |
+| cenas 7–10 | obra e hipóteses; a pirâmide cresce de 30% a 100% e recebe o revestimento |
+
+- `build.khufu` virou `1 → 0 → 0 → 0 → 0 → 0.30 → 0.55 → 0.75 → 0.92 → 1` (cenas 1..10).
+- A rampa tem trilha própria: `0.02 → 0.5` na cena 5 e `0.5 → 1` no começo da cena 6. A obra só
+  começa em `W("s6", 6)`, **depois** da rampa de pé — um segue o outro.
+- Novo `SiteMark` (em `Plateau.tsx`): base demarcada com corda, estacas com placa, diagonais que
+  marcam o ápice, pilhas de blocos e três trabalhadores medindo/carregando. Some quando a
+  primeira fiada assenta.
+- O corte (raio-x) agora vale também para a pirâmide em obras e pode abrir as faces de −z/−x
+  (`cutFaces`), para a câmera poder contornar a obra pelo oeste sem ficar atrás da rampa.
+- Câmeras recalibradas para a obra baixa: com FOV 24° a largura visível é ~0,24 × distância, então
+  planos da pirâmide inteira precisam de 26–30 de distância (a 15 ela não cabe no quadro).
+
 ### Notas de render desta rodada
 
 - Render completo (`out/final-v3.mp4`, 132 MB) e, depois dele, a cena 9 foi re-renderizada
@@ -120,3 +144,8 @@ Tempo: áudio ~2 min, render ~1h20 (2 vCPUs, SwiftShader).
   câmara como duas estacas. A costura foi feita em três segmentos (`-frames:v 1732` + segmento novo
   + `-ss 66.2667`) e concat demuxer, mantendo o áudio contínuo do render completo.
 - Entrega: 63,2 MB · 5 416 kb/s · −14,03 LUFS · −1,24 dBTP · LRA 3,1.
+
+### Render da rodada "ordem da obra"
+
+- Render único (`out/final-v4.mp4`, 132,7 MB), sem costura.
+- Entrega: 71,7 MB · 6 168 kb/s · −14,08 LUFS · −1,25 dBTP · LRA 3,2 · 90,10 s.
