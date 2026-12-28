@@ -20,9 +20,10 @@ import { BuildCrew, Crowd, Village, Worker } from "./Workers";
 //
 // CONSTRUÇÃO: a trilha "build.khufu" é a espinha desta versão. No gancho a pirâmide está
 // pronta; no corte seguinte ela sai de cena (build 0) e o planalto fica vazio, só com o
-// canteiro demarcado. As pedras chegam pelo rio (cena 4) e pelo trenó (cena 5); a rampa reta
-// é levantada primeiro (fim da cena 5 e começo da 6) e só então a pirâmide começa a subir —
-// um segue o outro. Ela fecha em 100% no revestimento (cena 10).
+// canteiro demarcado. As pedras chegam pelo rio (cena 4) e pelo trenó (cena 5), e daí a
+// pirâmide e a rampa sobem JUNTAS, na mesma velocidade: a rampa tem sempre a altura do
+// patamar (topHeight = altura atual da obra) e a inclinação nunca muda. Ela fecha em 100%
+// no revestimento (cena 10).
 
 const HeroBlockScene: React.FC<{ strain: number }> = ({ strain }) => {
   const wobble = Math.sin(strain * 12) * 0.01 * strain;
@@ -42,6 +43,70 @@ const HeroBlockScene: React.FC<{ strain: number }> = ({ strain }) => {
   );
 };
 
+/** Poeira levantada no pé da rampa: três nuvens que pulsam enquanto há gente subindo. */
+const RampDust: React.FC<{ progress: number; phase: number }> = ({ progress, phase }) => {
+  if (progress < 0.06 || progress > 0.98) return null;
+  const x = KHUFU.x + KHUFU.side / 2 + RAMP_LENGTH * progress;
+  return (
+    <group position={[x, 0, KHUFU.z]}>
+      {[0, 1, 2].map((i) => {
+        const k = 0.5 + 0.5 * Math.sin(phase / (9 + i * 3) + i * 2.1);
+        return (
+          <Toon
+            key={i}
+            color={PALETTE.sandLight}
+            outline={0}
+            opacity={0.12 + k * 0.16}
+            castShadow={false}
+            position={[(i - 1) * 0.22 + k * 0.05, 0.06 + k * 0.1, (i % 2 ? 0.14 : -0.12)]}
+            scale={[0.16 + k * 0.12, 0.1 + k * 0.08, 0.14 + k * 0.1]}
+          >
+            <sphereGeometry args={[1, 6, 5]} />
+          </Toon>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Recapitulação: blocos chegando e assentando na face SUL, um a um ("bloco por bloco").
+ *  Fica na face sul (e não na leste) porque a rampa reta encosta na leste e tapava os blocos. */
+const RecapBlocks: React.FC<{ progress: number }> = ({ progress }) => {
+  if (progress <= 0.001) return null;
+  const faceZ = KHUFU.z + KHUFU.side / 2;
+  const rows: { y: number; x: number; at: number }[] = [
+    { y: 0.18, x: -0.5, at: 0 },
+    { y: 0.3, x: 0.25, at: 0.18 },
+    { y: 0.45, x: -0.15, at: 0.36 },
+    { y: 0.62, x: 0.45, at: 0.54 },
+    { y: 0.8, x: 0.05, at: 0.72 },
+    { y: 1.0, x: 0.32, at: 0.9 },
+  ];
+  return (
+    <group>
+      {rows.map((r, i) => {
+        const k = Math.min(1, Math.max(0, (progress - r.at) / 0.16));
+        if (k <= 0) return null;
+        // chega voando de fora (do canteiro) e desce até a face
+        const fly = 1 - k;
+        const z = faceZ + 0.12 + fly * (1.1 + i * 0.12);
+        const y = r.y + fly * 0.55 + Math.sin(k * Math.PI) * 0.12;
+        const x = r.x + fly * 0.5;
+        return (
+          <Block
+            key={i}
+            position={[x, y, z]}
+            size={[0.3, 0.19, 0.22]}
+            rotation={[fly * 0.5, fly * 1.2 + i * 0.2, fly * 0.3]}
+            glow={fly * 0.5}
+            map="masonry"
+          />
+        );
+      })}
+    </group>
+  );
+};
+
 export const World: React.FC = () => {
   const frame = useCurrentFrame();
   const v = (name: string) => isVisible(name, frame);
@@ -54,14 +119,17 @@ export const World: React.FC = () => {
   const spiralOn = v("spiralRamp") && internal < 0.5;
 
   const build = clamp(track("build.khufu", frame, 1), 0, 1);
-  // a rampa reta é a primeira coisa construída: as cenas 5 e 6 têm trilha própria e ela manda
-  // (inclusive para recolher a rampa na cena 7). Sem trilha, a rampa acompanha a obra.
-  const rampAuto = clamp((build - 0.24) / 0.7, 0, 1);
-  const rampTrack = track("ramp.straight", frame, -1);
-  const rampProgress = rampTrack >= 0 ? rampTrack : rampAuto;
+  // a rampa sobe na MESMA velocidade da obra (a mesma fração, do zero ao topo). A cena 7 tem
+  // trilha própria só para recolher a rampa reta quando as hipóteses entram em cena.
+  const rampAuto = build;
+  const collapse = clamp(track("ramp.collapse", frame, 0), 0, 1);
+  const rampProgress = clamp(rampAuto * (1 - collapse), 0, 1);
   // canteiro demarcado: some assim que a primeira fiada assenta
   const siteFade = clamp(1 - (build - 0.015) / 0.09, 0, 1);
   const heightNow = KHUFU.height * build;
+  // altura do topo da rampa: sobe junto com a obra, mas para no teto do desenho da rampa
+  // (com a altura inteira da pirâmide ela virava um paredão de 6,6 × 2,9 e tapava o quadro)
+  const rampTopY = build > 0.001 ? Math.min(heightNow, RAMP_HEIGHT) * Math.min(1, rampProgress / build) : 0;
 
   return (
     <group>
@@ -95,7 +163,11 @@ export const World: React.FC = () => {
         </group>
       ) : null}
 
-      {v("straightRamp") ? <StraightRamp progress={rampProgress} blockAt={track("ramp.block", frame)} /> : null}
+      {v("straightRamp") ? (
+        <StraightRamp progress={rampProgress} topHeight={rampTopY} blockAt={track("ramp.block", frame)} />
+      ) : null}
+      {v("straightRamp") ? <RampDust progress={rampProgress} phase={frame} /> : null}
+      <RecapBlocks progress={track("recap.blocks", frame)} />
       {spiralOn ? (
         <group position={[KHUFU.x, 0, KHUFU.z]}>
           <SpiralRamp side={KHUFU.side} height={Math.max(heightNow, 0.4)} progress={track("ramp.spiral", frame)} turns={2.4} width={0.62} color={PALETTE.brick} />
@@ -116,7 +188,7 @@ export const World: React.FC = () => {
           build={build}
           ramp={v("straightRamp") ? rampProgress : 0}
           rampLength={RAMP_LENGTH}
-          rampHeight={RAMP_HEIGHT}
+          rampHeight={rampTopY}
         />
       ) : null}
 

@@ -123,3 +123,57 @@ export const quarryTexture = () => {
   (quarryTexture as unknown as { c?: THREE.Texture }).c = tex;
   return tex;
 };
+
+/** Granito de Assuã: rosa-acinzentado com veios e granulação — a câmara do rei é feita
+ *  dele, e a alvenaria de calcário não vendia o material. Determinístico (LCG). */
+export const graniteTexture = () => {
+  const cache = (graniteTexture as unknown as { c?: THREE.Texture }).c;
+  if (cache) return cache;
+  let seed = 20517;
+  const rnd = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const tex = make(512, (ctx, s) => {
+    ctx.fillStyle = "#b07a68";
+    ctx.fillRect(0, 0, s, s);
+    // granulação
+    for (let i = 0; i < 2600; i++) {
+      const x = rnd() * s;
+      const y = rnd() * s;
+      const v = rnd();
+      const r = 0.6 + rnd() * 1.6;
+      ctx.fillStyle = v > 0.62 ? "rgba(232,205,192,0.55)" : v > 0.3 ? "rgba(120,70,58,0.45)" : "rgba(60,38,34,0.35)";
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // veios: caminhos sinuosos
+    for (let k = 0; k < 7; k++) {
+      let x = rnd() * s;
+      let y = rnd() * s;
+      ctx.strokeStyle = k % 2 ? "rgba(238,214,202,0.5)" : "rgba(96,56,46,0.5)";
+      ctx.lineWidth = 1 + rnd() * 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let i = 0; i < 26; i++) {
+        x += (rnd() - 0.5) * 46;
+        y += (rnd() - 0.35) * 40;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    // juntas de blocos, bem largas (as lajes da câmara são enormes)
+    ctx.strokeStyle = "rgba(70,44,38,0.65)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= 2; i++) {
+      const y = (s / 2) * i;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(s, y);
+      ctx.stroke();
+    }
+  });
+  (graniteTexture as unknown as { c?: THREE.Texture }).c = tex;
+  return tex;
+};

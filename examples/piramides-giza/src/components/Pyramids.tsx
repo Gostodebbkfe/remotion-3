@@ -158,8 +158,8 @@ export const Pyramid: React.FC<PyramidProps> = ({
   build = 1,
 }) => {
   const rising = Math.min(1, Math.max(0, build));
-  // quantizado em 1/48 para a geometria ser memoizada (gerar malha por frame é caro)
-  const stepBuild = Math.round(rising * 48) / 48;
+  // quantizado em 1/28 (degraus de fiada) para a geometria ser memoizada — gerar malha por frame é caro
+  const stepBuild = Math.round(rising * 28) / 28;
   const done = stepBuild >= 0.999;
   const body = useMemo(
     () => {
@@ -179,7 +179,7 @@ export const Pyramid: React.FC<PyramidProps> = ({
       {step > 0 && done ? (
         // calcário de Tura polido: SEM textura de juntas (é o "espelho" da narração) e com
         // emissivo alto — antes ele herdava a alvenaria e lia como pirâmide de papel.
-        <Toon color={casingColor} outline={0.011} emissive={PALETTE.casing} emissiveIntensity={0.22 + glow * 0.55}>
+        <Toon color={casingColor} outline={0.011} emissive={PALETTE.casing} emissiveIntensity={0.14 + glow * 0.3}>
           <primitive object={casingShell(spec, step)} attach="geometry" />
         </Toon>
       ) : null}

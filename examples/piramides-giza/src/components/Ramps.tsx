@@ -38,61 +38,80 @@ export const wedgeGeometry = (length: number, height: number, width: number) => 
   return geo;
 };
 
-export const RAMP_LENGTH = 4.3;
+export const RAMP_LENGTH = 6.6;
 export const RAMP_HEIGHT = 1.2;
 
-/** Rampa reta apoiada na face leste de Quéops; o lado alto encosta na pirâmide. */
-export const StraightRamp: React.FC<{ progress: number; blockAt?: number; visible?: boolean }> = ({ progress, blockAt = 0, visible = true }) => {
+/** Rampa reta apoiada na face leste de Quéops; o lado alto encosta no patamar da obra.
+ *
+ *  A rampa cresce em comprimento E em altura junto com a construção: `topHeight` é a altura
+ *  atual do patamar, então o topo dela acompanha a pirâmide fiada a fiada e a inclinação é
+ *  constante. O parapeito e o bloco que sobe são desenhados FORA do grupo espelhado da cunha,
+ *  em coordenadas diretas (topo em x=0, pé em x=run) — dentro do grupo, a rotação de 180°
+ *  invertia o sentido da inclinação e o parapeito saía em pé.
+ */
+export const StraightRamp: React.FC<{
+  /** 0..1 — comprimento relativo (o mesmo da construção). */
+  progress: number;
+  /** altura do patamar que a rampa precisa alcançar (mundo). */
+  topHeight?: number;
+  blockAt?: number;
+  visible?: boolean;
+}> = ({ progress, topHeight = RAMP_HEIGHT, blockAt = 0, visible = true }) => {
   const geo = useMemo(() => wedgeGeometry(RAMP_LENGTH, RAMP_HEIGHT, 0.95), []);
-  const p = Math.max(0.001, progress);
-  const t = Math.min(0.98, Math.max(0, blockAt));
-  const slope = -Math.atan2(RAMP_HEIGHT, RAMP_LENGTH);
+  const p = Math.max(0.001, Math.min(1, progress));
+  const sx = p;
+  const sy = Math.max(0.001, topHeight / RAMP_HEIGHT);
+  const run = RAMP_LENGTH * sx;
+  const rise = topHeight;
+  // o bloco que sobe a rampa desce junto quando ela é recolhida (senão fica no ar)
+  const t = Math.min(0.98, Math.max(0, Math.min(blockAt, p)));
+  const slope = -Math.atan2(rise, run);
+  const deckLen = Math.hypot(run, rise);
   return (
     <group visible={visible} position={[KHUFU.x + KHUFU.side / 2, 0, KHUFU.z]}>
-      {/* eixo espelhado: o lado alto do prisma fica em x = 0, colado na face da pirâmide */}
-      <group position={[RAMP_LENGTH, 0, 0]} rotation={[0, Math.PI, 0]}>
+      {/* cunha: o lado alto do prisma (x = 0 local) encosta na face da pirâmide */}
+      <group position={[run, 0, 0]} rotation={[0, Math.PI, 0]}>
         <Toon
           color={PALETTE.earth}
           map={masonryTexture()}
           outline={0.014}
-          scale={[p, p, 1]}
+          scale={[sx, sy, 1]}
           position={[0, 0.001, 0]}
           emissive={PALETTE.sandShadow}
           emissiveIntensity={0.45}
         >
           <primitive object={geo} attach="geometry" />
         </Toon>
-        {/* parapeito de tijolos na borda da rampa */}
-        <Toon
-          color={PALETTE.brick}
-          position={[(RAMP_LENGTH * p) / 2, (RAMP_HEIGHT * p) / 2 + 0.06, 0.44]}
-          rotation={[0, 0, slope]}
-          scale={[p, p, 1]}
-          outline={0.02}
-        >
-          <boxGeometry args={[Math.hypot(RAMP_LENGTH, RAMP_HEIGHT) * 0.99, 0.08, 0.06]} />
-        </Toon>
-        {/* degraus de tijolo no piso da rampa: sem eles, de perto, o aterro lê como um caixote */}
-        {Array.from({ length: 7 }).map((_, i) => {
-          const tt = (i + 0.5) / 7;
-          return (
-            <Toon
-              key={i}
-              color={PALETTE.limestoneDark}
-              position={[tt * RAMP_LENGTH * p, RAMP_HEIGHT * (1 - tt) * p + 0.045, 0]}
-              rotation={[0, 0, slope]}
-              outline={0.012}
-            >
-              <boxGeometry args={[0.3, 0.05, 0.9]} />
-            </Toon>
-          );
-        })}
-        {blockAt > 0.001 ? (
-          <group position={[t * RAMP_LENGTH * p, t * RAMP_HEIGHT * p + 0.15, 0]} rotation={[0, 0, slope]}>
-            <Block position={[0, 0, 0]} size={[0.34, 0.24, 0.26]} />
-          </group>
-        ) : null}
       </group>
+      {/* parapeito de tijolos na borda da rampa (coordenadas diretas: topo em x=0) */}
+      <Toon
+        color={PALETTE.brick}
+        position={[run / 2, rise / 2 + 0.05, 0.44]}
+        rotation={[0, 0, slope]}
+        outline={0.018}
+      >
+        <boxGeometry args={[deckLen * 0.97, 0.075, 0.055]} />
+      </Toon>
+      {/* degraus de tijolo no piso: sem eles, de perto, o aterro lê como um caixote */}
+      {Array.from({ length: 7 }).map((_, i) => {
+        const tt = (i + 0.5) / 7;
+        return (
+          <Toon
+            key={i}
+            color={PALETTE.limestoneDark}
+            position={[run * tt, rise * (1 - tt) + 0.04, 0]}
+            rotation={[0, 0, slope]}
+            outline={0.01}
+          >
+            <boxGeometry args={[Math.min(0.34, run * 0.22), 0.045, 0.9]} />
+          </Toon>
+        );
+      })}
+      {blockAt > 0.001 ? (
+        <group position={[run * t, rise * t + 0.14, 0]} rotation={[0, 0, slope]}>
+          <Block position={[0, 0, 0]} size={[0.34, 0.24, 0.26]} />
+        </group>
+      ) : null}
     </group>
   );
 };

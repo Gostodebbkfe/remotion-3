@@ -149,3 +149,33 @@ A construção passou a seguir a causalidade da narrativa, não o relógio:
 
 - Render único (`out/final-v4.mp4`, 132,7 MB), sem costura.
 - Entrega: 71,7 MB · 6 168 kb/s · −14,08 LUFS · −1,25 dBTP · LRA 3,2 · 90,10 s.
+
+### Rodada "a rampa sobe junto, câmara do rei e recapitulação"
+
+- **A rampa cresce na mesma velocidade da pirâmide**: `World.tsx` deriva a rampa de `build.khufu`
+  (`rampProgress = build * (1 - ramp.collapse)`), então as duas sobem com a mesma fração. A trilha
+  própria `ramp.straight` saiu; a cena 7 só tem `ramp.collapse`, para recolher a rampa reta quando as
+  hipóteses entram. O topo da rampa (`rampTopY`) sobe com a obra mas para em `RAMP_HEIGHT` — com a
+  altura inteira da pirâmide ela virava um paredão de 6,6 × 2,9 que tapava o quadro.
+- `StraightRamp` reescrita: cunha, parapeito, 7 degraus e o bloco em **coordenadas diretas**
+  (topo em `x = 0`, pé em `x = run`, `slope = -atan2(rise, run)`). Antes o parapeito e os degraus
+  eram desenhados dentro do grupo espelhado (`rotationY = π`) e as escalas não uniformes
+  (`scale=[sx, sy]`) transformavam tábuas em placas gigantes atravessando o quadro.
+- **Câmara do rei**: câmara mais alta (`height × 0,17`), sala maior, 5 lajes finas de granito com
+  calços no lugar dos montantes "pernas de mesa", sarcófago mais claro e câmara da rainha reduzida.
+  O maciço de alvenaria em volta foi tentado e **rejeitado** (lia como caixa e escondia o interior);
+  a leitura se resolveu por câmera: `interiorCut`/`interiorIn` mais próximos (5,6 e 4,1).
+- **Recapitulação (cena 12) segue a fala**: blocos assentando na face sul (`RecapBlocks`, que saiu da
+  face leste porque a rampa encosta nela e tapava os blocos), barco no Nilo, trenó deslizando, rampa
+  e o plano final. Uma chave de câmera por palavra (bloco / rio / trenó / rampa / pirâmide).
+- Chaves de câmera **fora da própria cena** (colhidas por um probe sobre `startFrame + at`) jogavam a
+  câmera para dentro do volume da pirâmide — corrigidas nas cenas 2 e 11; a cena 7 ganhou uma chave
+  intermediária para o giro de 150° até a cena 8 não acontecer em 3 frames.
+- Revestimento branco menos emissivo (`0,14 + glow × 0,30`): a face de calcário voltou a ter sombreado
+  em vez de ler como papel.
+
+### Render da rodada "rampa, câmara e recapitulação"
+
+- Render único (`out/final-v7.mp4`), sem costura: `crf 18`, `swangle`, concorrência 2, ~1h25.
+- Entrega (`preview/piramides-giza.mp4`, reencode `crf 22` a partir do master normalizado):
+  63,7 MB · 5 659 kb/s · −14,05 LUFS · −1,43 dBTP · LRA 3,2 · 90,00 s · 1080×1920 · 2700 frames.

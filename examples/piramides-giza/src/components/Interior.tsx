@@ -1,6 +1,6 @@
 import { PALETTE } from "../theme";
 import type { PyramidSpec } from "../utils/world";
-import { masonryTexture } from "./Textures";
+import { graniteTexture, masonryTexture } from "./Textures";
 import { Toon } from "./Toon";
 
 // Cena 9: o interior de Quéops na vista de corte. Entrada na face norte, corredor
@@ -12,9 +12,10 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
   // 0,30 e não 0,56: a Câmara do Rei real fica a 43 m de 146 m (~29%) — a 56% ela
   // aparecia quase no ápice e o corte lia como um templo no topo da pirâmide.
   const chamberY = height * 0.3;
-  const chamberH = height * 0.13;
+  const chamberH = height * 0.17;
   const chambers = Math.min(1, Math.max(0, progress));
   const stone = masonryTexture();
+  const granite = graniteTexture();
 
   return (
     <group visible={chambers > 0.001}>
@@ -48,41 +49,88 @@ export const Interior: React.FC<{ spec: PyramidSpec; progress: number; glow: num
         ))}
       </group>
 
-      {/* câmara do rei: sala oca de granito (parede da frente ausente = corte) */}
+      {/* câmara do rei: sala oca de granito de Assuã, com as cinco lajes de alívio em cima.
+          O corte omite a parede da frente, então o "palco" fica aberto para a câmera. */}
       <group position={[spec.x, chamberY, spec.z - side * 0.02]}>
-        <Toon color={PALETTE.graniteDark} map={stone} position={[0, -chamberH / 2, 0]} outline={0.02} emissive={PALETTE.gold} emissiveIntensity={glow * 0.3}>
-          <boxGeometry args={[0.56, 0.04, 0.46]} />
+        {/* piso: laje de granito sobre um embasamento mais escuro */}
+        <Toon color={PALETTE.graniteDark} position={[0, -chamberH / 2 - 0.03, 0]} outline={0.016} map={granite}>
+          <boxGeometry args={[0.68, 0.05, 0.58]} />
         </Toon>
+        <Toon color={PALETTE.granite} map={granite} position={[0, -chamberH / 2 + 0.005, 0]} outline={0.008} emissive={PALETTE.gold} emissiveIntensity={glow * 0.18}>
+          <boxGeometry args={[0.64, 0.014, 0.54]} />
+        </Toon>
+        {/* paredes laterais: painéis de granito um pouco desiguais, como os blocos reais */}
         {[-1, 1].map((sx) => (
-          <Toon key={`wx${sx}`} color={PALETTE.granite} map={stone} position={[sx * 0.26, 0, 0]} outline={0.015} emissive={PALETTE.gold} emissiveIntensity={glow * 0.45}>
-            <boxGeometry args={[0.04, chamberH, 0.46]} />
-          </Toon>
+          <group key={`wall${sx}`} position={[sx * 0.305, 0, 0]}>
+            {[0, 1].map((k) => (
+              <Toon
+                key={k}
+                color={k ? PALETTE.granite : PALETTE.graniteDark}
+                map={granite}
+                position={[0, (k - 0.5) * chamberH * 0.52, (k % 2 ? 0.1 : -0.11)]}
+                outline={0.01}
+                emissive={PALETTE.gold}
+                emissiveIntensity={glow * (0.4 + k * 0.1)}
+              >
+                <boxGeometry args={[0.045, chamberH * 0.5, 0.27]} />
+              </Toon>
+            ))}
+          </group>
         ))}
-        <Toon color={PALETTE.graniteDark} map={stone} position={[0, 0, -0.21]} outline={0.015} emissive={PALETTE.gold} emissiveIntensity={glow * 0.4}>
-          <boxGeometry args={[0.56, chamberH, 0.04]} />
+        {/* parede do fundo, com o nicho onde ficava a estátua do rei */}
+        <Toon color={PALETTE.graniteDark} map={granite} position={[0, 0, -0.245]} outline={0.012} emissive={PALETTE.gold} emissiveIntensity={glow * 0.35}>
+          <boxGeometry args={[0.65, chamberH, 0.045]} />
         </Toon>
-        <Toon color={PALETTE.graniteDark} position={[0.04, -chamberH / 2 + 0.06, -0.04]} outline={0.03}>
-          <boxGeometry args={[0.11, 0.09, 0.2]} />
+        <Toon color={PALETTE.granite} map={granite} position={[0, -chamberH * 0.1, -0.19]} outline={0.012} emissive={PALETTE.gold} emissiveIntensity={glow * 0.5}>
+          <boxGeometry args={[0.11, 0.16, 0.05]} />
         </Toon>
-        {/* cinco lajes de granito separadas por câmaras de alívio */}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Toon
-            key={i}
-            color={i % 2 ? PALETTE.granite : PALETTE.graniteDark}
-            map={stone}
-            position={[0, chamberH / 2 + 0.035 + i * 0.078, 0]}
-            outline={0.01}
-            emissive={PALETTE.gold}
-            emissiveIntensity={glow * (0.3 + i * 0.1)}
-          >
-            <boxGeometry args={[0.52, 0.026, 0.44]} />
+        {/* sarcófago de granito vermelho, sem tampa e sem inscrição — como o que está lá */}
+        <group position={[0.07, -chamberH / 2 + 0.055, 0.01]}>
+          <Toon color={PALETTE.granite} map={granite} position={[0, 0, 0]} outline={0.014} emissive={PALETTE.gold} emissiveIntensity={glow * 0.25}>
+            <boxGeometry args={[0.15, 0.022, 0.26]} />
           </Toon>
+          {[-1, 1].map((sz) => (
+            <Toon key={`sarc${sz}`} color={PALETTE.graniteDark} map={granite} position={[0, 0.038, sz * 0.105]} outline={0.01}>
+              <boxGeometry args={[0.15, 0.08, 0.016]} />
+            </Toon>
+          ))}
+          {[-1, 1].map((sx) => (
+            <Toon key={`sarcx${sx}`} color={PALETTE.graniteDark} map={granite} position={[sx * 0.058, 0.038, 0]} outline={0.01}>
+              <boxGeometry args={[0.016, 0.08, 0.23]} />
+            </Toon>
+          ))}
+          {/* tampa encostada de pé, ao lado */}
+          <Toon color={PALETTE.granite} map={granite} position={[-0.2, 0.05, 0.05]} rotation={[0, 0.2, 0.06]} outline={0.012}>
+            <boxGeometry args={[0.02, 0.12, 0.24]} />
+          </Toon>
+        </group>
+        {/* cinco lajes de alívio: cada uma apoiada nas paredes, com vão entre elas */}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <group key={i} position={[0, chamberH / 2 + 0.03 + i * 0.058, 0]}>
+            <Toon
+              color={i % 2 ? PALETTE.graniteDark : PALETTE.granite}
+              map={granite}
+              outline={0.008}
+              emissive={PALETTE.gold}
+              emissiveIntensity={glow * (0.3 + i * 0.1)}
+            >
+              <boxGeometry args={[0.6, 0.02, 0.5]} />
+            </Toon>
+            {/* calços discretos entre as lajes (é o vão de alívio que distribui o peso) */}
+            {i < 4
+              ? [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([ax, az]) => (
+                  <Toon key={`${ax}${az}`} color={PALETTE.limestoneDeep} map={granite} position={[ax * 0.28, 0.028, az * 0.22]} outline={0.006} opacity={0.9}>
+                    <boxGeometry args={[0.03, 0.03, 0.03]} />
+                  </Toon>
+                ))
+              : null}
+          </group>
         ))}
       </group>
 
       {/* câmara da rainha (mais baixa, no eixo) */}
-      <group position={[spec.x, height * 0.16, spec.z + side * 0.06]}>
-        <Toon color={PALETTE.limestoneDark} map={stone} position={[0, 0, 0]} outline={0.02} scale={[0.42, chamberH * 0.8, 0.34]} opacity={0.95}>
+      <group position={[spec.x - side * 0.16, height * 0.2, spec.z + side * 0.1]}>
+        <Toon color={PALETTE.limestoneDark} map={stone} position={[0, 0, 0]} outline={0.014} scale={[0.26, chamberH * 0.6, 0.22]} opacity={0.95}>
           <boxGeometry args={[1, 1, 1]} />
         </Toon>
       </group>

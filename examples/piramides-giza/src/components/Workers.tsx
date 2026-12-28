@@ -226,16 +226,21 @@ export const BuildCrew: React.FC<{
   rampHeight: number;
 }> = ({ center, side, height, build, ramp, rampLength, rampHeight }) => {
   const [cx, cz] = center;
+  const frame = useCurrentFrame();
   const topY = Math.max(0.02, height * build);
   const ring = Math.max(0.1, (side / 2) * (1 - build) * 0.55);
   const faceX = cx + side / 2;
   const len = rampLength * ramp;
-  const rise = rampHeight * ramp;
+  // altura do topo da rampa (já inclui a fração construída: a rampa cresce com a obra)
+  const rise = rampHeight;
 
   // patamar atual: anel de construtores em ângulos fixos
   const topAngles = [0.35, 1.5, 2.6, 3.9, 5.1];
   // sem obra ainda (só a rampa de pé): ninguém no "patamar", que seria o chão
   const onTop = build > 0.05;
+  // fila da rampa: quem sobe em ciclo, com o bloco na cabeça
+  const climb = (i: number) => (frame / (78 + i * 11) + i * 0.17) % 1;
+  const descent = (i: number) => (frame / (68 + i * 9) + i * 0.31 + 0.5) % 1;
   return (
     <group>
       {(onTop ? topAngles.slice(0, build > 0.78 ? 2 : 5) : []).map((a, i) => (
@@ -243,7 +248,7 @@ export const BuildCrew: React.FC<{
           key={`top-${i}`}
           position={[cx + Math.cos(a) * ring, topY - 0.01, cz + Math.sin(a) * ring]}
           rotation={[0, -a + Math.PI / 2, 0]}
-          pose={i === 4 ? "raise" : i % 2 === 0 ? "carry" : "walk"}
+          pose={i === 4 ? "raise" : i % 2 === 0 ? "carry" : "measure"}
           // escala de formiguinha: a 1:1 o trabalhador ficava do tamanho da obra
           scale={0.42}
           band={i % 2 ? PALETTE.info : PALETTE.woodDark}
@@ -258,31 +263,50 @@ export const BuildCrew: React.FC<{
         </>
       ) : null}
 
-      {/* quem sobe a rampa com a carga */}
-      {[0.22, 0.45, 0.68, 0.88].map((s, i) =>
-        len > 0.35 ? (
-          <Worker
-            key={`ramp-${i}`}
-            position={[faceX + len * (1 - s), rise * s + 0.02, cz + (i % 2 ? 0.16 : -0.16)]}
-            rotation={[0, Math.PI / 2, 0]}
-            pose="carry"
-            scale={0.4}
-            band={PALETTE.warning}
-            load
-          />
-        ) : null,
-      )}
+      {/* a fila que sobe a rampa com a carga, em ciclo contínuo */}
+      {len > 0.3
+        ? [0, 1, 2, 3, 4, 5].map((i) => {
+            const sPos = 0.06 + climb(i) * 0.88;
+            return (
+              <Worker
+                key={`ramp-${i}`}
+                position={[faceX + len * (1 - sPos), rise * sPos + 0.02, cz + (i % 2 ? 0.17 : -0.17)]}
+                rotation={[0, Math.PI / 2, 0]}
+                pose="carry"
+                scale={0.4}
+                band={i % 3 === 0 ? PALETTE.warning : PALETTE.earthDark}
+                load
+              />
+            );
+          })
+        : null}
+      {/* os que voltam vazios, descendo pela mesma rampa */}
+      {len > 0.6
+        ? [0, 1].map((i) => {
+            const sPos = 0.08 + descent(i) * 0.84;
+            return (
+              <Worker
+                key={`down-${i}`}
+                position={[faceX + len * (1 - sPos), rise * sPos + 0.02, cz + (i ? -0.05 : 0.05)]}
+                rotation={[0, -Math.PI / 2, 0]}
+                pose="walk"
+                scale={0.38}
+                band={PALETTE.linenShade}
+              />
+            );
+          })
+        : null}
 
-      {/* pé da rampa / base da obra */}
-      {[0, 1, 2].map((i) => (
+      {/* pé da rampa / base da obra: quem carrega e quem comanda */}
+      {[0, 1, 2, 3].map((i) => (
         <Worker
           key={`base-${i}`}
-          position={[faceX + len + 0.42 + i * 0.34, 0, cz + (i % 2 ? 0.3 : -0.26)]}
+          position={[faceX + len + 0.38 + i * 0.32, 0, cz + (i % 2 ? 0.32 : -0.28)]}
           rotation={[0, Math.PI * 0.75, 0]}
-          pose={i === 0 ? "pull" : "carry"}
+          pose={i === 0 ? "pull" : i === 3 ? "measure" : "carry"}
           scale={0.45}
-          band={PALETTE.earthDark}
-          load={i !== 0}
+          band={i === 3 ? PALETTE.info : PALETTE.earthDark}
+          load={i === 1 || i === 2}
         />
       ))}
     </group>
