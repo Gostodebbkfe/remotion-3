@@ -4,14 +4,17 @@ import { scenes } from "../data/scenes";
 import { DURATION, f, VO } from "../utils/timing";
 import { clamp } from "../utils/animation";
 
-// Áudio: narração (prioridade), efeitos sincronizados de cada cena e trilha instrumental discreta (90 s).
+// Áudio: narração (prioridade), efeitos sincronizados de cada cena e o bed pedido pelo
+// usuário — "audio 2.mp3" do Google Drive, cortado em 90 s com fade in/out em
+// public/audio/music.wav (ver scripts/prepare_bed.py).
 //
-// DIREÇÃO: a medição da mixagem anterior dava só 4,1 dB entre fala (−21,0 dB) e pausas
-// (−25,1 dB), com a trilha chegando a −13,3 dB dentro de um respiro: a música competia com
-// a voz. Agora o bed é mais baixo, o ducking é mais fundo e o ataque é rápido (5 frames),
-// com soltura longa (26 frames) para não "bombear". Os SFX também entram 20% mais baixos.
+// DIREÇÃO: os números NÃO são os do vídeo das pirâmides. Lá a trilha era sintetizada e
+// constante; este MP3 tem introdução suave (primeiros 12 s ~7 dB abaixo do resto) e RMS
+// médio de −18,2 dBFS. Medido no arquivo: base 0,55 deixa o bed em ~−23 dB nas pausas e o
+// ducking em 0,20 o leva a ~−31 dB sob a fala — 13 dB abaixo da voz, presente sem competir.
+// O ataque continua rápido (6 frames) e a soltura longa (30 frames) evita "bombear".
 
-const MUSIC = { base: 0.3, ducked: 0.045, attack: 5, release: 26 };
+const MUSIC = { base: 0.55, ducked: 0.2, attack: 6, release: 30 };
 const SFX_GAIN = 0.8;
 
 const musicVolume = (frame: number) => {
