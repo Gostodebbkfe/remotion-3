@@ -358,7 +358,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         {beachOutfit && <mesh position={[0,.76,0]}><cylinderGeometry args={[.23,.24,.18,10]}/><meshStandardMaterial color="#245c87" flatShading/></mesh>}
         {/* ==================== TORSO + JAQUETA + MOCHILA + BRAÇOS + CABEÇA ==================== */}
         <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, 0]}>
-          {beachOutfit ? <group><mesh position={[0,.29,0]}><cylinderGeometry args={[.255,.27,.48,10]}/><meshStandardMaterial color="#64c5cf" roughness={.9} flatShading/></mesh><mesh position={[0,.44,0]}><boxGeometry args={[.5,.17,.29]}/><meshStandardMaterial color="#64c5cf" roughness={.9}/></mesh><mesh position={[0,.33,.26]}><circleGeometry args={[.075,16]}/><meshBasicMaterial color="#ffdd8c"/></mesh><mesh position={[0,.07,0]}><cylinderGeometry args={[.27,.27,.035,10]}/><meshStandardMaterial color="#419eaf"/></mesh></group> : bathTowel ? <group>
+          {beachOutfit ? <group><mesh position={[0,.29,0]}><cylinderGeometry args={[.255,.27,.48,10]}/><meshStandardMaterial color="#64c5cf" roughness={.9} flatShading/></mesh><mesh position={[0,.44,0]}><boxGeometry args={[.5,.17,.29]}/><meshStandardMaterial color="#64c5cf" roughness={.9}/></mesh><mesh position={[0,.33,.28]}><circleGeometry args={[.075,16]}/><meshBasicMaterial color="#ffdd8c"/></mesh><mesh position={[0,.07,0]}><cylinderGeometry args={[.27,.27,.035,10]}/><meshStandardMaterial color="#419eaf"/></mesh></group> : bathTowel ? <group>
             <mesh position={[0,.29,0]} castShadow><cylinderGeometry args={[.24,.25,.46,10]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
             <mesh position={[0,.44,0]} castShadow><boxGeometry args={[.49,.18,.28]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
             <mesh position={[0,.10,.15]}><sphereGeometry args={[.012,8,6]}/><meshStandardMaterial color="#b78364"/></mesh>
@@ -546,7 +546,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
             {/* Ombro */}
             <mesh castShadow>
               <sphereGeometry args={[0.092, 20, 14]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
+              <meshStandardMaterial color={beachOutfit ? "#64c5cf" : jacket} map={fabric} roughness={0.88} />
             </mesh>
             {/* Braço superior */}
             <mesh position={[0, -0.15, 0]} castShadow>
@@ -584,7 +584,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {pointShip > .001 ? <ShipPointArm amount={pointShip} jacket={jacket} skin={skin}/> : careAction > 0 ? <CareArm mode={careAction} time={careTime} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <sphereGeometry args={[0.092, 20, 14]} />
-              <meshStandardMaterial color={jacket} map={fabric} roughness={0.88} />
+              <meshStandardMaterial color={beachOutfit ? "#64c5cf" : jacket} map={fabric} roughness={0.88} />
             </mesh>
             <mesh position={[0, -0.15, 0]} castShadow>
               <cylinderGeometry args={[0.078, 0.068, 0.27, 7]} />
