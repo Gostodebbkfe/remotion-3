@@ -7,7 +7,7 @@ O usuário aprovou o estilo **low poly** e pediu que ele e as demais melhorias a
 - Assentar os pés no chão e posicionar sombras e móveis proporcionalmente ao personagem; evitar flutuação, interseções e fundos desproporcionais.
 - Usar animações contextualizadas e sincronizadas com a narração e legendas. Quando o roteiro pedir aproximação, realizar zoom animado visível, mantendo o enquadramento e a ação legíveis.
 - Para vídeos novos, o usuário escolhe o tema. **Começar todos os vídeos com close-up no Téo**, que faz a pergunta do gancho; a câmera pode abrir para revelar o assunto conforme ele o menciona, respeitando o cenário pedido. A explicação usa a narração masculina escolhida (`voice-03` quando disponível).
-- Entregar o MP4 completo e um único link direto de download hospedado no repositório GitHub. A prévia deve mostrar apenas o vídeo atual, sem cache, com processo anterior encerrado e URL de mídia distinta.
+- Entregar o MP4 completo e um único link direto de download hospedado no repositório GitHub. A prévia deve mostrar apenas o vídeo mais recente: encerrar e remover os previews de todos os vídeos anteriores sempre que publicar um novo, sem cache e com URL de mídia distinta.
 - Não incorporar conteúdo ou referências aprendidas do vídeo rejeitado sobre sobressalto ao dormir. Não substituir o estilo aprovado por cel shading, anime ou outro teste sem novo pedido.
 
 Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos sem solicitação.
