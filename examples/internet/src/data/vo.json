@@ -1,0 +1,1069 @@
+{
+  "s1": {
+    "text": "Uma mensagem sai do seu celular e chega inteira. Em 1969, a primeira viagem parou na segunda letra.",
+    "seconds": 7.825,
+    "words": [
+      {
+        "text": "Uma",
+        "start": 0.0,
+        "end": 0.454
+      },
+      {
+        "text": "mensagem",
+        "start": 0.454,
+        "end": 1.108
+      },
+      {
+        "text": "sai",
+        "start": 1.108,
+        "end": 1.351
+      },
+      {
+        "text": "do",
+        "start": 1.351,
+        "end": 1.594
+      },
+      {
+        "text": "seu",
+        "start": 1.594,
+        "end": 1.838
+      },
+      {
+        "text": "celular",
+        "start": 1.838,
+        "end": 2.492
+      },
+      {
+        "text": "e",
+        "start": 2.492,
+        "end": 2.735
+      },
+      {
+        "text": "chega",
+        "start": 2.735,
+        "end": 3.189
+      },
+      {
+        "text": "inteira.",
+        "start": 3.189,
+        "end": 3.843
+      },
+      {
+        "text": "Em",
+        "start": 4.063,
+        "end": 4.306
+      },
+      {
+        "text": "1969,",
+        "start": 4.306,
+        "end": 4.549
+      },
+      {
+        "text": "a",
+        "start": 4.669,
+        "end": 4.912
+      },
+      {
+        "text": "primeira",
+        "start": 4.912,
+        "end": 5.566
+      },
+      {
+        "text": "viagem",
+        "start": 5.566,
+        "end": 6.02
+      },
+      {
+        "text": "parou",
+        "start": 6.02,
+        "end": 6.474
+      },
+      {
+        "text": "na",
+        "start": 6.474,
+        "end": 6.718
+      },
+      {
+        "text": "segunda",
+        "start": 6.718,
+        "end": 7.371
+      },
+      {
+        "text": "letra.",
+        "start": 7.371,
+        "end": 7.825
+      }
+    ]
+  },
+  "s2": {
+    "text": "Computadores de marcas diferentes falavam línguas diferentes: cada rede era uma ilha fechada.",
+    "seconds": 5.82,
+    "words": [
+      {
+        "text": "Computadores",
+        "start": 0.0,
+        "end": 0.777
+      },
+      {
+        "text": "de",
+        "start": 0.777,
+        "end": 0.96
+      },
+      {
+        "text": "marcas",
+        "start": 0.96,
+        "end": 1.301
+      },
+      {
+        "text": "diferentes",
+        "start": 1.301,
+        "end": 1.937
+      },
+      {
+        "text": "falavam",
+        "start": 1.937,
+        "end": 2.428
+      },
+      {
+        "text": "línguas",
+        "start": 2.428,
+        "end": 2.769
+      },
+      {
+        "text": "diferentes:",
+        "start": 2.769,
+        "end": 3.405
+      },
+      {
+        "text": "cada",
+        "start": 3.625,
+        "end": 3.966
+      },
+      {
+        "text": "rede",
+        "start": 3.966,
+        "end": 4.306
+      },
+      {
+        "text": "era",
+        "start": 4.306,
+        "end": 4.647
+      },
+      {
+        "text": "uma",
+        "start": 4.647,
+        "end": 4.988
+      },
+      {
+        "text": "ilha",
+        "start": 4.988,
+        "end": 5.329
+      },
+      {
+        "text": "fechada.",
+        "start": 5.329,
+        "end": 5.82
+      }
+    ]
+  },
+  "s3": {
+    "text": "A saída foi picar a mensagem em pacotes pequenos, cada um com o endereço de destino.",
+    "seconds": 5.397,
+    "words": [
+      {
+        "text": "A",
+        "start": 0.0,
+        "end": 0.19
+      },
+      {
+        "text": "saída",
+        "start": 0.19,
+        "end": 0.543
+      },
+      {
+        "text": "foi",
+        "start": 0.543,
+        "end": 0.733
+      },
+      {
+        "text": "picar",
+        "start": 0.733,
+        "end": 1.087
+      },
+      {
+        "text": "a",
+        "start": 1.087,
+        "end": 1.276
+      },
+      {
+        "text": "mensagem",
+        "start": 1.276,
+        "end": 1.786
+      },
+      {
+        "text": "em",
+        "start": 1.786,
+        "end": 1.976
+      },
+      {
+        "text": "pacotes",
+        "start": 1.976,
+        "end": 2.485
+      },
+      {
+        "text": "pequenos,",
+        "start": 2.485,
+        "end": 2.995
+      },
+      {
+        "text": "cada",
+        "start": 3.115,
+        "end": 3.469
+      },
+      {
+        "text": "um",
+        "start": 3.469,
+        "end": 3.659
+      },
+      {
+        "text": "com",
+        "start": 3.659,
+        "end": 3.848
+      },
+      {
+        "text": "o",
+        "start": 3.848,
+        "end": 4.038
+      },
+      {
+        "text": "endereço",
+        "start": 4.038,
+        "end": 4.698
+      },
+      {
+        "text": "de",
+        "start": 4.698,
+        "end": 4.888
+      },
+      {
+        "text": "destino.",
+        "start": 4.888,
+        "end": 5.397
+      }
+    ]
+  },
+  "s4": {
+    "text": "Mas quem escolhe o caminho? Um roteador olha a vizinhança e manda cada pacote pelo lado mais livre.",
+    "seconds": 5.989,
+    "words": [
+      {
+        "text": "Mas",
+        "start": 0.0,
+        "end": 0.178
+      },
+      {
+        "text": "quem",
+        "start": 0.178,
+        "end": 0.356
+      },
+      {
+        "text": "escolhe",
+        "start": 0.356,
+        "end": 0.834
+      },
+      {
+        "text": "o",
+        "start": 0.834,
+        "end": 1.012
+      },
+      {
+        "text": "caminho?",
+        "start": 1.012,
+        "end": 1.49
+      },
+      {
+        "text": "Um",
+        "start": 1.71,
+        "end": 1.888
+      },
+      {
+        "text": "roteador",
+        "start": 1.888,
+        "end": 2.366
+      },
+      {
+        "text": "olha",
+        "start": 2.366,
+        "end": 2.698
+      },
+      {
+        "text": "a",
+        "start": 2.698,
+        "end": 2.876
+      },
+      {
+        "text": "vizinhança",
+        "start": 2.876,
+        "end": 3.496
+      },
+      {
+        "text": "e",
+        "start": 3.496,
+        "end": 3.673
+      },
+      {
+        "text": "manda",
+        "start": 3.673,
+        "end": 4.005
+      },
+      {
+        "text": "cada",
+        "start": 4.005,
+        "end": 4.337
+      },
+      {
+        "text": "pacote",
+        "start": 4.337,
+        "end": 4.816
+      },
+      {
+        "text": "pelo",
+        "start": 4.816,
+        "end": 5.148
+      },
+      {
+        "text": "lado",
+        "start": 5.148,
+        "end": 5.479
+      },
+      {
+        "text": "mais",
+        "start": 5.479,
+        "end": 5.657
+      },
+      {
+        "text": "livre.",
+        "start": 5.657,
+        "end": 5.989
+      }
+    ]
+  },
+  "s5": {
+    "text": "E se um nó cair? A rede não tem centro: cada ponto fala com os vizinhos e o pacote contorna.",
+    "seconds": 5.927,
+    "words": [
+      {
+        "text": "E",
+        "start": 0.0,
+        "end": 0.187
+      },
+      {
+        "text": "se",
+        "start": 0.187,
+        "end": 0.373
+      },
+      {
+        "text": "um",
+        "start": 0.373,
+        "end": 0.56
+      },
+      {
+        "text": "nó",
+        "start": 0.56,
+        "end": 0.747
+      },
+      {
+        "text": "cair?",
+        "start": 0.747,
+        "end": 0.933
+      },
+      {
+        "text": "A",
+        "start": 1.153,
+        "end": 1.34
+      },
+      {
+        "text": "rede",
+        "start": 1.34,
+        "end": 1.688
+      },
+      {
+        "text": "não",
+        "start": 1.688,
+        "end": 1.875
+      },
+      {
+        "text": "tem",
+        "start": 1.875,
+        "end": 2.062
+      },
+      {
+        "text": "centro:",
+        "start": 2.062,
+        "end": 2.41
+      },
+      {
+        "text": "cada",
+        "start": 2.63,
+        "end": 2.978
+      },
+      {
+        "text": "ponto",
+        "start": 2.978,
+        "end": 3.326
+      },
+      {
+        "text": "fala",
+        "start": 3.326,
+        "end": 3.675
+      },
+      {
+        "text": "com",
+        "start": 3.675,
+        "end": 3.861
+      },
+      {
+        "text": "os",
+        "start": 3.861,
+        "end": 4.048
+      },
+      {
+        "text": "vizinhos",
+        "start": 4.048,
+        "end": 4.55
+      },
+      {
+        "text": "e",
+        "start": 4.55,
+        "end": 4.736
+      },
+      {
+        "text": "o",
+        "start": 4.736,
+        "end": 4.923
+      },
+      {
+        "text": "pacote",
+        "start": 4.923,
+        "end": 5.425
+      },
+      {
+        "text": "contorna.",
+        "start": 5.425,
+        "end": 5.927
+      }
+    ]
+  },
+  "s6": {
+    "text": "Duas regras fecham o acordo: o IP dá o endereço, o TCP confere e remonta fora de ordem.",
+    "seconds": 6.882,
+    "words": [
+      {
+        "text": "Duas",
+        "start": 0.0,
+        "end": 0.225
+      },
+      {
+        "text": "regras",
+        "start": 0.225,
+        "end": 0.646
+      },
+      {
+        "text": "fecham",
+        "start": 0.646,
+        "end": 1.067
+      },
+      {
+        "text": "o",
+        "start": 1.067,
+        "end": 1.293
+      },
+      {
+        "text": "acordo:",
+        "start": 1.293,
+        "end": 1.899
+      },
+      {
+        "text": "o",
+        "start": 2.119,
+        "end": 2.344
+      },
+      {
+        "text": "IP",
+        "start": 2.344,
+        "end": 2.57
+      },
+      {
+        "text": "dá",
+        "start": 2.57,
+        "end": 2.795
+      },
+      {
+        "text": "o",
+        "start": 2.795,
+        "end": 3.021
+      },
+      {
+        "text": "endereço,",
+        "start": 3.021,
+        "end": 3.806
+      },
+      {
+        "text": "o",
+        "start": 3.926,
+        "end": 4.151
+      },
+      {
+        "text": "TCP",
+        "start": 4.151,
+        "end": 4.377
+      },
+      {
+        "text": "confere",
+        "start": 4.377,
+        "end": 4.983
+      },
+      {
+        "text": "e",
+        "start": 4.983,
+        "end": 5.208
+      },
+      {
+        "text": "remonta",
+        "start": 5.208,
+        "end": 5.815
+      },
+      {
+        "text": "fora",
+        "start": 5.815,
+        "end": 6.235
+      },
+      {
+        "text": "de",
+        "start": 6.235,
+        "end": 6.461
+      },
+      {
+        "text": "ordem.",
+        "start": 6.461,
+        "end": 6.882
+      }
+    ]
+  },
+  "s7": {
+    "text": "Faltava o nome. Ninguém decora quatro números, então uma agenda distribuída traduz nomes em endereços: o DNS.",
+    "seconds": 7.837,
+    "words": [
+      {
+        "text": "Faltava",
+        "start": 0.0,
+        "end": 0.562
+      },
+      {
+        "text": "o",
+        "start": 0.562,
+        "end": 0.772
+      },
+      {
+        "text": "nome.",
+        "start": 0.772,
+        "end": 1.162
+      },
+      {
+        "text": "Ninguém",
+        "start": 1.382,
+        "end": 1.773
+      },
+      {
+        "text": "decora",
+        "start": 1.773,
+        "end": 2.335
+      },
+      {
+        "text": "quatro",
+        "start": 2.335,
+        "end": 2.726
+      },
+      {
+        "text": "números,",
+        "start": 2.726,
+        "end": 3.288
+      },
+      {
+        "text": "então",
+        "start": 3.408,
+        "end": 3.798
+      },
+      {
+        "text": "uma",
+        "start": 3.798,
+        "end": 4.189
+      },
+      {
+        "text": "agenda",
+        "start": 4.189,
+        "end": 4.751
+      },
+      {
+        "text": "distribuída",
+        "start": 4.751,
+        "end": 5.48
+      },
+      {
+        "text": "traduz",
+        "start": 5.48,
+        "end": 5.871
+      },
+      {
+        "text": "nomes",
+        "start": 5.871,
+        "end": 6.261
+      },
+      {
+        "text": "em",
+        "start": 6.261,
+        "end": 6.47
+      },
+      {
+        "text": "endereços:",
+        "start": 6.47,
+        "end": 7.199
+      },
+      {
+        "text": "o",
+        "start": 7.419,
+        "end": 7.628
+      },
+      {
+        "text": "DNS.",
+        "start": 7.628,
+        "end": 7.837
+      }
+    ]
+  },
+  "s8": {
+    "text": "Em 1989, páginas com links deram rosto à rede: a web, e o primeiro clique.",
+    "seconds": 6.649,
+    "words": [
+      {
+        "text": "Em",
+        "start": 0.0,
+        "end": 0.283
+      },
+      {
+        "text": "1989,",
+        "start": 0.283,
+        "end": 0.567
+      },
+      {
+        "text": "páginas",
+        "start": 0.687,
+        "end": 1.448
+      },
+      {
+        "text": "com",
+        "start": 1.448,
+        "end": 1.732
+      },
+      {
+        "text": "links",
+        "start": 1.732,
+        "end": 2.015
+      },
+      {
+        "text": "deram",
+        "start": 2.015,
+        "end": 2.544
+      },
+      {
+        "text": "rosto",
+        "start": 2.544,
+        "end": 3.073
+      },
+      {
+        "text": "à",
+        "start": 3.073,
+        "end": 3.356
+      },
+      {
+        "text": "rede:",
+        "start": 3.356,
+        "end": 3.885
+      },
+      {
+        "text": "a",
+        "start": 4.105,
+        "end": 4.388
+      },
+      {
+        "text": "web,",
+        "start": 4.388,
+        "end": 4.672
+      },
+      {
+        "text": "e",
+        "start": 4.792,
+        "end": 5.075
+      },
+      {
+        "text": "o",
+        "start": 5.075,
+        "end": 5.358
+      },
+      {
+        "text": "primeiro",
+        "start": 5.358,
+        "end": 6.12
+      },
+      {
+        "text": "clique.",
+        "start": 6.12,
+        "end": 6.649
+      }
+    ]
+  },
+  "s9": {
+    "text": "Hoje, quase todo o tráfego entre continentes viaja em cabos no fundo do mar.",
+    "seconds": 4.615,
+    "words": [
+      {
+        "text": "Hoje,",
+        "start": 0.0,
+        "end": 0.346
+      },
+      {
+        "text": "quase",
+        "start": 0.466,
+        "end": 0.812
+      },
+      {
+        "text": "todo",
+        "start": 0.812,
+        "end": 1.159
+      },
+      {
+        "text": "o",
+        "start": 1.159,
+        "end": 1.344
+      },
+      {
+        "text": "tráfego",
+        "start": 1.344,
+        "end": 1.843
+      },
+      {
+        "text": "entre",
+        "start": 1.843,
+        "end": 2.189
+      },
+      {
+        "text": "continentes",
+        "start": 2.189,
+        "end": 2.835
+      },
+      {
+        "text": "viaja",
+        "start": 2.835,
+        "end": 3.181
+      },
+      {
+        "text": "em",
+        "start": 3.181,
+        "end": 3.367
+      },
+      {
+        "text": "cabos",
+        "start": 3.367,
+        "end": 3.713
+      },
+      {
+        "text": "no",
+        "start": 3.713,
+        "end": 3.898
+      },
+      {
+        "text": "fundo",
+        "start": 3.898,
+        "end": 4.244
+      },
+      {
+        "text": "do",
+        "start": 4.244,
+        "end": 4.43
+      },
+      {
+        "text": "mar.",
+        "start": 4.43,
+        "end": 4.615
+      }
+    ]
+  },
+  "s10": {
+    "text": "O wi-fi só troca o cabo por rádio; por baixo, os mesmos pacotes e as mesmas regras.",
+    "seconds": 5.518,
+    "words": [
+      {
+        "text": "O",
+        "start": 0.0,
+        "end": 0.206
+      },
+      {
+        "text": "wi-fi",
+        "start": 0.206,
+        "end": 0.591
+      },
+      {
+        "text": "só",
+        "start": 0.591,
+        "end": 0.797
+      },
+      {
+        "text": "troca",
+        "start": 0.797,
+        "end": 1.181
+      },
+      {
+        "text": "o",
+        "start": 1.181,
+        "end": 1.387
+      },
+      {
+        "text": "cabo",
+        "start": 1.387,
+        "end": 1.772
+      },
+      {
+        "text": "por",
+        "start": 1.772,
+        "end": 1.978
+      },
+      {
+        "text": "rádio;",
+        "start": 1.978,
+        "end": 2.362
+      },
+      {
+        "text": "por",
+        "start": 2.482,
+        "end": 2.688
+      },
+      {
+        "text": "baixo,",
+        "start": 2.688,
+        "end": 3.073
+      },
+      {
+        "text": "os",
+        "start": 3.193,
+        "end": 3.399
+      },
+      {
+        "text": "mesmos",
+        "start": 3.399,
+        "end": 3.783
+      },
+      {
+        "text": "pacotes",
+        "start": 3.783,
+        "end": 4.337
+      },
+      {
+        "text": "e",
+        "start": 4.337,
+        "end": 4.543
+      },
+      {
+        "text": "as",
+        "start": 4.543,
+        "end": 4.749
+      },
+      {
+        "text": "mesmas",
+        "start": 4.749,
+        "end": 5.134
+      },
+      {
+        "text": "regras.",
+        "start": 5.134,
+        "end": 5.518
+      }
+    ]
+  },
+  "s11": {
+    "text": "Não existe um dono nem um botão central: são acordos abertos, mantidos por quem usa a rede.",
+    "seconds": 6.1,
+    "words": [
+      {
+        "text": "Não",
+        "start": 0.0,
+        "end": 0.205
+      },
+      {
+        "text": "existe",
+        "start": 0.205,
+        "end": 0.756
+      },
+      {
+        "text": "um",
+        "start": 0.756,
+        "end": 0.962
+      },
+      {
+        "text": "dono",
+        "start": 0.962,
+        "end": 1.344
+      },
+      {
+        "text": "nem",
+        "start": 1.344,
+        "end": 1.549
+      },
+      {
+        "text": "um",
+        "start": 1.549,
+        "end": 1.755
+      },
+      {
+        "text": "botão",
+        "start": 1.755,
+        "end": 2.137
+      },
+      {
+        "text": "central:",
+        "start": 2.137,
+        "end": 2.52
+      },
+      {
+        "text": "são",
+        "start": 2.74,
+        "end": 2.945
+      },
+      {
+        "text": "acordos",
+        "start": 2.945,
+        "end": 3.496
+      },
+      {
+        "text": "abertos,",
+        "start": 3.496,
+        "end": 4.048
+      },
+      {
+        "text": "mantidos",
+        "start": 4.168,
+        "end": 4.719
+      },
+      {
+        "text": "por",
+        "start": 4.719,
+        "end": 4.924
+      },
+      {
+        "text": "quem",
+        "start": 4.924,
+        "end": 5.129
+      },
+      {
+        "text": "usa",
+        "start": 5.129,
+        "end": 5.512
+      },
+      {
+        "text": "a",
+        "start": 5.512,
+        "end": 5.717
+      },
+      {
+        "text": "rede.",
+        "start": 5.717,
+        "end": 6.1
+      }
+    ]
+  },
+  "s12": {
+    "text": "Pacote, rota, TCP/IP, DNS e web: ninguém mandou, todos concordaram. É a maior máquina já construída.",
+    "seconds": 6.5,
+    "words": [
+      {
+        "text": "Pacote,",
+        "start": 0.0,
+        "end": 0.555
+      },
+      {
+        "text": "rota,",
+        "start": 0.675,
+        "end": 1.061
+      },
+      {
+        "text": "TCP/IP,",
+        "start": 1.181,
+        "end": 1.387
+      },
+      {
+        "text": "DNS",
+        "start": 1.507,
+        "end": 1.714
+      },
+      {
+        "text": "e",
+        "start": 1.714,
+        "end": 1.921
+      },
+      {
+        "text": "web:",
+        "start": 1.921,
+        "end": 2.127
+      },
+      {
+        "text": "ninguém",
+        "start": 2.347,
+        "end": 2.733
+      },
+      {
+        "text": "mandou,",
+        "start": 2.733,
+        "end": 3.118
+      },
+      {
+        "text": "todos",
+        "start": 3.238,
+        "end": 3.624
+      },
+      {
+        "text": "concordaram.",
+        "start": 3.624,
+        "end": 4.343
+      },
+      {
+        "text": "É",
+        "start": 4.563,
+        "end": 4.77
+      },
+      {
+        "text": "a",
+        "start": 4.77,
+        "end": 4.976
+      },
+      {
+        "text": "maior",
+        "start": 4.976,
+        "end": 5.183
+      },
+      {
+        "text": "máquina",
+        "start": 5.183,
+        "end": 5.738
+      },
+      {
+        "text": "já",
+        "start": 5.738,
+        "end": 5.945
+      },
+      {
+        "text": "construída.",
+        "start": 5.945,
+        "end": 6.5
+      }
+    ]
+  }
+}

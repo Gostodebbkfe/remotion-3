@@ -1,0 +1,14 @@
+{
+  "s1": "Uma mensagem sai do seu celular e chega inteira. Em 1969, a primeira viagem parou na segunda letra.",
+  "s2": "Computadores de marcas diferentes falavam línguas diferentes: cada rede era uma ilha fechada.",
+  "s3": "A saída foi picar a mensagem em pacotes pequenos, cada um com o endereço de destino.",
+  "s4": "Mas quem escolhe o caminho? Um roteador olha a vizinhança e manda cada pacote pelo lado mais livre.",
+  "s5": "E se um nó cair? A rede não tem centro: cada ponto fala com os vizinhos e o pacote contorna.",
+  "s6": "Duas regras fecham o acordo: o IP dá o endereço, o TCP confere e remonta fora de ordem.",
+  "s7": "Faltava o nome. Ninguém decora quatro números, então uma agenda distribuída traduz nomes em endereços: o DNS.",
+  "s8": "Em 1989, páginas com links deram rosto à rede: a web, e o primeiro clique.",
+  "s9": "Hoje, quase todo o tráfego entre continentes viaja em cabos no fundo do mar.",
+  "s10": "O wi-fi só troca o cabo por rádio; por baixo, os mesmos pacotes e as mesmas regras.",
+  "s11": "Não existe um dono nem um botão central: são acordos abertos, mantidos por quem usa a rede.",
+  "s12": "Pacote, rota, TCP/IP, DNS e web: ninguém mandou, todos concordaram. É a maior máquina já construída."
+}

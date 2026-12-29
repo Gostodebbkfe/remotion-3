@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Áudio gerado (music.wav do bed do Drive, SFX sintetizados, WAVs da narração):
+# regenerável com scripts/prepare_vo_neural.py + scripts/sfx.py + o MP3 do Drive.
+public/audio/
+
+# Saída de render e stills de revisão
+out
+
+# Placeholders de voz (gerados só para fechar a timeline; não versionar)
+voice/s11.mp3
+voice/s12.mp3
