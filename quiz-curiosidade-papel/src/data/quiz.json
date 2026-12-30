@@ -1,0 +1,368 @@
+{
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "brand": {
+    "name": "QUIZ CURIOSIDADE",
+    "tagline": "PAPEL RECORTADO"
+  },
+  "intro": {
+    "frames": 118,
+    "vo": "Você acha que é curioso o suficiente? Então vamos ver como você se sai em um quiz!"
+  },
+  "levels": [
+    {
+      "id": 1,
+      "label": "NÍVEL 1",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
+      "timerSeconds": 3.0,
+      "tickEvery": 24,
+      "questions": [
+        {
+          "category": "CASA",
+          "text": "QUAL OBJETO USAMOS PARA ESCOVAR OS DENTES?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ESCOVA DE DENTES"
+            },
+            {
+              "key": "B",
+              "text": "GARFO"
+            },
+            {
+              "key": "C",
+              "text": "CHAVE"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual objeto usamos para escovar os dentes?"
+        },
+        {
+          "category": "LÍNGUA",
+          "text": "QUANTAS VOGAIS TEM O ALFABETO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "4"
+            },
+            {
+              "key": "B",
+              "text": "5"
+            },
+            {
+              "key": "C",
+              "text": "6"
+            }
+          ],
+          "answer": "B",
+          "vo": "Quantas vogais tem o alfabeto?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL É O ANIMAL QUE PRODUZ O MEL?",
+          "options": [
+            {
+              "key": "A",
+              "text": "FORMIGA"
+            },
+            {
+              "key": "B",
+              "text": "BORBOLETA"
+            },
+            {
+              "key": "C",
+              "text": "ABELHA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o animal que produz o mel?"
+        },
+        {
+          "category": "CORPO",
+          "text": "QUAL É A PARTE COLORIDA DO OLHO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ÍRIS"
+            },
+            {
+              "key": "B",
+              "text": "PUPILA"
+            },
+            {
+              "key": "C",
+              "text": "CÍLIOS"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a parte colorida do olho?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL É O ÚNICO MAMÍFERO QUE VOA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "PÁSSARO"
+            },
+            {
+              "key": "B",
+              "text": "MORCEGO"
+            },
+            {
+              "key": "C",
+              "text": "ESQUILO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o único mamífero que voa?"
+        }
+      ],
+      "transition": null
+    },
+    {
+      "id": 2,
+      "label": "NÍVEL 2",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
+      "timerSeconds": 3.0,
+      "tickEvery": 24,
+      "questions": [
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL É O NOME DA CIÊNCIA QUE ESTUDA OS ASTROS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "ASTRONOMIA"
+            },
+            {
+              "key": "B",
+              "text": "ASTROLOGIA"
+            },
+            {
+              "key": "C",
+              "text": "GEOLOGIA"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é o nome da ciência que estuda os astros?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL ANIMAL É CONHECIDO POR MUDAR DE COR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "JACARÉ"
+            },
+            {
+              "key": "B",
+              "text": "CAMALEÃO"
+            },
+            {
+              "key": "C",
+              "text": "CORUJA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual animal é conhecido por mudar de cor?"
+        },
+        {
+          "category": "CIÊNCIA",
+          "text": "QUAL É O NOME DA PASSAGEM DE LÍQUIDO PARA GÁS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "CONDENSAÇÃO"
+            },
+            {
+              "key": "B",
+              "text": "FUSÃO"
+            },
+            {
+              "key": "C",
+              "text": "EVAPORAÇÃO"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o nome da passagem de líquido para gás?"
+        },
+        {
+          "category": "BICHOS",
+          "text": "QUAL É O NOME DO SOM QUE O MORCEGO USA PARA SE ORIENTAR?",
+          "options": [
+            {
+              "key": "A",
+              "text": "RUGIDO"
+            },
+            {
+              "key": "B",
+              "text": "ULTRASSOM"
+            },
+            {
+              "key": "C",
+              "text": "ASSOBIO"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual é o nome do som que o morcego usa para se orientar?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "EM QUE PAÍS FICA O MONTE EVEREST?",
+          "options": [
+            {
+              "key": "A",
+              "text": "TAILÂNDIA"
+            },
+            {
+              "key": "B",
+              "text": "JAPÃO"
+            },
+            {
+              "key": "C",
+              "text": "NEPAL"
+            }
+          ],
+          "answer": "C",
+          "vo": "Em que país fica o Monte Everest?"
+        }
+      ],
+      "transition": {
+        "frames": 62,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 2?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível dois? Então vamos lá!"
+      }
+    },
+    {
+      "id": 3,
+      "label": "NÍVEL 3",
+      "subtitle": "5 PERGUNTAS • 3 SEGUNDOS",
+      "questionFrames": 92,
+      "cardIn": 6,
+      "timerFrames": 72,
+      "timerSeconds": 3.0,
+      "tickEvery": 24,
+      "questions": [
+        {
+          "category": "CIÊNCIA",
+          "text": "QUEM DESCOBRIU A LEI DA GRAVIDADE?",
+          "options": [
+            {
+              "key": "A",
+              "text": "NEWTON"
+            },
+            {
+              "key": "B",
+              "text": "EINSTEIN"
+            },
+            {
+              "key": "C",
+              "text": "GALILEU"
+            }
+          ],
+          "answer": "A",
+          "vo": "Quem descobriu a lei da gravidade?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL PAÍS TEM O MAIOR NÚMERO DE FUSOS HORÁRIOS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "RÚSSIA"
+            },
+            {
+              "key": "B",
+              "text": "FRANÇA"
+            },
+            {
+              "key": "C",
+              "text": "CHINA"
+            }
+          ],
+          "answer": "B",
+          "vo": "Qual país tem o maior número de fusos horários?"
+        },
+        {
+          "category": "GEOGRAFIA",
+          "text": "QUAL É O MAIOR CONTINENTE DO MUNDO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "AMÉRICA"
+            },
+            {
+              "key": "B",
+              "text": "ÁFRICA"
+            },
+            {
+              "key": "C",
+              "text": "ÁSIA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual é o maior continente do mundo?"
+        },
+        {
+          "category": "ESPAÇO",
+          "text": "QUAL É A ESTRELA MAIS BRILHANTE DO CÉU NOTURNO?",
+          "options": [
+            {
+              "key": "A",
+              "text": "SÍRIUS"
+            },
+            {
+              "key": "B",
+              "text": "ESTRELA POLAR"
+            },
+            {
+              "key": "C",
+              "text": "VÊNUS"
+            }
+          ],
+          "answer": "A",
+          "vo": "Qual é a estrela mais brilhante do céu noturno?"
+        },
+        {
+          "category": "MUNDO",
+          "text": "QUAL RIO PASSA POR PARIS?",
+          "options": [
+            {
+              "key": "A",
+              "text": "TIBRE"
+            },
+            {
+              "key": "B",
+              "text": "TEJO"
+            },
+            {
+              "key": "C",
+              "text": "SENA"
+            }
+          ],
+          "answer": "C",
+          "vo": "Qual rio passa por Paris?"
+        }
+      ],
+      "transition": {
+        "frames": 62,
+        "title": "ESTÁ PREPARADO PRO NÍVEL 3?",
+        "button": "ENTÃO VAMOS LÁ!",
+        "vo": "Está preparado pro nível três? Então vamos lá!"
+      }
+    }
+  ],
+  "finale": {
+    "frames": 93,
+    "vo": "Acha que ganhou? Comenta sua pontuação e segue pra revanche!"
+  }
+}

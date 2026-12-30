@@ -19,6 +19,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-geral-3/`](./quiz-curiosidade-geral-3) | **Quiz Curiosidade · Temas Variados (vol. 5)** — 15 perguntas (5 por nível): alfabeto, galáxia, Capela Sistina, Beethoven e mais | 71,5 s |
 | [`quiz-curiosidade-geral-4/`](./quiz-curiosidade-geral-4) | **Quiz Curiosidade · Temas Variados (vol. 6)** — 15 perguntas (5 por nível): do cubo mágico ao Gagarin, do Nilo ao hélio | 71,5 s |
 | [`quiz-curiosidade-geral-5/`](./quiz-curiosidade-geral-5) | **Quiz Curiosidade · Temas Variados (vol. 7)** — 15 perguntas (5 por nível): do Cristo Redentor à penicilina, passando por Plutão · **primeiro a 24 fps** | 71,5 s |
+| [`quiz-curiosidade-papel/`](./quiz-curiosidade-papel) | **Quiz Curiosidade · Papel Recortado** — mesmo jogo, visual novo: tudo em folha de papel recortado à mão, com sombra empilhada, fitas washi e grão de fibra | 71,5 s |
 | [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série
