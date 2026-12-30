@@ -43,6 +43,7 @@ export type WalkerModelProps = {
   freefallPose?: number;
   bathTowel?: boolean;
   beachOutfit?: boolean;
+  beachRelaxTime?: number;
   inspectHand?: number;
   careAction?: number;
   careTime?: number;
@@ -130,6 +131,7 @@ const CareArm:React.FC<{mode:number;time:number;jacket:string;skin:string}>=({mo
  {[-.029,-.010,.010,.029].map((y,i)=>{const len=[.040,.052,.054,.045][i];return <group key={i} position={[.048,y,.012]} rotation={[0,0,(i-1.5)*.08]}><mesh position={[len*.28,0,0]} rotation={[0,0,-Math.PI/2]}><capsuleGeometry args={[.009,len,6,12]}/><meshStandardMaterial color={skin}/></mesh><mesh position={[len*.69,0,.008]} scale={[.006,.004,.002]}><sphereGeometry args={[1,12,8]}/><meshBasicMaterial color="#eab49b"/></mesh></group>})}
  <mesh position={[.005,.045,.018]} rotation={[0,0,-.85]}><capsuleGeometry args={[.012,.038,6,12]}/><meshStandardMaterial color={skin}/></mesh>
  {mode===2&&<group position={[.055,-.005,-.045]} rotation={[0,0,-.35]}><mesh><boxGeometry args={[.14,.095,.035]}/><meshStandardMaterial color="#edf9f8" roughness={.95}/></mesh><mesh position={[0,0,.018]}><planeGeometry args={[.12,.075]}/><meshStandardMaterial color="#d6f0f0" roughness={1}/></mesh>{[-.04,0,.04].map((x,i)=><mesh key={i} position={[x,0,.02]}><boxGeometry args={[.004,.07,.003]}/><meshBasicMaterial color="#b3d9e0"/></mesh>)}</group>}</group></group>};
+const RelaxArm:React.FC<{side:1|-1;time:number;skin:string}>=({side,time,skin})=>{const E=(t:number)=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};const glasses=E((time-.65)/.7)*(1-E((time-2.35)/.55));const drink=E((time-3.0)/.9)*(1-E((time-7.0)/.8));const shoulder=new THREE.Vector3(side*.315,.46,0),rest=new THREE.Vector3(side*.39,-.10,.10),destination=side===-1?new THREE.Vector3(-.23,.88,.30):new THREE.Vector3(.12,.52,.38),factor=side===-1?glasses:drink;const hand=rest.clone().lerp(destination,factor);const elbow=shoulder.clone().lerp(hand,.5).add(new THREE.Vector3(side*.09,-.12,.05));const bone=(a:THREE.Vector3,b:THREE.Vector3,r:number,c:string)=>{const d=b.clone().sub(a);return <mesh position={a.clone().add(b).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize())}><cylinderGeometry args={[r,r*.93,d.length(),8]}/><meshStandardMaterial color={c} flatShading/></mesh>};return <group><mesh position={shoulder}><sphereGeometry args={[.092,10,8]}/><meshStandardMaterial color="#64c5cf"/></mesh>{bone(shoulder,elbow,.073,skin)}{bone(elbow,hand,.06,skin)}<mesh position={hand}><sphereGeometry args={[.07,10,8]}/><meshStandardMaterial color={skin}/></mesh>{side===1&&time>2.6&&<group position={hand.toArray()}><mesh position={[.04,.05,.03]} scale={[1,.9,1]}><sphereGeometry args={[.14,12,8]}/><meshStandardMaterial color="#7d9e50" flatShading/></mesh><mesh position={[.04,.17,.03]}><cylinderGeometry args={[.075,.095,.025,10]}/><meshStandardMaterial color="#e8d1a1"/></mesh><mesh position={[-.04,.21,-.025]} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-.16,.08,-.11).normalize())}><cylinderGeometry args={[.009,.009,.21,6]}/><meshStandardMaterial color="#f0c768"/></mesh></group>}</group>};
 export const WalkerModel: React.FC<WalkerModelProps> = ({
   variant = "heroA",
   position = [0, 0, 0],
@@ -151,6 +153,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   freefallPose = 0,
   bathTowel: bathTowelProp = false,
   beachOutfit = false,
+  beachRelaxTime = -1,
   inspectHand = 0,
   careAction = 0,
   careTime = 0,
@@ -532,7 +535,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
           </>}
           {/* ==================== BRAÇO ESQUERDO ==================== */}
-          {careAction > 0 ? <CareTargetArm skin={skin} jacket={jacket} mode={careAction} time={careTime}/> : ballAction >= 0 ? <BallArm time={ballAction} breath={breath} skin={skin}/> : inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
+          {beachRelaxTime >= 0 ? <RelaxArm side={1} time={beachRelaxTime} skin={skin}/> : careAction > 0 ? <CareTargetArm skin={skin} jacket={jacket} mode={careAction} time={careTime}/> : ballAction >= 0 ? <BallArm time={ballAction} breath={breath} skin={skin}/> : inspectHand > .001 ? <InspectArm amount={inspectHand} skin={skin}/> : mirrorWipe >= 0 ? <WipeArm amount={mirrorWipe} skin={skin}/> : pointSky > .01 ? <PointArm amount={pointSky} jacket={jacket} skin={skin}/> : liftButton >= 0 ? <LiftArm time={liftButton} breath={breath} jacket={jacket} skin={skin}/> : icePose ? <group position={[.315,.46,0]}>
             {/* The ice-holding arm is attached at the original shoulder. */}
             <mesh position={[0,0,0]}><dodecahedronGeometry args={[.095,0]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
             <mesh position={[.095,-.055,0]} rotation={[0,0,-2.10]}><cylinderGeometry args={[.074,.066,.23,7]}/><meshStandardMaterial color={jacket} roughness={.84} flatShading/></mesh>
@@ -581,7 +584,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           )}
 
           {/* ==================== BRAÇO DIREITO (mão no queixo no gancho!) ==================== */}
-          {pointShip > .001 ? <ShipPointArm amount={pointShip} jacket={jacket} skin={skin}/> : careAction > 0 ? <CareArm mode={careAction} time={careTime} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
+          {beachRelaxTime >= 0 ? <RelaxArm side={-1} time={beachRelaxTime} skin={skin}/> : pointShip > .001 ? <ShipPointArm amount={pointShip} jacket={jacket} skin={skin}/> : careAction > 0 ? <CareArm mode={careAction} time={careTime} jacket={jacket} skin={skin}/> : fridgeAction >= 0 ? <FridgeArm time={fridgeAction} breath={breath} jacket={jacket} skin={skin} yaw={yaw}/> : <group position={[-0.315, 0.46, 0]} rotation={[armRShoulderX, armRShoulderY, armRShoulderZ]}>
             <mesh castShadow>
               <sphereGeometry args={[0.092, 20, 14]} />
               <meshStandardMaterial color={beachOutfit ? "#64c5cf" : jacket} map={fabric} roughness={0.88} />
@@ -676,6 +679,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               </group>
             ))}
 
+            {beachRelaxTime >= .65 && <group position={[0,.22-.14*(1-Math.min(1,Math.max(0,(beachRelaxTime-.65)/.8))),.268]}>{[-.098,.098].map((x,i)=><mesh key={i} position={[x,0,0]} scale={[1.2,.90,1]}><circleGeometry args={[.075,16]}/><meshBasicMaterial color="#17333c"/></mesh>)}<mesh position={[0,.005,.003]}><boxGeometry args={[.09,.018,.012]}/><meshBasicMaterial color="#172c32"/></mesh>{[-1,1].map((side,i)=><mesh key={i} position={[side*.195,0,-.035]} rotation={[0,side*.45,0]}><boxGeometry args={[.08,.015,.02]}/><meshBasicMaterial color="#172c32"/></mesh>)}</group>}
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
             <mesh position={[0.09, 0.318 + cur * 0.032, 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
