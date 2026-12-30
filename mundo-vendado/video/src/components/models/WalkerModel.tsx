@@ -53,6 +53,8 @@ export type WalkerModelProps = {
   /** Optional episode-specific brown pack and grounded gait, without changing older renders. */
   brownBackpack?: boolean;
   groundedGait?: boolean;
+  /** Lean forward to reach low objects while maintaining the existing rig. */
+  forwardBend?: number;
   gestureAmount?: number;
   tense?: boolean;
   longBlondHair?: boolean;
@@ -174,6 +176,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   noBackpack = true,
   brownBackpack = false,
   groundedGait = false,
+  forwardBend = 0,
   tense = false,
   longBlondHair = false,
   sitAmount = 0,
@@ -378,7 +381,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {Array.from({length:22},(_,i)=>{const x=((i*37)%23-11)/40,y=((i*17)%11-5)/45;return <mesh key={i} position={[x,y,.13+((i%3)*.015)]}><sphereGeometry args={[.047+(i%4)*.009,12,8]}/><meshStandardMaterial color={i%3===0?"#c8eff3":"#f7fffd"} roughness={.25} metalness={.04}/></mesh>})}
         </group>}
         {/* ==================== TORSO + JAQUETA + MOCHILA + BRAÇOS + CABEÇA ==================== */}
-        <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, 0]}>
+        <group position={[0, 0.88 + breath - .16*forwardBend, 0]} rotation={[torsoLean + 1.0*forwardBend, torsoTwist, 0]}>
           {torsoAccessory}
           {bathTowel ? <group>
             <mesh position={[0,.29,0]} castShadow><cylinderGeometry args={[.24,.25,.46,10]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
