@@ -16,7 +16,7 @@
     "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
     "quiz-curiosidade-geral-4": "Quiz Curiosidade · Temas Variados (vol. 6)",
     "quiz-curiosidade-geral-5": "Quiz Curiosidade · Temas Variados (vol. 7)",
-    "quiz-curiosidade-papel": "Quiz Curiosidade · Papel Recortado",
+    "quiz-curiosidade-comic": "Quiz Curiosidade · Vintage Comic",
     "quiz-curiosidade-v1": "Quiz Curiosidade · Por Natureza (v1)"
   },
   "perguntas": [
@@ -87,7 +87,7 @@
       "pergunta": "EM QUE PAÍS FICA O MONTE EVEREST?",
       "chave": "em que pais fica o monte everest",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -171,7 +171,7 @@
       "pergunta": "QUAL ANIMAL É CONHECIDO POR MUDAR DE COR?",
       "chave": "qual animal e conhecido por mudar de cor",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -411,7 +411,7 @@
       "pergunta": "QUAL É A ESTRELA MAIS BRILHANTE DO CÉU NOTURNO?",
       "chave": "qual e a estrela mais brilhante do ceu noturno",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -453,7 +453,7 @@
       "pergunta": "QUAL É A PARTE COLORIDA DO OLHO?",
       "chave": "qual e a parte colorida do olho",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -503,7 +503,7 @@
       "pergunta": "QUAL É O ANIMAL QUE PRODUZ O MEL?",
       "chave": "qual e o animal que produz o mel",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -545,7 +545,7 @@
       "pergunta": "QUAL É O MAIOR CONTINENTE DO MUNDO?",
       "chave": "qual e o maior continente do mundo",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -601,7 +601,7 @@
       "pergunta": "QUAL É O NOME DA CIÊNCIA QUE ESTUDA OS ASTROS?",
       "chave": "qual e o nome da ciencia que estuda os astros",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -615,7 +615,7 @@
       "pergunta": "QUAL É O NOME DA PASSAGEM DE LÍQUIDO PARA GÁS?",
       "chave": "qual e o nome da passagem de liquido para gas",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -650,7 +650,7 @@
       "pergunta": "QUAL É O NOME DO SOM QUE O MORCEGO USA PARA SE ORIENTAR?",
       "chave": "qual e o nome do som que o morcego usa para se orientar",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -720,7 +720,7 @@
       "pergunta": "QUAL É O ÚNICO MAMÍFERO QUE VOA?",
       "chave": "qual e o unico mamifero que voa",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -853,7 +853,7 @@
       "pergunta": "QUAL OBJETO USAMOS PARA ESCOVAR OS DENTES?",
       "chave": "qual objeto usamos para escovar os dentes",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -902,7 +902,7 @@
       "pergunta": "QUAL PAÍS TEM O MAIOR NÚMERO DE FUSOS HORÁRIOS?",
       "chave": "qual pais tem o maior numero de fusos horarios",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -966,7 +966,7 @@
       "pergunta": "QUAL RIO PASSA POR PARIS?",
       "chave": "qual rio passa por paris",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -1142,7 +1142,7 @@
       "pergunta": "QUANTAS VOGAIS TEM O ALFABETO?",
       "chave": "quantas vogais tem o alfabeto",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
@@ -1453,7 +1453,7 @@
       "pergunta": "QUEM DESCOBRIU A LEI DA GRAVIDADE?",
       "chave": "quem descobriu a lei da gravidade",
       "videos": [
-        "quiz-curiosidade-papel"
+        "quiz-curiosidade-comic"
       ]
     },
     {
