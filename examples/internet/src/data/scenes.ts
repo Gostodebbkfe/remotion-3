@@ -411,7 +411,7 @@ export const scenes: SceneConfig[] = [
       { type: "interpolate", target: "final.glow", startFrame: W("s12", 13), endFrame: W("s12", 16) + 10, from: 0, to: 1, easing: "out" },
       { type: "interpolate", target: "fade", startFrame: end(11) - 44, endFrame: end(11) - 8, from: 0, to: 1, easing: "in" },
     ],
-    badges: [{ text: "MAIOR MÁQUINA DO MUNDO", variant: "info", appearAt: W("s12", 12), disappearAt: end(11) - 74, size: "large" }],
+    badges: [{ text: "A MAIOR MÁQUINA", variant: "info", appearAt: W("s12", 12), disappearAt: end(11) - 96 }],
     highlights: ["PACOTE", "ROTA", "TCP/IP", "DNS", "WEB", "CONCORDARAM"],
     audio: {
       ...vo("s12"),

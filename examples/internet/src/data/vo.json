@@ -891,178 +891,178 @@
   },
   "s11": {
     "text": "Não existe um dono nem um botão central: são acordos abertos, mantidos por quem usa a rede.",
-    "seconds": 6.1,
+    "seconds": 5.891,
     "words": [
       {
         "text": "Não",
         "start": 0.0,
-        "end": 0.205
+        "end": 0.198
       },
       {
         "text": "existe",
-        "start": 0.205,
-        "end": 0.756
+        "start": 0.198,
+        "end": 0.729
       },
       {
         "text": "um",
-        "start": 0.756,
-        "end": 0.962
+        "start": 0.729,
+        "end": 0.927
       },
       {
         "text": "dono",
-        "start": 0.962,
-        "end": 1.344
+        "start": 0.927,
+        "end": 1.296
       },
       {
         "text": "nem",
-        "start": 1.344,
-        "end": 1.549
+        "start": 1.296,
+        "end": 1.493
       },
       {
         "text": "um",
-        "start": 1.549,
-        "end": 1.755
+        "start": 1.493,
+        "end": 1.691
       },
       {
         "text": "botão",
-        "start": 1.755,
-        "end": 2.137
+        "start": 1.691,
+        "end": 2.06
       },
       {
         "text": "central:",
-        "start": 2.137,
-        "end": 2.52
+        "start": 2.06,
+        "end": 2.429
       },
       {
         "text": "são",
-        "start": 2.74,
-        "end": 2.945
+        "start": 2.649,
+        "end": 2.846
       },
       {
         "text": "acordos",
-        "start": 2.945,
-        "end": 3.496
+        "start": 2.846,
+        "end": 3.378
       },
       {
         "text": "abertos,",
-        "start": 3.496,
-        "end": 4.048
+        "start": 3.378,
+        "end": 3.909
       },
       {
         "text": "mantidos",
-        "start": 4.168,
-        "end": 4.719
+        "start": 4.029,
+        "end": 4.56
       },
       {
         "text": "por",
-        "start": 4.719,
-        "end": 4.924
+        "start": 4.56,
+        "end": 4.758
       },
       {
         "text": "quem",
-        "start": 4.924,
-        "end": 5.129
+        "start": 4.758,
+        "end": 4.956
       },
       {
         "text": "usa",
-        "start": 5.129,
-        "end": 5.512
+        "start": 4.956,
+        "end": 5.325
       },
       {
         "text": "a",
-        "start": 5.512,
-        "end": 5.717
+        "start": 5.325,
+        "end": 5.522
       },
       {
         "text": "rede.",
-        "start": 5.717,
-        "end": 6.1
+        "start": 5.522,
+        "end": 5.891
       }
     ]
   },
   "s12": {
     "text": "Pacote, rota, TCP/IP, DNS e web: ninguém mandou, todos concordaram. É a maior máquina já construída.",
-    "seconds": 6.5,
+    "seconds": 9.126,
     "words": [
       {
         "text": "Pacote,",
         "start": 0.0,
-        "end": 0.555
+        "end": 0.817
       },
       {
         "text": "rota,",
-        "start": 0.675,
-        "end": 1.061
+        "start": 0.937,
+        "end": 1.504
       },
       {
         "text": "TCP/IP,",
-        "start": 1.181,
-        "end": 1.387
+        "start": 1.624,
+        "end": 1.927
       },
       {
         "text": "DNS",
-        "start": 1.507,
-        "end": 1.714
+        "start": 2.047,
+        "end": 2.351
       },
       {
         "text": "e",
-        "start": 1.714,
-        "end": 1.921
+        "start": 2.351,
+        "end": 2.655
       },
       {
         "text": "web:",
-        "start": 1.921,
-        "end": 2.127
+        "start": 2.655,
+        "end": 2.959
       },
       {
         "text": "ninguém",
-        "start": 2.347,
-        "end": 2.733
+        "start": 3.179,
+        "end": 3.746
       },
       {
         "text": "mandou,",
-        "start": 2.733,
-        "end": 3.118
+        "start": 3.746,
+        "end": 4.313
       },
       {
         "text": "todos",
-        "start": 3.238,
-        "end": 3.624
+        "start": 4.433,
+        "end": 5.0
       },
       {
         "text": "concordaram.",
-        "start": 3.624,
-        "end": 4.343
+        "start": 5.0,
+        "end": 6.058
       },
       {
         "text": "É",
-        "start": 4.563,
-        "end": 4.77
+        "start": 6.278,
+        "end": 6.581
       },
       {
         "text": "a",
-        "start": 4.77,
-        "end": 4.976
+        "start": 6.581,
+        "end": 6.885
       },
       {
         "text": "maior",
-        "start": 4.976,
-        "end": 5.183
+        "start": 6.885,
+        "end": 7.189
       },
       {
         "text": "máquina",
-        "start": 5.183,
-        "end": 5.738
+        "start": 7.189,
+        "end": 8.006
       },
       {
         "text": "já",
-        "start": 5.738,
-        "end": 5.945
+        "start": 8.006,
+        "end": 8.309
       },
       {
         "text": "construída.",
-        "start": 5.945,
-        "end": 6.5
+        "start": 8.309,
+        "end": 9.126
       }
     ]
   }

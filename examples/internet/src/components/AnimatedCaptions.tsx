@@ -127,7 +127,7 @@ export const AnimatedCaptions: React.FC = () => {
           top: -40,
           bottom: -40,
           background: "radial-gradient(closest-side, rgba(3,9,18,0.9) 0%, rgba(3,9,18,0.55) 52%, rgba(3,9,18,0) 100% 100%)",
-          filter: "blur(16px)",
+          filter: "blur(18px)",
         }}
       />
       <div

@@ -5,7 +5,9 @@ import { AnimatedCaptions } from "./components/AnimatedCaptions";
 import { Background } from "./components/Background";
 import { CameraController } from "./components/CameraController";
 import { EndCard } from "./components/EndCard";
+import { Effects } from "./components/Effects";
 import { Lighting } from "./components/Lighting";
+import { StudioEnvironment } from "./components/StudioEnvironment";
 import { BadgeLayer } from "./components/TechnicalBadge";
 import { World } from "./components/World";
 import { scenes, track } from "./data/scenes";
@@ -29,14 +31,16 @@ export const MainSequence: React.FC = () => {
       <ThreeCanvas
         width={width}
         height={height}
-        gl={{ antialias: true }}
+        gl={{ antialias: false }}
         shadows="percentage"
         flat
         camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [10, 8, 22] }}
       >
         <CameraController />
-        <Lighting shadowExtent={18} />
+        <StudioEnvironment />
+        <Lighting />
         <World />
+        {/*<Effects />*/}
       </ThreeCanvas>
       {scenes.map((sc) => (
         <Sequence key={sc.id} name={sc.id} from={sc.startFrame} durationInFrames={sc.durationInFrames}>

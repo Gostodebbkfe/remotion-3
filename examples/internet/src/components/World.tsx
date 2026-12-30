@@ -1,8 +1,12 @@
+import { Instance, Instances } from "@react-three/drei";
+import { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { PALETTE } from "../theme";
 import { isVisible, track } from "../data/scenes";
 import { clamp, lerp, pulse, EASE } from "../utils/animation";
+import { continentGeometry, curveAlong, globeGeometry, rng, scatter, tubeAlong } from "../utils/procedural";
+import { brushedMetal, circuitMap, dotSprite, pagePrint, scrollTexture, waterRoughness } from "../utils/textures";
 import {
   ANTENNA,
   BENCH,
@@ -21,17 +25,23 @@ import {
   WIRES,
   type NodeSpec,
 } from "../utils/world";
-import { Toon } from "./Toon";
+import { Surface } from "./Surface";
 
-// O diorama inteiro em um único canvas persistente. Cada peça é uma função pura do frame
-// global: aparece só quando a cena a declara em visibleObjects e se move pelas trilhas de
-// data/scenes.ts. Nada de estado, nada de Math.random — o frame 1437 pode ser renderizado
-// sozinho com a mesma cara que teria no meio do vídeo.
+// O diorama inteiro em um canvas persistente. Cada peça é função pura do frame global.
 //
-// DIREÇÃO: os objetos-herói (torre, agenda, páginas, celular, botão, globo) ficam todos
-// centrados na origem e são GRANDES: a câmera fecha neles e o tabuleiro do mapa vira só
-// cenário de fundo. Na primeira passada eles eram pequenos e a câmera, longe demais,
-// mostrava a borda da mesa e o litoral claro em vez do assunto.
+// As 8 etapas do pedido, aplicadas aqui:
+//  1. geometria procedural — continentes (plane deslocado por noise), tubos para fios/cabo,
+//     globo icosaédrico deslocado, posições espalhadas por PRNG com semente;
+//  2. PBR — `Surface` (MeshStandard/Physical) em todos os sólidos, com environment
+//     procedural e tone mapping ACES;
+//  3. GPU instancing — `Instances` do drei para grade, partículas, pacotes, fichas,
+//     repetidores do cabo e ícones do recap;
+//  4. texturas procedurais — placa de circuito, água, metal escovado, página impressa e
+//     sprite de ponto, todas desenhadas em canvas;
+//  5. shadow mapping — luz-chave com volume de sombra que segue o alvo da câmera;
+//  6. DOF — vem do EffectComposer (Effects.tsx), que foca o alvo da câmera;
+//  7. scroll animation — offsets das texturas de água/placa e deriva das partículas;
+//  8. emissive materials — janelas, telas, pacotes, cabos e anéis com emissivo + bloom.
 
 const useTrack = () => {
   const frame = useCurrentFrame();
@@ -39,101 +49,144 @@ const useTrack = () => {
 };
 
 const flatRot = (dx: number, dz: number) => -Math.atan2(dz, dx);
+const V = (x: number, y: number, z: number): [number, number, number] => [x, y, z];
 
 /* ------------------------------------------------------------------ mesa ---- */
 
 const Grid: React.FC = () => {
-  const lines: React.ReactNode[] = [];
-  for (let i = -6; i <= 6; i++) {
-    lines.push(
-      <Toon key={`x${i}`} color={PALETTE.grid} outline={0} opacity={0.5} position={[i * 1.1, 0.004, 0]} emissive={PALETTE.grid} emissiveIntensity={0.25}>
-        <boxGeometry args={[0.018, 0.004, BOARD.d - 0.4]} />
-      </Toon>,
-    );
-  }
-  for (let j = -4; j <= 4; j++) {
-    lines.push(
-      <Toon key={`z${j}`} color={PALETTE.grid} outline={0} opacity={0.5} position={[0, 0.004, j * 1.05]} emissive={PALETTE.grid} emissiveIntensity={0.25}>
-        <boxGeometry args={[BOARD.w - 0.4, 0.004, 0.018]} />
-      </Toon>,
-    );
-  }
-  return <>{lines}</>;
+  const frame = useCurrentFrame();
+  const lines: { pos: [number, number, number]; rot: number; len: number }[] = [];
+  for (let i = -6; i <= 6; i++) lines.push({ pos: V(i * 1.1, 0.012, 0), rot: 0, len: BOARD.d - 0.4 });
+  for (let j = -4; j <= 4; j++) lines.push({ pos: V(0, 0.012, j * 1.05), rot: Math.PI / 2, len: BOARD.w - 0.4 });
+  const shimmer = 0.5 + 0.5 * Math.sin(frame / 40);
+  return (
+    <Instances limit={lines.length} castShadow={false} receiveShadow={false}>
+      <boxGeometry args={[1, 0.006, 0.03]} />
+      <meshStandardMaterial color={PALETTE.grid} emissive={PALETTE.grid} emissiveIntensity={0.35 + shimmer * 0.35} roughness={0.35} metalness={0.4} transparent opacity={0.55} />
+      {lines.map((l, i) => (
+        <Instance key={i} position={l.pos} rotation={[0, l.rot, 0]} scale={[l.len, 1, 1]} />
+      ))}
+    </Instances>
+  );
 };
 
-const Board: React.FC = () => (
-  <group>
-    <Toon color={PALETTE.table} outline={0.02} outlineColor="#04101c" position={[0, -0.42, 0]}>
-      <boxGeometry args={[BOARD.w + 0.7, 0.34, BOARD.d + 0.7]} />
-    </Toon>
-    <Toon color={PALETTE.ocean} outline={0.02} outlineColor="#071b2e" position={[0, -0.17, 0]} emissive={PALETTE.oceanLight} emissiveIntensity={0.12}>
-      <boxGeometry args={[BOARD.w, BOARD.thickness, BOARD.d]} />
-    </Toon>
-    <Grid />
-    {/* AMÉRICA */}
-    <group position={[-3.6, 0, 0.9]}>
-      <Toon color={PALETTE.landDark} outline={0} position={[0, 0.085, 0]} scale={[1.04, 1, 1.06]}>
-        <boxGeometry args={[5.4, 0.05, 3.5]} />
-      </Toon>
-      <Toon color={PALETTE.land} outline={0.035} outlineColor="#20402f" position={[0, 0.15, 0]} castShadow receiveShadow>
-        <boxGeometry args={[5.2, 0.14, 3.3]} />
-      </Toon>
-      <Toon color={PALETTE.landDark} outline={0} position={[-1.2, 0.225, 0.9]} rotation={[0, 0.28, 0]}>
-        <boxGeometry args={[1.8, 0.02, 1.1]} />
-      </Toon>
-      <Toon color={PALETTE.landDark} outline={0} position={[1.4, 0.225, -1.1]} rotation={[0, -0.18, 0]}>
-        <boxGeometry args={[1.6, 0.02, 0.9]} />
-      </Toon>
+const Board: React.FC = () => {
+  const frame = useCurrentFrame();
+  const circuit = circuitMap();
+  const rough = waterRoughness();
+  scrollTexture(circuit, frame, 0.000012, 0.000008);
+  scrollTexture(rough, frame, 0.00003, 0.00002);
+
+  const america = useMemo(() => continentGeometry({ seed: 7, width: 5.4, depth: 3.6, segments: 34, height: 0.95 }), []);
+  const europe = useMemo(() => continentGeometry({ seed: 19, width: 2.8, depth: 4.2, segments: 26, height: 0.8 }), []);
+  const americaBase = useMemo(() => continentGeometry({ seed: 7, width: 5.9, depth: 4.0, segments: 28, height: 0.22, coast: 0.34 }), []);
+
+  return (
+    <group>
+      {/* mesa */}
+      <Surface color={PALETTE.table} roughness={0.55} metalness={0.25} outline={0.015} outlineColor="#04101c" position={V(0, -0.42, 0)}>
+        <boxGeometry args={[BOARD.w + 0.7, 0.34, BOARD.d + 0.7]} />
+      </Surface>
+      {/* oceano: PBR com verniz + placa de circuito procedural rolando devagar */}
+      {/* oceano: cor própria + trilhas de circuito SÓ no emissivo (antes o mapa escuro
+          multiplicava a cor e o mar virava asfalto) */}
+      <Surface
+        color="#1a5580"
+        roughness={0.46}
+        metalness={0.16}
+        emissiveMap={circuit}
+        emissive="#4fb0ff"
+        emissiveIntensity={0.22}
+        roughnessMap={rough}
+        envMapIntensity={0.9}
+        outline={0.015}
+        outlineColor="#071b2e"
+        position={V(0, -0.17, 0)}
+      >
+        <boxGeometry args={[BOARD.w, BOARD.thickness, BOARD.d]} />
+      </Surface>
+      <Grid />
+      {/* AMÉRICA e EUROPA: malhas procedurais */}
+      <group position={[-3.6, 0.02, 0.9]}>
+        <Surface color={PALETTE.landDark} roughness={0.85} metalness={0} outline={0} position={V(0, 0.02, 0)}>
+          <primitive object={americaBase} attach="geometry" />
+        </Surface>
+        <Surface color={PALETTE.land} roughness={0.68} metalness={0.04} outline={0.014} outlineColor="#1b3a28" position={V(0, 0.12, 0)}>
+          <primitive object={america} attach="geometry" />
+        </Surface>
+      </group>
+      <group position={[5.6, 0.02, -0.6]}>
+        <Surface color={PALETTE.land} roughness={0.68} metalness={0.04} outline={0.014} outlineColor="#1b3a28" position={V(0, 0.12, 0)}>
+          <primitive object={europe} attach="geometry" />
+        </Surface>
+      </group>
     </group>
-    {/* EUROPA/ÁFRICA */}
-    <group position={[5.6, 0, -0.6]}>
-      <Toon color={PALETTE.landDark} outline={0} position={[0, 0.085, 0]} scale={[1.05, 1, 1.03]}>
-        <boxGeometry args={[2.7, 0.05, 4.2]} />
-      </Toon>
-      <Toon color={PALETTE.land} outline={0.035} outlineColor="#20402f" position={[0, 0.15, 0]} castShadow receiveShadow>
-        <boxGeometry args={[2.5, 0.14, 4.0]} />
-      </Toon>
-      <Toon color={PALETTE.landDark} outline={0} position={[-0.2, 0.225, 1.2]} rotation={[0, 0.22, 0]}>
-        <boxGeometry args={[1.4, 0.02, 1.2]} />
-      </Toon>
-    </group>
-  </group>
-);
+  );
+};
+
+/* ------------------------------------------------------------- partículas ---- */
+
+const Motes: React.FC = () => {
+  const frame = useCurrentFrame();
+  const seed = 4242;
+  const pts = useMemo(() => scatter(seed, 140, 13.5, 8.2, 0), []);
+  const r = useMemo(() => rng(seed + 3), []);
+  const dots = useMemo(() => pts.map((p) => ({ p, speed: 0.2 + r() * 0.6, amp: 0.5 + r() * 1.8, base: 0.3 + r() * 2.2 })), [pts, r]);
+  return (
+    <Instances limit={dots.length} castShadow={false} receiveShadow={false}>
+      <sphereGeometry args={[0.026, 6, 5]} />
+      <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.1} roughness={0.4} />
+      {dots.map((d, i) => {
+        const y = d.base + Math.sin(frame / 60 + i) * 0.12;
+        const x = d.p[0] + Math.sin(frame / (140 / d.speed) + i) * d.amp * 0.12;
+        const z = d.p[2] + Math.cos(frame / (160 / d.speed) + i) * d.amp * 0.1;
+        return <Instance key={i} position={[x, y, z]} scale={0.7 + Math.sin(frame / 40 + i) * 0.15} />;
+      })}
+    </Instances>
+  );
+};
 
 /* ------------------------------------------------------------------ nós ---- */
 
-const NodeBuilding: React.FC<{ node: NodeSpec; lift: number; dead: number; alive: number; spread: number }> = ({ node, lift, dead, alive, spread }) => {
+const NodeBuilding: React.FC<{ node: NodeSpec; lift: number; dead: number; alive: number; spread: number; index: number }> = ({ node, lift, dead, alive, spread, index }) => {
   const frame = useCurrentFrame();
   const dir = new THREE.Vector2(node.x, node.z).normalize();
   const x = node.x + dir.x * spread * 0.9;
   const z = node.z + dir.y * spread * 0.9;
   const s = node.scale;
-  const blink = 0.4 + 0.6 * pulse(frame, 46, node.z * 14);
-  const bodyColor = dead > 0.4 ? PALETTE.nodeDark : PALETTE.node;
+  const dims = useMemo(() => {
+    const r = rng(1000 + index * 37);
+    return { w: 0.52 + r() * 0.18, h: 0.6 + r() * 0.34, d: 0.52 + r() * 0.18 };
+  }, [index]);
+  const blink = 0.35 + 0.65 * pulse(frame, 46, node.z * 14);
+  const deadLight = dead > 0.4;
   return (
-    <group position={[x, 0.22 + lift, z]}>
-      <Toon color={bodyColor} outline={0.03} position={[0, 0.34 * s, 0]} scale={[s, s, s]} castShadow receiveShadow>
-        <boxGeometry args={[0.62, 0.68, 0.62]} />
-      </Toon>
-      <Toon color={PALETTE.serverDark} outline={0.03} position={[0, 0.78 * s, 0]} scale={[s, s, s]}>
-        <boxGeometry args={[0.42, 0.16, 0.42]} />
-      </Toon>
-      <Toon color={PALETTE.cable} outline={0.02} position={[0, 1.02 * s, 0]} scale={[s, s, s]}>
-        <cylinderGeometry args={[0.035, 0.035, 0.34, 6]} />
-      </Toon>
-      <Toon
-        color={PALETTE.nodeWindow}
+    <group position={[x, 0.2 + lift, z]}>
+      <Surface color={deadLight ? PALETTE.nodeDark : PALETTE.node} roughness={0.42} metalness={0.18} outline={0.028} scale={[s, s, s]} position={V(0, (dims.h * s) / 2, 0)}>
+        <boxGeometry args={[dims.w, dims.h, dims.d]} />
+      </Surface>
+      <Surface color={PALETTE.serverDark} roughness={0.35} metalness={0.55} roughnessMap={brushedMetal()} outline={0.026} scale={[s, s, s]} position={V(0, (dims.h + 0.08) * s, 0)}>
+        <boxGeometry args={[dims.w * 0.68, 0.14, dims.d * 0.68]} />
+      </Surface>
+      <Surface env color={PALETTE.cable} roughness={0.3} metalness={0.85} outline={0.02} scale={[s, s, s]} position={V(0, (dims.h + 0.32) * s, 0)}>
+        <cylinderGeometry args={[0.03, 0.03, 0.3, 6]} />
+      </Surface>
+      {/* janelas emissivas (passam pelo bloom) */}
+      <Surface
+        color="#0b1a2a"
+        roughness={0.2}
+        metalness={0.1}
+        emissive={deadLight ? PALETTE.negative : PALETTE.nodeWindow}
+        emissiveIntensity={deadLight ? 1.6 : 1.2 * blink * (0.5 + alive * 0.5)}
         outline={0}
-        position={[0, 0.44 * s, 0.315 * s]}
         scale={[s, s, 1]}
-        emissive={dead > 0.4 ? PALETTE.negative : PALETTE.nodeWindow}
-        emissiveIntensity={dead > 0.4 ? 0.7 : 0.8 * blink * (0.5 + alive * 0.5)}
+        position={V(0, dims.h * 0.55 * s, (dims.d / 2 + 0.005) * s)}
       >
-        <boxGeometry args={[0.34, 0.22, 0.02]} />
-      </Toon>
-      <Toon color={PALETTE.nodeWindow} outline={0} position={[0.315 * s, 0.44 * s, 0]} rotation={[0, Math.PI / 2, 0]} scale={[s, s, 1]} emissive={PALETTE.nodeWindow} emissiveIntensity={0.5 * blink}>
-        <boxGeometry args={[0.28, 0.18, 0.02]} />
-      </Toon>
+        <boxGeometry args={[dims.w * 0.52, 0.2, 0.02]} />
+      </Surface>
+      <Surface color="#0b1a2a" roughness={0.2} metalness={0.1} emissive={PALETTE.nodeWindow} emissiveIntensity={0.9 * blink} outline={0} scale={[s, s, 1]} rotation={[0, Math.PI / 2, 0]} position={V((dims.w / 2 + 0.005) * s, dims.h * 0.55 * s, 0)}>
+        <boxGeometry args={[dims.d * 0.44, 0.17, 0.02]} />
+      </Surface>
     </group>
   );
 };
@@ -149,7 +202,7 @@ const Nodes: React.FC = () => {
     <>
       {NODES.slice(0, count).map((n, i) => {
         const isDead = i === deadIdx ? drop : 0;
-        return <NodeBuilding key={n.id} node={n} lift={-isDead * 0.5} dead={isDead} alive={alive} spread={spread} />;
+        return <NodeBuilding key={n.id} index={i} node={n} lift={-isDead * 0.5} dead={isDead} alive={alive} spread={spread} />;
       })}
     </>
   );
@@ -160,22 +213,15 @@ const Nodes: React.FC = () => {
 const Wire: React.FC<{ a: string; b: string; opacity: number; hot?: number; dead?: number }> = ({ a, b, opacity, hot = 0, dead = 0 }) => {
   const pa = posOf(a);
   const pb = posOf(b);
-  const dx = pb[0] - pa[0];
-  const dz = pb[2] - pa[2];
-  const len = Math.hypot(dx, dz);
+  const geo = useMemo(() => {
+    const mid: [number, number, number] = [(pa[0] + pb[0]) / 2, 0.34, (pa[2] + pb[2]) / 2];
+    return tubeAlong([V(pa[0], 0.62, pa[2]), mid, V(pb[0], 0.62, pb[2])], 0.045, 24, 6);
+  }, [pa, pb]);
   const color = dead > 0.5 ? PALETTE.negative : hot > 0.05 ? PALETTE.packet : PALETTE.wire;
   return (
-    <Toon
-      color={color}
-      outline={0}
-      opacity={opacity * (dead > 0.5 ? 0.45 : 1)}
-      position={[(pa[0] + pb[0]) / 2, 0.55, (pa[2] + pb[2]) / 2]}
-      rotation={[0, flatRot(dx, dz), 0]}
-      emissive={color}
-      emissiveIntensity={0.5 + hot * 0.5}
-    >
-      <boxGeometry args={[len, 0.09, 0.09]} />
-    </Toon>
+    <mesh geometry={geo} castShadow={false} receiveShadow={false}>
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.7 + hot * 0.8} roughness={0.35} metalness={0.3} transparent opacity={opacity * (dead > 0.5 ? 0.45 : 1)} />
+    </mesh>
   );
 };
 
@@ -197,14 +243,34 @@ const Wires: React.FC = () => {
   );
 };
 
-/* -------------------------------------------------------------- pacotes ----- */
+/* ------------------------------------------------------------ pacotes ------- */
 
-const Packet: React.FC<{ route: readonly string[]; t: number; size?: number; hot?: number; offset?: number }> = ({ route, t, size = 0.26, hot = 0, offset = 0 }) => {
-  const p = routePoint(route, clamp(t + offset, 0, 1), 0.62);
+type PacketSpec = { route: readonly string[]; t: number; size: number; hot: number };
+
+const PacketField: React.FC<{ packets: PacketSpec[] }> = ({ packets }) => {
+  const frame = useCurrentFrame();
+  const items = packets.map((p) => {
+    const pos = routePoint(p.route, clamp(p.t, 0, 1), 0.62);
+    return { pos, size: p.size, hot: p.hot };
+  });
   return (
-    <Toon color={PALETTE.packet} outline={0.03} position={[p[0], p[1], p[2]]} emissive={PALETTE.packet} emissiveIntensity={0.5 + hot * 0.5}>
-      <boxGeometry args={[size, size, size]} />
-    </Toon>
+    <>
+      <Instances limit={items.length} castShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.25} roughness={0.25} metalness={0.1} />
+        {items.map((it, i) => (
+          <Instance key={i} position={it.pos} scale={it.size} rotation={[frame * 0.02 + i, frame * 0.03 + i, 0]} />
+        ))}
+      </Instances>
+      {/* halo aditivo: dá o "brilho de pacote" mesmo antes do bloom */}
+      <Instances limit={items.length} castShadow={false} receiveShadow={false}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={dotSprite()} transparent opacity={0.45} color={PALETTE.packet} depthWrite={false} blending={THREE.AdditiveBlending} />
+        {items.map((it, i) => (
+          <Instance key={i} position={it.pos} scale={it.size * 6} />
+        ))}
+      </Instances>
+    </>
   );
 };
 
@@ -216,51 +282,53 @@ const Packets: React.FC = () => {
   const hop = t("packet.hop");
   const fail = t("link.fail");
   const frame = useCurrentFrame();
+
   if (hop > 0.001) {
+    const packets = [0, 1, 2].map((i) => {
+      const k = clamp(hop * 1.25 - i * 0.22, 0, 1);
+      const x = lerp(PHONE[0], ANTENNA[0] + 0.1, k);
+      const z = lerp(PHONE[2], ANTENNA[2], k);
+      const y = PHONE[1] + 0.7 + Math.sin(k * Math.PI) * 1.4;
+      const size = 0.3 - i * 0.04;
+      return { route: ROUTES.direct, t: 0, size, hot: 1, pos: V(x, y, z) };
+    });
     return (
-      <>
-        {[0, 1, 2].map((i) => {
-          const k = clamp(hop * 1.25 - i * 0.22, 0, 1);
-          const x = lerp(PHONE[0], ANTENNA[0] + 0.1, k);
-          const z = lerp(PHONE[2], ANTENNA[2], k);
-          const y = PHONE[1] + 0.7 + Math.sin(k * Math.PI) * 1.4;
-          const size = 0.3 - i * 0.04;
-          return (
-            <Toon key={i} color={PALETTE.packet} outline={0.03} position={[x, y, z]} emissive={PALETTE.packet} emissiveIntensity={0.9}>
-              <boxGeometry args={[size, size, size]} />
-            </Toon>
-          );
-        })}
-      </>
+      <Instances limit={3} castShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.3} roughness={0.25} />
+        {packets.map((p, i) => (
+          <Instance key={i} position={p.pos} scale={p.size} rotation={[frame * 0.04, frame * 0.05 + i, 0]} />
+        ))}
+      </Instances>
     );
   }
   if (detour > 0.001) {
     return (
-      <>
-        <Packet route={ROUTES.detour} t={detour} hot={1} size={0.26} />
-        <Packet route={ROUTES.south} t={detour * 0.8} hot={0.3} size={0.2} />
-        <Packet route={ROUTES.north} t={detour * 0.9} hot={0.3} size={0.2} />
-      </>
+      <PacketField
+        packets={[
+          { route: ROUTES.detour, t: detour, size: 0.26, hot: 1 },
+          { route: ROUTES.south, t: detour * 0.8, size: 0.2, hot: 0.3 },
+          { route: ROUTES.north, t: detour * 0.9, size: 0.2, hot: 0.3 },
+        ]}
+      />
     );
   }
   if (launch > 0.001) {
     return (
-      <>
-        {[0, 1, 2, 3].map((i) => (
-          <Packet key={i} route={ROUTES.north} t={clamp(launch * 1.1 - i * 0.18, 0, 1)} size={0.22} hot={0.6} />
-        ))}
-      </>
+      <PacketField
+        packets={[0, 1, 2, 3].map((i) => ({ route: ROUTES.north, t: clamp(launch * 1.1 - i * 0.18, 0, 1), size: 0.22, hot: 0.6 }))}
+      />
     );
   }
   if (travel > 0.001) {
     const arrived = travel >= 0.855;
     return (
       <>
-        <Packet route={ROUTES.direct} t={travel} hot={1} />
+        <PacketField packets={[{ route: ROUTES.direct, t: travel, size: 0.26, hot: 1 }]} />
         {arrived && fail > 0.3 ? (
-          <Toon color={PALETTE.negative} outline={0.03} position={[posOf("sri")[0], 1.5, posOf("sri")[2]]} scale={1 + pulse(frame, 22) * 0.16} emissive={PALETTE.negative} emissiveIntensity={1}>
+          <Surface color={PALETTE.negative} roughness={0.3} metalness={0.2} emissive={PALETTE.negative} emissiveIntensity={1.3} outline={0.03} position={V(posOf("sri")[0], 1.5, posOf("sri")[2])} scale={1 + pulse(frame, 22) * 0.16}>
             <boxGeometry args={[0.3, 0.3, 0.3]} />
-          </Toon>
+          </Surface>
         ) : null}
       </>
     );
@@ -268,7 +336,7 @@ const Packets: React.FC = () => {
   return null;
 };
 
-/* ------------------------------------------------------------- router ------- */
+/* ------------------------------------------------------------- roteador ----- */
 
 const Router: React.FC = () => {
   const t = useTrack();
@@ -277,23 +345,23 @@ const Router: React.FC = () => {
   if (on <= 0.01) return null;
   const blink = 0.5 + 0.5 * pulse(frame, 30);
   return (
-    <group position={[ROUTER[0], 0.2, ROUTER[2]]}>
-      <Toon color={PALETTE.router} outline={0.03} castShadow>
+    <group position={V(ROUTER[0], 0.2, ROUTER[2])}>
+      <Surface env color={PALETTE.router} roughness={0.3} metalness={0.25} outline={0.028}>
         <boxGeometry args={[1.1, 0.62, 0.78]} />
-      </Toon>
-      <Toon color={PALETTE.routerAccent} outline={0} position={[0, 0.06, 0.4]} emissive={PALETTE.routerAccent} emissiveIntensity={0.5 + on * 0.5}>
-        <boxGeometry args={[0.62, 0.3, 0.02]} />
-      </Toon>
-      <Toon color={PALETTE.packet} outline={0} position={[-0.32, 0.32, 0]} emissive={PALETTE.packet} emissiveIntensity={blink * on}>
-        <sphereGeometry args={[0.08, 8, 6]} />
-      </Toon>
-      <Toon color={PALETTE.negative} outline={0} position={[0.32, 0.32, 0]} emissive={PALETTE.negative} emissiveIntensity={blink * on}>
-        <sphereGeometry args={[0.08, 8, 6]} />
-      </Toon>
+      </Surface>
+      <Surface color="#0b1a2a" roughness={0.15} metalness={0.2} emissive={PALETTE.routerAccent} emissiveIntensity={0.9 + on * 1.1} outline={0} position={V(0, 0.06, 0.4)}>
+        <boxGeometry args={[0.62, 0.28, 0.02]} />
+      </Surface>
+      <Surface color={PALETTE.packet} roughness={0.2} metalness={0.1} emissive={PALETTE.packet} emissiveIntensity={1.3 * blink * on} outline={0} position={V(-0.32, 0.32, 0)}>
+        <sphereGeometry args={[0.075, 10, 8]} />
+      </Surface>
+      <Surface color={PALETTE.negative} roughness={0.2} metalness={0.1} emissive={PALETTE.negative} emissiveIntensity={1.3 * blink * on} outline={0} position={V(0.32, 0.32, 0)}>
+        <sphereGeometry args={[0.075, 10, 8]} />
+      </Surface>
       {[0, 1].map((i) => (
-        <Toon key={i} color={PALETTE.routerAccent} outline={0.02} position={[-0.24 + i * 0.48, 0.55, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 0.42, 6]} />
-        </Toon>
+        <Surface key={i} color={PALETTE.cable} roughness={0.28} metalness={0.85} roughnessMap={brushedMetal()} outline={0.02} position={V(-0.24 + i * 0.48, 0.55, 0)}>
+          <cylinderGeometry args={[0.028, 0.028, 0.42, 6]} />
+        </Surface>
       ))}
     </group>
   );
@@ -306,79 +374,85 @@ const Islands: React.FC = () => {
   const walls = t("islands.walls");
   const frame = useCurrentFrame();
   if (walls <= 0.01) return null;
+  const grow = clamp(walls, 0, 1);
+  const sides = [0, 1, 2, 3].flatMap((n) =>
+    NODES.slice(0, 4).map((node) => {
+      const s = node.scale;
+      const half = 0.98 * s;
+      const isX = n < 2;
+      const sign = n % 2 === 0 ? 1 : -1;
+      return {
+        key: `${node.id}-${n}`,
+        pos: V(node.x + (isX ? 0 : sign * half), 0.24, node.z + (isX ? sign * half : 0)),
+        rot: isX ? 0 : Math.PI / 2,
+        len: 1.96 * s,
+        node,
+      };
+    }),
+  );
   return (
-    <>
-      {NODES.slice(0, 4).map((n) => {
-        const grow = clamp(walls, 0, 1);
-        const s = n.scale;
-        const blink = 0.45 + 0.55 * pulse(frame, 40, n.x * 7);
-        const ring: [number, number, number][] = [
-          [0, 0, 1.28],
-          [0, 0, 1.28],
-          [1.28, 0, 0],
-          [1.28, 0, 0],
-        ];
-        return (
-          <group key={`w-${n.id}`} position={[n.x, 0.22, n.z]}>
-            {ring.map(([, , half], i) => {
-              const isX = i < 2;
-              return (
-                <Toon
-                  key={i}
-                  color={PALETTE.negative}
-                  outline={0}
-                  opacity={0.8}
-                  position={[isX ? 0 : (i === 2 ? half : -half), 0.34 * grow, isX ? (i === 0 ? half : -half) : 0]}
-                  rotation={[0, isX ? 0 : Math.PI / 2, 0]}
-                  scale={[1, Math.max(0.02, grow), 1]}
-                  emissive={PALETTE.negative}
-                  emissiveIntensity={0.4 + blink * 0.35}
-                >
-                  <boxGeometry args={[1.5 * s, 0.68, 0.06]} />
-                </Toon>
-              );
-            })}
-          </group>
-        );
-      })}
-    </>
+    <Instances limit={sides.length} castShadow={false} receiveShadow={false}>
+      <boxGeometry args={[1, 0.62, 0.05]} />
+      <meshStandardMaterial color={PALETTE.negative} emissive={PALETTE.negative} emissiveIntensity={0.9 + 0.5 * pulse(frame, 40)} roughness={0.35} metalness={0.1} transparent opacity={0.85} />
+      {sides.map((sd) => (
+        <Instance key={sd.key} position={[sd.pos[0], 0.24 + 0.31 * grow, sd.pos[2]]} rotation={[0, sd.rot, 0]} scale={[sd.len, Math.max(0.02, grow), 1]} />
+      ))}
+    </Instances>
   );
 };
 
-/* -------------------------------------------------------- mensagem/pacotes -- */
+/* ------------------------------------------------- temporal (mensagem) ------ */
 
 const MessageSplit: React.FC = () => {
   const t = useTrack();
   const split = t("message.split");
   const label = t("packet.label");
-  const origin: [number, number, number] = [posOf("sri")[0] - 0.5, 1.85, posOf("sri")[2] + 0.7];
+  const frame = useCurrentFrame();
+  const origin = V(posOf("sri")[0] - 0.5, 1.85, posOf("sri")[2] + 0.7);
   const bits = 8;
   return (
     <group position={origin}>
-      <Toon color={PALETTE.page} outline={0.03} scale={[1 - split * 0.92, 1 - split * 0.92, 1 - split * 0.92]} emissive={PALETTE.nodeWindow} emissiveIntensity={0.3} castShadow>
+      <Surface
+        color={PALETTE.page}
+        roughness={0.35}
+        metalness={0.1}
+        clearcoat={0.4}
+        emissive={PALETTE.nodeWindow}
+        emissiveIntensity={0.12}
+        outline={0.03}
+        scale={Math.max(0.001, 1 - split * 0.92)}
+        rotation={[0, frame * 0.012, 0]}
+      >
         <boxGeometry args={[0.6, 0.6, 0.6]} />
-      </Toon>
-      {Array.from({ length: bits }, (_, i) => {
-        const col = i % 4;
-        const row = Math.floor(i / 4);
-        const k = clamp(split * 1.5 - i * 0.04, 0, 1);
-        const x = lerp(0, -1.05 + col * 0.7, k);
-        const y = lerp(0, 0.05 + row * 0.45, k);
-        const z = lerp(0, 0.2 + row * 0.3, k);
-        const s = 0.24 + label * 0.02;
-        return (
-          <group key={i} position={[x, y, z]}>
-            <Toon color={PALETTE.packet} outline={0.03} scale={Math.max(0.001, k)} emissive={PALETTE.packet} emissiveIntensity={0.55}>
-              <boxGeometry args={[s, s, s]} />
-            </Toon>
-            {label > 0.2 ? (
-              <Toon color={PALETTE.gold} outline={0} position={[0, s * 0.8, 0]} emissive={PALETTE.gold} emissiveIntensity={0.9 * label}>
-                <boxGeometry args={[s * 0.85, 0.02, 0.02]} />
-              </Toon>
-            ) : null}
-          </group>
-        );
-      })}
+      </Surface>
+      <Instances limit={bits} castShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.2} roughness={0.25} />
+        {Array.from({ length: bits }, (_, i) => {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          const k = clamp(split * 1.5 - i * 0.04, 0, 1);
+          const x = lerp(0, -1.05 + col * 0.7, k);
+          const y = lerp(0, 0.05 + row * 0.45, k);
+          const z = lerp(0, 0.2 + row * 0.3, k);
+          const s = (0.24 + label * 0.02) * Math.max(0.001, k);
+          return <Instance key={i} position={[x, y, z]} scale={s} rotation={[frame * 0.03, frame * 0.04 + i, 0]} />;
+        })}
+      </Instances>
+      {/* etiqueta de endereço que aparece em cada pacote */}
+      <Instances limit={bits} castShadow={false} receiveShadow={false}>
+        <boxGeometry args={[0.2, 0.02, 0.02]} />
+        <meshStandardMaterial color={PALETTE.gold} emissive={PALETTE.gold} emissiveIntensity={1.6} roughness={0.3} transparent opacity={0.95} />
+        {Array.from({ length: bits }, (_, i) => {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          const k = clamp(split * 1.5 - i * 0.04, 0, 1);
+          const x = lerp(0, -1.05 + col * 0.7, k);
+          const y = lerp(0, 0.05 + row * 0.45, k) + 0.16;
+          const z = lerp(0, 0.2 + row * 0.3, k);
+          return <Instance key={i} position={[x, y, z]} scale={Math.max(0.001, label)} />;
+        })}
+      </Instances>
     </group>
   );
 };
@@ -392,10 +466,10 @@ const StackTower: React.FC = () => {
   const echo = t("stack.echo");
   if (build <= 0.001 && echo <= 0.001) return null;
   const plates = [
-    { color: PALETTE.stackCable, w: 3.4 },
-    { color: PALETTE.stackIP, w: 3.0 },
-    { color: PALETTE.stackTCP, w: 2.6 },
-    { color: PALETTE.stackApp, w: 2.2 },
+    { color: PALETTE.stackCable, w: 3.4, metalness: 0.7, roughness: 0.35 },
+    { color: PALETTE.stackIP, w: 3.0, metalness: 0.35, roughness: 0.3 },
+    { color: PALETTE.stackTCP, w: 2.6, metalness: 0.3, roughness: 0.3 },
+    { color: PALETTE.stackApp, w: 2.2, metalness: 0.45, roughness: 0.28 },
   ];
   return (
     <group position={[STACK.x, 0.22, STACK.z]}>
@@ -405,18 +479,18 @@ const StackTower: React.FC = () => {
         const y = 0.14 + i * 0.4 - (1 - settle) * 2.6;
         return (
           <group key={i} position={[0, y, 0]} scale={[0.75 + 0.25 * settle, settle * (1 + stamp * 0.04), 0.75 + 0.25 * settle]}>
-            <Toon color={p.color} outline={0.035} castShadow receiveShadow emissive={p.color} emissiveIntensity={0.1 + echo * 0.4}>
+            <Surface color={p.color} roughness={p.roughness} metalness={p.metalness} outline={0.03} emissive={p.color} emissiveIntensity={0.05 + echo * 0.45}>
               <boxGeometry args={[p.w, 0.32, p.w * 0.7]} />
-            </Toon>
-            <Toon color={PALETTE.table} outline={0} position={[0, 0, p.w * 0.35]} opacity={0.7}>
-              <boxGeometry args={[p.w * 0.5, 0.12, 0.02]} />
-            </Toon>
+            </Surface>
+            <Surface color="#05121f" roughness={0.2} metalness={0.3} outline={0} position={V(0, 0, p.w * 0.35)} opacity={0.85}>
+              <boxGeometry args={[p.w * 0.5, 0.11, 0.02]} />
+            </Surface>
           </group>
         );
       })}
-      <Toon color={PALETTE.gold} outline={0} position={[0, 1.85, 0]} scale={[0.5 + stamp * 1.5, 0.02, 0.5 + stamp * 1.5]} opacity={0.55 * stamp} emissive={PALETTE.gold} emissiveIntensity={0.9}>
+      <Surface color={PALETTE.gold} roughness={0.3} metalness={0.2} emissive={PALETTE.gold} emissiveIntensity={0.9} outline={0} position={V(0, 1.85, 0)} scale={[0.5 + stamp * 1.5, 0.02, 0.5 + stamp * 1.5]} opacity={0.55 * stamp}>
         <cylinderGeometry args={[1, 1, 1, 18]} />
-      </Toon>
+      </Surface>
     </group>
   );
 };
@@ -424,27 +498,24 @@ const StackTower: React.FC = () => {
 const Bench: React.FC = () => {
   const t = useTrack();
   const reorder = t("packet.reorder");
+  const frame = useCurrentFrame();
   if (reorder <= 0.001) return null;
   const order = [3, 1, 0, 2];
   return (
     <group position={[BENCH[0], 0.22, BENCH[2]]}>
-      <Toon color={PALETTE.serverDark} outline={0.035} castShadow receiveShadow>
+      <Surface env color={PALETTE.serverDark} roughness={0.3} metalness={0.75} roughnessMap={brushedMetal()} outline={0.03}>
         <boxGeometry args={[2.4, 0.2, 1.4]} />
-      </Toon>
-      {order.map((target, i) => {
-        const k = clamp(reorder * 3.2 - i * 0.5, 0, 1);
-        const from = -0.9 + i * 0.6;
-        const to = -0.9 + target * 0.6;
-        const x = lerp(from, to, EASE.inOut(k));
-        const hop = Math.sin(k * Math.PI) * 0.45;
-        return (
-          <group key={i} position={[x, 0.22 + hop, 0]}>
-            <Toon color={k > 0.95 ? PALETTE.packet : PALETTE.page} outline={0.03} emissive={k > 0.95 ? PALETTE.packet : PALETTE.nodeWindow} emissiveIntensity={0.35}>
-              <boxGeometry args={[0.36, 0.36, 0.36]} />
-            </Toon>
-          </group>
-        );
-      })}
+      </Surface>
+      <Instances limit={4} castShadow>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshStandardMaterial color={PALETTE.page} emissive={PALETTE.nodeWindow} emissiveIntensity={0.9} roughness={0.25} metalness={0.15} />
+        {order.map((target, i) => {
+          const k = clamp(reorder * 3.2 - i * 0.5, 0, 1);
+          const x = lerp(-0.9 + i * 0.6, -0.9 + target * 0.6, EASE.inOut(k));
+          const hop = Math.sin(k * Math.PI) * 0.45;
+          return <Instance key={i} position={[x, 0.22 + hop, 0]} scale={0.36} rotation={[0, k * 1.2 + frame * 0.004, 0]} />;
+        })}
+      </Instances>
     </group>
   );
 };
@@ -458,39 +529,41 @@ const Book: React.FC = () => {
   const lookup = t("dns.lookup");
   const frame = useCurrentFrame();
   if (flip <= 0.001 && explode <= 0.001) return null;
+  const cards = Array.from({ length: 7 }, (_, i) => {
+    const k = clamp(explode * 1.6 - i * 0.1, 0, 1);
+    const ang = (i / 7) * Math.PI * 2 + 0.4;
+    const rad = 1.0 + k * (2.0 + i * 0.14);
+    return {
+      pos: V(Math.cos(ang) * rad, 0.5 + k * (0.9 + Math.sin(i * 1.7) * 0.45) + Math.sin(frame / 22 + i) * 0.04 * k, Math.sin(ang) * rad * 0.7),
+      rot: [-0.1, -ang + 0.3, 0.06] as [number, number, number],
+      scale: Math.max(0.001, k),
+      lit: lookup > 0.5 && i === 3,
+    };
+  });
   return (
     <group position={[BOOK[0], 0.22, BOOK[2]]}>
-      <Toon color={PALETTE.bookDark} outline={0.035} castShadow receiveShadow position={[0, 0.12, 0]}>
+      <Surface color={PALETTE.bookDark} roughness={0.8} metalness={0} outline={0.03} position={V(0, 0.12, 0)}>
         <boxGeometry args={[2.3, 0.24, 1.7]} />
-      </Toon>
-      <Toon color={PALETTE.book} outline={0.03} position={[0, 0.27, 0]}>
+      </Surface>
+      <Surface color={PALETTE.book} roughness={0.7} metalness={0} map={pagePrint()} outline={0.025} position={V(0, 0.27, 0)}>
         <boxGeometry args={[2.16, 0.14, 1.56]} />
-      </Toon>
+      </Surface>
       <group position={[0.62, 0.36, 0]} rotation={[0, 0, -flip * 0.5]}>
-        <Toon color={PALETTE.card} outline={0.03} opacity={1 - explode * 0.6}>
+        <Surface color={PALETTE.card} roughness={0.65} metalness={0} map={pagePrint()} outline={0.025} opacity={1 - explode * 0.6}>
           <boxGeometry args={[0.86, 0.03, 1.4]} />
-        </Toon>
+        </Surface>
       </group>
-      {Array.from({ length: 7 }, (_, i) => {
-        const k = clamp(explode * 1.6 - i * 0.1, 0, 1);
-        const ang = (i / 7) * Math.PI * 2 + 0.4;
-        const rad = 1.0 + k * (2.0 + i * 0.14);
-        const x = Math.cos(ang) * rad;
-        const z = Math.sin(ang) * rad * 0.7;
-        const y = 0.5 + k * (0.9 + Math.sin(i * 1.7) * 0.45) + Math.sin(frame / 22 + i) * 0.04 * k;
-        const lit = lookup > 0.5 && i === 3;
-        return (
-          <group key={i} position={[x, y, z]} rotation={[0, -ang + 0.3, 0.06]}>
-            <Toon color={lit ? PALETTE.dns : PALETTE.card} outline={0.03} scale={Math.max(0.001, k)} emissive={lit ? PALETTE.dns : PALETTE.page} emissiveIntensity={lit ? 0.9 : 0.15}>
-              <boxGeometry args={[0.56, 0.03, 0.38]} />
-            </Toon>
-          </group>
-        );
-      })}
+      <Instances limit={cards.length} castShadow>
+        <boxGeometry args={[0.56, 0.03, 0.38]} />
+        <meshStandardMaterial color={PALETTE.card} map={pagePrint()} emissive={PALETTE.dns} emissiveIntensity={0.15} roughness={0.55} metalness={0.05} />
+        {cards.map((c, i) => (
+          <Instance key={i} position={c.pos} rotation={c.rot} scale={c.scale} />
+        ))}
+      </Instances>
       {lookup > 0.3 ? (
-        <Toon color={PALETTE.dns} outline={0} position={[0, 1.2 + lookup * 0.5, 0]} scale={[0.8 * lookup, 0.03, 0.8 * lookup]} opacity={0.7 * lookup} emissive={PALETTE.dns} emissiveIntensity={1}>
+        <Surface color={PALETTE.dns} roughness={0.25} metalness={0.1} emissive={PALETTE.dns} emissiveIntensity={0.8} outline={0} position={V(0, 1.2 + lookup * 0.5, 0)} scale={[0.8 * lookup, 0.03, 0.8 * lookup]} opacity={0.75 * lookup}>
           <torusGeometry args={[1, 0.06, 8, 26]} />
-        </Toon>
+        </Surface>
       ) : null}
     </group>
   );
@@ -516,27 +589,21 @@ const WebPages: React.FC = () => {
         const y = 1.3 * k - 0.15;
         return (
           <group key={i} position={[p.x, y, p.z]} rotation={[0, p.rot, 0]}>
-            <Toon color={PALETTE.page} outline={0.035} castShadow receiveShadow>
+            <Surface color={PALETTE.page} roughness={0.4} metalness={0.05} map={pagePrint()} outline={0.03}>
               <boxGeometry args={[1.8, 2.4, 0.09]} />
-            </Toon>
-            <Toon color={PALETTE.pageEdge} outline={0} position={[0, 0.82, 0.06]}>
-              <boxGeometry args={[1.3, 0.16, 0.02]} />
-            </Toon>
-            {[0.4, 0.15, -0.1, -0.35].map((yy, j) => (
-              <Toon key={j} color={PALETTE.pageEdge} outline={0} position={[-0.12, yy, 0.06]}>
-                <boxGeometry args={[1.0 - j * 0.1, 0.08, 0.02]} />
-              </Toon>
-            ))}
-            <Toon
-              color={PALETTE.info}
-              outline={0}
-              position={[0, -0.72, 0.06]}
+            </Surface>
+            <Surface
+              color="#0d2740"
+              roughness={0.2}
+              metalness={0.2}
               emissive={PALETTE.link}
-              emissiveIntensity={0.3 + highlight * (i === 1 ? 0.9 : 0.3)}
+              emissiveIntensity={0.6 + highlight * (i === 1 ? 1.6 : 0.5)}
+              outline={0}
+              position={V(0, -0.72, 0.06)}
               scale={[1 + (i === 1 ? click * 0.08 : 0), 1, 1]}
             >
               <boxGeometry args={[0.85, 0.12, 0.02]} />
-            </Toon>
+            </Surface>
           </group>
         );
       })}
@@ -546,18 +613,10 @@ const WebPages: React.FC = () => {
         const dz = b.z - a.z;
         const len = Math.hypot(dx, dz);
         return (
-          <Toon
-            key={`l${i}`}
-            color={PALETTE.link}
-            outline={0}
-            opacity={0.4 + highlight * 0.6}
-            position={[(a.x + b.x) / 2, 1.05, (a.z + b.z) / 2]}
-            rotation={[0, flatRot(dx, dz), 0]}
-            emissive={PALETTE.link}
-            emissiveIntensity={0.45 + highlight * 0.5}
-          >
-            <boxGeometry args={[len, 0.07, 0.07]} />
-          </Toon>
+          <mesh key={`l${i}`} position={[(a.x + b.x) / 2, 1.05, (a.z + b.z) / 2]} rotation={[0, flatRot(dx, dz), 0]} castShadow={false}>
+            <boxGeometry args={[len, 0.06, 0.06]} />
+            <meshStandardMaterial color={PALETTE.link} emissive={PALETTE.link} emissiveIntensity={0.7 + highlight * 1.0} roughness={0.3} transparent opacity={0.55 + highlight * 0.45} />
+          </mesh>
         );
       })}
     </group>
@@ -571,21 +630,13 @@ const Cursor: React.FC = () => {
   const k = EASE.out(clamp(click * 1.4, 0, 1));
   return (
     <group position={[PAGES.x + lerp(1.5, 0.25, k), 0.22 + lerp(1.9, 0.75, k), PAGES.z + 1.05]}>
-      <Toon color={PALETTE.text} outline={0.03} rotation={[Math.PI / 2, 0.4, 0]} scale={[0.26, 0.42, 0.26]}>
+      <Surface color={PALETTE.text} roughness={0.3} metalness={0.1} emissive={PALETTE.text} emissiveIntensity={0.6} outline={0.03} rotation={[Math.PI / 2, 0.4, 0]} scale={[0.26, 0.42, 0.26]}>
         <coneGeometry args={[1, 1, 4]} />
-      </Toon>
+      </Surface>
       {click > 0.9 ? (
-        <Toon
-          color={PALETTE.gold}
-          outline={0}
-          position={[0, -0.12, 0]}
-          scale={[0.9 * (click - 0.9) * 10, 0.02, 0.9 * (click - 0.9) * 10]}
-          opacity={0.8 * (1 - (click - 0.9) * 6)}
-          emissive={PALETTE.gold}
-          emissiveIntensity={1}
-        >
+        <Surface color={PALETTE.gold} roughness={0.3} metalness={0.1} emissive={PALETTE.gold} emissiveIntensity={2} outline={0} position={V(0, -0.12, 0)} scale={[0.9 * (click - 0.9) * 10, 0.02, 0.9 * (click - 0.9) * 10]} opacity={0.8 * (1 - (click - 0.9) * 6)}>
           <torusGeometry args={[1, 0.05, 8, 20]} />
-        </Toon>
+        </Surface>
       ) : null}
     </group>
   );
@@ -593,42 +644,55 @@ const Cursor: React.FC = () => {
 
 /* ------------------------------------------------------------------ cabo ---- */
 
+const CABLE_POINTS: [number, number, number][] = (() => {
+  const pts: [number, number, number][] = [];
+  for (let i = 0; i <= 12; i++) {
+    const f = i / 12;
+    pts.push([lerp(-6.4, 6.2, f), 0.06, -1.6 + Math.sin(f * 7.5) * 0.7]);
+  }
+  return pts;
+})();
+
 const Cable: React.FC = () => {
   const t = useTrack();
   const grow = t("cable.grow");
   const glow = t("cable.glow");
   const frame = useCurrentFrame();
-  const segs = 30;
-  const from = -6.4;
-  const to = 6.2;
-  const zAt = (f: number) => -1.6 + Math.sin(f * 2.4) * 0.7;
+  const geo = useMemo(() => tubeAlong(CABLE_POINTS, 0.085, 180, 8), []);
+  const curve = useMemo(() => curveAlong(CABLE_POINTS), []);
+  const total = geo.index ? geo.index.count : 0;
+  // crescimento do cabo pelo drawRange (os índices do tube seguem a curva)
+  if (geo.index) geo.setDrawRange(0, Math.floor(total * clamp(grow, 0.001, 1)));
+  const repeating = 1 + Math.floor(grow * 5);
+  const dot =
+    grow > 0.02
+      ? curve.getPointAt(clamp(((frame / 90) % 1) * grow, 0, 1))
+      : null;
   return (
     <group>
-      {Array.from({ length: segs }, (_, i) => {
-        const shown = clamp(grow * segs - i, 0, 1);
-        if (shown <= 0.001) return null;
-        const x0 = lerp(from, to, i / segs);
-        const x1 = lerp(from, to, (i + 1) / segs);
-        const z0 = zAt(i / segs);
-        const z1 = zAt((i + 1) / segs);
-        const dx = x1 - x0;
-        const dz = z1 - z0;
-        const len = Math.hypot(dx, dz) * shown;
-        const pulseHere = 0.5 + 0.5 * pulse(frame, 34, i * 6);
-        return (
-          <group key={i} position={[(x0 + x1) / 2, 0.06, (z0 + z1) / 2]} rotation={[0, flatRot(dx, dz), 0]}>
-            <Toon color={PALETTE.cable} outline={0.02} scale={[shown, 1, 1]} emissive={PALETTE.cableDark} emissiveIntensity={0.2 + glow * (0.4 + pulseHere * 0.6)}>
-              <boxGeometry args={[len, 0.17, 0.17]} />
-            </Toon>
-            {i % 6 === 2 ? (
-              <Toon color={PALETTE.packet} outline={0.02} position={[0, 0.2, 0]} emissive={PALETTE.packet} emissiveIntensity={0.35 + glow * pulseHere}>
-                <boxGeometry args={[0.3, 0.2, 0.3]} />
-              </Toon>
-            ) : null}
-          </group>
-        );
-      })}
-      {grow > 0.6 ? <Packet route={ROUTES.toGize} t={clamp((grow - 0.6) / 0.4, 0, 1)} size={0.26} hot={1} /> : null}
+      <mesh geometry={geo} castShadow receiveShadow>
+        <meshStandardMaterial
+          color={PALETTE.cable}
+          metalness={0.75}
+          roughness={0.32}
+          emissive={PALETTE.cable}
+          emissiveIntensity={0.35 + glow * 1.5}
+          roughnessMap={brushedMetal()}
+        />
+      </mesh>
+      {/* repetidores: um único draw call para todos */}
+      <Instances limit={CABLE_POINTS.length} castShadow>
+        <boxGeometry args={[0.3, 0.2, 0.3]} />
+        <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.2 + glow * 1.6} roughness={0.3} metalness={0.2} />
+        {CABLE_POINTS.slice(0, repeating).map((p, i) => (
+          <Instance key={i} position={[p[0], p[1] + 0.16, p[2]]} rotation={[0, i * 0.4, 0]} />
+        ))}
+      </Instances>
+      {dot ? (
+        <Surface color={PALETTE.packet} roughness={0.2} metalness={0.1} emissive={PALETTE.packet} emissiveIntensity={2.2} outline={0.02} position={[dot.x, dot.y + 0.1, dot.z]}>
+          <boxGeometry args={[0.24, 0.24, 0.24]} />
+        </Surface>
+      ) : null}
     </group>
   );
 };
@@ -639,18 +703,19 @@ const Ship: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <group position={[lerp(-4.2, 4.6, clamp(move, 0, 1)), SHIP[1] + Math.sin(frame / 18) * 0.06, SHIP[2]]}>
-      <Toon color={PALETTE.ship} outline={0.035} castShadow>
+      <Surface env color={PALETTE.ship} roughness={0.45} metalness={0.15} outline={0.03}>
         <boxGeometry args={[1.5, 0.34, 0.68]} />
-      </Toon>
-      <Toon color={PALETTE.shipDark} outline={0.03} position={[0.3, 0.28, 0]}>
+      </Surface>
+      <Surface env color={PALETTE.shipDark} roughness={0.35} metalness={0.4} outline={0.025} position={V(0.3, 0.28, 0)}>
         <boxGeometry args={[0.55, 0.34, 0.55]} />
-      </Toon>
-      <Toon color={PALETTE.text} outline={0.03} position={[-0.35, 0.3, 0]}>
-        <cylinderGeometry args={[0.08, 0.08, 0.44, 6]} />
-      </Toon>
-      <Toon color={PALETTE.foam} outline={0} position={[-1.2, -0.12, 0]} scale={[1.4, 0.02, 0.7]} opacity={0.5}>
-        <boxGeometry args={[0.9, 0.06, 0.7]} />
-      </Toon>
+      </Surface>
+      <Surface color={PALETTE.text} roughness={0.3} metalness={0.8} roughnessMap={brushedMetal()} outline={0.02} position={V(-0.35, 0.3, 0)}>
+        <cylinderGeometry args={[0.07, 0.07, 0.44, 6]} />
+      </Surface>
+      <mesh position={[-1.2, -0.12, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow={false}>
+        <planeGeometry args={[1.1, 0.7]} />
+        <meshBasicMaterial color={PALETTE.foam} transparent opacity={0.35} depthWrite={false} />
+      </mesh>
     </group>
   );
 };
@@ -663,31 +728,33 @@ const Wifi: React.FC = () => {
   const frame = useCurrentFrame();
   if (waves <= 0.001) return null;
   return (
-    <group position={[ANTENNA[0], 0.22, ANTENNA[2]]}>
-      <Toon color={PALETTE.serverDark} outline={0.035} position={[0, 0.8, 0]}>
-        <cylinderGeometry args={[0.13, 0.2, 1.6, 8]} />
-      </Toon>
-      <Toon color={PALETTE.router} outline={0.03} position={[0, 1.68, 0]}>
+    <group position={V(ANTENNA[0], 0.22, ANTENNA[2])}>
+      <Surface env color={PALETTE.serverDark} roughness={0.3} metalness={0.8} roughnessMap={brushedMetal()} outline={0.03} position={V(0, 0.8, 0)}>
+        <cylinderGeometry args={[0.12, 0.2, 1.6, 8]} />
+      </Surface>
+      <Surface color={PALETTE.router} roughness={0.25} metalness={0.3} outline={0.028} position={V(0, 1.68, 0)}>
         <boxGeometry args={[0.34, 0.34, 0.18]} />
-      </Toon>
+      </Surface>
       {[0, 1, 2].map((i) => {
         const k = (((waves * 1.6 + i * 0.33) % 1) + 1) % 1;
         const r = 0.7 + k * 2.9;
-        const op = (1 - k) * 0.85 * waves;
+        const op = (1 - k) * 0.8 * waves;
         return (
           <group key={i} position={[0, 1.78, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <Toon color={PALETTE.packet} outline={0} opacity={op} emissive={PALETTE.packet} emissiveIntensity={0.9}>
-              <torusGeometry args={[r, 0.03, 6, 26, Math.PI * 1.3]} />
-            </Toon>
-            <Toon color={PALETTE.packet} outline={0} opacity={op * 0.8} rotation={[0, Math.PI, 0]} emissive={PALETTE.packet} emissiveIntensity={0.9}>
-              <torusGeometry args={[r, 0.03, 6, 26, Math.PI * 1.3]} />
-            </Toon>
+            <mesh>
+              <torusGeometry args={[r, 0.028, 6, 28, Math.PI * 1.3]} />
+              <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.2} transparent opacity={op} depthWrite={false} />
+            </mesh>
+            <mesh rotation={[0, Math.PI, 0]}>
+              <torusGeometry args={[r, 0.028, 6, 28, Math.PI * 1.3]} />
+              <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.2} transparent opacity={op * 0.8} depthWrite={false} />
+            </mesh>
           </group>
         );
       })}
-      <Toon color={PALETTE.teal} outline={0} position={[0, 1.86, 0]} scale={0.9 + pulse(frame, 26) * 0.3} emissive={PALETTE.teal} emissiveIntensity={1}>
-        <sphereGeometry args={[0.09, 8, 6]} />
-      </Toon>
+      <Surface color={PALETTE.teal} roughness={0.25} metalness={0.1} emissive={PALETTE.teal} emissiveIntensity={1.4} outline={0} position={V(0, 1.86, 0)} scale={0.9 + pulse(frame, 26) * 0.3}>
+        <sphereGeometry args={[0.09, 10, 8]} />
+      </Surface>
     </group>
   );
 };
@@ -697,19 +764,19 @@ const Phone: React.FC = () => {
   const float = Math.sin(frame / 24) * 0.04;
   return (
     <group position={[PHONE[0], PHONE[1] + float, PHONE[2]]} rotation={[0, 0.5, 0]}>
-      <Toon color={PALETTE.nodeDark} outline={0.035} castShadow>
+      <Surface env color={PALETTE.nodeDark} roughness={0.28} metalness={0.65} outline={0.03}>
         <boxGeometry args={[0.78, 1.36, 0.1]} />
-      </Toon>
-      <Toon color={PALETTE.nodeWindow} outline={0} position={[0, 0.02, 0.07]} emissive={PALETTE.nodeWindow} emissiveIntensity={0.55}>
+      </Surface>
+      <Surface color="#0a1a2b" roughness={0.08} metalness={0.2} clearcoat={1} clearcoatRoughness={0.05} emissive={PALETTE.nodeWindow} emissiveIntensity={0.65} outline={0} position={V(0, 0.02, 0.07)}>
         <boxGeometry args={[0.66, 1.2, 0.02]} />
-      </Toon>
-      <Toon color={PALETTE.packet} outline={0} position={[0, 0.26, 0.09]} emissive={PALETTE.packet} emissiveIntensity={0.85}>
+      </Surface>
+      <Surface color={PALETTE.packet} roughness={0.25} metalness={0.1} emissive={PALETTE.packet} emissiveIntensity={1.2} outline={0} position={V(0, 0.26, 0.09)}>
         <boxGeometry args={[0.24, 0.24, 0.01]} />
-      </Toon>
+      </Surface>
       {[0, 1, 2].map((i) => (
-        <Toon key={i} color={PALETTE.pageEdge} outline={0} position={[0, -0.05 - i * 0.2, 0.09]}>
+        <Surface key={i} color={PALETTE.pageEdge} roughness={0.4} metalness={0.1} emissive={PALETTE.pageEdge} emissiveIntensity={0.2} outline={0} position={V(0, -0.05 - i * 0.2, 0.09)}>
           <boxGeometry args={[0.48, 0.08, 0.01]} />
-        </Toon>
+        </Surface>
       ))}
     </group>
   );
@@ -726,16 +793,16 @@ const Center: React.FC = () => {
   const shake = vanish * Math.sin(frame * 2.4) * 0.04;
   return (
     <group position={[0, 0.22, 0]}>
-      <Toon color={PALETTE.negative} outline={0.035} position={[shake, 0.4 + vanish * 0.25, 0]} scale={[k, k * 0.9, k]} emissive={PALETTE.negative} emissiveIntensity={0.55 + pulse(frame, 20) * 0.4} castShadow>
-        <cylinderGeometry args={[0.8, 0.9, 0.44, 12]} />
-      </Toon>
-      <Toon color={PALETTE.warning} outline={0} position={[shake, 0.68 + vanish * 0.25, 0]} scale={[k * 0.85, k * 0.06, k * 0.85]} opacity={0.9 * k} emissive={PALETTE.warning} emissiveIntensity={1}>
+      <Surface color={PALETTE.negative} roughness={0.3} metalness={0.2} emissive={PALETTE.negative} emissiveIntensity={0.6 + pulse(frame, 20) * 0.6} outline={0.03} position={V(shake, 0.4 + vanish * 0.25, 0)} scale={[k, k * 0.9, k]}>
+        <cylinderGeometry args={[0.8, 0.9, 0.44, 14]} />
+      </Surface>
+      <Surface color={PALETTE.warning} roughness={0.25} metalness={0.1} emissive={PALETTE.warning} emissiveIntensity={1.4} outline={0} position={V(shake, 0.68 + vanish * 0.25, 0)} scale={[k * 0.85, k * 0.06, k * 0.85]} opacity={0.95 * k}>
         <cylinderGeometry args={[1, 1, 1, 16]} />
-      </Toon>
+      </Surface>
       {vanish > 0.01 ? (
-        <Toon color={PALETTE.warning} outline={0} position={[0, 0.08, 0]} scale={[0.6 + vanish * 4, 0.02, 0.6 + vanish * 4]} opacity={Math.max(0, 0.7 - vanish * 0.7)} emissive={PALETTE.warning} emissiveIntensity={0.9}>
+        <Surface color={PALETTE.warning} roughness={0.3} metalness={0.1} emissive={PALETTE.warning} emissiveIntensity={1.3} outline={0} position={V(0, 0.08, 0)} scale={[0.6 + vanish * 4, 0.02, 0.6 + vanish * 4]} opacity={Math.max(0, 0.7 - vanish * 0.7)}>
           <torusGeometry args={[1, 0.04, 6, 28]} />
-        </Toon>
+        </Surface>
       ) : null}
     </group>
   );
@@ -747,36 +814,29 @@ const Globe: React.FC = () => {
   const t = useTrack();
   const glow = t("final.glow");
   const frame = useCurrentFrame();
-  const spin = frame / 260;
-  const patches = [
-    { lat: 0.4, lon: 0.2, size: 1.15 },
-    { lat: 0.15, lon: 2.1, size: 0.8 },
-    { lat: -0.35, lon: 3.6, size: 1.0 },
-    { lat: 0.6, lon: 4.7, size: 0.72 },
-    { lat: -0.05, lon: 5.4, size: 0.95 },
-  ];
+  const geo = useMemo(() => globeGeometry(GLOBE.radius, 3, 3), []);
   return (
-    <group position={[0, GLOBE.y, 0]} rotation={[0, spin, 0]}>
-      <Toon color={PALETTE.globe} outline={0.02} emissive={PALETTE.globe} emissiveIntensity={0.15 + glow * 0.35} castShadow>
-        <icosahedronGeometry args={[GLOBE.radius, 1]} />
-      </Toon>
-      {patches.map((p, i) => {
-        const r = GLOBE.radius + 0.04;
-        const x = Math.cos(p.lat) * Math.cos(p.lon) * r;
-        const y = Math.sin(p.lat) * r;
-        const z = Math.cos(p.lat) * Math.sin(p.lon) * r;
-        return (
-          <group key={i} position={[x, y, z]} rotation={[0, -p.lon + Math.PI / 2, 0]}>
-            <Toon color={PALETTE.globeLand} outline={0.02} scale={[1, 1, 0.32]} emissive={PALETTE.teal} emissiveIntensity={0.12 + glow * 0.3}>
-              <icosahedronGeometry args={[p.size, 0]} />
-            </Toon>
-          </group>
-        );
-      })}
+    <group position={[0, GLOBE.y, 0]} rotation={[0, frame / 260, 0]}>
+      <mesh geometry={geo} castShadow receiveShadow>
+        <meshStandardMaterial
+          vertexColors
+          color="#ffffff"
+          roughness={0.75}
+          metalness={0}
+          envMapIntensity={0.5}
+          flatShading
+          emissive={PALETTE.teal}
+          emissiveIntensity={0.12 + glow * 0.5}
+        />
+      </mesh>
+      <mesh geometry={geo} scale={1.02} castShadow={false} receiveShadow={false}>
+        <meshBasicMaterial color={PALETTE.outline} side={THREE.BackSide} />
+      </mesh>
       {[0.5, 1.1].map((tilt, i) => (
-        <Toon key={i} color={PALETTE.packet} outline={0} rotation={[Math.PI / 2 + tilt, 0, tilt * 0.6]} opacity={0.35 + glow * 0.45} emissive={PALETTE.packet} emissiveIntensity={0.6 + glow * 0.4}>
-          <torusGeometry args={[GLOBE.radius * 1.3, 0.025, 6, 48]} />
-        </Toon>
+        <mesh key={i} rotation={[Math.PI / 2 + tilt, 0, tilt * 0.6]} castShadow={false}>
+          <torusGeometry args={[GLOBE.radius * 1.3, 0.022, 6, 48]} />
+          <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.4 + glow * 1.6} transparent opacity={0.45 + glow * 0.45} depthWrite={false} />
+        </mesh>
       ))}
     </group>
   );
@@ -794,24 +854,22 @@ const Recap: React.FC = () => {
     { key: "recap.web", color: PALETTE.link, x: 3.3, y: 0.9, z: 2.0 },
   ];
   const frame = useCurrentFrame();
+  const shown = items.map((it) => ({ ...it, k: t(it.key) })).filter((it) => it.k > 0.001);
+  if (shown.length === 0) return null;
   return (
-    <>
-      {items.map((it) => {
-        const k = t(it.key);
-        if (k <= 0.001) return null;
-        const bob = Math.sin(frame / 18 + it.x) * 0.05;
-        return (
-          <group key={it.key} position={[it.x, it.y + bob, it.z]}>
-            <Toon color={it.color} outline={0.035} scale={k * 0.7} emissive={it.color} emissiveIntensity={0.4 + k * 0.4} castShadow>
-              <boxGeometry args={[1, 1, 1]} />
-            </Toon>
-            <Toon color={it.color} outline={0} position={[0, 0.55, 0]} scale={[k * 0.6, k * 0.025, k * 0.6]} opacity={0.5 * k} emissive={it.color} emissiveIntensity={0.8}>
-              <torusGeometry args={[1, 0.06, 6, 20]} />
-            </Toon>
-          </group>
-        );
-      })}
-    </>
+    <Instances limit={items.length} castShadow>
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial color={PALETTE.packet} emissive={PALETTE.packet} emissiveIntensity={1.0} roughness={0.25} metalness={0.15} />
+      {shown.map((it) => (
+        <Instance
+          key={it.key}
+          color={it.color}
+          position={[it.x, it.y + Math.sin(frame / 18 + it.x) * 0.05, it.z]}
+          scale={it.k * 0.7}
+          rotation={[0, frame * 0.01, 0]}
+        />
+      ))}
+    </Instances>
   );
 };
 
@@ -823,6 +881,7 @@ export const World: React.FC = () => {
   return (
     <group>
       <Board />
+      <Motes />
       {has("nodes") ? <Nodes /> : null}
       {has("wires") ? <Wires /> : null}
       {has("islands") ? <Islands /> : null}

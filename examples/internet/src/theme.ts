@@ -18,9 +18,9 @@ export const PALETTE = {
   grid: "#2f6f9f",
   table: "#0a1a2b",
   // Continentes
-  land: "#8fbf9a",
-  landLight: "#b2d8b8",
-  landDark: "#5d8a6c",
+  land: "#7cb489",
+  landLight: "#a3d0ac",
+  landDark: "#47705a",
   landEdge: "#cfe6cf",
   // Nós, prédios, servidores
   node: "#c9d6e3",
@@ -73,12 +73,15 @@ export const METAL = { roughness: 0.45, metalness: 0.5, flatShading: true } as c
 /** Degraus do cel shading (gradientMap das MeshToonMaterial). */
 export const TOON_STEPS = [0.28, 0.58, 0.82, 1] as const;
 
+// Calibrado para PBR + ACES: com environment map e tone mapping, a luz somada antiga
+// (2,8 de chave + 0,8 de hemisfério) estourava os brancos e achatava os materiais. Agora a
+// chave marca a direção, o hemisfério só abre as sombras e o env faz o resto do trabalho.
 export const LIGHTING = {
-  ambient: 0.42,
-  hemisphere: { sky: "#d8ecff", ground: "#12283f", intensity: 0.8 },
-  key: { position: [9, 10, 7] as [number, number, number], intensity: 2.8, color: "#f2f8ff" },
-  fill: { position: [-10, 6, 9] as [number, number, number], intensity: 0.55, color: "#8fc4ff" },
-  rim: { position: [-2, 5, -12] as [number, number, number], intensity: 0.9, color: "#ffd9a8" },
+  ambient: 0.16,
+  hemisphere: { sky: "#cfe4ff", ground: "#0e2233", intensity: 0.5 },
+  key: { position: [9, 10, 7] as [number, number, number], intensity: 1.95, color: "#f6faff" },
+  fill: { position: [-10, 6, 9] as [number, number, number], intensity: 0.32, color: "#8fc4ff" },
+  rim: { position: [-2, 5, -12] as [number, number, number], intensity: 0.6, color: "#ffd9a8" },
   shadowMapSize: 2048,
 } as const;
 
