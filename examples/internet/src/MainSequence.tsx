@@ -40,7 +40,7 @@ export const MainSequence: React.FC = () => {
         <StudioEnvironment />
         <Lighting />
         <World />
-        {/*<Effects />*/}
+        <Effects />
       </ThreeCanvas>
       {scenes.map((sc) => (
         <Sequence key={sc.id} name={sc.id} from={sc.startFrame} durationInFrames={sc.durationInFrames}>

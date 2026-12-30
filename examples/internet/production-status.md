@@ -1,51 +1,54 @@
-# Internet — status de produção (Fase 2)
+# Internet — status de produção (Fase 2, revisão técnica)
 
-Short vertical 1080×1920 · 30 fps · 2700 frames (90,0 s) · diorama 3D cel shading low-poly ·
-voz neural pt-BR da plataforma · legendas por palavra · badges · SFX sintetizados.
+Short vertical 1080×1920 · 30 fps · 2700 frames (90,0 s) · diorama 3D · voz neural pt-BR ·
+legendas por palavra · badges · SFX · trilha = **"audio 2.mp3" do Google Drive**.
 
 ## Fase 1 (aprovada)
 
-`roteiro.md` (12 planos de 7,5 s, 199 palavras ≈ 133 ppm) + `scene-plan.ts` (contrato validado:
-12 cenas × 225 frames, cortes de 225 em 225, balões de integridade rodando no import).
+`roteiro.md` (12 planos, 199 palavras ≈ 133 ppm) + `scene-plan.ts` (contrato validado:
+12 cenas, balões de integridade rodando no import).
 
-## Fase 2 — o que está feito
+## As 8 etapas pedidas — onde cada uma vive
 
-| Item | Estado |
-| --- | --- |
-| Projeto `examples/internet` (motor das pirâmides) | ✅ câmera em spline, `Toon` (cel shading + inverted hull), legendas, badges, `Soundtrack` com ducking |
-| `src/data/scenes.ts` | ✅ 12 cenas, câmera com 3-4 chaves por cena, trilhas de animação locais, badges, palavras de destaque, cues de SFX |
-| `src/components/World.tsx` | ✅ mapa-mesa (continentes, 9 nós, 12 fios, pacotes, roteador), torre TCP/IP, bancada de remontagem, agenda HOSTS.TXT/DNS, páginas da web + cursor, cabo submarino + navio, wi-fi, botão central, globo final |
-| `src/utils/world.ts` | ✅ layout único (nós, rotas, heróis) compartilhado por câmera, rótulos e objetos |
-| Trilha | ✅ **"audio 2.mp3" do Google Drive** (108,5 s, 44,1 kHz estéreo) → `public/audio/music.wav` (90 s, fade 0,6/2,4 s) via `scripts/prepare_bed.py` |
-| Mixagem | ✅ bed 0,55 · ducking 0,20 (ataque 6 frames, soltura 30) + SFX 0,8 · máster `scripts/master.py` (−14 LUFS / −1,5 dBTP, testado: −14,23 LUFS e pico −1,50) |
-| Narração | ✅ 10 de 12 falas geradas com a voz escolhida (`voice/s1…s10.mp3`), aparadas e normalizadas a −17 dBFS RMS por `scripts/prepare_vo_neural.py`; tempos por palavra estimados por sílabas + pontuação |
-| SFX | ✅ `scripts/sfx.py` (28 sons) |
-| Revisão visual | ✅ 9 stills em `revisao-fase2.png`; correções aplicadas (objetos-herói maiores e centrados, câmera mais alta no mapa, pacotes e fios no tamanho certo, véu das legendas mais denso, globo menor, badge final antes do cartão de fecho) |
-| Timeline | ✅ 2700 frames exatos: cenas de 275/210/198/215/214/242/271/235/174/201/219/246 frames, respiro de 1,19 s entre falas |
+| # | Etapa | Implementação | Arquivo |
+| --- | --- | --- | --- |
+| 1 | Geometria procedural | value noise 2D + fbm com PRNG semeado; continentes = plano subdividido deslocado com máscara de costa; cabo e fios = `TubeGeometry` sobre Catmull-Rom; globo = icosaedro deslocado com cor por vértice; partículas/objetos espalhados por `scatter` | `src/utils/procedural.ts` |
+| 2 | PBR materials | `MeshStandardMaterial`/`MeshPhysicalMaterial` no lugar do toon (roughness, metalness, emissive, envMap opt-in, `flatShading` mantido); environment equirretangular procedural pré-filtrado com PMREM; tone mapping ACES | `Surface.tsx`, `studio.ts`, `StudioEnvironment.tsx` |
+| 3 | GPU instancing | `Instances`/`Instance` do drei: grade do tabuleiro, 140 partículas, pacotes + halos, fichas do DNS, cercas das ilhas, repetidores do cabo, ícones do recap | `World.tsx` |
+| 4 | Texturas procedurais | canvas 2D: placa de circuito (mapa emissivo do oceano), manchas de água (roughnessMap), metal escovado, página impressa, sprite de ponto; todas memoizadas | `src/utils/textures.ts` |
+| 5 | Shadow mapping | luz-chave com volume ortho ±9 que segue o alvo da câmera por frame, shadow map 1536², `PCFShadowMap`, bias/normalBias calibrados para placas finas | `Lighting.tsx` |
+| 6 | Depth of field | `EffectComposer` próprio (biblioteca `postprocessing` pura, sem wrapper) com `DepthOfFieldEffect` focado no alvo da câmera; `focusRange` 5,2 unidades, bokeh 2,0, resolução 0,25 | `Effects.tsx` |
+| 7 | Scroll animation | offsets das texturas de oceano/água rolando por frame, deriva senoidal das partículas e parallax do fundo 2D; a câmera já desliza por spline | `textures.ts` (`scrollTexture`), `World.tsx`, `Background.tsx` |
+| 8 | Emissive materials | janelas, telas (celular/roteador), pacotes, cabo, anéis do globo, ícones do recap e textos de camada com emissivo + bloom (limiar 0,90) | `World.tsx`, `Effects.tsx` |
 
-## Pendente (bloqueio técnico)
+## Áudio
 
-- **Falas 11 e 12**: a geração de voz tem limite de 10 clipes por turno. `voice/s11.mp3` e
-  `voice/s12.mp3` são placeholders **silenciosos** (6,10 s e 6,50 s) só para fechar a
-  timeline e validar stills. Basta um novo turno para gerá-las.
-- **Render final**: `--frames` por vez não fecha 2700 frames dentro do tempo de uma chamada
-  (~1,5 s/frame ⇒ ~70 min). Rodar em processo de fundo.
-- **Máster + entrega**: `scripts/master.py` e cópia para `preview/internet.mp4`.
+- **Trilha**: `audio 2.mp3` do Drive (108,5 s, 44,1 kHz, estéreo) → `public/audio/music.wav`
+  (90 s, fade 0,6/2,4 s) por `scripts/prepare_bed.py`. Números do mix medidos no arquivo:
+  bed 0,55 · ducking 0,20 · ataque 6 frames · soltura 30 frames.
+- **Narração**: 12 falas da voz escolhida na audição (`voice/s1…s12.mp3`), aparadas a −42 dB,
+  fade 12 ms, RMS normalizado a −17 dBFS (`scripts/prepare_vo_neural.py`). Duração total
+  narrada 77,5 s; respiro de 0,97 s entre falas (timeline fecha em 2700 frames).
+- **SFX**: 28 sons sintetizados (`scripts/sfx.py`), 0,8 de ganho.
+- **Máster**: `scripts/master.py` (ganho + limitador com lookahead) → −14 LUFS / −1,5 dBTP.
 
-## Comandos
+## Desempenho do render (chave para não errar a estimativa)
 
-```bash
-# áudio (depois de baixar 'audio 2.mp3' para google_drive/)
-python scripts/prepare_bed.py
-python scripts/prepare_vo_neural.py
-python scripts/sfx.py
+Máquina: 2 vCPU, 3 GB (software GL via `swangle`). Medições de 60 frames por variante:
 
-# render
-CHROMIUM_PATH=/tmp/chromium LD_LIBRARY_PATH=/tmp/al2023/lib \
-  npx remotion render src/index.ts Internet out/internet-raw.mp4 \
-  --codec=h264 --crf=18 --gl=swangle --concurrency=2 \
-  --browser-executable=/tmp/chromium --audio-codec=aac --audio-bitrate=320k
+| Configuração | s/frame | 2700 frames |
+| --- | --- | --- |
+| toon, sem pós-processamento, AA on | ~1,6 | ~72 min |
+| PBR + sombra + IBL em toda a cena, AA on | ~4,6 | ~3,5 h |
+| PBR + sombra + DOF + bloom, **AA off**, env só em metal | ~3,3 | ~2,5 h |
+| PBR + sombra, **AA off**, sem pós | ~1,9 | ~1,5 h |
 
-# máster e entrega
-python scripts/master.py out/internet-raw.mp4 ../../preview/internet.mp4
-```
+Decisões de custo que ficaram no código: `antialias: false` (MSAA é caríssimo em rasterização
+de software), environment só nos materiais de metal/vidro (`Surface env`), sombra 1536²,
+DOF em 0,25 de resolução. A profundidade de campo esconde o serrilhado do AA desligado.
+
+## Pendente
+
+- Render completo em andamento (`out/internet-raw.mp4`), depois `scripts/master.py` →
+  `preview/internet.mp4`.
+- Revisão de stills finais e folha de contato em `revisao-fase2.png`.
