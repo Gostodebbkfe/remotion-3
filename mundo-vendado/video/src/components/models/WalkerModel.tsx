@@ -50,6 +50,9 @@ export type WalkerModelProps = {
   otherRightGesture?: "cover" | "reach" | "listen" | "feel" | "mouth";
   otherRightAmount?: number;
   noBackpack?: boolean;
+  /** Optional episode-specific brown pack and grounded gait, without changing older renders. */
+  brownBackpack?: boolean;
+  groundedGait?: boolean;
   gestureAmount?: number;
   tense?: boolean;
   longBlondHair?: boolean;
@@ -169,6 +172,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   otherRightGesture,
   otherRightAmount = 0,
   noBackpack = true,
+  brownBackpack = false,
+  groundedGait = false,
   tense = false,
   longBlondHair = false,
   sitAmount = 0,
@@ -196,8 +201,8 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const skin = isA ? PALETTE.walkerASkin : PALETTE.walkerBSkin;
   const skinShade = isA ? "#dfa87f" : "#c4845a";
   const hair = longBlondHair ? "#d8ad4b" : isA ? PALETTE.walkerAHair : PALETTE.walkerBHair;
-  const pack = isA ? PALETTE.walkerAPack : PALETTE.walkerBPack;
-  const packAccent = isA ? "#f4a261" : "#f8c815";
+  const pack = brownBackpack ? "#79523a" : isA ? PALETTE.walkerAPack : PALETTE.walkerBPack;
+  const packAccent = brownBackpack ? "#986b49" : isA ? "#f4a261" : "#f8c815";
   const eyeIris = isA ? "#1e4b7a" : "#3b2417";
 
   const cur = clamp(curious, 0, 1);
@@ -208,9 +213,9 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const crouch = clamp(crouchAmount, 0, 1);
   const strideL = lerp(lerp(Math.sin(walkPhase) * 0.58 * amp, -1.35, sit), -.9, crouch);
   const strideR = lerp(lerp(-Math.sin(walkPhase) * 0.58 * amp, -1.35, sit), -.9, crouch);
-  const kneeL = lerp(lerp(Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit), 1.8, crouch);
-  const kneeR = lerp(lerp(Math.max(0, Math.cos(walkPhase)) * 0.52 * amp, 2.55, sit), 1.8, crouch);
-  const bob = Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
+  const kneeL = lerp(lerp((groundedGait ? Math.max(0, -Math.sin(walkPhase)) : Math.max(0, -Math.cos(walkPhase))) * 0.52 * amp, 2.55, sit), 1.8, crouch);
+  const kneeR = lerp(lerp((groundedGait ? Math.max(0, Math.sin(walkPhase)) : Math.max(0, Math.cos(walkPhase))) * 0.52 * amp, 2.55, sit), 1.8, crouch);
+  const bob = groundedGait ? -Math.min(.78-.37*Math.cos(strideL)-.36*Math.cos(strideL+kneeL)-.05, .78-.37*Math.cos(strideR)-.36*Math.cos(strideR+kneeR)-.05) : Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
   const breath = Math.sin(frame * 0.09) * 0.012 + yawn * .018;
   const torsoTwist = Math.sin(walkPhase) * 0.08 * amp;
   const torsoLean = lerp(0.06 * amp, -0.09, cur); // no gancho, inclina levemente para trás admirando a Lua!
@@ -270,7 +275,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
             {/* Tênis detalhado */}
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideL+kneeL)*crouch,0,0]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideL+kneeL)*(groundedGait?1:crouch),0,0]}>
               {/* Sola branca */}
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
@@ -319,7 +324,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
               <meshStandardMaterial color={pantsCuff} roughness={0.88} flatShading />
             </mesh>
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideR+kneeR)*crouch,0,0]}>
+            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[-(strideR+kneeR)*(groundedGait?1:crouch),0,0]}>
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
                 <meshStandardMaterial color="#f1f5f9" roughness={0.75} flatShading />
@@ -420,7 +425,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
           {/* Puxador do zíper */}
           <mesh position={[0, 0.39, 0.178]}>
             <boxGeometry args={[0.028, 0.045, 0.016]} />
-            <meshStandardMaterial color="#ffd166" roughness={0.4} flatShading />
+            <meshStandardMaterial color={brownBackpack ? "#8c7559" : "#ffd166"} roughness={0.4} flatShading />
           </mesh>
 
           {/* Bolsos frontais com aba */}
@@ -474,7 +479,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
           {!noBackpack && <>
           {/* ==================== MOCHILA DETALHADA ==================== */}
-          <group position={[0, 0.3, -0.23]}>
+          <group position={[0, 0.3, -0.23]} rotation={[brownBackpack ? Math.sin(walkPhase-.4)*amp*.09 : 0, 0, brownBackpack ? Math.sin(walkPhase-.5)*amp*.045 : 0]}>
             {/* Corpo principal */}
             <mesh castShadow receiveShadow>
               <boxGeometry args={[0.36, 0.4, 0.18]} />
@@ -491,7 +496,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={packAccent} roughness={0.86} flatShading />
             </mesh>
             {/* Fivelas / tiras de couro */}
-            {[-0.095, 0.095].map((sx, i) => (
+            {(brownBackpack ? [0] : [-0.095, 0.095]).map((sx, i) => (
               <group key={i} position={[sx, 0.06, -0.102]}>
                 <mesh>
                   <boxGeometry args={[0.036, 0.22, 0.022]} />
@@ -499,7 +504,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
                 </mesh>
                 <mesh position={[0, -0.03, -0.012]}>
                   <boxGeometry args={[0.044, 0.032, 0.018]} />
-                  <meshStandardMaterial color="#ffd166" roughness={0.4} flatShading />
+                  <meshStandardMaterial color={brownBackpack ? "#8c7559" : "#ffd166"} roughness={0.4} flatShading />
                 </mesh>
               </group>
             ))}
@@ -518,7 +523,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color="#f8fafc" roughness={0.6} flatShading />
             </mesh>
             {/* Patch bordado lunar */}
-            {isA ? (
+            {isA && !brownBackpack ? (
               <mesh position={[0, -0.06, -0.144]}>
                 <cylinderGeometry args={[0.042, 0.042, 0.01, 8]} />
                 <meshStandardMaterial color="#fff3b0" emissive="#ffd166" emissiveIntensity={0.2} roughness={0.7} flatShading />

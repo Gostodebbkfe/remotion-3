@@ -12,7 +12,7 @@ O usuário aprovou o estilo **low poly** e pediu que ele e as demais melhorias a
 
 Essas diretrizes valem para projetos futuros; não reescrever vídeos antigos sem solicitação.
 
-- Manter Téo sem mochila; dar atenção especial à qualidade da animação e às mãos articuladas, com quatro dedos e polegar, posição natural e contato convincente com objetos.
+- Quando Téo estiver com mochila por continuidade ou pedido do roteiro, ela é **marrom, sem carinha ou desenho de rosto**. Fora dessas situações, manter Téo sem mochila; dar atenção especial à qualidade da animação e às mãos articuladas, com quatro dedos e polegar, posição natural e contato convincente com objetos.
 
 - Para os próximos vídeos, exportar em 1080 × 1920 (vertical 9:16), a 24 quadros por segundo. Não alterar episódios anteriores apenas para mudar a resolução.
 - Para as próximas prévias de vídeos, renderizar 30 segundos sem áudio. Essa regra é apenas para prévias; os vídeos completos mantêm narração, diálogos e som quando previstos.
