@@ -23,13 +23,19 @@ function arcPos(a: V, b: V, h: number, t: number): V {
 const FRIDGE_TOP: V = [-2.3, 2.22, -0.7];
 const SOFA_TOP: V = [1.8, 0.64, 0.25];
 const ORBIT_END: V = [0.6, 1.6, 0];
+const LAUNCH: V = [-1.55, 3.2, -0.7]; // fim do pulinho: já alto com um impulso mínimo
 const HOVER: V = [0.9, 0.9, 0.9];
 const GROUND: V = [0.9, 0, 0.9];
-function jumpPos(line: number, p: number): {pos: V; fly: number; face: Face} {
+function jumpPos(line: number, p: number): {pos: V; fly: number; face: Face; crouch?: number} {
   const ramp = sm((p - 0.05) / 0.3);
   switch (line) {
-    case 0: return {pos: [FRIDGE_TOP[0], FRIDGE_TOP[1] + Math.abs(Math.sin(p * Math.PI * 2)) * 0.05, FRIDGE_TOP[2]], fly: 0, face: 'surprised'};
-    case 1: return {pos: arcPos(FRIDGE_TOP, SOFA_TOP, 1.5, p), fly: ramp, face: 'panic'};
+    case 0: {
+      // Agacha pega impulso (p<0.35), solta os pés e descobre que voou alto à toa (p>0.35)
+      if (p < 0.35) { const c = easeIO(p / 0.35); return {pos: [FRIDGE_TOP[0], FRIDGE_TOP[1] - 0.12 * c, FRIDGE_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
+      const q = (p - 0.35) / 0.65; const e = 1 - (1 - q) * (1 - q);
+      return {pos: [mix(FRIDGE_TOP[0], LAUNCH[0], e), mix(FRIDGE_TOP[1] - 0.12, LAUNCH[1], e) + Math.sin(e * Math.PI) * 0.1, FRIDGE_TOP[2]], fly: 0.38 * sm((p - 0.35) / 0.3), face: 'surprised', crouch: 1 - sm((p - 0.35) / 0.18)};
+    }
+    case 1: return {pos: arcPos(LAUNCH, SOFA_TOP, 1.5, p), fly: ramp, face: 'panic'};
     case 2: return {pos: SOFA_TOP, fly: 0, face: 'surprised'};
     case 3: return {pos: arcPos(SOFA_TOP, FRIDGE_TOP, 1.3, p), fly: ramp, face: 'panic'};
     case 4: return {pos: arcPos(FRIDGE_TOP, ORBIT_END, 2.4, p), fly: 1, face: 'panic'};
@@ -60,25 +66,29 @@ function Camera({s, u, frame, line, progress}: {s: number; u: number; frame: num
     if (s === 2) { p = [0, 3.0, 9.2]; look = [0, 1.3, -0.3]; }
     if (s === 3) { const sh = Math.sin(frame * 0.65) * 0.035; p = [sh, 2.5 + Math.sin(frame * 0.9) * 0.03, 8.8]; look = [0, 1.25, 0]; }
     if (s === 4) { const q = sm(u / 12); p = [mix(-0.6, 0.4, q), mix(2.7, 2.35, q), mix(9.6, 8.4, q)]; look = [0.1, 1.25, -0.5]; }
-    if (s === 5) { p = [-0.35, 2.3, 9.6]; look = [-0.3, 1.2, -0.4]; }
+    if (s === 5) { p = [-0.15, 2.3, 9.6]; look = [-0.1, 1.2, -0.4]; }
     if (s === 6) { const q = sm((line + progress) / 7); p = [mix(0, 0.4, q), mix(3.4, 2.7, q), mix(10.4, 8.8, q)]; look = [0, 1.1, 0]; }
     camera.position.set(...p); camera.lookAt(...look); camera.updateProjectionMatrix();
   }, [camera, s, u, frame, line, progress]);
   return null;
 }
 
-function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll = 0, curious = 0.18, walk = 0, jump = 0, point = 0, pointShip = 0, air = 0, land = 0, sitting = 0, yawn = 0, helmet = false, face = 'smile' as Face, fly = 0, sweat = false, shadow = true, variant = 'heroA' as 'heroA' | 'walkerB'}: {
+function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll = 0, curious = 0.18, walk = 0, jump = 0, point = 0, pointShip = 0, air = 0, land = 0, sitting = 0, yawn = 0, helmet = false, face = 'smile' as Face, fly = 0, sweat = false, shadow = true, inspect = 0, towel = false, lean = 0, squash = 0, variant = 'heroA' as 'heroA' | 'walkerB'}: {
   p?: V; frame: number; scale?: number; yaw?: number; look?: number; pitch?: number; roll?: number; curious?: number;
   walk?: number; jump?: number; point?: number; pointShip?: number; air?: number; land?: number; sitting?: number; yawn?: number; helmet?: boolean;
-  face?: Face; fly?: number; sweat?: boolean; shadow?: boolean; variant?: 'heroA' | 'walkerB';
+  face?: Face; fly?: number; sweat?: boolean; shadow?: boolean; inspect?: number; towel?: boolean; lean?: number; squash?: number; variant?: 'heroA' | 'walkerB';
 }) {
   const hip = 0.82 * scale;
+  // Regra de cena: ao apontar, o Téo OLHA para onde aponta (braço sobe -> cabeça gira junto).
+  const pAmt = clamp(point), sAmt = clamp(pointShip);
+  const effLook = mix(mix(look, 32, pAmt), -30, sAmt);
+  const effPitch = mix(mix(pitch, 12, pAmt), -6, sAmt);
   return <>
-    <group position={[p[0], p[1] + jump, p[2]]} rotation={[0, yaw, 0]}>
+    <group position={[p[0], p[1] + jump, p[2]]} rotation={[0, yaw, lean]} scale={[1, 1 - squash, 1]}>
       <group position={[0, hip, 0]} rotation={[-0.95 * fly, 0, 0.18 * fly * Math.sin(frame * 0.06)]}>
         <WalkerModel variant={variant} position={[0, -hip, 0]} frame={frame} scale={scale} yaw={0} speech={0} face={face}
-          curious={curious} headYawDeg={look} headPitchDeg={pitch} headRollDeg={roll} walkAmp={walk} walkPhase={frame * 0.14}
-          pointSky={point} pointShip={pointShip} airPose={air} landingPose={land} sitting={sitting} yawn={yawn} showGroundShadow={shadow && jump < 0.02} />
+          curious={curious} headYawDeg={effLook} headPitchDeg={effPitch} headRollDeg={roll} walkAmp={walk} walkPhase={frame * 0.14}
+          pointSky={point} pointShip={pointShip} airPose={air} landingPose={land} sitting={sitting} yawn={yawn} inspectHand={inspect} bathTowel={towel} showGroundShadow={shadow && jump < 0.02} />
       </group>
     </group>
     {sweat && [0,1].map(i => (
@@ -268,7 +278,7 @@ function Opening({u, frame, line, progress}: {u: number; frame: number; line: nu
       <Box p={[-0.18,-0.11,0.04]} size={[0.26,0.05,0.02]} c="#6b7a86"/>
     </group>}
     <Teo frame={frame} p={[0,0,0.2]} scale={1.05} yaw={0.12} curious={0.12} face={face}
-      point={line === 1 ? sm(progress * 3) : line === 6 ? sm(progress * 2) : 0}
+      point={line === 6 ? sm(progress * 2) : 0} pointShip={line === 1 ? sm(progress * 3) : 0}
       look={line === 4 || line === 5 ? 22 : line === 7 ? -14 : -8} roll={line === 7 ? Math.sin(frame * 0.18) * 6 : 3}/>
   </>;
 }
@@ -276,8 +286,9 @@ function Opening({u, frame, line, progress}: {u: number; frame: number; line: nu
 function Jump({frame, line, progress, lineU}: {frame: number; line: number; progress: number; lineU: number}) {
   const jp = jumpPos(line, progress);
   const squash = line === 2 ? Math.max(0, 1 - lineU * 2.2) : 0;
-  const land = line === 0 ? 0.5 * progress : line === 2 ? 0.5 * (1 - progress) : line === 6 && progress > 0.8 ? 0.5 : 0;
-  const trailPts = (line === 1 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, SOFA_TOP, 1.5, i/10))
+  const land = jp.crouch !== undefined ? jp.crouch * 1.3 : line === 2 ? 0.5 * (1 - progress) : line === 6 && progress > 0.8 ? 0.5 : 0;
+  const pitch = line === 0 ? (progress < 0.35 ? -16 * sm(progress / 0.35) : -16 * (1 - sm((progress - 0.35) / 0.3)) + 10 * sm((progress - 0.62) / 0.38)) : 0;
+  const trailPts = (line === 1 ? Array.from({length:11},(_,i) => arcPos(LAUNCH, SOFA_TOP, 1.5, i/10))
     : line === 4 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, ORBIT_END, 2.4, i/10)) : []);
   const yaw = line === 1 ? 1.35 : line === 3 ? -1.35 : line === 4 ? 1.1 : line === 5 ? 0.8 : 0.2;
   return <>
@@ -286,7 +297,11 @@ function Jump({frame, line, progress, lineU}: {frame: number; line: number; prog
     <mesh position={[jp.pos[0],0.03,jp.pos[2]+0.1]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[0.3 + jp.pos[1]*0.12,14]}/><meshBasicMaterial color="#3a1408" transparent opacity={Math.max(0.15, 0.45 - jp.pos[1]*0.08)} depthWrite={false}/></mesh>
     {line === 2 && squash > 0.05 && <mesh position={[SOFA_TOP[0],0.62,SOFA_TOP[2]]} scale={[1,0.4,1]}><sphereGeometry args={[0.24 + squash*0.22,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={squash*0.55}/></mesh>}
     {line === 6 && progress > 0.82 && <mesh position={[GROUND[0],0.1,GROUND[2]]} scale={[1,0.4,1]}><sphereGeometry args={[0.2 + (progress-0.82)*1.4,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={0.5}/></mesh>}
-    <Teo frame={frame} p={jp.pos} yaw={yaw} air={jp.fly*0.85} fly={jp.fly} shadow={false} face={jp.face} land={land} curious={0.1} jump={0}/>
+    {line === 0 && progress > 0.33 && progress < 0.72 && (() => { const pt = (progress - 0.33) / 0.39; return <mesh position={[FRIDGE_TOP[0], FRIDGE_TOP[1] + 0.08, FRIDGE_TOP[2] + 0.15]} scale={[1 + pt * 1.7, 0.45, 1 + pt * 1.2]}><sphereGeometry args={[0.24,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={(1 - pt) * 0.55}/></mesh>; })()}
+    {line === 0 && progress > 0.55 && [[-0.42, 2.08, 0.25], [0.38, 2.22, 0.1], [0.02, 2.34, 0.3]].map(([dx, dy, dz], i) => (
+      <mesh key={i} position={[jp.pos[0] + dx, jp.pos[1] + dy, jp.pos[2] + dz]} scale={1 + 0.35 * Math.sin(frame * 0.3 + i * 2.1)}><icosahedronGeometry args={[0.06, 0]}/><meshBasicMaterial color="#fff3b0"/></mesh>
+    ))}
+    <Teo frame={frame} p={jp.pos} yaw={yaw} air={jp.fly*0.85} fly={jp.fly} shadow={false} face={jp.face} land={land} curious={0.1} jump={0} pitch={pitch} squash={jp.crouch !== undefined ? 0.18 * jp.crouch : 0}/>
   </>;
 }
 
@@ -312,6 +327,22 @@ function ClockScene({frame, line, progress}: {frame: number; line: number; progr
   </>;
 }
 
+function Thermometer({dropT, frame}: {dropT: number; frame: number}) {
+  const h = mix(1.25, 0.1, dropT);
+  const col = dropT > 0.55 ? '#2f8fff' : '#e5383b';
+  return <group position={[-1.35, 0, -0.55]} rotation={[0, 0.25, 0]}>
+    <Box p={[0,1.22,-0.07]} size={[0.38,2.0,0.06]} c="#274b7a"/>
+    <mesh position={[0,0.35,0]}><cylinderGeometry args={[0.05,0.07,0.7,6]}/><M c="#6b5a4e"/></mesh>
+    <Box p={[0,0.04,0]} size={[0.4,0.08,0.3]} c="#6b5a4e"/>
+    <mesh position={[0,0.62,0]}><sphereGeometry args={[0.15,10,8]}/><meshStandardMaterial color={col} flatShading roughness={0.4}/></mesh>
+    <mesh position={[0,0.62+h/2,0]} castShadow><cylinderGeometry args={[0.085,0.085,h,8]}/><meshStandardMaterial color="#eef6fb" roughness={0.35} transparent opacity={0.85} flatShading/></mesh>
+    <mesh position={[0,0.62+h/2,0.075]}><cylinderGeometry args={[0.045,0.045,h,6]}/><meshBasicMaterial color={col}/></mesh>
+    {Array.from({length:5},(_,i) => <Box key={i} p={[0.13,0.85+i*0.28,0.02]} size={[0.12,0.03,0.03]} c="#ffd166"/>)}
+    <mesh position={[0,2.04,0]}><coneGeometry args={[0.13,0.22,8]}/><M c="#e4573d"/></mesh>
+    {dropT > 0.75 && [0,1,2].map(i => <mesh key={i} position={[(i-1)*0.16,0.55+((frame*0.02+i*0.3)%0.5),0.12]}><icosahedronGeometry args={[0.05,0]}/><meshBasicMaterial color="#dff4ff"/></mesh>)}
+  </group>;
+}
+
 function Storm({u, frame, line, progress}: {u: number; frame: number; line: number; progress: number}) {
   const dust = Array.from({length:30},(_,i) => {
     const speed = 2.0 + (i % 5) * 0.45;
@@ -327,37 +358,53 @@ function Storm({u, frame, line, progress}: {u: number; frame: number; line: numb
   });
   const rollers = Array.from({length:5},(_,i) => {
     const x = -8 + ((i * 3.1 + u * 2.6) % 16);
-    return <mesh key={i} position={[x,0.5,-3.4+i*0.55]} rotation={[0,0,-u*2+i]}><icosahedronGeometry args={[0.55+(i%3)*0.15,0]}/><meshStandardMaterial color="#a55a34" transparent opacity={0.55} flatShading roughness={1}/></mesh>;
+    return <mesh key={i} position={[x,0.35,-4.6+i*0.5]} rotation={[0,0,-u*2+i]}><icosahedronGeometry args={[0.38+(i%3)*0.12,0]}/><meshStandardMaterial color="#8f4f30" flatShading roughness={1}/></mesh>;
   });
-  const shiver = Math.sin(frame * 2.3) * 0.02;
+  const dropT = line === 0 ? progress * 0.45 : line === 1 ? 0.45 + progress * 0.55 : 1;
+  // Téo: lê o termômetro (esq.) -> vento chega -> agarra a placa (dir.) p/ não voar
+  const toSign = line < 2 ? 0 : line === 2 ? easeIO(progress) : 1;
+  const tempX = line === 0 ? -0.1 : line === 1 ? mix(-0.1, 0.08, progress) : 0.08;
+  const teoX = mix(tempX, 0.6, toSign) + Math.sin(frame * 2.3) * 0.02;
+  const teoZ = mix(0.15, -0.18, toSign);
+  const yaw = mix(-0.3, 0.25, toSign);
+  const lean = line >= 2 ? -0.08 - 0.1 * toSign + Math.sin(frame * 1.6) * 0.018 : 0;
+  const face: Face = line === 0 ? 'surprised' : line === 1 ? (progress > 0.35 ? 'panic' : 'surprised') : line === 3 || line === 5 ? 'surprised' : 'worried';
+  const look = line <= 1 ? -34 : line === 2 ? mix(-34, 20, progress) : 18;
+  const pitch = line <= 1 ? 16 : line === 2 ? mix(16, 4, progress) : 4;
+  const air = line === 1 ? 0.35 * progress : line >= 2 ? 0.85 : 0.15;
+  const wob = Math.sin(u * (line >= 2 ? 14 : 9)) * (line >= 2 ? 0.22 : 0.12);
   const roverX = line < 3 ? 2.4 : line === 3 ? mix(2.4, 1.15, easeIO(progress)) : 1.15;
-  const face: Face = line === 2 || line === 5 ? 'surprised' : 'worried';
   return <>
     <MarsBase storm/><Habitat p={[-3.4,0,-4.2]} scale={0.85} yaw={0.3}/>
+    <Thermometer dropT={dropT} frame={frame}/>
     <Rover p={[roverX,0,-2.9]} yaw={-0.5}/>
     {dust}{streaks}{rollers}
-    <mesh position={[1.15,0.8,-0.6]} rotation={[0,0,-0.35]}><cylinderGeometry args={[0.05,0.05,1.7,6]}/><M c="#6b5a4e"/></mesh>
-    <Box p={[1.35,1.5,-0.6]} size={[0.7,0.4,0.04]} c="#e4573d" r={[0,0.2,-0.4+Math.sin(u*(line===2?16:9))*(line===2?0.3:0.15)]}/>
+    <mesh position={[1.12,0.8,-0.15]} rotation={[0,0,-0.35]}><cylinderGeometry args={[0.05,0.05,1.7,6]}/><M c="#6b5a4e"/></mesh>
+    <Box p={[1.32,1.62,-0.15]} size={[0.7,0.4,0.04]} c="#e4573d" r={[0,0.2,-0.4+wob]}/>
     <Rock p={[-6 + (u*2.2 % 12), 0.25, 1.5]} s={0.6} c="#8a4430" r={[0,0,-u*3]}/>
     {[0,1].map(i => (
-      <mesh key={i} position={[0.15 + (i===0?-0.14:0.16), 1.78, 0.72]} scale={[0.7,0.7 + 0.3*Math.sin(frame*0.16+i*3),0.7]}>
+      <mesh key={i} position={[teoX + (i===0?-0.14:0.16), 1.78, teoZ + 0.57]} scale={[0.7,0.7 + 0.3*Math.sin(frame*0.16+i*3),0.7]}>
         <sphereGeometry args={[0.09,8,6]}/><meshBasicMaterial color="#ffffff" transparent opacity={0.45}/>
       </mesh>
     ))}
-    {line >= 5 && <group position={[-0.02, 1.95, 0.55]} scale={sm(progress*3)}>
+    {line >= 5 && <group position={[teoX - 0.17, 1.95, teoZ + 0.4]} scale={sm(progress*3)}>
       <mesh scale={[1,1,0.4]}><icosahedronGeometry args={[0.17,0]}/><M c="#8a5a34"/></mesh>
       <mesh position={[0.13,-0.1,0.02]} scale={[0.6,0.6,0.3]}><icosahedronGeometry args={[0.11,0]}/><M c="#7a4a2a"/></mesh>
     </group>}
-    <Teo frame={frame} p={[0.15 + shiver,0,0.15]} yaw={0.2} helmet face={face} sweat curious={0.1} look={line===5?-16:-12} roll={line===4?9:5}/>
+    <Teo frame={frame} p={[teoX,0,teoZ]} yaw={yaw} lean={lean} helmet face={face} sweat curious={0.1} look={look} pitch={pitch} air={air} roll={line===4?9:5}/>
   </>;
 }
 
 function Sunset({frame, line, progress}: {frame: number; line: number; progress: number}) {
   const sunT = clamp((line + progress) / 8);
   const sunY = mix(2.1, 0.85, sm(sunT));
-  const face: Face = line === 3 || line === 7 ? 'surprised' : line === 4 || line === 5 ? 'worried' : 'smile';
+  const face: Face = line === 3 || line === 4 ? 'worried' : line === 5 ? 'tired' : line === 6 ? 'surprised' : 'smile';
   const heartS = line === 6 ? sm(progress * 3) : line === 7 ? 1 + 0.18 * Math.sin(frame * 0.12) : 0;
-  const msgT = line === 4 ? progress * 0.5 : line === 5 ? 0.5 + progress * 0.5 : -1;
+  const msgT = line === 4 ? progress * 0.45 : line === 5 ? 0.45 + progress * 0.4 : line === 6 ? 0.85 + progress * 0.15 : line === 7 ? 1 : -1;
+  const earthS = line < 4 ? 0 : line === 4 ? sm(progress * 2.5) : 1;
+  const phoneOn = line >= 3 && line <= 6;
+  const recvFace: Face = line === 7 ? 'smile' : line === 6 && progress > 0.12 ? 'surprised' : 'tired';
+  const recvHop = line === 6 && progress > 0.12 ? Math.abs(Math.sin((progress - 0.12) * Math.PI * 2)) * 0.09 : 0;
   return <>
     <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[90,90]}/><M c="#7a4438"/></mesh>
     {[[-4.2,1.2,-13,3.0,2.6],[4.4,1.4,-14,3.4,3.0]].map(([x,y,z,r,h],i) => (
@@ -368,26 +415,68 @@ function Sunset({frame, line, progress}: {frame: number; line: number; progress:
       const a = frame * 0.05 + i * Math.PI / 3;
       return <mesh key={i} position={[1.15 + Math.cos(a)*0.85, sunY + Math.sin(a)*0.6, -7.7]}><sphereGeometry args={[0.045,6,5]}/><meshBasicMaterial color="#ffffff"/></mesh>;
     })}
-    <Earth p={[-1.35,4.4,-9]} s={0.45}/>
-    <mesh position={[-2.7,3.3,-7]} scale={[1.25,0.8,0.85]}><icosahedronGeometry args={[0.4,0]}/><M c="#8a7f78"/></mesh>
     <Habitat p={[-2.8,0,-3.2]} scale={0.8} yaw={0.35}/>
     <Rock p={[2.8,0.14,0.7]} s={0.9}/>
-    {msgT >= 0 && <mesh position={[mix(-0.35,1.75,easeIO(msgT)), 2.25 + Math.sin(msgT*Math.PI)*0.35, -0.5]}><sphereGeometry args={[0.07,8,6]}/><meshBasicMaterial color="#ffffff"/></mesh>}
-    {heartS > 0.01 && <group position={[0.55, 2.35 + Math.sin(frame*0.08)*0.05, -0.6]} scale={heartS}>
+    {/* Terra em miniatura: só aqui o segundo personagem aparece — recebendo a mensagem */}
+    {earthS > 0.01 && <group position={[1.55,1.25,-2.2]} scale={earthS}>
+      <Earth p={[0,0,0]} s={1.7}/>
+      <group position={[-0.38,0.44,-0.12]}>
+        <Box p={[0,0.1,0]} size={[0.36,0.2,0.3]} c="#f2c14e"/>
+        <mesh position={[0,0.27,0]}><coneGeometry args={[0.28,0.18,4]}/><M c="#e4573d"/></mesh>
+      </group>
+      <Teo frame={frame} variant="walkerB" p={[0.18,0.5,0.05]} scale={0.34} yaw={-0.55} curious={0.3} face={recvFace} jump={recvHop}
+        inspect={line < 7 ? 1 : 0} pointShip={line === 7 ? 1 : 0} look={line === 7 ? 0 : 14} pitch={line === 7 ? 12 : -10}/>
+      {line < 7 && <group position={[0.3,0.97,0.17]} rotation={[-0.2,-0.55,0]}>
+        <Box p={[0,0,0]} size={[0.06,0.11,0.014]} c="#263238"/>
+        <mesh position={[0,0,0.009]}><boxGeometry args={[0.048,0.09,0.006]}/><meshBasicMaterial color="#aee6ff"/></mesh>
+      </group>}
+    </group>}
+    {line === 6 && progress > 0.08 && progress < 0.7 && Array.from({length:4},(_,i) => {
+      const a = frame * 0.12 + i * Math.PI / 2;
+      const ds = sm((progress - 0.08) * 5) * (1 - sm((progress - 0.45) * 3));
+      return <mesh key={i} position={[1.9 + Math.cos(a)*0.38, 2.5 + Math.sin(a)*0.28, -2.05]} scale={Math.max(0.01, ds)}><icosahedronGeometry args={[0.06,0]}/><meshBasicMaterial color="#fff3b0"/></mesh>;
+    })}
+    {msgT >= 0 && !(line === 7 && progress > 0.4) && <mesh position={[mix(-0.2, 1.95, easeIO(msgT)), mix(1.58, 2.3, msgT) + Math.sin(msgT * Math.PI) * 0.35, mix(0.3, -2.05, msgT)]}><sphereGeometry args={[0.07,8,6]}/><meshBasicMaterial color="#ffffff"/></mesh>}
+    {heartS > 0.01 && <group position={[0.85, 2.5 + Math.sin(frame*0.08)*0.05, -1.0]} scale={heartS}>
       <mesh position={[-0.13,0.08,0]}><sphereGeometry args={[0.16,8,6]}/><meshBasicMaterial color="#ff6b8a"/></mesh>
       <mesh position={[0.13,0.08,0]}><sphereGeometry args={[0.16,8,6]}/><meshBasicMaterial color="#ff6b8a"/></mesh>
       <mesh position={[0,-0.12,0]} rotation={[Math.PI,0,0]}><coneGeometry args={[0.27,0.36,8]}/><meshBasicMaterial color="#ff6b8a"/></mesh>
     </group>}
-    <Teo frame={frame} p={[-0.55,0,0.15]} yaw={0.3} curious={0.12} face={face} point={line <= 2 || line >= 6 ? 1 : 0} look={line===4||line===5?18:14}/>
-    <Teo frame={frame} variant="walkerB" p={[1.55,0,-1.2]} scale={0.7} yaw={-0.35} face={line===4?'tired':'smile'} point={line===2||line===6||line===7?1:0} look={-10}/>
+    {phoneOn && <group position={[-0.22,1.43,0.26]} rotation={[-0.18,0.42,0.05]}>
+      <Box p={[0,0,0]} size={[0.19,0.32,0.035]} c="#263238"/>
+      <mesh position={[0,0,0.022]}><boxGeometry args={[0.14,0.25,0.012]}/><meshBasicMaterial color="#aee6ff"/></mesh>
+      <Box p={[0,0.05,0.032]} size={[0.09,0.045,0.008]} c="#ffffff"/>
+      <Box p={[-0.02,-0.04,0.032]} size={[0.09,0.045,0.008]} c="#ffffff"/>
+    </group>}
+    <Teo frame={frame} p={[-0.55,0,0.15]} yaw={0.3} curious={0.12} face={face}
+      inspect={line >= 3 && line <= 5 ? 1 : line === 6 ? 0.4 : 0}
+      point={line <= 2 || line === 7 ? 1 : 0}
+      look={line >= 3 && line <= 6 ? 16 : 20} pitch={line >= 3 && line <= 6 ? -8 : 6}/>
   </>;
 }
 
 function Interior({u, frame, line, progress}: {u: number; frame: number; line: number; progress: number}) {
   const stars = Array.from({length:16},(_,i) => [0.6 + ((i*0.33)%1.4), 3.15 - ((i*0.47)%0.95), -2.5] as V);
   const xScale = line === 3 ? 1 + 0.06 * Math.sin(frame * 1.2) : line === 4 ? 1 + 0.1 * Math.sin((1-progress) * 20) * (1-progress) * 3 : 1;
-  const face: Face = line === 4 ? 'surprised' : line === 3 ? 'worried' : 'tired';
-  const pitch = line === 2 ? 8 : line === 4 ? 12 : line === 1 ? -10 : line === 3 ? -4 : -6;
+  const face: Face = line === 0 ? 'tired' : line === 1 ? 'smile' : line === 2 ? 'surprised' : line === 3 ? 'worried' : 'surprised';
+  const towelOn = line <= 1;
+  const tankFill = line === 0 ? 0.25 + 0.75 * progress : 1;
+  const cupTable: V = [1.05, 0.99, 0.3];
+  const cupHold: V = [-0.82, 1.34, 0.78];
+  const cupPos: V = line === 0 ? cupTable : line === 1
+    ? [mix(cupTable[0], cupHold[0], sm(progress / 0.35)), mix(cupTable[1], cupHold[1], sm(progress / 0.35)), mix(cupTable[2], cupHold[2], sm(progress / 0.35))]
+    : line === 2
+    ? [mix(cupHold[0], cupTable[0], sm(progress / 0.35)), mix(cupHold[1], cupTable[1], sm(progress / 0.35)), mix(cupHold[2], cupTable[2], sm(progress / 0.35))]
+    : cupTable;
+  if (line === 1) cupPos[1] += Math.sin(frame * 0.3) * 0.012;
+  const sipAmt = line === 1 ? sm(progress * 3) : line === 2 ? 1 - sm(progress * 3) : 0;
+  const mouth: V = [-1.13, 1.6, 1.02];
+  const strawA: V = [cupPos[0] + 0.04, cupPos[1] + 0.3, cupPos[2] + 0.02];
+  const strawDir = new THREE.Vector3(mouth[0] - strawA[0], mouth[1] - strawA[1], mouth[2] - strawA[2]);
+  const strawLen = strawDir.length();
+  const pitch = (line === 1 ? -12 + Math.sin(frame * 0.3) * 2 : line === 2 ? 10 : line === 4 ? 12 : line === 0 ? -4 + Math.sin(frame * 0.07) * 3 : -4);
+  const look = line === 0 ? 24 : line === 1 ? 14 : line === 2 ? 18 : line === 4 ? 16 : -6;
+  const roll = line === 3 ? Math.sin(frame * 0.7) * 5 : 0;
   return <>
     <color attach="background" args={['#201713']}/>
     <Box p={[0,3,-2.7]} size={[13,9,0.3]} c="#d8cfc0"/>
@@ -405,17 +494,23 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
     </group>
     <group position={[-2.0,3.3,-2.5]} rotation={[0,0,u*2.2]}>
       <mesh><torusGeometry args={[0.5,0.05,6,18]}/><M c="#6b7a86"/></mesh>
-      {[0,1,2].map(i => <Box key={i} p={[0,0,0.02]} size={[0.11,0.88,0.03]} c="#9cc8ef" r={[0,0,i*Math.PI/3]}/>)}
+      {[0,1,2].map(i => <Box key={i} p={[0,0,0.02]} size={[0.11,0.88,0.03]} c="#9cc8ef" r={[0,0,i*Math.PI/3]}/>) }
       <mesh position={[0,0,0.04]}><sphereGeometry args={[0.09,8,6]}/><M c="#6b7a86"/></mesh>
     </group>
     {line >= 2 && [0,1,2].map(i => <mesh key={i} position={[-1.7+i*0.15, 3.0-i*0.35, -2.2]} rotation={[0,0,-0.5]}><boxGeometry args={[0.7,0.035,0.035]}/><meshBasicMaterial color="#bfe6ff" transparent opacity={0.7}/></mesh>)}
     <Box p={[-2.7,1.68,-2.45]} size={[1.9,0.09,0.42]} c="#7a5238"/>
-    {[0,1,2,3].map(i => <Box key={i} p={[-3.25+i*0.38,1.97,-2.45]} size={[0.26,0.5,0.3]} c={['#e4573d','#f2c14e','#3f8f6b','#2f7df6'][i]} r={[0,0,i===3?0.18:0]}/>)}
+    {[0,1,2,3].map(i => <Box key={i} p={[-3.25+i*0.38,1.97,-2.45]} size={[0.26,0.5,0.3]} c={['#e4573d','#f2c14e','#3f8f6b','#2f7df6'][i]} r={[0,0,i===3?0.18:0]}/>) }
     <group position={[-1.3,0,0.78]}>
       <Box p={[0,0.64,0]} size={[0.98,0.09,0.88]} c="#7a5238"/>
       {[[-0.4,-0.35],[0.4,-0.35],[-0.4,0.35],[0.4,0.35]].map(([x,z],i) => <Box key={i} p={[x,0.31,z]} size={[0.1,0.62,0.1]} c="#5e3d29"/>)}
     </group>
-    <Teo frame={frame} p={[-1.3,0,0.8]} yaw={0.55} sitting={1} curious={0.22} face={face} pitch={pitch} point={line===2?1:0} look={line===0?20:line===2?18:-6}/>
+    <Teo frame={frame} p={[-1.3,0,0.8]} yaw={0.55} sitting={1} towel={towelOn} curious={0.22} face={face} pitch={pitch} roll={roll}
+      inspect={line === 1 ? sm(progress * 3) : line === 2 ? 1 - sm(progress * 3) : 0}
+      point={line===2?1:0} look={look}/>
+    {towelOn && <mesh position={[-1.3,0.93,0.8]} rotation={[Math.PI/2,0,0]} ><torusGeometry args={[0.3,0.05,6,18]}/><M c="#3f8f6b"/></mesh>}
+    {towelOn && [[0,2.12,0,0.17],[0.19,2.04,0.08,0.13],[-0.18,2.06,0.05,0.14],[0.07,2.0,0.2,0.12],[-0.08,2.02,-0.16,0.13]].map(([dx,dy,dz,r],i) => (
+      <mesh key={i} position={[-1.3 + (dx as number), dy as number, 0.8 + (dz as number)]}><sphereGeometry args={[r as number,8,6]}/><M c="#f7fffd" rough={0.35}/></mesh>
+    ))}
     <Box p={[0.45,0.8,0.1]} size={[2.6,0.12,1.05]} c="#7a5238"/>
     {[[-0.75,-0.4],[1.65,-0.4],[-0.75,0.6],[1.65,0.6]].map(([x,z],i) => <Box key={i} p={[x,0.39,z]} size={[0.12,0.78,0.12]} c="#5e3d29"/>)}
     <group position={[-0.35,0.86,0.05]} rotation={[0,0.4,0.12]}>
@@ -423,28 +518,31 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
       <mesh position={[0,0.58,0]} rotation={[0,0,0.3]}><coneGeometry args={[0.09,0.18,8]}/><M c="#e4573d"/></mesh>
     </group>
     <mesh position={[0.35,0.97,0.35]} rotation={[0,0.6,Math.PI/2]} castShadow><cylinderGeometry args={[0.09,0.11,0.48,8]}/><M c="#8ed9f3"/></mesh>
-    <group position={[1.05,0.86,0.3]}>
+    <group position={cupPos}>
       <mesh position={[0,0.13,0]} castShadow><cylinderGeometry args={[0.145,0.12,0.26,8]}/><M c="#e9e2d2"/></mesh>
-      <mesh position={[0.06,0.34,0]} rotation={[0,0,-0.35]}><cylinderGeometry args={[0.024,0.024,0.42,6]}/><M c="#e4573d"/></mesh>
-      <mesh position={[0.17,0.5,0]} rotation={[0,0,1.0]}><cylinderGeometry args={[0.024,0.024,0.26,6]}/><M c="#e4573d"/></mesh>
+      <mesh position={[0,0.24,0]}><cylinderGeometry args={[0.12,0.12,0.03,8]}/><M c="#6b4a2f"/></mesh>
     </group>
+    {sipAmt > 0.02 && <mesh position={[(strawA[0]+mouth[0])/2,(strawA[1]+mouth[1])/2,(strawA[2]+mouth[2])/2]} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), strawDir.normalize())} scale={[1,sipAmt,1]}>
+      <cylinderGeometry args={[0.024,0.024,strawLen,6]}/><M c="#e5383b"/>
+    </mesh>}
     {[0,1,2].map(i => {
       const ph = (frame * 0.008 + i / 3) % 1;
-      return <mesh key={i} position={[1.05 + Math.sin(frame*0.05+i*2)*0.05, 1.35 + ph*0.5, 0.3]} scale={[1,1,1]}>
+      return <mesh key={i} position={[cupPos[0] + Math.sin(frame*0.05+i*2)*0.05, cupPos[1] + 0.45 + ph*0.5, cupPos[2]]} scale={[1,1,1]}>
         <sphereGeometry args={[0.05 + ph*0.08, 8, 6]}/><meshBasicMaterial color="#ffffff" transparent opacity={(1-ph)*0.65}/>
       </mesh>;
     })}
     <group position={[1.55,0.86,-0.15]}>
       <mesh position={[0,0.11,0]}><cylinderGeometry args={[0.13,0.1,0.22,8]}/><M c="#b8542f"/></mesh>
-      {[0,1,2].map(i => <mesh key={i} position={[(i-1)*0.09,0.26,0]} rotation={[0,0,(i-1)*0.75]}><coneGeometry args={[0.05,0.34,6]}/><M c="#5a8a4f"/></mesh>)}
+      {[0,1,2].map(i => <mesh key={i} position={[(i-1)*0.09,0.26,0]} rotation={[0,0,(i-1)*0.75]}><coneGeometry args={[0.05,0.34,6]}/><M c="#5a8a4f"/></mesh>) }
     </group>
     <mesh position={[1.62,0.82,-1.3]} castShadow><cylinderGeometry args={[0.4,0.4,1.6,12]}/><meshStandardMaterial color="#7cc8f5" transparent opacity={0.5} roughness={0.25} flatShading/></mesh>
-    <mesh position={[1.62,0.5,-1.3]}><cylinderGeometry args={[0.34,0.34,0.95,12]}/><meshStandardMaterial color="#4aa8dd" transparent opacity={0.75} flatShading/></mesh>
+    <mesh position={[1.62,0.02+0.475*tankFill,-1.3]} scale={[1,tankFill,1]}><cylinderGeometry args={[0.34,0.34,0.95,12]}/><meshStandardMaterial color="#4aa8dd" transparent opacity={0.75} flatShading/></mesh>
     {[0,1,2,3,4].map(i => {
       const ph = (frame * 0.006 + i * 0.21) % 1;
       return <mesh key={i} position={[1.62 + Math.sin(i*2.4)*0.18, 0.25 + ph*1.15, -1.3 + Math.cos(i*1.7)*0.18]}><sphereGeometry args={[0.035,6,5]}/><meshBasicMaterial color="#dff4ff" transparent opacity={0.8}/></mesh>;
     })}
-    <mesh position={[1.62,1.66,-1.3]}><cylinderGeometry args={[0.42,0.42,0.08,12]}/><M c="#6b7a86"/></mesh>
+    <mesh position={[1.62,1.66 + (line===0 ? Math.abs(Math.sin(frame*1.4))*0.015 : 0),-1.3]}><cylinderGeometry args={[0.42,0.42,0.08,12]}/><M c="#6b7a86"/></mesh>
+    <mesh position={[1.62,1.66,-0.87]}><sphereGeometry args={[0.06,8,6]}/><meshBasicMaterial color={line<=1 && Math.sin(frame*0.4)>0 ? '#7dff9a' : '#2e7d4f'}/></mesh>
     <mesh position={[1.62,1.5,-1.9]} rotation={[Math.PI/2.6,0,0]}><cylinderGeometry args={[0.035,0.035,1.3,6]}/><M c="#6b7a86"/></mesh>
   </>;
 }
@@ -468,7 +566,6 @@ function Closing({frame, line, progress}: {frame: number; line: number; progress
       air={line === 3 ? 0.7 * sm(progress * 3) : 0}
       point={line === 2 ? 1 : 0} pointShip={line === 4 ? 1 : 0}
       pitch={line === 5 ? Math.sin(progress * Math.PI * 3) * 7 : 0} look={line===2?14:-8}/>
-    <Teo frame={frame} variant="walkerB" p={[-1.55,0,-0.8]} scale={0.72} yaw={0.45} point={line===2||line===5?1:0} look={12}/>
   </>;
 }
 

@@ -118,6 +118,7 @@ add_at(cap_start(0, 'boleto'), noise_whoosh(0.55, 0.35))
 add_at(cap_start(0, 'boleto', 0.55), tone_glide(0.14, 600, 250, 0.45, tau=0.05))
 add_at(cap_start(0, 'arrependimento'), tone_glide(0.16, 520, 240, 0.4, tau=0.06))
 # Gravidade: um salto por verso
+add_at(cap_start(1, 'Com trinta', 0.5), tone_glide(0.45, 170, 720, 0.55, tau=0.13))  # impulso do pulinho das 0:14
 add_at(cap_start(1, 'por cento'), noise_whoosh(0.85, 0.5))
 add_at(cap_start(1, 'tropeço'), tone_glide(0.5, 340, 80, 0.6, tau=0.16))
 add_at(cap_start(1, 'Vai pegar'), noise_whoosh(0.8, 0.45))
@@ -133,15 +134,29 @@ while t < cap_start(2, 'pra esperar'):
     t += 0.5
 # Tempestade: vento, rover fugindo e splat de poeira no capacete
 wind(S3 - 0.1, S4 + 0.1, 0.5)
+add_at(cap_start(3, 'Mas faz menos'), tone_glide(0.9, 1250, 320, 0.10, tau=0.3))  # arrepio do frio
+add_at(cap_start(3, 'sessenta'), tone_glide(0.12, 1560, 1560, 0.16, tau=0.05))
+add_at(cap_start(3, 'sessenta', 0.2), tone_glide(0.12, 1560, 1560, 0.16, tau=0.05))
+add_at(cap_start(3, 'tempestade de poeira'), tone_glide(0.22, 190, 85, 0.5, tau=0.08))  # garra na placa
+add_at(cap_start(3, 'tempestade de poeira', 0.12), tone_glide(0.5, 720, 430, 0.07, tau=0.2, square=True))
 add_at(cap_start(3, 'robô'), tone_glide(0.2, 300, 520, 0.25, tau=0.1))
 add_at(cap_start(3, 'biscoito'), tone_glide(0.18, 280, 80, 0.5, tau=0.06))
 # Pôr do sol: conversa com atraso + coração + resposta
 add_at(cap_start(4, 'chega'), tone_glide(0.14, 640, 260, 0.5, tau=0.05))
 add_at(cap_start(4, 'mensagem demora'), tone_glide(0.14, 480, 220, 0.4, tau=0.05))
-add_at(cap_start(4, 'Amor'), tone_glide(0.2, 800, 1250, 0.3, tau=0.08))
+add_at(cap_start(4, 'fofoca'), tone_glide(0.15, 600, 1150, 0.22, tau=0.06))  # Téo envia
+add_at(cap_start(4, 'Amor'), tone_glide(0.2, 800, 1250, 0.3, tau=0.08))  # Terra recebe: ding!
 add_at(cap_start(4, 'interplanetário'), tone_glide(0.5, 987, 987, 0.3, tau=0.18))
 add_at(cap_start(4, 'interplanetário'), tone_glide(0.14, 700, 300, 0.45, tau=0.05))
 # Rotina: janela proibida e vácuo
+bt = cap_start(5, 'Banho')
+_bi = 0
+while bt < cap_start(5, 'Café por canudinho'):
+    add_at(bt, tone_glide(0.07, 480 + ((_bi * 137) % 420), 700 + ((_bi * 137) % 420), 0.06, tau=0.03))
+    bt += 0.33; _bi += 1
+add_at(cap_start(5, 'Café por canudinho', 0.55), tone_glide(0.35, 950, 420, 0.26, tau=0.1))  # sorvo no canudinho
+add_at(cap_start(5, 'Café por canudinho', 1.3), tone_glide(0.28, 880, 400, 0.22, tau=0.09))
+add_at(cap_start(5, 'Café por canudinho', 1.62), tone_glide(0.12, 520, 250, 0.3, tau=0.05))
 add_at(cap_start(5, 'janela'), tone_glide(0.16, 500, 230, 0.35, tau=0.06))
 add_at(cap_start(5, 'vácuo'), tone_glide(0.35, 880, 880, 0.22, tau=0.14))
 # Final: CTA e sinal falhando
