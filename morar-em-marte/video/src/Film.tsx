@@ -45,8 +45,9 @@ export const Film: React.FC = () => {
     <ThreeCanvas width={1080} height={1920} shadows camera={{fov: 38, near: 0.1, far: 160}}>
       <World s={s} u={u} frame={f}/>
     </ThreeCanvas>
+    {s === 0 && u < 3.4 && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color: '#ffffff', WebkitTextStroke: '10px #241110', paintOrder: 'stroke fill', textShadow: '0 8px 20px rgba(0,0,0,0.45)'}}>MORAR EM<br/><span style={{color: '#ffb347'}}>MARTE?</span></div>}
 
-    {s > 0 && <div style={{position: 'absolute', top: 72, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontSize: 30}}>
+    {s > 0 && <div style={{position: 'absolute', top: 110, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontSize: 30}}>
       <span style={chip}>{DATA.titles[s]}</span>
     </div>}
 
@@ -71,12 +72,12 @@ export const Film: React.FC = () => {
       JANELA FECHADA — LÁ FORA É VÁCUO
     </div>}
 
-    {s === 6 && u > 7.5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontSize: 32}}>
+    {s === 6 && u > 6.5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontSize: 32}}>
       <span style={chip}>TROCARIA? COMENTA AÍ!</span>
     </div>}
 
     {cap && <div style={{
-      position: 'absolute', bottom: 118, left: 44, right: 44, textAlign: 'center', fontFamily: FONT,
+      position: 'absolute', bottom: 205, left: 44, right: 44, textAlign: 'center', fontFamily: FONT,
       fontWeight: 900, fontSize: 46, lineHeight: 1.14, color: '#ffffff', WebkitTextStroke: '7px #241110',
       paintOrder: 'stroke fill', textShadow: '0 7px 16px rgba(0,0,0,0.55)',
     }}>
@@ -84,5 +85,7 @@ export const Film: React.FC = () => {
     </div>}
 
     <Audio src={staticFile('audio/master.wav')}/>
+    <Audio src={staticFile('audio/music.wav')} volume={0.42}/>
+    <Audio src={staticFile('audio/sfx.wav')} volume={0.9}/>
   </AbsoluteFill>;
 };

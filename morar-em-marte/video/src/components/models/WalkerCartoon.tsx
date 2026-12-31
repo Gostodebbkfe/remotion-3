@@ -56,6 +56,7 @@ export type WalkerModelProps = {
   icePose?: boolean;
   fridgeAction?: number;
   speech?: number;
+  face?: "smile" | "surprised" | "worried" | "tired" | "panic";
 };
 
 const DEG = Math.PI / 180;
@@ -167,6 +168,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   icePose = false,
   fridgeAction = -1,
   speech = 0,
+  face = "smile",
 }) => {
   const fabric = useMemo(()=>{const canvas=document.createElement("canvas");canvas.width=128;canvas.height=128;const ctx=canvas.getContext("2d")!;ctx.fillStyle="#f5f5f5";ctx.fillRect(0,0,128,128);for(let i=0;i<128;i+=4){ctx.fillStyle="rgba(80,100,115,0.025)";ctx.fillRect(0,i,128,1);ctx.fillStyle="rgba(255,255,255,0.045)";ctx.fillRect(i,0,1,128)}const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,2);return tex},[]);
   if (scale <= 0.002) return null;
@@ -655,7 +657,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
             {/* Olhos expressivos com esclera, íris, pupila e reflexo da Lua! */}
             {[-0.098, 0.098].map((ox, i) => (
-              <group key={i} position={[ox, 0.22, 0.215]} rotation={[0, ox > 0 ? 0.18 : -0.18, 0]} scale={[1.23,1.22*Math.max(.08,1-yawn*.82-blink),1]}>
+              <group key={i} position={[ox, 0.22, 0.215]} rotation={[0, ox > 0 ? 0.18 : -0.18, 0]} scale={[1.23,1.22*Math.max(.08,1-yawn*.82-blink)*(face==='tired'?0.55:1),1]}>
                 {/* Esclera */}
                 <mesh scale={[1, 1.12, 0.48]}>
                   <sphereGeometry args={[0.052, 16, 12]} />
@@ -682,20 +684,35 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
             {beachRelaxTime >= 1.55 && <group position={[0,.22,.268]}><SunGlasses/></group>}
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
-            <mesh position={[0.09, 0.318 + cur * 0.032, 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28]}>
+            <mesh position={[0.09, 0.318 + cur * 0.032 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:0), 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28 + (face==='worried'?-0.32:face==='surprised'||face==='panic'?-0.12:face==='tired'?0.22:0)]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
               <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
-            <mesh position={[-0.09, 0.315 + cur * 0.006, 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05]}>
+            <mesh position={[-0.09, 0.315 + cur * 0.006 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:0), 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05 + (face==='worried'?0.32:face==='surprised'||face==='panic'?0.12:face==='tired'?-0.22:0)]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
               <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
 
             {/* The lower jaw drops as the yawn opens and rises as it closes. */}
-            {(cur > 0.35 || speech > .02 || yawn > .02) ? (
+            {yawn > .02 ? (
               <group position={[0, .095-yawn*.014, .225]}>
                 <mesh scale={[1.25+yawn*.55, .72+speech*1.9+yawn*2.1, .4]}><sphereGeometry args={[.028,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
-                {(yawn>.18 || speech>.08) && <mesh position={[0,-.012,.013]} scale={[1,.35,.32]}><sphereGeometry args={[.016,12,8]}/><meshBasicMaterial color="#d57c78"/></mesh>}
+                {yawn>.18 && <mesh position={[0,-.012,.013]} scale={[1,.35,.32]}><sphereGeometry args={[.016,12,8]}/><meshBasicMaterial color="#d57c78"/></mesh>}
+              </group>
+            ) : face==='panic' ? (
+              <group position={[0,.095,.225]}>
+                <mesh scale={[1.5,1.7,.4]}><sphereGeometry args={[.03,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
+                <mesh position={[0,.016,.017]}><boxGeometry args={[.032,.013,.006]}/><meshBasicMaterial color="#ffffff"/></mesh>
+              </group>
+            ) : face==='surprised' ? (
+              <mesh position={[0,.095,.228]} scale={[.85,1,.4]}><sphereGeometry args={[.024,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
+            ) : face==='worried' ? (
+              <mesh position={[0,.1,.228]}><torusGeometry args={[.036,.009,5,8,Math.PI]}/><meshBasicMaterial color="#7a3e38"/></mesh>
+            ) : face==='tired' ? (
+              <mesh position={[0,.095,.228]}><boxGeometry args={[.07,.011,.01]}/><meshBasicMaterial color="#7a3e38"/></mesh>
+            ) : (cur > 0.35 || speech > .02) ? (
+              <group position={[0, .095, .225]}>
+                <mesh scale={[1.25, .72+speech*1.9, .4]}><sphereGeometry args={[.028,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
               </group>
             ) : (
               <mesh position={[0, .095, .228]} rotation={[0, 0, Math.PI]}><torusGeometry args={[.036,.009,5,8,Math.PI]}/><meshBasicMaterial color="#7a3e38"/></mesh>
