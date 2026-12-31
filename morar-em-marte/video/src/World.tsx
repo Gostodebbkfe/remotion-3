@@ -76,7 +76,7 @@ function Camera({s, u, frame, line, progress}: {s: number; u: number; frame: num
   const {camera} = useThree();
   useLayoutEffect(() => {
     let p: V = [0, 3.2, 10], look: V = [0, 1.3, 0];
-    if (s === 0) { const q = sm((u - 2.1) / 4.4); p = [0, mix(1.62, 2.95, q), mix(2.75, 9.4, q)]; look = [0, mix(1.48, 1.05, q), 0]; }
+    if (s === 0) { const q = sm((u - 1.3) / 2.2); p = [0, mix(1.62, 2.95, q), mix(2.75, 9.4, q)]; look = [0, mix(1.48, 1.05, q), 0]; }
     if (s === 1) { const jp = jumpPos(line, progress); p = [jp.pos[0] * 0.5, 3.0 + jp.pos[1] * 0.16, 11.6]; look = [jp.pos[0] * 0.75, 1.45 + jp.pos[1] * 0.25, -0.2]; }
     if (s === 2) { p = [0, 3.0, 9.2]; look = [0, 1.3, -0.3]; }
     if (s === 3) { const sh = Math.sin(frame * 0.65) * 0.035; p = [sh, 2.5 + Math.sin(frame * 0.9) * 0.03, 8.8]; look = [0, 1.25, 0]; }
@@ -293,7 +293,7 @@ function Opening({u, frame, line, progress}: {u: number; frame: number; line: nu
       <Box p={[0,0.62,0]} size={[0.3,0.08,0.08]} c="#6b5a4e"/>
       <Box p={[0,0.3,0.15]} size={[0.5,0.08,0.02]} c="#e8e2d4"/>
     </group>
-    {signS > 0.01 && <group position={[-1.25,0,-1.55]} rotation={[0,0.35,-0.06]} scale={signS}>
+    {signS > 0.01 && <group position={[-1.02,0,-1.05]} rotation={[0,0.35,-0.06]} scale={signS * 1.12}>
       <mesh position={[0,0.55,0]}><cylinderGeometry args={[0.04,0.05,1.1,6]}/><M c="#6b5a4e"/></mesh>
       <Box p={[0,1.35,0]} size={[0.95,0.6,0.06]} c="#f3ead8"/>
       <Box p={[0,1.48,0.04]} size={[0.7,0.13,0.02]} c="#e4573d"/>
@@ -458,7 +458,7 @@ function Sunset({frame, line, progress}: {frame: number; line: number; progress:
   const sunT = clamp((line + progress) / 8);
   const sunY = mix(2.1, 0.85, sm(sunT));
   const face: Face = line === 3 || line === 4 ? 'worried' : line === 5 ? 'tired' : line === 6 ? 'surprised' : 'smile';
-  const heartS = line === 6 ? sm(progress * 3) : line === 7 ? 1 + 0.18 * Math.sin(frame * 0.12) : 0;
+  const heartS = line === 6 ? sm((progress - 0.5) * 2.5) : line === 7 ? 1 + 0.18 * Math.sin(frame * 0.12) : 0;
   const msgT = line === 4 ? progress * 0.45 : line === 5 ? 0.45 + progress * 0.4 : line === 6 ? 0.85 + progress * 0.15 : line === 7 ? 1 : -1;
   const earthS = line < 4 ? 0 : line === 4 ? sm(progress * 2.5) : 1;
   const phoneOn = line >= 3 && line <= 6;
@@ -490,9 +490,9 @@ function Sunset({frame, line, progress}: {frame: number; line: number; progress:
         <mesh position={[0,0,0.009]}><boxGeometry args={[0.048,0.09,0.006]}/><meshBasicMaterial color="#aee6ff"/></mesh>
       </group>}
     </group>}
-    {line === 6 && progress > 0.08 && progress < 0.7 && Array.from({length:4},(_,i) => {
+    {line === 6 && progress > 0.55 && progress < 0.98 && Array.from({length:4},(_,i) => {
       const a = frame * 0.12 + i * Math.PI / 2;
-      const ds = sm((progress - 0.08) * 5) * (1 - sm((progress - 0.45) * 3));
+      const ds = sm((progress - 0.55) * 5) * (1 - sm((progress - 0.8) * 3));
       return <mesh key={i} position={[1.9 + Math.cos(a)*0.38, 2.5 + Math.sin(a)*0.28, -2.05]} scale={Math.max(0.01, ds)}><icosahedronGeometry args={[0.06,0]}/><meshBasicMaterial color="#fff3b0"/></mesh>;
     })}
     {msgT >= 0 && !(line === 7 && progress > 0.4) && <mesh position={[mix(-0.2, 1.95, easeIO(msgT)), mix(1.58, 2.3, msgT) + Math.sin(msgT * Math.PI) * 0.35, mix(0.3, -2.05, msgT)]}><sphereGeometry args={[0.07,8,6]}/><meshBasicMaterial color="#ffffff"/></mesh>}
@@ -527,7 +527,7 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
   const slamBounce = lu > 4.22 ? Math.exp(-(lu - 4.22) * 5) * Math.abs(Math.sin((lu - 4.22) * 22)) * 0.35 : 0;
   const xFade = lu < 4.02 ? (lu < 2.95 ? 1 : 1 - sm((lu - 2.95) * 5)) : 1 - openAmt;
   const xScale = Math.max(0.001, xFade) * (line < 2 ? 1 : 1 + slamBounce);
-  const towelOn = lu < 3.18;
+  const towelOn = lu < 3.22;
   const face: Face = lu < 1 ? 'tired' : lu < 2 ? 'smile' : lu < 2.95 ? 'surprised' : lu < 4.15 ? 'panic' : lu < 4.5 ? 'surprised' : 'tired';
   // Téo: banco -> levanta -> anda até a janela -> recua após fechar
   const sitAmt = 1 - sm((lu - 2.25) * 2.5);
@@ -551,14 +551,14 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
   const roll = lu > 3 && lu < 4 ? Math.sin(frame * 0.7) * 4 : 0;
   const tankFill = lu < 1 ? 0.25 + 0.75 * progress : 1;
   // Café: voa do balcão em arco girando, ele pega no ar, bebe de canudinho, devolve no balcão
-  const cupTable: V = [1.05, 0.99, 0.3];
+  const cupTable: V = [-0.5, 0.99, 0.42];
   const cupHold: V = [-0.82, 1.34, 0.78];
   let cupPos: V = cupTable;
   let cupSpin: [number, number, number] = [0, 0, 0];
   const cupFlyInT = clamp01((lu - 1.02) / 0.38);
   if (lu >= 1.02 && lu < 1.40) {
     const e = 1 - Math.pow(1 - cupFlyInT, 2);
-    cupPos = bez(cupTable, [0.1, 1.95, 0.95], cupHold, e);
+    cupPos = bez(cupTable, [-0.66, 1.62, 0.8], cupHold, e);
     cupSpin = [(1 - e) * 2.2, 0, (1 - e) * Math.PI * 2.5];
   } else if (lu >= 1.40 && lu < 1.98) {
     cupPos = [cupHold[0], cupHold[1] + Math.sin(frame * 0.14) * 0.012, cupHold[2]];
@@ -586,7 +586,9 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
   const lampFly = flyItem([-0.35, 0.86, 0.05], [0.5, 2.0, -1.2], [1.3, 2.7, -2.42], 3.12);
   const bottleFly = flyItem([0.35, 0.97, 0.35], [0.9, 1.8, -0.9], [1.45, 2.5, -2.42], 3.2);
   const cupFly = flyItem(cupTable, [1.3, 1.9, -0.8], [1.2, 2.65, -2.42], 3.3);
-  const towelFly = flyItem([1.0, 0.95, -1.9], [1.25, 1.95, -2.15], [1.4, 2.6, -2.42], 3.18);
+  const towelFly = flyItem([1.2, 1.8, -2.28], [1.35, 2.3, -2.38], [1.4, 2.6, -2.42], 3.22);
+  const towelStretch = sm((lu - 3.02) * 3);
+  const squashPop = lu >= 3.22 ? 0.16 * Math.exp(-(lu - 3.22) * 7) : 0;
   const cupNow: V = lu >= 3.3 ? cupFly.p : cupPos;
   const cupRot: [number, number, number] = lu >= 3.3 ? [cupFly.f * 3, cupFly.f * 2, cupFly.f * 4.5] : [cupSpin[0] - sipAmt * 0.14, cupSpin[1], cupSpin[2]];
   const cupScale = lu >= 3.3 ? cupFly.s : 1;
@@ -639,14 +641,18 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
       {[[-0.4,-0.35],[0.4,-0.35],[-0.4,0.35],[0.4,0.35]].map(([x,z],i) => <Box key={i} p={[x,0.31,z]} size={[0.1,0.62,0.1]} c="#5e3d29"/>)}
     </group>
     <Teo frame={frame} p={teoPos} yaw={yaw} sitting={sitAmt} towel={towelOn} curious={0.22} face={face} pitch={pitch} roll={roll}
-      inspect={inspect} point={point} look={look} fly={fly} air={air} lean={lean} walk={walk}/>
+      inspect={inspect} point={point} look={look} fly={fly} air={air} lean={lean} walk={walk} squash={squashPop}/>
     {towelOn && <mesh position={[teoPos[0], mix(0.93, 1.0, standAmt), teoPos[2]]} rotation={[Math.PI/2,0,0]} ><torusGeometry args={[0.3,0.05,6,18]}/><M c="#3f8f6b"/></mesh>}
-    {towelOn && standAmt < 0.7 && [[0,2.12,0,0.17],[0.19,2.04,0.08,0.13],[-0.18,2.06,0.05,0.14],[0.07,2.0,0.2,0.12],[-0.08,2.02,-0.16,0.13]].map(([dx,dy,dz,r],i) => {
+    {towelOn && sitAmt > 0.22 && [[0,2.12,0,0.17],[0.19,2.04,0.08,0.13],[-0.18,2.06,0.05,0.14],[0.07,2.0,0.2,0.12],[-0.08,2.02,-0.16,0.13]].map(([dx,dy,dz,r],i) => {
       const lx = dx as number, lz = dz as number, cy = Math.cos(yaw), sy = Math.sin(yaw);
-      const fs = Math.max(0.05, 1 - standAmt * 1.4);
+      const fs = Math.max(0.001, clamp01((sitAmt - 0.2) / 0.65));
       return <mesh key={i} position={[teoPos[0] + lx * cy + lz * sy, foamY + ((dy as number) - 2.02), teoPos[2] - lx * sy + lz * cy]} scale={[fs, fs, fs]}><sphereGeometry args={[r as number,8,6]}/><M c="#f7fffd" rough={0.35}/></mesh>;
     })}
-    {lu >= 3.18 && <group position={towelFly.p} rotation={[Math.sin(frame * 0.45) * 0.5, towelFly.f * 4, towelFly.f * 3]} scale={towelFly.s}>
+    {lu >= 3.02 && lu < 3.3 && <group position={[mix(0.98, 1.2, towelStretch), mix(1.02, 1.85, towelStretch), mix(-2.02, -2.3, towelStretch)]} rotation={[-0.85 * towelStretch + Math.sin(frame * 0.6) * 0.12, 0, 0.25 * towelStretch]} scale={[1, 0.7 + towelStretch * 1.5, 1]}>
+      <Box p={[0,0,0]} size={[0.5,0.62,0.05]} c="#eaf8f5"/>
+      <Box p={[0,-0.24,0.01]} size={[0.5,0.13,0.06]} c="#3f8f6b"/>
+    </group>}
+    {lu >= 3.22 && <group position={towelFly.p} rotation={[Math.sin(frame * 0.45) * 0.5, towelFly.f * 4, towelFly.f * 3]} scale={towelFly.s}>
       <Box p={[0,0,0]} size={[0.55,0.8,0.05]} c="#eaf8f5"/>
       <Box p={[0,-0.28,0.01]} size={[0.55,0.14,0.06]} c="#3f8f6b"/>
     </group>}

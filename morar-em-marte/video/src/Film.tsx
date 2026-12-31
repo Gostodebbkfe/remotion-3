@@ -34,6 +34,41 @@ const bubble: React.CSSProperties = {
   textAlign: 'center',
 };
 
+function ChatUI({line, progress}: {line: number; progress: number}) {
+  const lu = line + progress;
+  const secs = Math.min(1200, Math.round(Math.max(0, (lu - 4) / 3) * 1200));
+  const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+  const ss = String(secs % 60).padStart(2, '0');
+  const sendP = line === 4 ? progress * 0.45 : line === 5 ? 0.45 + progress * 0.4 : line === 6 ? 0.85 + progress * 0.15 : 1;
+  const delivered = sendP >= 1;
+  const popMy = Math.min(1, Math.max(0, (lu - 4) * 6));
+  const popReply = Math.min(1, Math.max(0, (lu - 7) * 6));
+  const card: React.CSSProperties = {
+    position: 'absolute', left: 26, top: 238, width: 412, background: 'rgba(255,255,255,0.97)',
+    borderRadius: 28, padding: '18px 20px 16px', fontFamily: FONT, boxShadow: '0 16px 36px rgba(0,0,0,0.4)', color: '#263238',
+  };
+  return <div style={card}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12}}>
+      <div style={{width: 46, height: 46, borderRadius: 999, background: '#ff6b8a', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 24}}>A</div>
+      <div style={{flex: 1}}>
+        <div style={{fontWeight: 900, fontSize: 27, lineHeight: 1}}>AMOR</div>
+        <div style={{fontSize: 19, color: '#7a8a99', fontWeight: 700}}>sinal interplanetário</div>
+      </div>
+      <div style={{fontWeight: 900, fontSize: 24, color: delivered ? '#2e9e5b' : '#e4573d'}}>{mm}:{ss}</div>
+    </div>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6}}>
+      <div style={{background: '#2f7df6', color: '#fff', borderRadius: '20px 20px 6px 20px', padding: '12px 18px', fontWeight: 800, fontSize: 27, lineHeight: 1.15, transform: `scale(${0.4 + 0.6 * popMy})`, opacity: popMy}}>Oi! Cheguei em Marte!</div>
+      <div style={{fontSize: 20, fontWeight: 700, color: '#7a8a99'}}>{delivered ? 'entregue ✓' : `enviando… ${mm}:${ss} / 20:00`}</div>
+      <div style={{width: '78%', height: 10, borderRadius: 999, background: '#d7dee8', overflow: 'hidden'}}>
+        <div style={{height: '100%', width: `${Math.round(sendP * 100)}%`, background: delivered ? '#2e9e5b' : '#2f7df6', borderRadius: 999}}/>
+      </div>
+    </div>
+    {line >= 7 && <div style={{marginTop: 12, display: 'flex', justifyContent: 'flex-start'}}>
+      <div style={{background: '#eef2f7', borderRadius: '20px 20px 20px 6px', padding: '12px 18px', fontWeight: 800, fontSize: 27, lineHeight: 1.15, transform: `scale(${0.4 + 0.6 * popReply})`, opacity: popReply}}>Recebi! Te amo <span style={{color: '#e4573d'}}>♥</span></div>
+    </div>}
+  </div>;
+}
+
 export const Film: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / 30;
@@ -70,8 +105,7 @@ export const Film: React.FC = () => {
     </div>}
 
     {s === 4 && line >= 2 && line < 4 && <div style={{...bubble, top: 290, left: 80}}>OI?</div>}
-    {s === 4 && line >= 4 && line < 7 && <div style={{...bubble, top: 290, right: 80, opacity: 0.85}}>...</div>}
-    {s === 4 && line >= 7 && <div style={{...bubble, top: 290, right: 70}}>oi ✓<br/><span style={{fontSize: 22, color: '#e4573d'}}>(20 min depois)</span></div>}
+    {s === 4 && line >= 4 && <ChatUI line={line} progress={progress}/>}
 
     {s === 5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#ff8a7a', textShadow: '0 4px 14px #000b'}}>
       JANELA FECHADA — LÁ FORA É VÁCUO

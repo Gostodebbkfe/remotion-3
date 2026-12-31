@@ -50,3 +50,9 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - Capacete maior (bolha 0.47 + anel 0.37): margem visível ao redor da cabeça em todas as cenas externas; rachadura e gotas reposicionados p/ nova bolha.
 - Café melhorado: xícara voa do balcão em ARCO girando e desacelerando até a mão dele (plim), canudinho vai à boca, sorvo com inclinação da xícara e vapor só quando ela está pousa/segura; devolve ao balcão ao levantar.
 - Janela/vácuo (cena interior): após "E abrir a janela?" ele aponta, LEVANTA do banco, anda até a janela e abre (X some, painel escancara girando na dobradiça, faixas de vento sugam p/ fora) — planta, lâmpada-foguete, garrafa, xícara e livros saem janela afora; a TOALHA é arrancada dele (roupa muda: volta a jaqueta) e voa junto; ele se agarra, entra em pânico e BATE a janela de volta (X volta com bounce). SFX: vento do vácuo, whoosh da toalha e batida do fechamento.
+
+## Revisão v10 (continuidade, café perto, apontar p/ placa, chat)
+- Interior: roupa contínua — toalha do banho até o vácuo; na abertura da janela a toalha primeiro ESTICA puxada (visível) e só então rasga e voa, revelando a jaqueta com squash de impacto; espuma da cabeça derrete suavemente ao levantar (sem pop).
+- Café: xícara mora no canto da mesa perto dele — voo curto em arco até a mão, pega, canudinho, sorvo.
+- Abertura: câmera abre ANTES durante "aluguel é de graça" e a placa de aluga-se foi aproximada — ele aponta direto p/ a placa/habitat (nada de apontar pro vazio).
+- Mensagem (pôr do sol): interface de chat "AMOR — sinal interplanetário" — bolha "Oi! Cheguei em Marte!", status "enviando… 09:41 / 20:00" com timer e barra de progresso sincronizados com a bolinha viajando Téo→Terra; aos 20:00 "entregue ✓" (verde) e resposta "Recebi! Te amo ♥" brota junto com o coração 3D. Substituí as bolhas "..." / "oi ✓" antigas.
