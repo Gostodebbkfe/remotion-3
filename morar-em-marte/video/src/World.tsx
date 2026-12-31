@@ -36,13 +36,20 @@ function jumpPos(line: number, p: number): {pos: V; fly: number; face: Face; cro
       return {pos: [mix(FRIDGE_TOP[0], LAUNCH[0], e), mix(FRIDGE_TOP[1] - 0.12, LAUNCH[1], e) + Math.sin(e * Math.PI) * 0.1, FRIDGE_TOP[2]], fly: 0.38 * sm((p - 0.35) / 0.3), face: 'surprised', crouch: 1 - sm((p - 0.35) / 0.18)};
     }
     case 1: return {pos: arcPos(LAUNCH, SOFA_TOP, 1.5, p), fly: ramp, face: 'panic'};
-    case 2: return {pos: SOFA_TOP, fly: 0, face: 'surprised'};
-    case 3: return {pos: arcPos(SOFA_TOP, FRIDGE_TOP, 1.3, p), fly: ramp, face: 'panic'};
-    case 4: return {pos: arcPos(FRIDGE_TOP, ORBIT_END, 2.4, p), fly: 1, face: 'panic'};
+    case 2: { const ab = p < 0.3 ? Math.sin(p / 0.3 * Math.PI) : 0; return {pos: [SOFA_TOP[0], SOFA_TOP[1] - 0.1 * ab, SOFA_TOP[2]], fly: 0, face: 'surprised', crouch: ab * 0.9}; }
+    case 3: {
+      if (p < 0.3) { const c = easeIO(p / 0.3); return {pos: [SOFA_TOP[0], SOFA_TOP[1] - 0.1 * c, SOFA_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
+      const q = (p - 0.3) / 0.7; return {pos: arcPos(SOFA_TOP, FRIDGE_TOP, 1.3, q), fly: sm((p - 0.3) / 0.25), face: 'panic', crouch: 1 - sm((p - 0.3) / 0.15)};
+    }
+    case 4: {
+      if (p < 0.25) { const c = easeIO(p / 0.25); return {pos: [FRIDGE_TOP[0], FRIDGE_TOP[1] - 0.12 * c, FRIDGE_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
+      const q = (p - 0.25) / 0.75; return {pos: arcPos(FRIDGE_TOP, ORBIT_END, 2.4, q), fly: sm((p - 0.25) / 0.2), face: 'panic', crouch: 1 - sm((p - 0.25) / 0.15)};
+    }
     case 5: return {pos: arcPos(ORBIT_END, HOVER, 0.3, p), fly: 1 - sm((p - 0.55) / 0.45), face: 'panic'};
     default: {
       const bounce = p > 0.85 ? Math.sin((p - 0.85) / 0.15 * Math.PI) * 0.1 : 0;
-      return {pos: [GROUND[0], mix(HOVER[1], 0, easeIO(p)) + bounce, GROUND[2]], fly: 0, face: p > 0.85 ? 'surprised' : 'tired'};
+      const ab = p > 0.85 ? Math.sin((p - 0.85) / 0.15 * Math.PI) : 0;
+      return {pos: [GROUND[0], mix(HOVER[1], 0, easeIO(p)) + bounce, GROUND[2]], fly: 0, face: p > 0.85 ? 'surprised' : 'tired', crouch: ab * 0.9};
     }
   }
 }
@@ -81,10 +88,11 @@ function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll 
   const hip = 0.82 * scale;
   // Regra de cena: ao apontar, o Téo OLHA para onde aponta (braço sobe -> cabeça gira junto).
   const pAmt = clamp(point), sAmt = clamp(pointShip);
-  const effLook = mix(mix(look, 32, pAmt), -30, sAmt);
-  const effPitch = mix(mix(pitch, 12, pAmt), -6, sAmt);
+  const effLook = mix(mix(look, 42, pAmt), -42, sAmt);
+  const effPitch = mix(mix(pitch, 22, pAmt), 10, sAmt);
+  const effYaw = yaw + 0.15 * pAmt - 0.15 * sAmt;
   return <>
-    <group position={[p[0], p[1] + jump, p[2]]} rotation={[0, yaw, lean]} scale={[1, 1 - squash, 1]}>
+    <group position={[p[0], p[1] + jump, p[2]]} rotation={[0, effYaw, lean]} scale={[1, 1 - squash, 1]}>
       <group position={[0, hip, 0]} rotation={[-0.95 * fly, 0, 0.18 * fly * Math.sin(frame * 0.06)]}>
         <WalkerModel variant={variant} position={[0, -hip, 0]} frame={frame} scale={scale} yaw={0} speech={0} face={face}
           curious={curious} headYawDeg={effLook} headPitchDeg={effPitch} headRollDeg={roll} walkAmp={walk} walkPhase={frame * 0.14}
@@ -173,23 +181,29 @@ function RocketLanded({p = [2.6,0,-4.2], scale = 0.85}: {p?: V; scale?: number})
 }
 
 function Rover({p = [2.2,0,-2.2], yaw = -0.5}: {p?: V; yaw?: number}) {
+  // Mars Rover estilo Perseverance: corpo, mastro com câmeras, suspensão rocker-bogie e 6 rodas (frente = +x)
+  const wheels: [number, number][] = [[0.95, 0.34], [0.05, 0.44], [-0.85, 0.34]];
   return <group position={p} rotation={[0,yaw,0]}>
-    <Box p={[0,1.05,0]} size={[2.7,0.65,1.45]} c="#d8cfc0"/>
-    <Box p={[-0.35,1.55,0]} size={[1.15,0.38,1.0]} c="#e4573d"/>
-    <Box p={[0.7,1.42,0.4]} size={[0.9,0.16,0.7]} c="#274b7a" r={[0,0,0.15]}/>
-    {[-1.0,1.0].map((x,i) => [-1,1].map((sd,j) => (
-      <group key={`${i}${j}`} position={[x,0.46,sd*0.8]}>
-        <mesh rotation={[Math.PI/2,0,0]} castShadow><cylinderGeometry args={[0.46,0.46,0.28,12]}/><M c="#33302e"/></mesh>
-        <mesh rotation={[Math.PI/2,0,0]} position={[0,0,sd*0.16]}><cylinderGeometry args={[0.18,0.18,0.04,8]}/><M c="#cfd8e3"/></mesh>
-      </group>
-    )))}
-    <Box p={[-1.0,0.85,0.72]} size={[0.9,0.12,0.12]} c="#6b5a4e" r={[0,0,0.3]}/>
-    <Box p={[1.0,0.85,-0.72]} size={[0.9,0.12,0.12]} c="#6b5a4e" r={[0,0,-0.3]}/>
-    <mesh position={[0.95,1.95,0]} rotation={[0,0,-0.15]}><cylinderGeometry args={[0.045,0.045,1.35,6]}/><M c="#6b5a4e"/></mesh>
-    <Box p={[0.95,2.65,0]} size={[0.58,0.34,0.42]} c="#8ed9f3"/>
-    <mesh position={[1.45,0.75,0.35]} rotation={[0,0,0.9]}><cylinderGeometry args={[0.07,0.07,0.85,6]}/><M c="#d8cfc0"/></mesh>
-    <mesh position={[1.8,0.45,0.35]} rotation={[0.4,0,0.4]}><cylinderGeometry args={[0.06,0.06,0.7,6]}/><M c="#d8cfc0"/></mesh>
-    <Box p={[1.95,0.28,0.35]} size={[0.3,0.18,0.3]} c="#6b5a4e"/>
+    <Box p={[0,1.18,0]} size={[1.5,0.55,1.05]} c="#e8e2d4"/>
+    <Box p={[-0.2,1.52,0]} size={[0.9,0.14,0.8]} c="#d9a441"/>
+    <Box p={[0.45,1.52,0.2]} size={[0.4,0.14,0.4]} c="#274b7a"/>
+    <mesh position={[-0.45,1.68,0]} rotation={[-0.7,0,0.4]}><coneGeometry args={[0.3,0.16,12,1,true]}/><M c="#cfd6da"/></mesh>
+    <mesh position={[0.62,1.85,0]}><cylinderGeometry args={[0.055,0.07,0.85,8]}/><M c="#8a4430"/></mesh>
+    <Box p={[0.62,2.32,0]} size={[0.26,0.2,0.52]} c="#e8e2d4"/>
+    {[-0.14,0.14].map((z,i) => <mesh key={i} position={[0.76,2.32,z]} rotation={[0,0,-Math.PI/2]}><cylinderGeometry args={[0.055,0.055,0.05,10]}/><M c="#1a1f2b"/></mesh>)}
+    {[-1,1].map(sd => <group key={sd}>
+      <Box p={[0.5,0.95,sd*0.68]} size={[1.05,0.11,0.09]} c="#9a8f7d" r={[0,0,-0.42]}/>
+      <Box p={[-0.42,0.92,sd*0.68]} size={[0.95,0.11,0.09]} c="#9a8f7d" r={[0,0,0.38]}/>
+      <Box p={[0.08,0.72,sd*0.68]} size={[0.1,0.55,0.09]} c="#9a8f7d"/>
+      {wheels.map(([x,y],i) => <group key={i} position={[x,y,sd*0.72]}>
+        <mesh rotation={[Math.PI/2,0,0]} castShadow><cylinderGeometry args={[0.34,0.34,0.17,14]}/><M c="#33302e"/></mesh>
+        <mesh rotation={[Math.PI/2,0,0]} position={[0,0,sd*0.09]}><cylinderGeometry args={[0.15,0.15,0.04,10]}/><M c="#cfd8e3"/></mesh>
+        {[0,1,2].map(k => <Box key={k} p={[Math.cos(k*2.1)*0.2, Math.sin(k*2.1)*0.2, sd*0.1]} size={[0.07,0.07,0.03]} c="#8a8f96"/>)}
+      </group>)}
+    </group>)}
+    <Box p={[0.85,0.85,0.25]} size={[0.55,0.11,0.11]} c="#e8e2d4" r={[0,0,0.5]}/>
+    <Box p={[1.05,0.55,0.25]} size={[0.11,0.5,0.11]} c="#d8cfc0"/>
+    <Box p={[-0.9,1.25,0]} size={[0.35,0.5,0.55]} c="#5a4632" r={[0,0,0.35]}/>
   </group>;
 }
 
@@ -287,7 +301,7 @@ function Jump({frame, line, progress, lineU}: {frame: number; line: number; prog
   const jp = jumpPos(line, progress);
   const squash = line === 2 ? Math.max(0, 1 - lineU * 2.2) : 0;
   const land = jp.crouch !== undefined ? jp.crouch * 1.3 : line === 2 ? 0.5 * (1 - progress) : line === 6 && progress > 0.8 ? 0.5 : 0;
-  const pitch = line === 0 ? (progress < 0.35 ? -16 * sm(progress / 0.35) : -16 * (1 - sm((progress - 0.35) / 0.3)) + 10 * sm((progress - 0.62) / 0.38)) : 0;
+  const pitch = (jp.crouch ? -16 * jp.crouch : 0) + (line === 0 && progress > 0.6 ? 10 * sm((progress - 0.62) / 0.38) : 0);
   const trailPts = (line === 1 ? Array.from({length:11},(_,i) => arcPos(LAUNCH, SOFA_TOP, 1.5, i/10))
     : line === 4 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, ORBIT_END, 2.4, i/10)) : []);
   const yaw = line === 1 ? 1.35 : line === 3 ? -1.35 : line === 4 ? 1.1 : line === 5 ? 0.8 : 0.2;
@@ -328,7 +342,7 @@ function ClockScene({frame, line, progress}: {frame: number; line: number; progr
 }
 
 function Thermometer({dropT, frame}: {dropT: number; frame: number}) {
-  const h = mix(1.25, 0.1, dropT);
+  const h = mix(1.45, 0.06, dropT);
   const col = dropT > 0.55 ? '#2f8fff' : '#e5383b';
   return <group position={[-1.35, 0, -0.55]} rotation={[0, 0.25, 0]}>
     <Box p={[0,1.22,-0.07]} size={[0.38,2.0,0.06]} c="#274b7a"/>
@@ -337,8 +351,16 @@ function Thermometer({dropT, frame}: {dropT: number; frame: number}) {
     <mesh position={[0,0.62,0]}><sphereGeometry args={[0.15,10,8]}/><meshStandardMaterial color={col} flatShading roughness={0.4}/></mesh>
     <mesh position={[0,0.62+h/2,0]} castShadow><cylinderGeometry args={[0.085,0.085,h,8]}/><meshStandardMaterial color="#eef6fb" roughness={0.35} transparent opacity={0.85} flatShading/></mesh>
     <mesh position={[0,0.62+h/2,0.075]}><cylinderGeometry args={[0.045,0.045,h,6]}/><meshBasicMaterial color={col}/></mesh>
-    {Array.from({length:5},(_,i) => <Box key={i} p={[0.13,0.85+i*0.28,0.02]} size={[0.12,0.03,0.03]} c="#ffd166"/>)}
-    <mesh position={[0,2.04,0]}><coneGeometry args={[0.13,0.22,8]}/><M c="#e4573d"/></mesh>
+    {Array.from({length:6},(_,i) => {
+      const frozen = dropT > (i + 1) / 6;
+      const warm = ['#e5383b','#f4842b','#f26b3a','#f2c14e','#ffd166','#ffe29a'][i];
+      return <Box key={i} p={[0.135,0.82+i*0.24,0.02]} size={[0.11,0.17,0.03]} c={frozen ? '#7cc8f5' : warm}/>;
+    })}
+    {dropT < 0.98 && <group position={[0,2.42-0.4*dropT+Math.sin(frame*0.25)*0.03,0.15]}>
+      <mesh position={[0,0.12,0]}><cylinderGeometry args={[0.045,0.045,0.3,6]}/><M c="#2f8fff"/></mesh>
+      <mesh position={[0,-0.12,0]} rotation={[Math.PI,0,0]}><coneGeometry args={[0.11,0.22,8]}/><M c="#2f8fff"/></mesh>
+    </group>}
+    <mesh position={[0,2.15,0]}><coneGeometry args={[0.13,0.22,8]}/><M c="#e4573d"/></mesh>
     {dropT > 0.75 && [0,1,2].map(i => <mesh key={i} position={[(i-1)*0.16,0.55+((frame*0.02+i*0.3)%0.5),0.12]}><icosahedronGeometry args={[0.05,0]}/><meshBasicMaterial color="#dff4ff"/></mesh>)}
   </group>;
 }
@@ -364,20 +386,21 @@ function Storm({u, frame, line, progress}: {u: number; frame: number; line: numb
   // Téo: lê o termômetro (esq.) -> vento chega -> agarra a placa (dir.) p/ não voar
   const toSign = line < 2 ? 0 : line === 2 ? easeIO(progress) : 1;
   const tempX = line === 0 ? -0.1 : line === 1 ? mix(-0.1, 0.08, progress) : 0.08;
-  const teoX = mix(tempX, 0.6, toSign) + Math.sin(frame * 2.3) * 0.02;
-  const teoZ = mix(0.15, -0.18, toSign);
+  const teoX = mix(tempX, 0.84, toSign) + Math.sin(frame * 2.3) * 0.02;
+  const teoZ = mix(0.15, -0.02, toSign);
   const yaw = mix(-0.3, 0.25, toSign);
-  const lean = line >= 2 ? -0.08 - 0.1 * toSign + Math.sin(frame * 1.6) * 0.018 : 0;
+  const lean = line >= 2 ? -0.06 - 0.16 * toSign + Math.sin(frame * 1.6) * 0.018 : 0;
   const face: Face = line === 0 ? 'surprised' : line === 1 ? (progress > 0.35 ? 'panic' : 'surprised') : line === 3 || line === 5 ? 'surprised' : 'worried';
   const look = line <= 1 ? -34 : line === 2 ? mix(-34, 20, progress) : 18;
-  const pitch = line <= 1 ? 16 : line === 2 ? mix(16, 4, progress) : 4;
-  const air = line === 1 ? 0.35 * progress : line >= 2 ? 0.85 : 0.15;
+  const pitch = line <= 1 ? 16 : line === 2 ? mix(16, -2, progress) : -2;
+  const grip = line < 2 ? 0 : line === 2 ? sm(progress * 2) : 1;
+  const air = line === 1 ? 0.35 * progress : 0.15;
   const wob = Math.sin(u * (line >= 2 ? 14 : 9)) * (line >= 2 ? 0.22 : 0.12);
-  const roverX = line < 3 ? 2.4 : line === 3 ? mix(2.4, 1.15, easeIO(progress)) : 1.15;
+  const roverX = line < 3 ? 2.3 : line === 3 ? mix(2.3, 1.55, easeIO(progress)) : 1.55;
   return <>
     <MarsBase storm/><Habitat p={[-3.4,0,-4.2]} scale={0.85} yaw={0.3}/>
     <Thermometer dropT={dropT} frame={frame}/>
-    <Rover p={[roverX,0,-2.9]} yaw={-0.5}/>
+    <Rover p={[roverX,0,-3.3]} yaw={2.25}/>
     {dust}{streaks}{rollers}
     <mesh position={[1.12,0.8,-0.15]} rotation={[0,0,-0.35]}><cylinderGeometry args={[0.05,0.05,1.7,6]}/><M c="#6b5a4e"/></mesh>
     <Box p={[1.32,1.62,-0.15]} size={[0.7,0.4,0.04]} c="#e4573d" r={[0,0.2,-0.4+wob]}/>
@@ -391,7 +414,7 @@ function Storm({u, frame, line, progress}: {u: number; frame: number; line: numb
       <mesh scale={[1,1,0.4]}><icosahedronGeometry args={[0.17,0]}/><M c="#8a5a34"/></mesh>
       <mesh position={[0.13,-0.1,0.02]} scale={[0.6,0.6,0.3]}><icosahedronGeometry args={[0.11,0]}/><M c="#7a4a2a"/></mesh>
     </group>}
-    <Teo frame={frame} p={[teoX,0,teoZ]} yaw={yaw} lean={lean} helmet face={face} sweat curious={0.1} look={look} pitch={pitch} air={air} roll={line===4?9:5}/>
+    <Teo frame={frame} p={[teoX,0,teoZ]} yaw={yaw} lean={lean} helmet face={face} sweat curious={0.1} look={look} pitch={pitch} air={air} inspect={grip} roll={line===4?9:5}/>
   </>;
 }
 
@@ -552,7 +575,7 @@ function Closing({frame, line, progress}: {frame: number; line: number; progress
   const face: Face = line === 6 ? 'worried' : line === 3 ? 'surprised' : 'smile';
   return <>
     <MarsBase/><Habitat p={[-1.35,0,-4.2]} scale={0.85} yaw={0.2}/>
-    <Rover p={[0.9,0,-4.0]} yaw={-0.55}/>
+    <Rover p={[0.9,0,-4.0]} yaw={2.7}/>
     <Earth p={[2.4,4.0,-9]} s={line === 2 ? 0.55 + 0.07 * Math.sin(frame * 0.18) : 0.55}/>
     {line === 1 && <Rock p={[mix(-4,4,progress), 0.22, 1.4]} s={0.55} c="#8a4430" r={[0,0,-progress*9]}/>}
     {line === 6 && [0,1,2,3].map(i => {

@@ -1,4 +1,4 @@
-# Como seria morar em Marte? (Shorts 9:16, Full HD) — v5 (animação por verso + olhar/teatralidade)
+# Como seria morar em Marte? (Shorts 9:16, Full HD) — v6 (olhar ao apontar reforçado, impulso em todo salto, rover)
 
 Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segundos; expressões do Téo (surpreso/pânico/preocupado/cansado) via prop `face`; voo com pose inclinada e câmera em travelling; trilha musical + SFX sintetizados (`video/scripts/sfx.py`); legendas e chips em zona segura do Shorts. **Cada verso tem uma animação própria** sincronizada ao seu tempo de legenda: placa de aluguel e envelope do boleto caindo, voo geladeira↔sofá por verso com câmera em travelling, relógio acelerando e sol se pondo verso a verso, baforadas geladas/rover fugindo/splat no capacete, mensagem viajando e coração, bolhas no tanque e vapor do café, pulinho/poeira/encolher de ombros e barrinhas de sinal falhando no final. Estilo low-poly 3D. **O Téo NÃO narra**: a narração é voz off (masculina `voice-03`) e o Téo apenas reage/encena as piadas em silêncio (sem lip-sync). Proporções em escala humana: Téo ≈ 1,8 m; porta do módulo ≈ 2 m; sofá, geladeira, rover e relógio em tamanho real.
 
@@ -16,8 +16,8 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 
 - Áudio: `audio/01.wav`–`07.wav` (24 kHz) → `video/scripts/audio.py` monta `video/public/audio/master.wav` + `video/src/data.json` (legendas e seções). Música/SFX: `video/scripts/sfx.py` → `video/public/audio/music.wav` e `sfx.wav`.
 - Cena: `video/src/World.tsx` (7 cenas low-poly sincronizadas, Téo sem speech), `video/src/Film.tsx` (legendas/HUD), composição `MorarEmMarte` em `video/src/Root.tsx`.
-- Render: `cd video && node scripts/render.mjs ../morar-em-marte-v5.mp4`
-- Preview/download: `node preview-server.mjs` (porta 4275, somente o vídeo mais novo).
+- Render: `cd video && node scripts/render.mjs ../morar-em-marte-v6.mp4`
+- Preview/download: `node preview-server.mjs` (porta 4276, somente o vídeo mais novo).
 
 ## Revisão v5 (pedido do usuário)
 - Sempre que o Téo aponta (braço), a cabeça gira junto para o mesmo alvo (placa, Terra, janela, quitinete).
@@ -25,3 +25,10 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - 0:36: termômetro com mercúrio caindo/congelando; Téo olha e se assusta (pânico). No vento, agarra a placa e se inclina contra a tempestade.
 - Segundo personagem removido de todas as cenas; aparece só na Terra em miniatura recebendo a mensagem que o Téo envia do celular (pontinho viaja, ding, coração).
 - 1:04: Téo de toalha + espuma, olhando a máquina de reciclagem encher; café no canudinho com sorvo; quase abre a janela e desiste no “Nem pensar”.
+
+## Revisão v6 (segundo pedido)
+- Olhar ao apontar reforçado: cabeça vira ~45° + corpo gira junto + pitch p/ a ponta do dedo (placa/Terra/janela/quitinete).
+- Todos os saltos com a mesma preparação: agachar (squash + inclinar + joelhos) e impulsionar — geladeira→sofá, sofá→geladeira, geladeira→órbita; aterrissagens absorvem com agachamento.
+- Termômetro: mercúrio caindo + segmentos acesos congelando de baixo p/ cima + seta azul descendo.
+- Téo agarra o topo do poste da placa com a mão levantada e o corpo encostado/inclinado contra o vento.
+- Rover refeito estilo Perseverance: corpo branco/dourado, mastro com 2 câmeras, antena, suspensão rocker-bogie e 6 rodas; foge em direção ao habitat.
