@@ -40,10 +40,15 @@ export const Film: React.FC = () => {
   const s = Math.max(0, DATA.sections.reduce((acc, x, i) => (f >= x ? i : acc), 0));
   const u = (f - DATA.sections[s]) / 30;
   const cap = [...DATA.caps].reverse().find((c) => t >= c.start && t <= c.end);
+  const capsSec = DATA.caps.filter((c) => c.section === s);
+  const line = Math.max(0, capsSec.reduce((acc, c, i) => (t >= c.start ? i : acc), 0));
+  const capNow = capsSec[line];
+  const lineU = capNow ? Math.max(0, t - capNow.start) : 0;
+  const progress = capNow ? Math.min(1, lineU / Math.max(0.1, capNow.end - capNow.start)) : 0;
 
   return <AbsoluteFill style={{background: '#120b09'}}>
     <ThreeCanvas width={1080} height={1920} shadows camera={{fov: 38, near: 0.1, far: 160}}>
-      <World s={s} u={u} frame={f}/>
+      <World s={s} u={u} frame={f} line={line} progress={progress} lineU={lineU}/>
     </ThreeCanvas>
     {s === 0 && u < 3.4 && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color: '#ffffff', WebkitTextStroke: '10px #241110', paintOrder: 'stroke fill', textShadow: '0 8px 20px rgba(0,0,0,0.45)'}}>MORAR EM<br/><span style={{color: '#ffb347'}}>MARTE?</span></div>}
 
@@ -64,15 +69,15 @@ export const Film: React.FC = () => {
       -60°C · FICA EM CASA!
     </div>}
 
-    {s === 4 && u > 2 && u < 5.5 && <div style={{...bubble, top: 290, left: 80}}>OI?</div>}
-    {s === 4 && u >= 5.5 && u < 9.5 && <div style={{...bubble, top: 290, right: 80, opacity: 0.85}}>...</div>}
-    {s === 4 && u >= 9.5 && <div style={{...bubble, top: 290, right: 70}}>oi ✓<br/><span style={{fontSize: 22, color: '#e4573d'}}>(20 min depois)</span></div>}
+    {s === 4 && line >= 2 && line < 4 && <div style={{...bubble, top: 290, left: 80}}>OI?</div>}
+    {s === 4 && line >= 4 && line < 7 && <div style={{...bubble, top: 290, right: 80, opacity: 0.85}}>...</div>}
+    {s === 4 && line >= 7 && <div style={{...bubble, top: 290, right: 70}}>oi ✓<br/><span style={{fontSize: 22, color: '#e4573d'}}>(20 min depois)</span></div>}
 
     {s === 5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#ff8a7a', textShadow: '0 4px 14px #000b'}}>
       JANELA FECHADA — LÁ FORA É VÁCUO
     </div>}
 
-    {s === 6 && u > 6.5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontSize: 32}}>
+    {s === 6 && line >= 5 && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontSize: 32}}>
       <span style={chip}>TROCARIA? COMENTA AÍ!</span>
     </div>}
 
