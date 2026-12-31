@@ -45,3 +45,8 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - Braço direito com manga da jaqueta na cena da tempestade (InspectArm usa a cor da jaqueta no ombro/cotovelo/antebraço).
 - Rover menor (escala 0.8 na tempestade, 0.82 no pôr do sol) — proporção mais realista.
 - "Biscoito marciano crocante": careta de pânico + susto no ar (sobe, inclina p/ baixo, pousa e amassa) na palavra; lama da tempestade respinga no capacete, escorre em gotas, migalhas caem e a viseira RACHA (linhas brancas), com glide sonoro extra.
+
+## Revisão v9 (capacete maior, café e janela/vácuo)
+- Capacete maior (bolha 0.47 + anel 0.37): margem visível ao redor da cabeça em todas as cenas externas; rachadura e gotas reposicionados p/ nova bolha.
+- Café melhorado: xícara voa do balcão em ARCO girando e desacelerando até a mão dele (plim), canudinho vai à boca, sorvo com inclinação da xícara e vapor só quando ela está pousa/segura; devolve ao balcão ao levantar.
+- Janela/vácuo (cena interior): após "E abrir a janela?" ele aponta, LEVANTA do banco, anda até a janela e abre (X some, painel escancara girando na dobradiça, faixas de vento sugam p/ fora) — planta, lâmpada-foguete, garrafa, xícara e livros saem janela afora; a TOALHA é arrancada dele (roupa muda: volta a jaqueta) e voa junto; ele se agarra, entra em pânico e BATE a janela de volta (X volta com bounce). SFX: vento do vácuo, whoosh da toalha e batida do fechamento.
