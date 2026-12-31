@@ -10,7 +10,7 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 4. **-60°C e poeira** — "Mas faz menos sessenta graus! E quando vem a tempestade de poeira, meu amigo... até o robô quer entrar. Sair de casa é virar biscoito marciano crocante." (Capacete, tremedeira e poeira rolando.)
 5. **Pôr do sol azul** — "E o pôr do sol é azul, coisa linda! O problema é que o ar é tão fino que a fofoca não chega no vizinho. E a mensagem demora vinte minutos. Amor à distância... interplanetário!" (Balão "OI?" → "..." → "oi ✓ (20 min depois)".)
 6. **Rotina espacial** — "Banho? Água reciclada. Café por canudinho. E abrir a janela? Nem pensar: lá fora é vácuo!" (Janela com X vermelho, tubo de comida maior, Téo cansado ao lado do ventilador.)
-7. **Quitinete espacial** — "Gravidade fraquinha, tempestade de poeira e vizinho a dois planetas daqui. Você trocaria seu apartamento por esse quitinete espacial? Comenta aí... se o sinal deixar."
+7. **Quitinete espacial** — "Gravidade fraquinha, tempestade de poeira e vizinho a um planeta daqui. Você trocaria seu apartamento por esse quitinete espacial? Comenta aí... se o sinal deixar."
 
 ## Produção
 
@@ -60,3 +60,6 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 ## Revisão v11 (roupa de banho até o fim + espuma só após abrir)
 - Correção do retorno aos 1:09: Téo mantém a ROUPA DE BANHO (toalha) a cena interior inteira — removidos o rasgo da toalha e a revelação da jaqueta (nada de "trocar de roupa" após abrir a janela). A ponta da toalha só esvoaça, presa ao corpo, enquanto a janela está aberta.
 - Espuma do banho fica na cabeça durante banho, café, levantar e caminhar até a janela; só sai VOANDO (bolha por bolha, girando) depois que ele abre a janela, sugada pelo vácuo junto com planta/livros/xícara. SFX do rasgo substituído por pop da espuma.
+
+## Revisão v12 (correção astronômica aos 1:18)
+- Fato conferido pelo usuário: Terra é o 3º planeta e Marte o 4º — são vizinhos de órbita, UM planeta de distância (não dois). Linha do encerramento corrigida (narração regravada no mesmo tom/voz e legendas reaisinhadas): "e vizinho a um planeta daqui!" — mantém a piada da contagem e os ~200 milhões de km da abertura. Vídeo agora com 87,6s (2629f); resto da timeline inalterado.

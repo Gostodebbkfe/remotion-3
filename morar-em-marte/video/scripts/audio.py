@@ -23,7 +23,7 @@ CAPTIONS = [
      "Amor à distância...", "interplanetário!"],
     ["Banho? Água reciclada.", "Café por canudinho.", "E abrir a janela?",
      "Nem pensar:", "lá fora é vácuo!"],
-    ["Gravidade fraquinha,", "poeira em todo lugar", "e vizinho a dois planetas.",
+    ["Gravidade fraquinha,", "poeira em todo lugar", "e vizinho a um planeta daqui!",
      "Você trocaria seu AP", "por esse quitinete espacial?", "Comenta aí...",
      "se o sinal deixar."],
 ]
