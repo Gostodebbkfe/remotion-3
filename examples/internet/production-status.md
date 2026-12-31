@@ -47,8 +47,23 @@ Decisões de custo que ficaram no código: `antialias: false` (MSAA é caríssim
 de software), environment só nos materiais de metal/vidro (`Surface env`), sombra 1536²,
 DOF em 0,25 de resolução. A profundidade de campo esconde o serrilhado do AA desligado.
 
-## Pendente
+## Entrega
 
-- Render completo em andamento (`out/internet-raw.mp4`), depois `scripts/master.py` →
-  `preview/internet.mp4`.
-- Revisão de stills finais e folha de contato em `revisao-fase2.png`.
+| Item | Valor |
+| --- | --- |
+| Arquivo | `preview/internet.mp4` (49,9 MB, `+faststart`) |
+| Vídeo | H.264 1080×1920 · 30 fps · 90,000 s · ~4,2 Mbps |
+| Áudio | AAC 48 kHz estéreo 256 kbps — **−14,34 LUFS**, pico **−1,50 dBFS** (true peak) |
+| Render bruto | `out/internet-raw.mp4` (assistido: 3,3–3,6 s/frame, 2700 frames) |
+| Folha de contato | `folha-final.png` (12 cenas, um frame-herói cada) |
+| Stills | `out/final-stills/s01…s12.png` + `full-s06.png`, `full-s12.png` |
+
+`scripts/master.py out/internet-raw.mp4 ../../preview/internet.mp4` mediu −15,35 LUFS na
+mixagem, aplicou +1,35 dB e o limitador de lookahead fechou em −14,34 LUFS / −1,50 dBFS.
+
+## Nota de produção
+
+O render só avança com a sessão do sandbox ativa: quando a sessão hiberna, o processo congela
+junto e o `time remaining` do Remotion enlouquece (chegou a mostrar 364 h), porque o Node vê um
+salto de relógio. O contador de frames é a única medida confiável — e ele ficou em 3,3–3,6 s por
+frame do começo ao fim.

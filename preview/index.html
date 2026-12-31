@@ -106,6 +106,23 @@
         color: var(--muted);
         font-size: 12.5px;
       }
+      .switch {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .switch a {
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+      .switch a.active {
+        color: var(--gold, #f2c14e);
+        border-bottom-color: currentColor;
+      }
+      .switch a:hover {
+        color: var(--text);
+      }
       kbd {
         background: #232838;
         border: 1px solid rgba(255, 255, 255, 0.14);
@@ -118,8 +135,13 @@
   </head>
   <body>
     <header>
-      <h1>Como as pirâmides foram construídas?</h1>
-      <p>90 s · 1080×1920 · cel shading + low poly</p>
+      <h1 id="title">Como nasceu a internet</h1>
+      <p id="sub">90 s · 1080×1920 · cel shading + low poly · diorama 3D</p>
+      <nav class="switch">
+        <a id="link-internet" href="?v=internet">Como nasceu a internet</a>
+        <span>·</span>
+        <a id="link-piramides" href="?v=piramides">Como as pirâmides foram construídas?</a>
+      </nav>
     </header>
 
     <div class="stage">
@@ -128,7 +150,7 @@
         controls
         playsinline
         preload="metadata"
-        src="/piramides-giza.mp4"
+        src="/internet.mp4"
         type="video/mp4"
       ></video>
       <div class="status" id="status">
@@ -139,8 +161,8 @@
     </div>
 
     <div class="actions">
-      <a class="button primary" href="/piramides-giza.mp4" download="piramides-giza.mp4">Baixar MP4</a>
-      <a class="button" href="/piramides-giza.mp4" target="_blank" rel="noopener">Abrir em nova guia</a>
+      <a class="button primary" id="btn-download" href="/internet.mp4" download="internet.mp4">Baixar MP4</a>
+      <a class="button" id="btn-open" href="/internet.mp4" target="_blank" rel="noopener">Abrir em nova guia</a>
     </div>
 
     <p class="hint">
@@ -150,6 +172,32 @@
     </p>
 
     <script>
+      const VIDEOS = {
+        internet: {
+          file: "internet.mp4",
+          title: "Como nasceu a internet",
+          sub: "90 s · 1080×1920 · cel shading + low poly · diorama 3D",
+        },
+        piramides: {
+          file: "piramides-giza.mp4",
+          title: "Como as pirâmides foram construídas?",
+          sub: "90 s · 1080×1920 · cel shading + low poly",
+        },
+      };
+      const key =
+        new URLSearchParams(location.search).get("v") === "piramides"
+          ? "piramides"
+          : "internet";
+      const V = VIDEOS[key];
+      document.getElementById("title").textContent = V.title;
+      document.getElementById("sub").textContent = V.sub;
+      document.getElementById("video").src = "/" + V.file;
+      document.getElementById("btn-download").href = "/" + V.file;
+      document.getElementById("btn-download").setAttribute("download", V.file);
+      document.getElementById("btn-open").href = "/" + V.file;
+      const activeLink = document.getElementById("link-" + key);
+      if (activeLink) activeLink.classList.add("active");
+
       const video = document.getElementById("video");
       const status = document.getElementById("status");
 
