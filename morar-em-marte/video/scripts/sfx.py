@@ -142,6 +142,7 @@ add_at(cap_start(3, 'tempestade de poeira'), tone_glide(0.22, 190, 85, 0.5, tau=
 add_at(cap_start(3, 'tempestade de poeira', 0.12), tone_glide(0.5, 720, 430, 0.07, tau=0.2, square=True))
 add_at(cap_start(3, 'robô'), tone_glide(0.2, 300, 520, 0.25, tau=0.1))
 add_at(cap_start(3, 'biscoito'), tone_glide(0.18, 280, 80, 0.5, tau=0.06))
+add_at(cap_start(3, 'biscoito', 0.95), tone_glide(0.15, 320, 90, 0.45, tau=0.06))
 # Pôr do sol: conversa com atraso + coração + resposta
 add_at(cap_start(4, 'chega'), tone_glide(0.14, 640, 260, 0.5, tau=0.05))
 add_at(cap_start(4, 'mensagem demora'), tone_glide(0.14, 480, 220, 0.4, tau=0.05))

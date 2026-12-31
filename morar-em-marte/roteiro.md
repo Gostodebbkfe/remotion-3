@@ -37,3 +37,11 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - Fim do pulinho: ele desce de volta p/ a geladeira; às 0:15 absorve o pouso, agacha de novo e explode no voo (poeira + mola sonora) — impulso visível.
 - Em voo: pernas dobram/espalham (freefall), pedalada leve, braços abanam, corpo inclina seguindo a subida/descida e a cabeça olha na direção do movimento.
 - Pouso no sofá: corpo desentorta, absorve fundo (joelhos + squash + sofá afunda junto), poeira do impacto e repique de mola recuperando.
+
+## Revisão v8 (capacete, olhar, biscoito)
+- Olhar ao apontar reforçado: cabeça gira 38° + corpo vira 0.5 rad + inclinação — dedo, rosto e tronco apontam juntos p/ o alvo (Terra, sol azul, céu, janela).
+- Capacete (o da tempestade) em TODAS as cenas externas, travado dentro do grupo da cabeça: segue voo, inclinação e olhar — nunca mais sai/desalinha.
+- Gotas de preocupação presas às têmporas (mesmo grupo): sempre em sincronia e posição com o Téo.
+- Braço direito com manga da jaqueta na cena da tempestade (InspectArm usa a cor da jaqueta no ombro/cotovelo/antebraço).
+- Rover menor (escala 0.8 na tempestade, 0.82 no pôr do sol) — proporção mais realista.
+- "Biscoito marciano crocante": careta de pânico + susto no ar (sobe, inclina p/ baixo, pousa e amassa) na palavra; lama da tempestade respinga no capacete, escorre em gotas, migalhas caem e a viseira RACHA (linhas brancas), com glide sonoro extra.
