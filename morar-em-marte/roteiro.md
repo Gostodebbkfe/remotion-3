@@ -56,3 +56,7 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - Café: xícara mora no canto da mesa perto dele — voo curto em arco até a mão, pega, canudinho, sorvo.
 - Abertura: câmera abre ANTES durante "aluguel é de graça" e a placa de aluga-se foi aproximada — ele aponta direto p/ a placa/habitat (nada de apontar pro vazio).
 - Mensagem (pôr do sol): interface de chat "AMOR — sinal interplanetário" — bolha "Oi! Cheguei em Marte!", status "enviando… 09:41 / 20:00" com timer e barra de progresso sincronizados com a bolinha viajando Téo→Terra; aos 20:00 "entregue ✓" (verde) e resposta "Recebi! Te amo ♥" brota junto com o coração 3D. Substituí as bolhas "..." / "oi ✓" antigas.
+
+## Revisão v11 (roupa de banho até o fim + espuma só após abrir)
+- Correção do retorno aos 1:09: Téo mantém a ROUPA DE BANHO (toalha) a cena interior inteira — removidos o rasgo da toalha e a revelação da jaqueta (nada de "trocar de roupa" após abrir a janela). A ponta da toalha só esvoaça, presa ao corpo, enquanto a janela está aberta.
+- Espuma do banho fica na cabeça durante banho, café, levantar e caminhar até a janela; só sai VOANDO (bolha por bolha, girando) depois que ele abre a janela, sugada pelo vácuo junto com planta/livros/xícara. SFX do rasgo substituído por pop da espuma.

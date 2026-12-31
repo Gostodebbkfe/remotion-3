@@ -527,7 +527,7 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
   const slamBounce = lu > 4.22 ? Math.exp(-(lu - 4.22) * 5) * Math.abs(Math.sin((lu - 4.22) * 22)) * 0.35 : 0;
   const xFade = lu < 4.02 ? (lu < 2.95 ? 1 : 1 - sm((lu - 2.95) * 5)) : 1 - openAmt;
   const xScale = Math.max(0.001, xFade) * (line < 2 ? 1 : 1 + slamBounce);
-  const towelOn = lu < 3.22;
+  const towelOn = true;
   const face: Face = lu < 1 ? 'tired' : lu < 2 ? 'smile' : lu < 2.95 ? 'surprised' : lu < 4.15 ? 'panic' : lu < 4.5 ? 'surprised' : 'tired';
   // Téo: banco -> levanta -> anda até a janela -> recua após fechar
   const sitAmt = 1 - sm((lu - 2.25) * 2.5);
@@ -586,13 +586,11 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
   const lampFly = flyItem([-0.35, 0.86, 0.05], [0.5, 2.0, -1.2], [1.3, 2.7, -2.42], 3.12);
   const bottleFly = flyItem([0.35, 0.97, 0.35], [0.9, 1.8, -0.9], [1.45, 2.5, -2.42], 3.2);
   const cupFly = flyItem(cupTable, [1.3, 1.9, -0.8], [1.2, 2.65, -2.42], 3.3);
-  const towelFly = flyItem([1.2, 1.8, -2.28], [1.35, 2.3, -2.38], [1.4, 2.6, -2.42], 3.22);
-  const towelStretch = sm((lu - 3.02) * 3);
-  const squashPop = lu >= 3.22 ? 0.16 * Math.exp(-(lu - 3.22) * 7) : 0;
+  const towelStretch = openAmt;
   const cupNow: V = lu >= 3.3 ? cupFly.p : cupPos;
   const cupRot: [number, number, number] = lu >= 3.3 ? [cupFly.f * 3, cupFly.f * 2, cupFly.f * 4.5] : [cupSpin[0] - sipAmt * 0.14, cupSpin[1], cupSpin[2]];
   const cupScale = lu >= 3.3 ? cupFly.s : 1;
-  const foamY = mix(2.02, 1.70, standAmt);
+  const foamY = mix(2.02, 1.72, standAmt);
   return <>
     <color attach="background" args={['#201713']}/>
     <Box p={[0,3,-2.7]} size={[13,9,0.3]} c="#d8cfc0"/>
@@ -641,20 +639,19 @@ function Interior({u, frame, line, progress}: {u: number; frame: number; line: n
       {[[-0.4,-0.35],[0.4,-0.35],[-0.4,0.35],[0.4,0.35]].map(([x,z],i) => <Box key={i} p={[x,0.31,z]} size={[0.1,0.62,0.1]} c="#5e3d29"/>)}
     </group>
     <Teo frame={frame} p={teoPos} yaw={yaw} sitting={sitAmt} towel={towelOn} curious={0.22} face={face} pitch={pitch} roll={roll}
-      inspect={inspect} point={point} look={look} fly={fly} air={air} lean={lean} walk={walk} squash={squashPop}/>
+      inspect={inspect} point={point} look={look} fly={fly} air={air} lean={lean} walk={walk}/>
     {towelOn && <mesh position={[teoPos[0], mix(0.93, 1.0, standAmt), teoPos[2]]} rotation={[Math.PI/2,0,0]} ><torusGeometry args={[0.3,0.05,6,18]}/><M c="#3f8f6b"/></mesh>}
-    {towelOn && sitAmt > 0.22 && [[0,2.12,0,0.17],[0.19,2.04,0.08,0.13],[-0.18,2.06,0.05,0.14],[0.07,2.0,0.2,0.12],[-0.08,2.02,-0.16,0.13]].map(([dx,dy,dz,r],i) => {
+    {towelOn && [[0,2.12,0,0.17],[0.19,2.04,0.08,0.13],[-0.18,2.06,0.05,0.14],[0.07,2.0,0.2,0.12],[-0.08,2.02,-0.16,0.13]].map(([dx,dy,dz,r],i) => {
       const lx = dx as number, lz = dz as number, cy = Math.cos(yaw), sy = Math.sin(yaw);
-      const fs = Math.max(0.001, clamp01((sitAmt - 0.2) / 0.65));
-      return <mesh key={i} position={[teoPos[0] + lx * cy + lz * sy, foamY + ((dy as number) - 2.02), teoPos[2] - lx * sy + lz * cy]} scale={[fs, fs, fs]}><sphereGeometry args={[r as number,8,6]}/><M c="#f7fffd" rough={0.35}/></mesh>;
+      const start: V = [teoPos[0] + lx * cy + lz * sy, foamY + ((dy as number) - 2.02), teoPos[2] - lx * sy + lz * cy];
+      const ff = sm((lu - (2.98 + i * 0.06)) * 2.6);
+      const pp = bez(start, [start[0] + 0.35, start[1] + 0.55, start[2] - 0.35], [1.1 + (i % 3) * 0.28, 2.25 + (i % 2) * 0.35, -2.42], ff);
+      const fs = ff >= 1 ? Math.max(0.001, 1 - sm((lu - 3.5) * 3)) : Math.max(0.001, 1 - ff * 0.75);
+      return <mesh key={i} position={pp} rotation={[ff * 4, 0, ff * 5]} scale={[fs, fs, fs]}><sphereGeometry args={[r as number,8,6]}/><M c="#f7fffd" rough={0.35}/></mesh>;
     })}
-    {lu >= 3.02 && lu < 3.3 && <group position={[mix(0.98, 1.2, towelStretch), mix(1.02, 1.85, towelStretch), mix(-2.02, -2.3, towelStretch)]} rotation={[-0.85 * towelStretch + Math.sin(frame * 0.6) * 0.12, 0, 0.25 * towelStretch]} scale={[1, 0.7 + towelStretch * 1.5, 1]}>
+    {openAmt > 0.03 && <group position={[mix(0.98, 1.2, towelStretch), mix(1.02, 1.8, towelStretch), mix(-2.02, -2.28, towelStretch)]} rotation={[-0.85 * towelStretch + Math.sin(frame * 1.1) * 0.3, 0, 0.25 * towelStretch + Math.sin(frame * 0.9) * 0.15]} scale={[1, 0.7 + towelStretch * 1.1, 1]}>
       <Box p={[0,0,0]} size={[0.5,0.62,0.05]} c="#eaf8f5"/>
       <Box p={[0,-0.24,0.01]} size={[0.5,0.13,0.06]} c="#3f8f6b"/>
-    </group>}
-    {lu >= 3.22 && <group position={towelFly.p} rotation={[Math.sin(frame * 0.45) * 0.5, towelFly.f * 4, towelFly.f * 3]} scale={towelFly.s}>
-      <Box p={[0,0,0]} size={[0.55,0.8,0.05]} c="#eaf8f5"/>
-      <Box p={[0,-0.28,0.01]} size={[0.55,0.14,0.06]} c="#3f8f6b"/>
     </group>}
     <Box p={[0.45,0.8,0.1]} size={[2.6,0.12,1.05]} c="#7a5238"/>
     {[[-0.75,-0.4],[1.65,-0.4],[-0.75,0.6],[1.65,0.6]].map(([x,z],i) => <Box key={i} p={[x,0.39,z]} size={[0.12,0.78,0.12]} c="#5e3d29"/>)}

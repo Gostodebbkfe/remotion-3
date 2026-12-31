@@ -163,7 +163,7 @@ add_at(cap_start(5, 'janela'), tone_glide(0.16, 500, 230, 0.35, tau=0.06))
 add_at(cap_start(5, 'vácuo'), tone_glide(0.35, 880, 880, 0.22, tau=0.14))
 add_at(cap_start(5, 'Café por canudinho', 0.9), tone_glide(0.15, 1250, 900, 0.16, tau=0.05))  # plim da xícara sendo pega
 wind(cap_start(5, 'janela', 1.42), cap_start(5, 'vácuo', 0.4), 0.55)  # vácuo puxando tudo p/ fora
-add_at(cap_start(5, 'janela', 1.8), noise_whoosh(0.35, 0.5))  # toalha arrancada
+add_at(cap_start(5, 'janela', 1.5), tone_glide(0.14, 700, 280, 0.2, tau=0.05))  # espuma voando
 add_at(cap_start(5, 'vácuo', 0.38), tone_glide(0.3, 140, 60, 0.6, tau=0.08))  # batida da janela fechando
 # Final: CTA e sinal falhando
 add_at(cap_start(6, 'Comenta'), tone_glide(0.5, 880, 880, 0.28, tau=0.18))
