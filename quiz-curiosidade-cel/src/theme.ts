@@ -2,29 +2,28 @@ import {Easing, interpolate, spring} from 'remotion';
 
 export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-/** Tinta de impressão: preto quente. */
-export const INK = '#171310';
-export const WHITE = '#FBF1DC';
+/** Tinta do contorno (cel shading). */
+export const INK = '#101A2C';
+export const WHITE = '#FFF8E4';
 
-/** Paleta vintage comic: papel amarelado, vermelho gasto, mostarda, verde-água e azul empoeirado. */
 export const COLORS = {
   ink: INK,
   white: WHITE,
-  yellow: '#E0A32B',
-  yellowDeep: '#B47A15',
-  gold: '#E0A32B',
-  goldDeep: '#B47A15',
-  green: '#2F7A4A',
-  greenDark: '#1E5231',
-  red: '#C43A2B',
-  redDark: '#8E2618',
-  blue: '#35507E',
-  blueDark: '#223655',
-  navy: '#22314A',
-  purple: '#6B4E7D',
-  pink: '#C05573',
-  orange: '#D2733A',
-  orangeDeep: '#A8422A',
+  yellow: '#F2A81E',
+  yellowDeep: '#B97410',
+  gold: '#F2A81E',
+  goldDeep: '#B97410',
+  green: '#34C759',
+  greenDark: '#1E8A3C',
+  red: '#E23B2E',
+  redDark: '#A5211D',
+  blue: '#2F7FA6',
+  blueDark: '#1D5A78',
+  navy: '#101A2C',
+  purple: '#8B5CF6',
+  pink: '#E0548C',
+  orange: '#FF8B6B',
+  orangeDeep: '#E23B2E',
 };
 
 export type Palette = {
@@ -35,12 +34,12 @@ export type Palette = {
   glow: string;
 };
 
-/** Cor de destaque do painel por nível. */
+/** Céu low poly por nível (três tons de azul + destaque). */
 export const PALETTES: Record<number, Palette> = {
-  1: {base: '#E4D2AE', deep: '#C43A2B', ray: '#E0A32B', dot: 'rgba(23,19,15,0.13)', glow: '#F6EBD2'},
-  2: {base: '#E2CFA9', deep: '#2C6C6B', ray: '#C43A2B', dot: 'rgba(23,19,15,0.14)', glow: '#F4E8CC'},
-  3: {base: '#DECAA4', deep: '#35507E', ray: '#E0A32B', dot: 'rgba(23,19,15,0.15)', glow: '#F2E5C5'},
-  4: {base: '#EFE1C1', deep: '#C43A2B', ray: '#E0A32B', dot: 'rgba(23,19,15,0.12)', glow: '#FBF1DC'},
+  1: {base: '#A6E0F2', deep: '#2F7FA6', ray: '#F2A81E', dot: 'rgba(16,26,44,0.10)', glow: '#FFF8E4'},
+  2: {base: '#9FE3E0', deep: '#1F8A94', ray: '#1FBF9E', dot: 'rgba(16,26,44,0.10)', glow: '#F4FFFB'},
+  3: {base: '#C2C8F0', deep: '#4A4E9E', ray: '#8B5CF6', dot: 'rgba(16,26,44,0.10)', glow: '#F6F2FF'},
+  4: {base: '#FFD9B8', deep: '#C2503A', ray: '#F2A81E', dot: 'rgba(16,26,44,0.10)', glow: '#FFF8E4'},
 };
 
 export const paletteFor = (level: number): Palette => PALETTES[level] ?? PALETTES[1];

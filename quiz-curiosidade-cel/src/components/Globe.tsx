@@ -1,7 +1,7 @@
 import React from 'react';
 import {Img, spring, staticFile, useVideoConfig} from 'remotion';
 import {INK} from '../theme';
-import {COMIC} from '../comic';
+import {CEL} from '../cel';
 import {Expr} from './Header';
 
 const RING = 14; // moldura dourada
@@ -54,10 +54,10 @@ export const Globe: React.FC<{
           height: total,
           boxSizing: 'border-box',
           borderRadius: '50%',
-          border: `${RING}px solid ${COMIC.cream}`,
-          boxShadow: `0 0 0 ${OUTLINE}px ${INK}, 0 14px 0 rgba(23,19,15,0.28)`,
+          border: `${RING}px solid ${CEL.creamLight}`,
+          boxShadow: `0 0 0 ${OUTLINE}px ${INK}, 0 14px 0 rgba(16,26,44,0.30)`,
           overflow: 'hidden',
-          background: COMIC.mustard,
+          background: CEL.goldMid,
           position: 'relative',
         }}
       >

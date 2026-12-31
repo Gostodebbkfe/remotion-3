@@ -64,7 +64,7 @@ PROJETOS = {
     "quiz-curiosidade-geral-3": "Quiz Curiosidade · Temas Variados (vol. 5)",
     "quiz-curiosidade-geral-4": "Quiz Curiosidade · Temas Variados (vol. 6)",
     "quiz-curiosidade-geral-5": "Quiz Curiosidade · Temas Variados (vol. 7)",
-    "quiz-curiosidade-comic": "Quiz Curiosidade · Vintage Comic",
+    "quiz-curiosidade-cel": "Quiz Curiosidade · Cel Shading + Low Poly",
 }
 
 

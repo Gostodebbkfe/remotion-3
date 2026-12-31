@@ -3,7 +3,7 @@ import {interpolate, spring, useVideoConfig} from 'remotion';
 import {ScheduledQuestion} from '../data/timeline';
 import {FONT_QUESTION} from '../fonts';
 import {COLORS, INK, clamp} from '../theme';
-import {COMIC, Panel, halftone} from '../comic';
+import {CEL, Prism, chamferPath, RAMPS} from '../cel';
 
 export const PLATE = {left: 70, top: 408, width: 940, height: 286};
 const INNER = PLATE.width - 130;
@@ -85,7 +85,7 @@ export const fitPlate = (text: string): {lines: string[]; size: number} => {
   return {lines: best.lines, size: Math.max(46, Math.round(best.size))};
 };
 
-/** Painel de revista com a pergunta + cronômetro de tinta. */
+/** Painel low poly com a pergunta + cronômetro cel shading. */
 export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, frame}) => {
   const {fps} = useVideoConfig();
   const local = frame - q.start;
@@ -99,8 +99,10 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
   const restante = 1 - t;
   const critico = restante <= 1 / 3;
 
-  const barH = 38;
+  const barH = 46;
   const fillW = Math.max(0, PLATE.width * t);
+  const cream = {light: CEL.creamLight, mid: CEL.creamMid, deep: CEL.creamDeep};
+  const barRamp = critico ? RAMPS[4] : RAMPS[1];
 
   return (
     <>
@@ -111,11 +113,11 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
           top: PLATE.top,
           width: PLATE.width,
           height: PLATE.height,
-          transform: `translateY(${(1 - enter) * -60}px) scale(${0.86 + 0.14 * enter}) rotate(${(1 - enter) * 2 - 0.35}deg)`,
+          transform: `translateY(${(1 - enter) * -60}px) scale(${0.88 + 0.12 * enter})`,
           opacity: (enter > 0 ? 1 : 0) * (1 - exit),
         }}
       >
-        <Panel w={PLATE.width} h={PLATE.height} tone="#FDF7E6" border={8} shadow={13} dots={0.1}>
+        <Prism w={PLATE.width} h={PLATE.height} ramp={cream} cut={30} bevel={14} stroke={7} shadow={13}>
           <div
             style={{
               position: 'absolute',
@@ -123,7 +125,7 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '22px 46px',
+              padding: '22px 48px',
               boxSizing: 'border-box',
             }}
           >
@@ -145,25 +147,10 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
               ))}
             </div>
           </div>
-
-          {/* canto de meio-tom para dar peso de quadrinhos */}
-          <div
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 0,
-              width: 120,
-              height: PLATE.height,
-              background: COMIC.red,
-              opacity: 0.14,
-              transform: 'skewX(-14deg)',
-              transformOrigin: '100% 0%',
-            }}
-          />
-        </Panel>
+        </Prism>
       </div>
 
-      {/* cronômetro: barra de tinta que enche */}
+      {/* cronômetro: barra facetada que enche */}
       <div
         style={{
           position: 'absolute',
@@ -172,36 +159,32 @@ export const QuestionCard: React.FC<{q: ScheduledQuestion; frame: number}> = ({q
           width: PLATE.width,
           height: barH,
           opacity: 1 - exit,
-          background: COMIC.paperLight,
-          border: `6px solid ${COMIC.ink}`,
-          boxSizing: 'border-box',
-          boxShadow: `0 7px 0 rgba(23,19,15,0.22)`,
-          overflow: 'hidden',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: Math.max(0, fillW - 12),
-            background: critico ? COMIC.redDeep : COMIC.red,
-          }}
-        />
-        {[1, 2].map((k) => (
-          <div
-            key={k}
-            style={{
-              position: 'absolute',
-              left: `${(k / 3) * 100}%`,
-              top: 0,
-              bottom: 0,
-              width: 5,
-              background: COMIC.ink,
-            }}
-          />
-        ))}
+        <svg width={PLATE.width} height={barH + 8} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+          <path d={chamferPath(PLATE.width, barH, 12)} transform="translate(0 6)" fill="rgba(16,26,44,0.22)" />
+          <path d={chamferPath(PLATE.width, barH, 12)} fill={CEL.creamLight} stroke={CEL.ink} strokeWidth={6} strokeLinejoin="round" />
+          <clipPath id="timerClip">
+            <path d={chamferPath(PLATE.width - 8, barH - 8, 9)} transform="translate(4 4)" />
+          </clipPath>
+          <g clipPath="url(#timerClip)">
+            <rect x={4} y={4} width={Math.max(0, fillW - 12)} height={barH - 8} fill={barRamp.mid} />
+            <rect x={4} y={4} width={Math.max(0, fillW - 12)} height={(barH - 8) * 0.5} fill={barRamp.light} opacity={0.75} />
+            <rect x={4} y={barH / 2 + 2} width={Math.max(0, fillW - 12)} height={(barH - 8) * 0.4} fill={barRamp.deep} opacity={0.45} />
+          </g>
+          {[1, 2].map((k) => (
+            <line
+              key={k}
+              x1={(PLATE.width * k) / 3}
+              y1={4}
+              x2={(PLATE.width * k) / 3}
+              y2={barH - 4}
+              stroke={CEL.ink}
+              strokeWidth={4}
+              opacity={0.5}
+            />
+          ))}
+        </svg>
       </div>
     </>
   );

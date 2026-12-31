@@ -43,7 +43,7 @@ export const Quiz: React.FC = () => {
   const lastAnswered = answered > 0 ? QUESTIONS[answered - 1].revealStart : -999;
 
   return (
-    <AbsoluteFill style={{background: '#E4D2AE'}}>
+    <AbsoluteFill style={{background: '#A6E0F2'}}>
       <Fonts />
       <Background palette={palette} speed={0.32} />
 

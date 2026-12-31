@@ -19,7 +19,7 @@ Vídeos verticais (YouTube Shorts) feitos em código com Remotion — 1080×1920
 | [`quiz-curiosidade-geral-3/`](./quiz-curiosidade-geral-3) | **Quiz Curiosidade · Temas Variados (vol. 5)** — 15 perguntas (5 por nível): alfabeto, galáxia, Capela Sistina, Beethoven e mais | 71,5 s |
 | [`quiz-curiosidade-geral-4/`](./quiz-curiosidade-geral-4) | **Quiz Curiosidade · Temas Variados (vol. 6)** — 15 perguntas (5 por nível): do cubo mágico ao Gagarin, do Nilo ao hélio | 71,5 s |
 | [`quiz-curiosidade-geral-5/`](./quiz-curiosidade-geral-5) | **Quiz Curiosidade · Temas Variados (vol. 7)** — 15 perguntas (5 por nível): do Cristo Redentor à penicilina, passando por Plutão · **primeiro a 24 fps** | 71,5 s |
-| [`quiz-curiosidade-comic/`](./quiz-curiosidade-comic) | **Quiz Curiosidade · Vintage Comic** — mesmo jogo em estilo revista antiga: meio-tom Ben-Day, tinta grossa, cores chapadas e grão de papel-jornal | 71,5 s |
+| [`quiz-curiosidade-cel/`](./quiz-curiosidade-cel) | **Quiz Curiosidade · Cel Shading + Low Poly** — mesmo jogo em 3D facetado: céu em bandas, cordilheira poligonal, placas em prisma e selos hexagonais | 71,5 s |
 | [`quiz-responda-errado/](./quiz-responda-errado) | Quiz de perguntas rápidas "Responda Certo" | 41,5 s |
 
 ## Regras da série

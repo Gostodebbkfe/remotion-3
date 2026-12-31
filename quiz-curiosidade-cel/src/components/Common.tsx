@@ -73,42 +73,61 @@ export const Pill: React.FC<{
 }> = ({
   children,
   bg,
-  color = '#fff',
+  color = '#FFF8E4',
   size = 40,
   height = 74,
   border = INK,
   borderWidth = 6,
-  radius = 6,
+  radius = 14,
   padding = '0 30px',
   letterSpacing = 0.5,
   fontFamily = FONT_DISPLAY,
   depth = 8,
   style,
-}) => (
-  <div
-    style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 12,
-      height,
-      padding,
-      background: bg,
-      color,
-      fontFamily,
-      fontSize: size,
-      lineHeight: 1,
-      letterSpacing,
-      border: `${borderWidth}px solid ${border}`,
-      borderRadius: radius,
-      boxShadow: depth ? `0 ${depth}px 0 rgba(23,19,15,0.35)` : undefined,
-      boxSizing: 'border-box',
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
+}) => {
+  const vb = `0 0 100 ${height}`;
+  const cut = radius;
+  const d = `M ${cut} 0 L ${100 - cut} 0 L 100 ${cut} L 100 ${height - cut} L ${100 - cut} ${height} L ${cut} ${height} L 0 ${height - cut} L 0 ${cut} Z`;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height,
+        padding,
+        ...style,
+      }}
+    >
+      <svg
+        viewBox={vb}
+        preserveAspectRatio="none"
+        style={{position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible'}}
+      >
+        {depth ? <path d={d} transform={`translate(0 ${depth})`} fill="rgba(16,26,44,0.30)" /> : null}
+        <path d={d} fill={bg} stroke={border} strokeWidth={borderWidth} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path d={`M ${cut + 4} ${2} L ${100 - cut - 4} ${2} L ${100 - 4} ${cut + 2} L ${100 - 4} ${height * 0.45} L ${cut + 4} ${height * 0.45} L ${4} ${cut + 2} Z`} fill="rgba(255,255,255,0.22)" />
+      </svg>
+      <div
+        style={{
+          position: 'relative',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 12,
+          color,
+          fontFamily,
+          fontSize: size,
+          lineHeight: 1,
+          letterSpacing,
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 export const Label: React.FC<{
   children: React.ReactNode;

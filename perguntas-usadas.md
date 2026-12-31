@@ -241,7 +241,7 @@ Depois de gravar, `python3 scripts/perguntas.py registro` reconstrói este arqui
 - QUANTOS SENTIDOS TEM O CORPO HUMANO?
 - QUEM DESCOBRIU A PENICILINA?
 
-## Quiz Curiosidade · Vintage Comic
+## Quiz Curiosidade · Cel Shading + Low Poly
 
 - EM QUE PAÍS FICA O MONTE EVEREST?
 - QUAL ANIMAL É CONHECIDO POR MUDAR DE COR?

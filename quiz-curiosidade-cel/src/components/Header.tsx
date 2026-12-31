@@ -2,7 +2,7 @@ import React from 'react';
 import {interpolate, spring, useVideoConfig} from 'remotion';
 import {FONT_DISPLAY, FONT_QUESTION} from '../fonts';
 import {COLORS, INK, pop, snap} from '../theme';
-import {COMIC} from '../comic';
+import {CEL} from '../cel';
 import {AtomIcon, Pill, StrokedText} from './Common';
 
 export const ExprList = ['think', 'shout', 'laugh', 'shock', 'wink'] as const;
@@ -48,11 +48,23 @@ export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 
         transformOrigin: '50% 0%',
       }}
     >
-      <div style={{display: 'flex', alignItems: 'center', gap: 14, transform: `translateY(${(1 - q) * -60}px)`}}>
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          width: 900,
+          height: 206,
+          background: CEL.ink,
+          clipPath: 'polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 26px)',
+          opacity: 0.9,
+          transform: `translateY(${(1 - q) * -80}px)`,
+        }}
+      />
+      <div style={{display: 'flex', alignItems: 'center', gap: 14, transform: `translateY(${(1 - q) * -60}px)`, position: 'relative'}}>
         <div style={{transform: 'rotate(-12deg)'}}>
           <BulbIcon size={72} />
         </div>
-        <StrokedText size={96} fill={COMIC.cream} stroke={COMIC.ink} strokeWidth={14} letterSpacing={3}>
+        <StrokedText size={96} fill={CEL.creamLight} stroke={CEL.ink} strokeWidth={13} letterSpacing={3}>
           QUIZ
         </StrokedText>
         <div style={{transform: 'rotate(10deg)'}}>
@@ -61,7 +73,7 @@ export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 
       </div>
 
       <div style={{marginTop: -14, transform: `scale(${0.7 + 0.3 * c})`}}>
-        <StrokedText size={112} fill={COMIC.mustard} stroke={COMIC.ink} strokeWidth={15} letterSpacing={-3}>
+        <StrokedText size={112} fill={CEL.goldMid} stroke={CEL.ink} strokeWidth={14} letterSpacing={-3}>
           CURIOSIDADE
         </StrokedText>
       </div>
@@ -69,10 +81,10 @@ export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 
       <div
         style={{
           marginTop: -16,
-          background: COMIC.ink,
-          borderRadius: 4,
-          padding: '2px 34px 6px',
-          boxShadow: `0 9px 0 rgba(23,19,15,0.35)`,
+          background: CEL.goldMid,
+          clipPath: 'polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%)',
+          boxShadow: '0 6px 0 rgba(16,26,44,0.35)',
+          padding: '2px 40px 6px', 
           transform: `scale(${tag})`,
           display: 'flex',
           alignItems: 'center',
@@ -80,7 +92,7 @@ export const Logo: React.FC<{frame: number; scale?: number}> = ({frame, scale = 
         }}
       >
         <BookIcon size={44} />
-        <span style={{fontFamily: FONT_DISPLAY, fontSize: 44, color: COMIC.cream, letterSpacing: 4}}>TEMAS VARIADOS</span>
+        <span style={{fontFamily: FONT_DISPLAY, fontSize: 44, color: CEL.ink, letterSpacing: 4}}>TEMAS VARIADOS</span>
       </div>
     </div>
   );
@@ -131,14 +143,14 @@ export const Footer: React.FC<{frame: number}> = ({frame}) => (
       left: 0,
       right: 0,
       height: 74,
-      background: COMIC.ink,
-      borderTop: `4px solid rgba(251,241,220,0.25)`,
+      background: CEL.ink,
+      borderTop: `4px solid rgba(255,248,228,0.22)`,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       gap: 14,
       fontFamily: FONT_DISPLAY,
-      color: COMIC.cream,
+      color: CEL.creamLight,
       fontSize: 30,
       letterSpacing: 2,
       opacity: 0.95,
@@ -180,10 +192,10 @@ export const Dots: React.FC<{total: number; answered: number; lastAt: number; fr
             style={{
               width: 40,
               height: 40,
-              borderRadius: 20,
-              background: on ? COMIC.red : COMIC.cream,
-              border: `5px solid ${INK}`,
-              boxShadow: 'inset 0 -4px 0 rgba(23,19,15,0.18)',
+              clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+              background: on ? CEL.goldMid : CEL.creamLight,
+              border: `4px solid ${INK}`,
+              boxShadow: 'inset 0 -6px 0 rgba(16,26,44,0.22)',
               transform: `scale(${1 + (on ? 0.12 * bump : 0)})`,
               display: 'flex',
               alignItems: 'center',

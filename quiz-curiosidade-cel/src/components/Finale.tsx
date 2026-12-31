@@ -2,11 +2,11 @@ import React from 'react';
 import {AbsoluteFill, interpolate, random, spring, useVideoConfig} from 'remotion';
 import {FONT_DISPLAY, FONT_LABEL} from '../fonts';
 import {COLORS, INK, snap} from '../theme';
-import {COMIC} from '../comic';
+import {CEL, HexBadge, RAMPS} from '../cel';
 import {Pill, RefreshIcon, StrokedText, TrophyIcon} from './Common';
 import {Globe} from './Globe';
 
-const CONFETTI_COLORS = [COMIC.mustard, COMIC.green, COMIC.red, COMIC.blue, COMIC.cream, '#D2733A'];
+const CONFETTI_COLORS = [CEL.goldMid, CEL.greenMid, CEL.redMid, CEL.purpleMid, CEL.creamLight, CEL.tealMid];
 
 const Confetti: React.FC<{frame: number}> = ({frame}) => (
   <>
@@ -64,21 +64,31 @@ export const Finale: React.FC<{frame: number; total: number}> = ({frame, total})
           transform: `translateY(${(1 - trophy) * -160}px) rotate(${(1 - trophy) * -14}deg)`,
         }}
       >
+        <HexBadge size={250} ramp={RAMPS[1]} stroke={9} style={{position: 'relative'}}>
+          <TrophyIcon size={160} />
+        </HexBadge>
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          top: 344,
+          left: 0,
+          right: 0,
+          display: 'flex',
+          justifyContent: 'center',
+          transform: `scale(${0.7 + 0.3 * title})`,
+        }}
+      >
         <div
           style={{
-            width: 236,
-            height: 236,
-            borderRadius: 118,
-            background: COMIC.cream,
-            border: `9px solid ${COMIC.ink}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 12px 0 rgba(23,19,15,0.3)',
+            width: 900,
+            height: 300,
+            background: CEL.ink,
+            clipPath: 'polygon(30px 0, calc(100% - 30px) 0, 100% 30px, 100% calc(100% - 30px), calc(100% - 30px) 100%, 30px 100%, 0 calc(100% - 30px), 0 30px)',
+            opacity: 0.92,
           }}
-        >
-          <TrophyIcon size={160} />
-        </div>
+        />
       </div>
 
       <div
@@ -94,10 +104,10 @@ export const Finale: React.FC<{frame: number; total: number}> = ({frame, total})
           transform: `scale(${0.7 + 0.3 * title})`,
         }}
       >
-        <StrokedText size={104} fill={COMIC.cream} stroke={COMIC.ink} strokeWidth={14} fontFamily={FONT_DISPLAY}>
+        <StrokedText size={104} fill={CEL.creamLight} stroke={CEL.ink} strokeWidth={13} fontFamily={FONT_DISPLAY}>
           VOCÊ
         </StrokedText>
-        <StrokedText size={104} fill={COMIC.mustard} stroke={COMIC.ink} strokeWidth={14} fontFamily={FONT_DISPLAY}>
+        <StrokedText size={104} fill={CEL.redMid} stroke={CEL.ink} strokeWidth={13} fontFamily={FONT_DISPLAY}>
           CONSEGUIU!
         </StrokedText>
       </div>
@@ -114,10 +124,9 @@ export const Finale: React.FC<{frame: number; total: number}> = ({frame, total})
         <div style={{transform: `scale(${button})`}}>
           <div
             style={{
-              background: COMIC.green,
-              border: `7px solid ${COMIC.ink}`,
-              padding: '10px 34px',
-              boxShadow: '0 10px 0 rgba(23,19,15,0.35)',
+              background: CEL.greenMid,
+              clipPath: 'polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%)',
+              padding: '14px 52px',
               display: 'flex',
               alignItems: 'center',
               gap: 14,
@@ -142,10 +151,9 @@ export const Finale: React.FC<{frame: number; total: number}> = ({frame, total})
       >
         <div
           style={{
-            background: COMIC.mustard,
-            border: `7px solid ${COMIC.ink}`,
-            padding: '10px 26px',
-            boxShadow: '0 10px 0 rgba(23,19,15,0.3)',
+            background: CEL.goldMid,
+            clipPath: 'polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%)',
+            padding: '16px 40px',
             fontFamily: FONT_LABEL,
             fontWeight: 900,
             fontSize: 34,

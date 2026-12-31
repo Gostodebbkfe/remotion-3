@@ -3,7 +3,7 @@ import {interpolate, spring, useVideoConfig} from 'remotion';
 import {ScheduledQuestion} from '../data/timeline';
 import {FONT_QUESTION} from '../fonts';
 import {COLORS, INK, pop} from '../theme';
-import {COMIC, Panel, halftone} from '../comic';
+import {CEL, HexBadge, Prism, RAMPS} from '../cel';
 import {CheckIcon} from './Common';
 import {measure} from './QuestionCard';
 
@@ -20,11 +20,13 @@ const optionSize = (text: string) => {
   return Math.round(Math.min(62, Math.max(26, fit)) * 10) / 10;
 };
 
-/** Três alternativas A/B/C em tiras de revista; a correta acende em verde na revelação. */
+/** Três alternativas A/B/C em placas low poly; a correta acende verde na revelação. */
 export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, frame}) => {
   const {fps} = useVideoConfig();
   const exit = interpolate(frame, [q.end - 5, q.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const revealed = frame >= q.revealStart;
+  const cream = {light: CEL.creamLight, mid: CEL.creamMid, deep: CEL.creamDeep};
+  const green = {light: CEL.greenLight, mid: CEL.greenMid, deep: CEL.greenDeep};
 
   return (
     <>
@@ -51,19 +53,19 @@ export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, fra
               top,
               width: WIDTH,
               height: ROW,
-              transform: `translateX(${(1 - enter) * 120}px) scale(${1 + hit * 0.06})`,
-              opacity: ((enter > 0 ? 1 : 0) * (dim ? 0.58 : 1)) * (1 - exit),
+              transform: `translateX(${(1 - enter) * 120}px) scale(${1 + hit * 0.05})`,
+              opacity: ((enter > 0 ? 1 : 0) * (dim ? 0.55 : 1)) * (1 - exit),
             }}
           >
             <div style={{position: 'absolute', left: 46, top: 8, width: plateW, height: plateH}}>
-              <Panel
+              <Prism
                 w={plateW}
                 h={plateH}
-                tone={correct && revealed ? COMIC.green : '#FDF7E6'}
-                border={6}
+                ramp={correct && revealed ? green : cream}
+                cut={22}
+                bevel={11}
+                stroke={6}
                 shadow={9}
-                dots={0.1}
-                dotsColor={correct && revealed ? 'rgba(11,30,18,0.22)' : 'rgba(23,19,15,0.14)'}
               >
                 <div
                   style={{
@@ -71,7 +73,7 @@ export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, fra
                     inset: 0,
                     display: 'flex',
                     alignItems: 'center',
-                    padding: '0 24px 0 88px',
+                    padding: '0 24px 0 96px',
                     boxSizing: 'border-box',
                   }}
                 >
@@ -79,7 +81,7 @@ export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, fra
                     style={{
                       fontFamily: FONT_QUESTION,
                       fontSize: optionSize(o.text),
-                      color: correct && revealed ? COMIC.cream : INK,
+                      color: INK,
                       letterSpacing: -0.5,
                       whiteSpace: 'nowrap',
                     }}
@@ -87,34 +89,28 @@ export const Options: React.FC<{q: ScheduledQuestion; frame: number}> = ({q, fra
                     {o.text}
                   </div>
                 </div>
-              </Panel>
+              </Prism>
             </div>
 
-            {/* disco da letra */}
-            <div
-              style={{
-                position: 'absolute',
-                left: 0,
-                top: 16,
-                width: 118,
-                height: ROW - 32,
-                borderRadius: (ROW - 32) / 2,
-                background: correct && revealed ? COMIC.green : COMIC.red,
-                border: `6px solid ${COMIC.ink}`,
-                boxShadow: `0 8px 0 rgba(23,19,15,0.28)`,
-                overflow: 'hidden',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontFamily: FONT_QUESTION,
-                fontSize: 62,
-                color: COMIC.cream,
-              }}
-            >
-              <div style={{position: 'absolute', inset: 0, ...halftone('rgba(23,19,15,0.22)', 12, 0.3)}} />
-              <div style={{position: 'relative'}}>
-                {correct && revealed ? <CheckIcon size={62} color={COMIC.cream} stroke={COMIC.greenDeep} /> : o.key}
-              </div>
+            {/* selo hexagonal da letra */}
+            <div style={{position: 'absolute', left: 0, top: 8}}>
+              <HexBadge
+                size={ROW - 10}
+                ramp={correct && revealed ? green : RAMPS[4]}
+                stroke={6}
+                style={{position: 'relative'}}
+              >
+                <span
+                  style={{
+                    fontFamily: FONT_QUESTION,
+                    fontSize: 64,
+                    color: CEL.creamLight,
+                    textShadow: `0 4px 0 rgba(16,26,44,0.45)`,
+                  }}
+                >
+                  {correct && revealed ? <CheckIcon size={56} color={CEL.creamLight} stroke={CEL.greenDeep} /> : o.key}
+                </span>
+              </HexBadge>
             </div>
           </div>
         );

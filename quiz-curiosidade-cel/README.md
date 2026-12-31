@@ -1,10 +1,10 @@
-# Quiz Curiosidade — Vintage Comic
+# Quiz Curiosidade — Cel Shading + Low Poly
 
-Vídeo de quiz vertical, **71,5 segundos** (15 perguntas de 3 s — 5 por nível), 1080×1920, **24 fps**, em português brasileiro, no estilo **vintage comic** (revista antiga), feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
+Vídeo de quiz vertical, **71,5 segundos** (15 perguntas de 3 s — 5 por nível), 1080×1920, **24 fps**, em português brasileiro, no estilo **cel shading + low poly**, feito 100% em código (Remotion + CSS/SVG) — sem template, sem banco de imagens.
 
-Linguagem visual: **vintage comic** — papel-jornal amarelado, tinta preta grossa, cores chapadas (vermelho gasto, mostarda, verde-água, azul empoeirado), meio-tom Ben-Day, linhas de velocidade e moldura de painel; mascote globo em emblema creme e **alternativas A/B/C**.
+Linguagem visual: **cel shading + low poly** — céu em bandas duras facetado por triângulos, cordilheira poligonal, painéis em prisma com bisel claro/escuro e contorno de tinta, selos hexagonais e **alternativas A/B/C** em placas chanfradas.
 
-Entregável: [`video/quiz-curiosidade-comic.mp4`](./video/quiz-curiosidade-comic.mp4) (versões `-leve` e `-embed` ao lado).
+Entregável: [`video/quiz-curiosidade-cel.mp4`](./video/quiz-curiosidade-cel.mp4) (versões `-leve` e `-embed` ao lado).
 
 ## Especificação entregue
 
@@ -53,15 +53,15 @@ Cada pergunta tem **92 frames (3,83 s)**: 6 de entrada, **72 de cronômetro (3,0
 
 Formato da série: **5 perguntas por nível, 15 no total**, assuntos misturados. Nível 1 é o piso (escova de dentes, vogais, mel, íris, morcego), nível 2 pede um passo (astronomia × astrologia, camaleão, evaporação, ultrassom, Everest) e o nível 3 fecha com trivia (Newton, França com 12 fusos, Ásia, Sírius, Sena).
 
-## Estilo vintage comic
+## Estilo cel shading + low poly
 
-- **Papel-jornal**: fundo creme amarelado com grão de impressão (`public/print/grain.png`) em multiply e vinheta de envelhecimento.
-- **Meio-tom Ben-Day**: malha de pontos clássica no fundo, no cartão, nas alternativas e nos discos das letras (`halftone()` em [`src/comic.tsx`](./src/comic.tsx)).
-- **Tinta grossa**: bordas pretas de 6–9 px em todas as peças + moldura de painel em volta do vídeo (`inset: 14`, 9 px).
-- **Cor chapada por nível**: bloco inclinado no alto em vermelho (nível 1), verde-água (2) e azul empoeirado (3).
-- **Sombra dura**: deslocamento preto sem blur, como impressão fora de registro.
-- **Linhas de velocidade**: 54 raios de tinta girando devagar atrás do cartão.
-- **Cronômetro**: moldura preta com marcas de segundo, enchendo de vermelho (escurece no último terço).
+- **Céu em bandas duras**: três faixas de azul com corte seco (sem gradiente suave) e uma malha de triângulos por cima, deslocando devagar (`src/components/Background.tsx`).
+- **Cordilheira low poly**: cada montanha é um triângulo com duas faces (luz/sombra), contorno de tinta e neve facetada; cristais poligonais na base.
+- **Placas em prisma**: `Prism` (em [`src/cel.tsx`](./src/cel.tsx)) monta cada painel com chanfros, bisel claro em cima/à esquerda, bisel escuro embaixo/à direita, contorno `#101A2C` e sombra dura.
+- **Selos hexagonais**: `HexBadge` desenha o hexágono com facetas de 3 tons — é onde ficam as letras A/B/C e o troféu do final.
+- **Paleta de 3 tons por cor**: cada cor (creme, ouro, vermelho, verde, turquesa, roxo) tem `light`, `mid` e `deep`, e o nível troca o destaque: ouro → turquesa → roxo.
+- **Cronômetro facetado**: barra com recorte chanfrado, brilho no topo, sombra na base e marcas de segundo; fica vermelha no último terço.
+- **Etiquetas chanfradas**: `Pill` foi reescrita para desenhar faixas com cantonais cortados (NÍVEL, categoria, contador, ACERTOS) em vez de pílulas arredondadas.
 
 ## Personagem
 

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useVideoConfig} from 'remotion';
 import {FONT_DISPLAY} from '../fonts';
 import {COLORS, INK, snap} from '../theme';
-import {COMIC, halftone} from '../comic';
+import {CEL, Prism} from '../cel';
 import {makeBurst, StrokedText} from './Common';
 import {Globe} from './Globe';
 import {Logo} from './Header';
@@ -44,10 +44,11 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
           style={{
             position: 'absolute',
             inset: 0,
-            background: COMIC.cream,
-            border: `9px solid ${COMIC.ink}`,
-            borderRadius: 6,
-            boxShadow: `0 14px 0 rgba(23,19,15,0.30)`,
+            background: CEL.creamMid,
+            border: `8px solid ${CEL.ink}`,
+            borderRadius: 0,
+            clipPath: 'polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 26px)',
+            boxShadow: `0 14px 0 rgba(16,26,44,0.26)`,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -62,7 +63,7 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
             style={{
               fontFamily: FONT_DISPLAY,
               fontSize: 62,
-              color: COMIC.red,
+              color: CEL.redMid,
               lineHeight: 1.04,
               whiteSpace: 'nowrap',
               opacity: line2,
@@ -75,14 +76,14 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
         <div
           style={{
             position: 'absolute',
-            left: 208,
-            bottom: -44,
-            width: 78,
-            height: 78,
-            background: COMIC.cream,
-            borderRight: `9px solid ${COMIC.ink}`,
-            borderBottom: `9px solid ${COMIC.ink}`,
-            transform: 'rotate(45deg)', 
+            left: 214,
+            bottom: -52,
+            width: 70,
+            height: 56,
+            background: CEL.creamMid,
+            borderLeft: `7px solid ${CEL.ink}`,
+            borderBottom: `7px solid ${CEL.ink}`,
+            clipPath: 'polygon(0 0, 100% 0, 0 100%)',
           }}
         />
       </div>
@@ -99,8 +100,8 @@ export const Intro: React.FC<{frame: number}> = ({frame}) => {
         }}
       >
         <svg width={520} height={520} viewBox="-260 -260 520 520" style={{position: 'absolute', left: -260, top: -260}}>
-          <polygon points={makeBurst(18, 246, 176, 3)} fill={COMIC.mustard} stroke={COMIC.ink} strokeWidth={10} />
-          <polygon points={makeBurst(18, 196, 150, 5)} fill="none" stroke="rgba(251,241,220,0.55)" strokeWidth={6} />
+          <polygon points={makeBurst(18, 246, 176, 3)} fill={CEL.goldMid} stroke={CEL.ink} strokeWidth={10} />
+          <polygon points={makeBurst(18, 196, 150, 5)} fill={CEL.goldLight} stroke={CEL.ink} strokeWidth={6} opacity={0.55} />
         </svg>
         <div
           style={{
