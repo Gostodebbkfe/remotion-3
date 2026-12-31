@@ -1,4 +1,4 @@
-# Como seria morar em Marte? (Shorts 9:16, Full HD) — v6 (olhar ao apontar reforçado, impulso em todo salto, rover)
+# Como seria morar em Marte? (Shorts 9:16, Full HD) — v7 (pulo das 0:15 vivo: impulso + pouso no sofá)
 
 Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segundos; expressões do Téo (surpreso/pânico/preocupado/cansado) via prop `face`; voo com pose inclinada e câmera em travelling; trilha musical + SFX sintetizados (`video/scripts/sfx.py`); legendas e chips em zona segura do Shorts. **Cada verso tem uma animação própria** sincronizada ao seu tempo de legenda: placa de aluguel e envelope do boleto caindo, voo geladeira↔sofá por verso com câmera em travelling, relógio acelerando e sol se pondo verso a verso, baforadas geladas/rover fugindo/splat no capacete, mensagem viajando e coração, bolhas no tanque e vapor do café, pulinho/poeira/encolher de ombros e barrinhas de sinal falhando no final. Estilo low-poly 3D. **O Téo NÃO narra**: a narração é voz off (masculina `voice-03`) e o Téo apenas reage/encena as piadas em silêncio (sem lip-sync). Proporções em escala humana: Téo ≈ 1,8 m; porta do módulo ≈ 2 m; sofá, geladeira, rover e relógio em tamanho real.
 
@@ -16,8 +16,8 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 
 - Áudio: `audio/01.wav`–`07.wav` (24 kHz) → `video/scripts/audio.py` monta `video/public/audio/master.wav` + `video/src/data.json` (legendas e seções). Música/SFX: `video/scripts/sfx.py` → `video/public/audio/music.wav` e `sfx.wav`.
 - Cena: `video/src/World.tsx` (7 cenas low-poly sincronizadas, Téo sem speech), `video/src/Film.tsx` (legendas/HUD), composição `MorarEmMarte` em `video/src/Root.tsx`.
-- Render: `cd video && node scripts/render.mjs ../morar-em-marte-v6.mp4`
-- Preview/download: `node preview-server.mjs` (porta 4276, somente o vídeo mais novo).
+- Render: `cd video && node scripts/render.mjs ../morar-em-marte-v7.mp4`
+- Preview/download: `node preview-server.mjs` (porta 4277, somente o vídeo mais novo).
 
 ## Revisão v5 (pedido do usuário)
 - Sempre que o Téo aponta (braço), a cabeça gira junto para o mesmo alvo (placa, Terra, janela, quitinete).
@@ -32,3 +32,8 @@ Formato: 1080x1920, 30 fps, ~86s. Gancho com texto grande nos 3 primeiros segund
 - Termômetro: mercúrio caindo + segmentos acesos congelando de baixo p/ cima + seta azul descendo.
 - Téo agarra o topo do poste da placa com a mão levantada e o corpo encostado/inclinado contra o vento.
 - Rover refeito estilo Perseverance: corpo branco/dourado, mastro com 2 câmeras, antena, suspensão rocker-bogie e 6 rodas; foge em direção ao habitat.
+
+## Revisão v7 (pulo das 0:15)
+- Fim do pulinho: ele desce de volta p/ a geladeira; às 0:15 absorve o pouso, agacha de novo e explode no voo (poeira + mola sonora) — impulso visível.
+- Em voo: pernas dobram/espalham (freefall), pedalada leve, braços abanam, corpo inclina seguindo a subida/descida e a cabeça olha na direção do movimento.
+- Pouso no sofá: corpo desentorta, absorve fundo (joelhos + squash + sofá afunda junto), poeira do impacto e repique de mola recuperando.

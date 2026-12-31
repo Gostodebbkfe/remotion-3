@@ -119,6 +119,7 @@ add_at(cap_start(0, 'boleto', 0.55), tone_glide(0.14, 600, 250, 0.45, tau=0.05))
 add_at(cap_start(0, 'arrependimento'), tone_glide(0.16, 520, 240, 0.4, tau=0.06))
 # Gravidade: um salto por verso
 add_at(cap_start(1, 'Com trinta', 0.5), tone_glide(0.45, 170, 720, 0.55, tau=0.13))  # impulso do pulinho das 0:14
+add_at(cap_start(1, 'por cento', 0.62), tone_glide(0.4, 170, 700, 0.55, tau=0.13))
 add_at(cap_start(1, 'por cento'), noise_whoosh(0.85, 0.5))
 add_at(cap_start(1, 'tropeço'), tone_glide(0.5, 340, 80, 0.6, tau=0.16))
 add_at(cap_start(1, 'Vai pegar'), noise_whoosh(0.8, 0.45))

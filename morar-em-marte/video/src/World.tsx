@@ -23,7 +23,7 @@ function arcPos(a: V, b: V, h: number, t: number): V {
 const FRIDGE_TOP: V = [-2.3, 2.22, -0.7];
 const SOFA_TOP: V = [1.8, 0.64, 0.25];
 const ORBIT_END: V = [0.6, 1.6, 0];
-const LAUNCH: V = [-1.55, 3.2, -0.7]; // fim do pulinho: já alto com um impulso mínimo
+const LAND_PREP: V = [-2.0, 2.5, -0.7]; // fim do pulinho: descendo de volta p/ a geladeira
 const HOVER: V = [0.9, 0.9, 0.9];
 const GROUND: V = [0.9, 0, 0.9];
 function jumpPos(line: number, p: number): {pos: V; fly: number; face: Face; crouch?: number} {
@@ -33,17 +33,25 @@ function jumpPos(line: number, p: number): {pos: V; fly: number; face: Face; cro
       // Agacha pega impulso (p<0.35), solta os pés e descobre que voou alto à toa (p>0.35)
       if (p < 0.35) { const c = easeIO(p / 0.35); return {pos: [FRIDGE_TOP[0], FRIDGE_TOP[1] - 0.12 * c, FRIDGE_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
       const q = (p - 0.35) / 0.65; const e = 1 - (1 - q) * (1 - q);
-      return {pos: [mix(FRIDGE_TOP[0], LAUNCH[0], e), mix(FRIDGE_TOP[1] - 0.12, LAUNCH[1], e) + Math.sin(e * Math.PI) * 0.1, FRIDGE_TOP[2]], fly: 0.38 * sm((p - 0.35) / 0.3), face: 'surprised', crouch: 1 - sm((p - 0.35) / 0.18)};
+      return {pos: [mix(FRIDGE_TOP[0], LAND_PREP[0], e), mix(FRIDGE_TOP[1] - 0.12, LAND_PREP[1], e) + Math.sin(q * Math.PI) * 0.75, FRIDGE_TOP[2]], fly: 0.38 * sm((p - 0.35) / 0.3), face: 'surprised', crouch: 1 - sm((p - 0.35) / 0.18)};
     }
-    case 1: return {pos: arcPos(LAUNCH, SOFA_TOP, 1.5, p), fly: ramp, face: 'panic'};
-    case 2: { const ab = p < 0.3 ? Math.sin(p / 0.3 * Math.PI) : 0; return {pos: [SOFA_TOP[0], SOFA_TOP[1] - 0.1 * ab, SOFA_TOP[2]], fly: 0, face: 'surprised', crouch: ab * 0.9}; }
+    case 1: {
+      if (p < 0.16) { const c = sm(p / 0.16); return {pos: [mix(LAND_PREP[0], FRIDGE_TOP[0], c), mix(LAND_PREP[1], FRIDGE_TOP[1] - 0.18, c), LAND_PREP[2]], fly: -0.3 * c, face: 'worried', crouch: c}; }
+      if (p < 0.3) { const c = 1 - sm((p - 0.16) / 0.14); return {pos: [FRIDGE_TOP[0], mix(FRIDGE_TOP[1] - 0.18, FRIDGE_TOP[1], sm((p - 0.16) / 0.14)), FRIDGE_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
+      const q = (p - 0.3) / 0.7; return {pos: arcPos(FRIDGE_TOP, SOFA_TOP, 1.5, q), fly: sm((p - 0.3) / 0.2), face: 'panic', crouch: 0};
+    }
+    case 2: {
+      const ab = p < 0.35 ? Math.sin(p / 0.35 * Math.PI) : 0;
+      const reb = p > 0.4 && p < 0.62 ? Math.sin((p - 0.4) / 0.22 * Math.PI) : 0;
+      return {pos: [SOFA_TOP[0], SOFA_TOP[1] - 0.16 * ab + 0.09 * reb, SOFA_TOP[2]], fly: (1 - sm(p / 0.22)) * 0.9, face: p < 0.3 ? 'panic' : 'surprised', crouch: ab};
+    }
     case 3: {
       if (p < 0.3) { const c = easeIO(p / 0.3); return {pos: [SOFA_TOP[0], SOFA_TOP[1] - 0.1 * c, SOFA_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
       const q = (p - 0.3) / 0.7; return {pos: arcPos(SOFA_TOP, FRIDGE_TOP, 1.3, q), fly: sm((p - 0.3) / 0.25), face: 'panic', crouch: 1 - sm((p - 0.3) / 0.15)};
     }
     case 4: {
       if (p < 0.25) { const c = easeIO(p / 0.25); return {pos: [FRIDGE_TOP[0], FRIDGE_TOP[1] - 0.12 * c, FRIDGE_TOP[2]], fly: -0.32 * c, face: 'worried', crouch: c}; }
-      const q = (p - 0.25) / 0.75; return {pos: arcPos(FRIDGE_TOP, ORBIT_END, 2.4, q), fly: sm((p - 0.25) / 0.2), face: 'panic', crouch: 1 - sm((p - 0.25) / 0.15)};
+      const q = (p - 0.25) / 0.75; return {pos: arcPos(FRIDGE_TOP, ORBIT_END, 2.05, q), fly: sm((p - 0.25) / 0.2), face: 'panic', crouch: 1 - sm((p - 0.25) / 0.15)};
     }
     case 5: return {pos: arcPos(ORBIT_END, HOVER, 0.3, p), fly: 1 - sm((p - 0.55) / 0.45), face: 'panic'};
     default: {
@@ -80,10 +88,10 @@ function Camera({s, u, frame, line, progress}: {s: number; u: number; frame: num
   return null;
 }
 
-function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll = 0, curious = 0.18, walk = 0, jump = 0, point = 0, pointShip = 0, air = 0, land = 0, sitting = 0, yawn = 0, helmet = false, face = 'smile' as Face, fly = 0, sweat = false, shadow = true, inspect = 0, towel = false, lean = 0, squash = 0, variant = 'heroA' as 'heroA' | 'walkerB'}: {
+function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll = 0, curious = 0.18, walk = 0, jump = 0, point = 0, pointShip = 0, air = 0, land = 0, sitting = 0, yawn = 0, helmet = false, face = 'smile' as Face, fly = 0, sweat = false, shadow = true, inspect = 0, towel = false, lean = 0, squash = 0, free = 0, variant = 'heroA' as 'heroA' | 'walkerB'}: {
   p?: V; frame: number; scale?: number; yaw?: number; look?: number; pitch?: number; roll?: number; curious?: number;
   walk?: number; jump?: number; point?: number; pointShip?: number; air?: number; land?: number; sitting?: number; yawn?: number; helmet?: boolean;
-  face?: Face; fly?: number; sweat?: boolean; shadow?: boolean; inspect?: number; towel?: boolean; lean?: number; squash?: number; variant?: 'heroA' | 'walkerB';
+  face?: Face; fly?: number; sweat?: boolean; shadow?: boolean; inspect?: number; towel?: boolean; lean?: number; squash?: number; free?: number; variant?: 'heroA' | 'walkerB';
 }) {
   const hip = 0.82 * scale;
   // Regra de cena: ao apontar, o Téo OLHA para onde aponta (braço sobe -> cabeça gira junto).
@@ -96,7 +104,7 @@ function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll 
       <group position={[0, hip, 0]} rotation={[-0.95 * fly, 0, 0.18 * fly * Math.sin(frame * 0.06)]}>
         <WalkerModel variant={variant} position={[0, -hip, 0]} frame={frame} scale={scale} yaw={0} speech={0} face={face}
           curious={curious} headYawDeg={effLook} headPitchDeg={effPitch} headRollDeg={roll} walkAmp={walk} walkPhase={frame * 0.14}
-          pointSky={point} pointShip={pointShip} airPose={air} landingPose={land} sitting={sitting} yawn={yawn} inspectHand={inspect} bathTowel={towel} showGroundShadow={shadow && jump < 0.02} />
+          pointSky={point} pointShip={pointShip} airPose={air} landingPose={land} freefallPose={free} sitting={sitting} yawn={yawn} inspectHand={inspect} bathTowel={towel} showGroundShadow={shadow && jump < 0.02} />
       </group>
     </group>
     {sweat && [0,1].map(i => (
@@ -302,20 +310,33 @@ function Jump({frame, line, progress, lineU}: {frame: number; line: number; prog
   const squash = line === 2 ? Math.max(0, 1 - lineU * 2.2) : 0;
   const land = jp.crouch !== undefined ? jp.crouch * 1.3 : line === 2 ? 0.5 * (1 - progress) : line === 6 && progress > 0.8 ? 0.5 : 0;
   const pitch = (jp.crouch ? -16 * jp.crouch : 0) + (line === 0 && progress > 0.6 ? 10 * sm((progress - 0.62) / 0.38) : 0);
-  const trailPts = (line === 1 ? Array.from({length:11},(_,i) => arcPos(LAUNCH, SOFA_TOP, 1.5, i/10))
-    : line === 4 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, ORBIT_END, 2.4, i/10)) : []);
+  const jpNext = jumpPos(line, Math.min(1, progress + 0.05)).pos;
+  const slope = Math.atan2(jpNext[1] - jp.pos[1], Math.hypot(jpNext[0] - jp.pos[0], jpNext[2] - jp.pos[2]) + 1e-4);
+  const flying = jp.fly > 0.05 && (line === 0 || line === 1 || line === 3 || line === 4);
+  const flyEff = flying ? Math.max(0.08, Math.min(1.05, 0.62 - slope * 0.5)) : jp.fly;
+  const boost = flying && jp.fly < 0.45 ? (0.45 - jp.fly) * 1.6 : 0;
+  const airEff = flying ? Math.max(0, Math.min(1.15, 0.55 + 0.28 * Math.sin(frame * 0.16) + boost)) : jp.fly * 0.85 + (line === 2 ? (jp.crouch ?? 0) * Math.sin(frame * 0.45) * 0.45 : 0);
+  const freeEff = flying ? clamp(jp.fly) * 0.8 + 0.12 * Math.sin(frame * 0.13) : 0;
+  const walkEff = flying ? 0.3 * clamp(jp.fly) : 0;
+  const pitchEff = pitch + (flying ? Math.max(-22, Math.min(22, slope * 28)) : 0);
+  const landEff = Math.max(0, Math.min(1.4, land - boost * 0.45));
+  const sofaSq = line === 2 ? clamp(Math.max(jp.crouch ?? 0, Math.max(0, 1 - lineU * 2.2)) * 0.95) : clamp(squash);
+  const trailPts = (line === 1 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, SOFA_TOP, 1.5, i/10))
+    : line === 4 ? Array.from({length:11},(_,i) => arcPos(FRIDGE_TOP, ORBIT_END, 2.05, i/10)) : []);
   const yaw = line === 1 ? 1.35 : line === 3 ? -1.35 : line === 4 ? 1.1 : line === 5 ? 0.8 : 0.2;
   return <>
-    <MarsBase/><Fridge p={[-2.35,0,-0.8]}/><Sofa p={[1.8,0,0.25]} squash={clamp(squash)}/>
+    <MarsBase/><Fridge p={[-2.35,0,-0.8]}/><Sofa p={[1.8,0,0.25]} squash={sofaSq}/>
     {trailPts.length > 0 && <Trail points={trailPts.map(([x,y,z]) => [x, y + 0.15, z + 0.3] as V)}/>}
     <mesh position={[jp.pos[0],0.03,jp.pos[2]+0.1]} rotation={[-Math.PI/2,0,0]}><circleGeometry args={[0.3 + jp.pos[1]*0.12,14]}/><meshBasicMaterial color="#3a1408" transparent opacity={Math.max(0.15, 0.45 - jp.pos[1]*0.08)} depthWrite={false}/></mesh>
     {line === 2 && squash > 0.05 && <mesh position={[SOFA_TOP[0],0.62,SOFA_TOP[2]]} scale={[1,0.4,1]}><sphereGeometry args={[0.24 + squash*0.22,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={squash*0.55}/></mesh>}
     {line === 6 && progress > 0.82 && <mesh position={[GROUND[0],0.1,GROUND[2]]} scale={[1,0.4,1]}><sphereGeometry args={[0.2 + (progress-0.82)*1.4,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={0.5}/></mesh>}
     {line === 0 && progress > 0.33 && progress < 0.72 && (() => { const pt = (progress - 0.33) / 0.39; return <mesh position={[FRIDGE_TOP[0], FRIDGE_TOP[1] + 0.08, FRIDGE_TOP[2] + 0.15]} scale={[1 + pt * 1.7, 0.45, 1 + pt * 1.2]}><sphereGeometry args={[0.24,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={(1 - pt) * 0.55}/></mesh>; })()}
+    {line === 1 && progress > 0.28 && progress < 0.52 && (() => { const pt = (progress - 0.28) / 0.24; return <mesh position={[FRIDGE_TOP[0], FRIDGE_TOP[1] + 0.06, FRIDGE_TOP[2] + 0.15]} scale={[1 + pt * 1.9, 0.45, 1 + pt * 1.3]}><sphereGeometry args={[0.24,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={(1 - pt) * 0.6}/></mesh>; })()}
+    {line === 2 && progress < 0.32 && (() => { const pt = progress / 0.32; return <mesh position={[SOFA_TOP[0], SOFA_TOP[1] + 0.04, SOFA_TOP[2] + 0.2]} scale={[1 + pt * 2.2, 0.4, 1 + pt * 1.4]}><sphereGeometry args={[0.26,8,6]}/><meshBasicMaterial color="#e8d9b0" transparent opacity={(1 - pt) * 0.55}/></mesh>; })()}
     {line === 0 && progress > 0.55 && [[-0.42, 2.08, 0.25], [0.38, 2.22, 0.1], [0.02, 2.34, 0.3]].map(([dx, dy, dz], i) => (
       <mesh key={i} position={[jp.pos[0] + dx, jp.pos[1] + dy, jp.pos[2] + dz]} scale={1 + 0.35 * Math.sin(frame * 0.3 + i * 2.1)}><icosahedronGeometry args={[0.06, 0]}/><meshBasicMaterial color="#fff3b0"/></mesh>
     ))}
-    <Teo frame={frame} p={jp.pos} yaw={yaw} air={jp.fly*0.85} fly={jp.fly} shadow={false} face={jp.face} land={land} curious={0.1} jump={0} pitch={pitch} squash={jp.crouch !== undefined ? 0.18 * jp.crouch : 0}/>
+    <Teo frame={frame} p={jp.pos} yaw={yaw} air={airEff} fly={flyEff} free={freeEff} walk={walkEff} shadow={false} face={jp.face} land={landEff} curious={0.1} jump={0} pitch={pitchEff} squash={jp.crouch !== undefined ? 0.18 * jp.crouch : 0}/>
   </>;
 }
 
