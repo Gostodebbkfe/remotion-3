@@ -8,33 +8,30 @@ FPS = 30
 F_SAMPLES = SR // FPS  # 800 amostras por frame
 
 CAPTIONS = [
-    ["E se você se mudasse", "para Marte?", "A boa notícia:", "o aluguel caiu muito.",
-     "A ruim: o condomínio", "cobra oxigênio...", "e o vizinho mais próximo",
-     "está a duzentos", "milhões de quilômetros."],
-    ["Com só trinta e oito", "por cento da gravidade,", "qualquer passo",
-     "vira pulo de canguru.", "Ótimo pra chegar", "rápido ao sofá...",
-     "péssimo pra levantar.", "O Téo tentou ontem:", "ainda está no ar."],
-    ["Um dia marciano dura", "vinte e quatro horas", "e trinta e sete minutos.",
-     "Trinta e sete minutinhos", "extras todo dia!", "Parece presente...",
-     "até o prazo vencer", "antes de você acordar."],
-    ["Faz menos sessenta", "graus, e tempestades", "de poeira cobrem",
-     "o planeta por semanas.", "Sair de casa não é", "dar uma volta:",
-     "é virar biscoito", "marciano crocante.", "Com capacete, claro."],
-    ["E o céu?", "O pôr do sol em Marte", "é azul, lindo...",
-     "mas o ar é tão fino", "que a voz não se espalha.", "Briga com o vizinho?",
-     "Só por mensagem.", "E com até vinte minutos", "de atraso."],
-    ["No cardápio:", "comida em tubo,", "café por canudinho", "e banho...",
-     "bem, água reciclada", "com orçamento apertado.", "E abrir a janela?",
-     "Nem pensar: é vácuo."],
-    ["No fim, dá pra morar", "em Marte sim.", "Só precisa aceitar",
-     "academia obrigatória,", "poeira em todo lugar", "e vizinhos que demoram",
-     "pra responder um oi.", "Você trocaria seu", "apartamento por esse?",
-     "Conta nos comentários!"],
+    ["Quer morar em Marte?", "O aluguel é de graça!", "O problema é o boleto",
+     "do oxigênio...", "E o vizinho mais perto", "está a duzentos",
+     "milhões de quilômetros.", "Bateu o arrependimento?"],
+    ["Com trinta e oito", "por cento da gravidade,", "um tropeço vira voo!",
+     "Vai pegar uma água...", "e acorda em órbita.", "Cair em Marte?",
+     "Só no mês que vem."],
+    ["O dia em Marte dura", "24h37 por dia.", "Trinta e sete minutinhos",
+     "extras por dia...", "pra esperar mais tempo", "o sinal voltar."],
+    ["Mas faz menos", "sessenta graus!", "E a tempestade de poeira?",
+     "Até o robô quer entrar!", "Sair de casa é virar", "biscoito marciano crocante."],
+    ["E o pôr do sol é azul,", "coisa linda!", "Mas o ar é tão fino",
+     "que a fofoca não chega.", "E a mensagem demora", "até vinte minutos.",
+     "Amor à distância...", "interplanetário!"],
+    ["Banho? Água reciclada.", "Café? Por canudinho.", "E abrir a janela",
+     "pra ventilar?", "Nem pensar: é vácuo!", "Ar-condicionado?",
+     "Só na imaginação."],
+    ["Gravidade fraquinha,", "poeira em todo lugar", "e vizinho a dois planetas.",
+     "Você trocaria seu AP", "por esse quitinete espacial?", "Comenta aí...",
+     "se o sinal deixar."],
 ]
 
 TITLES = [
-    "MUDANÇA PARA MARTE", "38% DE GRAVIDADE", "DIA DE 24h37",
-    "TEMPESTADE DE POEIRA", "PÔR DO SOL AZUL", "ROTINA EM TUBO", "VOCÊ ACEITARIA?"
+    "MUDANÇA PRA MARTE", "38% DE GRAVIDADE", "DIA DE 24h37",
+    "-60°C E POEIRA", "PÔR DO SOL AZUL", "ROTINA ESPACIAL", "QUITINETE ESPACIAL"
 ]
 
 def read_wav(path):
@@ -63,7 +60,7 @@ for i, clip in enumerate(clips):
     for j, v in enumerate(clip):
         master[off + j] = v
 
-# Energia por frame para lip-sync do Téo
+# Energia por frame (mantida no data.json; o Téo NÃO narra mais — fica só para referência)
 speech = [round(float(min(1.0, max(0.0, (math.sqrt(sum(v*v for v in master[f*F_SAMPLES:(f+1)*F_SAMPLES]) / F_SAMPLES) - 0.014) * 6.2))), 3)
           for f in range(total_frames)]
 
