@@ -6,7 +6,7 @@ import {WalkerModel} from './components/models/WalkerCartoon';
 // Estação Espacial: o Téo NÃO narra (voz off) — ele encena cada verso flutuando em gravidade zero.
 // Coreografia por versos: `line` = verso atual da legenda, `progress` = progresso dentro dele.
 type V = [number, number, number];
-type Face = 'smile' | 'surprised' | 'worried' | 'tired' | 'panic';
+type Face = 'smile' | 'surprised' | 'worried' | 'tired' | 'panic' | 'angry';
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const sm = (v: number) => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -148,17 +148,24 @@ function Intro({frame, line, progress}: {frame: number; line: number; progress: 
   const lu = line + progress;
   const bob = Math.sin(frame * 0.03) * 0.06;
   const spinYaw = line < 4 ? 0.55 : line === 4 ? 0.55 + progress * Math.PI * 2 : 0.5;
-  const drift = line < 5 ? 0 : line === 5 ? mix(0, 3.3, progress * 0.85 + sm(progress) * 0.15) : 3.3;
-  const bump = line === 6 ? Math.sin(clamp01((progress - 0.78) / 0.22) * Math.PI) : 0;
-  const face: Face = line === 0 ? 'surprised' : line === 3 ? 'worried' : line >= 4 ? 'surprised' : 'smile';
+  const drift = line < 5 ? 0 : line === 5 ? 1.15 * sm(clamp01(progress / 0.55)) - 0.3 * sm(clamp01((progress - 0.55) / 0.25)) : 0.85;
+  const bump = line === 5 ? Math.sin(clamp01((progress - 0.5) / 0.28) * Math.PI) : 0;
+  const face: Face = line === 0 ? 'surprised' : line === 3 ? 'worried' : line === 4 ? 'surprised' : line === 5 ? (progress > 0.5 ? 'angry' : 'surprised') : 'angry';
   const pointShip = clamp01(sm((lu - 1.1) * 3) - sm((lu - 2.55) * 3));
+  const knocked = line === 5 ? sm(clamp01((progress - 0.55) / 0.45)) : line >= 6 ? 1 : 0;
+  const toolPos: V = [-0.15 + knocked * 1.5, 2.75 + knocked * 0.55 + Math.sin(frame * 0.03) * 0.05, 0.45];
   return <>
     <StationRoom frame={frame}/>
-    <Teo frame={frame} p={[-1.52 + drift, 0.82 + (line < 5 ? bob * 0.35 : bob) + (line === 5 ? Math.sin(progress * Math.PI) * 0.18 - Math.sin(Math.min(1, progress * 3.5) * Math.PI) * 0.04 : 0), 0.3]} yaw={spinYaw + (line === 5 ? Math.sin(progress * Math.PI) * 1.4 : 0)} curious={0.14}
-      face={line === 6 && progress > 0.78 ? 'worried' : face} pointShip={pointShip}
-      look={line === 4 ? 0 : 14} pitch={line === 0 ? -6 : 4} fly={0.22 + (line === 5 ? Math.sin(progress * Math.PI) * 0.4 + sm((progress - 0.55) * 3) * 0.3 : 0)} air={0.32 + 0.12 * Math.sin(frame * 0.05) + (line === 5 ? Math.sin(progress * Math.PI) * 0.6 : 0)} squash={bump * 0.14 + (line === 5 ? Math.sin(Math.min(1, progress * 3.5) * Math.PI) * 0.05 : 0) + (line === 4 ? Math.sin(clamp01((progress - 0.65) / 0.35) * Math.PI) * 0.04 : 0)}
-      lean={line < 5 ? -0.1 : line === 5 ? -0.1 + Math.sin(progress * Math.PI) * 1.9 : mix(-0.1, 0.12, progress)}
-      inspect={line === 3 ? 1 : line >= 5 ? sm((lu - 5.2) * 3.5) : 0} walk={line === 5 ? 1.0 : 0} shadow={false}/>
+    <group position={toolPos} rotation={[0.3, frame * 0.01 + knocked * 5, 0.8 + knocked * 7]}>
+      <Box p={[0,0,0]} size={[0.55,0.09,0.05]} c="#9fb2c4"/>
+      <mesh position={[0.3,0,0]}><torusGeometry args={[0.09,0.035,6,12]}/><M c="#9fb2c4"/></mesh>
+    </group>
+    <Teo frame={frame} p={[-1.52 + drift, 0.82 + (line < 5 ? bob * 0.35 : bob) + (line === 5 ? 0.3 * sm(clamp01(progress / 0.55)) - 0.22 * sm(clamp01((progress - 0.55) / 0.25)) - bump * 0.04 : line === 6 ? 0.08 : 0), 0.3]} yaw={spinYaw + (line === 5 ? Math.sin(progress * Math.PI) * 0.3 : 0)} curious={0.14}
+      face={face} pointShip={pointShip}
+      look={line === 4 ? 0 : 14} pitch={line === 0 ? -6 : 4} fly={0.22} air={0.32 + 0.12 * Math.sin(frame * 0.05) + (line === 5 ? Math.sin(progress * Math.PI) * 0.2 : 0)} squash={bump * 0.16 + (line === 4 ? Math.sin(clamp01((progress - 0.65) / 0.35) * Math.PI) * 0.04 : 0)}
+      lean={line < 5 ? -0.1 : line === 5 ? -0.1 + Math.sin(progress * Math.PI) * 0.35 - bump * 0.25 : -0.1 + Math.sin(frame * 0.12) * 0.06}
+      roll={(line === 5 ? sm((progress - 0.5) * 4) : line === 6 ? 1 - sm((progress - 0.6) * 3) : 0) * Math.sin(frame * 0.85) * 7}
+      inspect={line === 3 ? 1 : line === 5 ? sm((progress - 0.5) * 5) : line === 6 ? 1 - sm((progress - 0.7) * 3) : 0} walk={line === 5 ? 0.3 : 0} shadow={false}/>
   </>;
 }
 

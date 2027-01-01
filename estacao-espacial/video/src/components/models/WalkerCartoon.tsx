@@ -56,7 +56,7 @@ export type WalkerModelProps = {
   icePose?: boolean;
   fridgeAction?: number;
   speech?: number;
-  face?: "smile" | "surprised" | "worried" | "tired" | "panic";
+  face?: "smile" | "surprised" | "worried" | "tired" | "panic" | "angry";
 };
 
 const DEG = Math.PI / 180;
@@ -657,7 +657,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
             {/* Olhos expressivos com esclera, íris, pupila e reflexo da Lua! */}
             {[-0.098, 0.098].map((ox, i) => (
-              <group key={i} position={[ox, 0.22, 0.215]} rotation={[0, ox > 0 ? 0.18 : -0.18, 0]} scale={[1.23,1.22*Math.max(.08,1-yawn*.82-blink)*(face==='tired'?0.55:1),1]}>
+              <group key={i} position={[ox, 0.22, 0.215]} rotation={[0, ox > 0 ? 0.18 : -0.18, 0]} scale={[1.23,1.22*Math.max(.08,1-yawn*.82-blink)*((face==='tired'||face==='angry')?0.55:1),1]}>
                 {/* Esclera */}
                 <mesh scale={[1, 1.12, 0.48]}>
                   <sphereGeometry args={[0.052, 16, 12]} />
@@ -684,11 +684,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
 
             {beachRelaxTime >= 1.55 && <group position={[0,.22,.268]}><SunGlasses/></group>}
             {/* Sobrancelhas (uma mais erguida na pose curiosa do gancho!) */}
-            <mesh position={[0.09, 0.318 + cur * 0.032 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:0), 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28 + (face==='worried'?-0.32:face==='surprised'||face==='panic'?-0.12:face==='tired'?0.22:0)]}>
+            <mesh position={[0.09, 0.318 + cur * 0.032 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:face==='angry'?-0.022:0), 0.222]} rotation={[0, 0.18, -0.1 + cur * 0.28 + (face==='worried'?-0.32:face==='surprised'||face==='panic'?-0.12:face==='tired'?0.22:face==='angry'?0.55:0)]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
               <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
-            <mesh position={[-0.09, 0.315 + cur * 0.006 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:0), 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05 + (face==='worried'?0.32:face==='surprised'||face==='panic'?0.12:face==='tired'?-0.22:0)]}>
+            <mesh position={[-0.09, 0.315 + cur * 0.006 + (face==='surprised'||face==='panic'?0.03:face==='worried'?0.014:face==='tired'?-0.016:face==='angry'?-0.022:0), 0.222]} rotation={[0, -0.18, 0.1 - cur * 0.05 + (face==='worried'?0.32:face==='surprised'||face==='panic'?0.12:face==='tired'?-0.22:face==='angry'?-0.55:0)]}>
               <boxGeometry args={[0.092, 0.024, 0.024]} />
               <meshStandardMaterial color={hair} roughness={0.9} />
             </mesh>
@@ -698,6 +698,11 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <group position={[0, .095-yawn*.014, .225]}>
                 <mesh scale={[1.25+yawn*.55, .72+speech*1.9+yawn*2.1, .4]}><sphereGeometry args={[.028,12,10]}/><meshBasicMaterial color="#673134"/></mesh>
                 {yawn>.18 && <mesh position={[0,-.012,.013]} scale={[1,.35,.32]}><sphereGeometry args={[.016,12,8]}/><meshBasicMaterial color="#d57c78"/></mesh>}
+              </group>
+            ) : face==='angry' ? (
+              <group position={[0,.098,.225]}>
+                <mesh><boxGeometry args={[.078,.022,.012]}/><meshBasicMaterial color="#ffffff"/></mesh>
+                <mesh position={[0,-.016,0]}><boxGeometry args={[.07,.008,.012]}/><meshBasicMaterial color="#7a3e38"/></mesh>
               </group>
             ) : face==='panic' ? (
               <group position={[0,.095,.225]}>
