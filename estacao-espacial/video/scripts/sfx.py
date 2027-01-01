@@ -122,6 +122,7 @@ add_at(cap_start(0, 'O problema', 0.15), tone_glide(0.18, 500, 340, 0.2, tau=0.0
 add_at(cap_start(0, 'passo em falso', 0.1), noise_whoosh(0.22, 0.32))
 add_at(cap_start(0, 'passo em falso', 0.55), noise_whoosh(0.22, 0.28))
 # Flutuando: plinks dos itens, whoosh da travessia e pop da lágrima
+add_at(cap_start(1, 'Tudo flutua', 0.15), noise_whoosh(0.5, 0.3))
 add_at(cap_start(1, 'a comida, a chave', 0.15), tone_glide(0.12, 1100, 800, 0.2, tau=0.05))
 add_at(cap_start(1, 'a comida, a chave', 0.75), tone_glide(0.12, 900, 650, 0.18, tau=0.05))
 add_at(cap_start(1, 'água do café'), tone_glide(0.3, 300, 540, 0.22, tau=0.1))
@@ -182,6 +183,8 @@ while _et < cap_start(5, 'flutuando amarrado') + 1.9:
 for _off in (0.1, 0.5, 0.9):
     add_at(cap_start(6, 'Capacete', _off), tone_glide(0.09, 1500, 1500, 0.12, tau=0.03, square=True))
 add_at(cap_start(6, 'Capacete', 0.02), tone_glide(0.12, 280, 880, 0.32, tau=0.04))
+add_at(cap_start(6, 'sair lá fora', 0.05), noise_whoosh(0.9, 0.4))
+add_at(cap_start(6, 'sair lá fora', 0.3), tone_glide(0.7, 900, 300, 0.18, tau=0.2))
 _ct = cap_start(6, 'friozinho', 0.08)
 for _i in range(9):
     add_at(_ct + _i * 0.07, tone_glide(0.03, 2200, 1750, 0.09, tau=0.012, square=True))
