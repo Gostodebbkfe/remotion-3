@@ -350,8 +350,10 @@ function Vista({frame, line, progress, u}: {frame: number; line: number; progres
   const slide = line === 3 ? Math.sin(clamp01((lu - 3.15) / 0.85) * Math.PI) : 0;
   const teoPos: V = [mix(-1.25, -0.2, toPlat), mix(0.85 + bob, 0.55 + bounce, toPlat) + slide * 0.4, mix(-0.2, 0.3, toPlat)];
   const phE = u * 0.13 + Math.max(0, lu - 2) * 1.1;
-  const ex = 1.55 + Math.sin(phE) * 0.5;
-  const ey = 2.6 + Math.cos(phE) * 0.18;
+  // Terra FIXA na janela (nunca atravessa a nave): só balanço mínimo de paralaxe + rotação no próprio eixo.
+  const ex = 1.55 + Math.sin(phE * 0.3) * 0.1;
+  const ey = 2.72 + Math.cos(phE * 0.23) * 0.07;
+  const rotY = u * 0.3 + Math.max(0, lu - 2) * 0.55;
   const flashPh = (u * 0.45) % 1;
   const cord = (anchor: V, hip: V, key: number) => {
     const dir = new THREE.Vector3(hip[0] - anchor[0], hip[1] - anchor[1], hip[2] - anchor[2]);
@@ -365,7 +367,19 @@ function Vista({frame, line, progress, u}: {frame: number; line: number; progres
   return <>
     <StationRoom frame={frame} hidePortholeEarth/>
     <mesh position={[1.55, 2.72, -2.85]}><circleGeometry args={[1.18,24]}/><meshBasicMaterial color="#0a1626"/></mesh>
-    <group position={[ex, ey, -2.76]} scale={[2.9, 2.9, 1.3]}><Earth p={[0,0,0]} s={1}/></group>
+    <group position={[ex, ey, -2.74]} scale={[2.6, 2.6, 2.6]} rotation={[0.18, rotY, 0.04]}>
+      <mesh><sphereGeometry args={[0.34,14,10]}/><M c="#2f7df6" rough={0.5}/></mesh>
+      {[[0.5,0.08,0.17,'#3fbf72'],[1.8,-0.1,0.14,'#67d68a'],[3.2,0.05,0.18,'#2ea85c'],[4.7,-0.06,0.13,'#3fbf72'],[5.9,0.12,0.12,'#67d68a']].map(([a,yy,ss,cc],i) => (
+        <mesh key={i} position={[Math.sin(a as number)*0.325, yy as number, Math.cos(a as number)*0.325]} rotation={[0, a as number, 0]} scale={[1,0.65,0.4]}>
+          <icosahedronGeometry args={[ss as number,0]}/><M c={cc as string} rough={0.7}/>
+        </mesh>
+      ))}
+      {[[1.1,0.18],[2.7,-0.02],[4.2,0.14],[5.5,-0.16]].map(([a,yy],i) => (
+        <mesh key={'c'+i} position={[Math.sin(a)*0.345, yy, Math.cos(a)*0.345]} rotation={[0, a, 0.25]} scale={[1.5,0.35,0.3]}>
+          <icosahedronGeometry args={[0.13,0]}/><meshBasicMaterial color="#ffffff" transparent opacity={0.75}/>
+        </mesh>
+      ))}
+    </group>
     <mesh position={[1.55, 2.72, -2.7]}><circleGeometry args={[1.18,24]}/><meshBasicMaterial color="#ffd166" transparent opacity={Math.exp(-flashPh * 7) * 0.3}/></mesh>
     <mesh position={[1.55, 2.72, -2.68]}><torusGeometry args={[1.2,0.1,8,28]}/><M c="#9fb2c4" rough={0.5}/></mesh>
     {exercising && <>
