@@ -33,3 +33,4 @@ Notas da v1 → correções aplicadas na v2 (uma animação por verbo):
 ## Notas de produção
 - `?v=1` — primeira versão: cabine da estação (escotilhas com Terra, racks, corrimãos), uma animação por verso (giro, lágrima grudada, pacote que foge, sol a cada 90 min, saco de dormir-morcego, lenço, água reciclada virando café, exercício amarrado, passeio espacial).
 - `?v=2` — revisão de direção: uma animação por verbo em todos os versos (garfo dispensado, bocejo, asas de morcego, gelatina, friozinho, capacete que entra) + correções de enquadramento (tanque, fuga do pacote) e SFX por beat.
+- `?v=3` — auditoria completa frame a frame de TODAS as animações: continuidade nas fronteiras de verso (travessia da sala sem teleporte — vai e volta flutuando; pacote sobe/desce sem pular; lenço cresce ao aparecer e some encolhendo), olhar do Téo seguindo janela/tanque/copo, Terra do passeio espacial girando devagar, susto na linha 0 do passeio.
