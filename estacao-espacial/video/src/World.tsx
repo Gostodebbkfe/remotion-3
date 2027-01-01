@@ -418,9 +418,13 @@ function Spacewalk({frame, line, progress, u}: {frame: number; line: number; pro
   const shiver = line === 2 ? 1 : 0;
   const appT = sm((lu - 4) * 1.5);
   const basePos: V = [mix(0.1, 0.45, appT) + Math.sin(frame * 2.1) * 0.015 * shiver * (1 - appT) + (lu > 3 ? sm((lu - 3) * 1.1) * 1.3 : 0) + ((line === 3 || line === 4) ? Math.pow(Math.sin(frame * 0.22), 2) * 0.16 : 0), mix(0.95, 1.1, appT) + bob, mix(-0.6, 0.5, appT)];
-  const exitT = line === 0 ? easeIO(progress) : 1;
-  const teoPos: V = line === 0 ? [mix(2.35, basePos[0], exitT), mix(2.1, basePos[1], exitT), mix(-1.9, basePos[2], exitT)] : basePos;
-  const spinLean = line === 0 ? easeIO(progress) * Math.PI * 2 : line === 1 ? (1 - sm(progress * 2)) * 0.35 : 0;
+  // Saída da nave (ref. v11): emerge devagar da escotilha, sai num arco pra fora/cima e só
+  // então faz a cambalhota no meio do arco — assenta em pé pendurado na treliça.
+  const exitP = clamp01(progress);
+  const exitT = easeIO(clamp01((exitP - 0.08) / 0.92));
+  const teoPos: V = line === 0 ? bez([2.5, 2.05, -1.95], [2.05, 2.65, -0.65], [basePos[0], basePos[1], basePos[2]], exitT) : basePos;
+  const flipT = clamp01((exitP - 0.18) / 0.72);
+  const spinLean = line === 0 ? easeIO(flipT) * Math.PI * 2 : line === 1 ? (1 - sm(progress * 2)) * 0.35 : 0;
   const anchor: V = [-0.7, 3.12, -2.15];
   const waist: V = [teoPos[0] - 0.18, teoPos[1] + 1.0, teoPos[2]];
   const tDir = new THREE.Vector3(waist[0] - anchor[0], waist[1] - anchor[1], waist[2] - anchor[2]);
@@ -430,7 +434,7 @@ function Spacewalk({frame, line, progress, u}: {frame: number; line: number; pro
     const sy = Math.cos(i * 7.233) * 6.5 + 2.2;
     return <mesh key={i} position={[sx, sy, -9 - (i % 5) * 1.6]}><sphereGeometry args={[0.035 + (i % 3) * 0.012,6,5]}/><meshBasicMaterial color="#ffffff"/></mesh>;
   });
-  const face: Face = line === 0 ? 'surprised' : line === 3 ? 'worried' : line >= 6 ? 'worried' : 'smile';
+  const face: Face = line === 0 ? (progress > 0.3 && progress < 0.8 ? 'panic' : 'surprised') : line === 3 ? 'worried' : line >= 6 ? 'worried' : 'smile';
   return <>
     <color attach="background" args={['#04060e']}/>
     {stars}
@@ -456,11 +460,11 @@ function Spacewalk({frame, line, progress, u}: {frame: number; line: number; pro
       quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), tDir.normalize())}>
       <cylinderGeometry args={[0.022, 0.022, tLen, 6]}/><M c="#ffd166"/>
     </mesh>
-    <Teo frame={frame} p={teoPos} yaw={line >= 3 ? 0.08 + ((line === 3 || line === 4) ? Math.sin(frame * 0.22) * 0.4 : 0) : 0.35} curious={0.14} face={face} helmet helmetScale={Math.max(0.001, sm((lu - 0.7) * 3.5))}
+    <Teo frame={frame} p={teoPos} yaw={line === 0 ? 0.35 + Math.sin(exitP * Math.PI) * 0.45 : line >= 3 ? 0.08 + ((line === 3 || line === 4) ? Math.sin(frame * 0.22) * 0.4 : 0) : 0.35} curious={0.14} face={face} helmet helmetScale={Math.max(0.001, sm((lu - 0.7) * 3.5))}
       look={line <= 2 ? 18 : line === 5 ? 4 : 0} pitch={line === 2 ? -10 : line === 5 ? -20 : line <= 2 ? 12 : 2}
-      inspect={line === 3 || line === 4 ? Math.pow(Math.sin(frame * 0.22), 2) : line <= 2 || line >= 5 ? 1 : 0}
+      inspect={line === 0 ? 0 : line === 3 || line === 4 ? Math.pow(Math.sin(frame * 0.22), 2) : line <= 2 || line >= 5 ? 1 : 0}
       roll={line === 2 ? Math.sin(frame * 1.9) * 3 : line === 3 ? Math.sin(frame * 0.8) * 3 : line >= 6 ? Math.sin(frame * 0.09) * 7 : line <= 2 ? Math.sin(frame * 0.3) * 5 : 0}
-      fly={0.18 + ((line === 3 || line === 4) ? Math.pow(Math.sin(frame * 0.22), 2) * 0.45 : 0)} lean={spinLean + ((line === 3 || line === 4) ? Math.sin(frame * 0.22) * 0.5 : 0)} air={line === 3 || line === 4 ? 0.55 : 0.28} shadow={false}/>
+      walk={line === 0 ? Math.sin(exitP * Math.PI) * 0.5 : 0} squash={line === 0 ? Math.sin(clamp01(exitP / 0.22) * Math.PI) * 0.1 : 0} fly={0.18 + (line === 0 ? Math.sin(exitP * Math.PI) * 0.5 : 0) + ((line === 3 || line === 4) ? Math.pow(Math.sin(frame * 0.22), 2) * 0.45 : 0)} lean={spinLean + ((line === 3 || line === 4) ? Math.sin(frame * 0.22) * 0.5 : 0)} air={line === 0 ? 0.5 : line === 3 || line === 4 ? 0.55 : 0.28} shadow={false}/>
   </>;
 }
 
