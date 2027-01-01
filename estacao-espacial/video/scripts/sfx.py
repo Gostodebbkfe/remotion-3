@@ -119,7 +119,7 @@ add_at(cap_start(0, 'tirou folga'), noise_whoosh(0.7, 0.4))
 add_at(cap_start(0, 'tirou folga', 0.15), tone_glide(0.55, 200, 680, 0.5, tau=0.16))
 add_at(cap_start(0, 'sem volta', 1.05), tone_glide(0.3, 140, 60, 0.6, tau=0.08))
 add_at(cap_start(0, 'O problema', 0.15), tone_glide(0.18, 500, 340, 0.2, tau=0.07))
-add_at(cap_start(0, 'passo em falso', 0.1), noise_whoosh(0.22, 0.32))
+add_at(cap_start(0, 'passo em falso', 0.05), noise_whoosh(1.3, 0.42))
 add_at(cap_start(0, 'passo em falso', 0.55), noise_whoosh(0.22, 0.28))
 # Flutuando: plinks dos itens, whoosh da travessia e pop da lágrima
 add_at(cap_start(1, 'Tudo flutua', 0.15), noise_whoosh(0.5, 0.3))
