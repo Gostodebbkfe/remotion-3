@@ -23,5 +23,13 @@ Tema escolhido pelo usuário (opção `iss`): um dia na Estação Espacial — g
 - Narração `voice-03` (7 blocos) → `master.wav` (91,1 s · 2733 frames).
 - Música procedural (Dó–Sol–Mi–Lá, 116 BPM, SINUS/PULSE) ×0,42 + SFX por verso ×0,9.
 
+## Análise de direção (v2)
+Notas da v1 → correções aplicadas na v2 (uma animação por verbo):
+- **Atuação 6 → 8**: verbos sem desenho ganharam beat — "coçar a cabeça" em *O problema é outro*; pernas chutando em *passo em falso*; esfregar o olho em *Chorar aqui?*; **garfo flutuante dispensado** em *Garfo? Não precisa* (mais balanço de cabeça "não"); **bocejo** em *Dormir?*; **asas de morcego** batendo no saco em *igual morcego*; balanço de "nem pensar" em *Banho?*; cheirar o copo com careta em *ontem era café* → gole em *hoje é café de novo* → estrelas + pulinho em *nota dez*; **corpo de gelatina** (squash) em *não virar gelatina*; **capacete entra** em *Capacete* + tremedeira de frio em *friozinho na barriga*; de frente pra câmera com mão no queixo em *Você trocaria…* e olhar pra baixo em *Comenta aí*.
+- **Câmera 7 → 8**: tanque de água reciclada saiu da borda direita; pacote que foge agora cruza o centro/alto do quadro girando (antes sumia atrás do rack); deslize suave do Téo até a plataforma (antes: teleporte no corte da linha).
+- **Som 7 → 8**: SFX novos por beat (plink do garfo, clique da trava, bocejo, guincho+flutter do morcego, "tsc" de *nem pensar*, farejar, gole, tremedeira de dentes, pop do capacete, boing da gelatina).
+- Fatos conferidos: ~16 nasceres do sol/dia ✓ · 2h de exercício/dia ✓ · lágrima não cai em microgravidade ✓ · água reciclada ✓.
+
 ## Notas de produção
 - `?v=1` — primeira versão: cabine da estação (escotilhas com Terra, racks, corrimãos), uma animação por verso (giro, lágrima grudada, pacote que foge, sol a cada 90 min, saco de dormir-morcego, lenço, água reciclada virando café, exercício amarrado, passeio espacial).
+- `?v=2` — revisão de direção: uma animação por verbo em todos os versos (garfo dispensado, bocejo, asas de morcego, gelatina, friozinho, capacete que entra) + correções de enquadramento (tanque, fuga do pacote) e SFX por beat.

@@ -118,6 +118,9 @@ add_at(cap_start(0, 'aluguel', 0.1), tone_glide(0.14, 700, 1050, 0.3, tau=0.06))
 add_at(cap_start(0, 'tirou folga'), noise_whoosh(0.7, 0.4))
 add_at(cap_start(0, 'tirou folga', 0.15), tone_glide(0.55, 200, 680, 0.5, tau=0.16))
 add_at(cap_start(0, 'sem volta', 1.05), tone_glide(0.3, 140, 60, 0.6, tau=0.08))
+add_at(cap_start(0, 'O problema', 0.15), tone_glide(0.18, 500, 340, 0.2, tau=0.07))
+add_at(cap_start(0, 'passo em falso', 0.1), noise_whoosh(0.22, 0.32))
+add_at(cap_start(0, 'passo em falso', 0.55), noise_whoosh(0.22, 0.28))
 # Flutuando: plinks dos itens, whoosh da travessia e pop da lágrima
 add_at(cap_start(1, 'a comida, a chave', 0.15), tone_glide(0.12, 1100, 800, 0.2, tau=0.05))
 add_at(cap_start(1, 'a comida, a chave', 0.75), tone_glide(0.12, 900, 650, 0.18, tau=0.05))
@@ -125,12 +128,17 @@ add_at(cap_start(1, 'água do café'), tone_glide(0.3, 300, 540, 0.22, tau=0.1))
 add_at(cap_start(1, 'no meio da sala'), noise_whoosh(0.9, 0.45))
 add_at(cap_start(1, 'lágrima gruda'), tone_glide(0.14, 900, 480, 0.22, tau=0.05))
 add_at(cap_start(1, 'te olhando'), tone_glide(0.2, 520, 760, 0.16, tau=0.08))
+add_at(cap_start(1, 'Chorar', 0.05), noise_whoosh(0.3, 0.24))
 # Comida: apertos, fuga do jantar
 add_at(cap_start(2, 'pacotinho'), noise_whoosh(0.3, 0.3))
 add_at(cap_start(2, 'apertou', 0.1), tone_glide(0.35, 950, 420, 0.26, tau=0.1))
 add_at(cap_start(2, 'apertou', 0.85), tone_glide(0.28, 880, 400, 0.22, tau=0.09))
 add_at(cap_start(2, 'sai voando'), noise_whoosh(0.7, 0.5))
 add_at(cap_start(2, 'nunca volta'), tone_glide(0.55, 420, 110, 0.3, tau=0.18))
+add_at(cap_start(2, 'Garfo', 0.1), tone_glide(0.14, 1800, 1350, 0.2, tau=0.05))
+add_at(cap_start(2, 'Garfo', 0.6), tone_glide(0.3, 850, 280, 0.16, tau=0.1))
+add_at(cap_start(2, 'prenda', 0.3), tone_glide(0.08, 320, 170, 0.3, tau=0.03, square=True))
+add_at(cap_start(2, 'nunca volta', 0.45), tone_glide(0.4, 300, 125, 0.2, tau=0.14))
 # Dia curto: sininhos dos nasceres do sol, zíper e ninar
 for _i in range(5):
     add_at(cap_start(3, '16 nasceres', 0.15 + _i * 0.42), tone_glide(0.18, 1150 + _i * 160, 1400 + _i * 160, 0.14, tau=0.07))
@@ -138,6 +146,10 @@ add_at(cap_start(3, 'Saco de dormir'), noise_whoosh(0.3, 0.3))
 add_at(cap_start(3, 'Saco de dormir', 0.05), tone_glide(0.22, 850, 380, 0.2, tau=0.06, square=True))
 add_at(cap_start(3, 'morcego'), tone_glide(0.4, 660, 520, 0.18, tau=0.15))
 add_at(cap_start(3, 'morcego', 0.45), tone_glide(0.5, 587, 440, 0.16, tau=0.18))
+add_at(cap_start(3, 'Dormir?', 0.1), tone_glide(0.5, 520, 230, 0.2, tau=0.16))
+add_at(cap_start(3, 'morcego', 0.05), tone_glide(0.09, 2400, 1850, 0.14, tau=0.03))
+add_at(cap_start(3, 'morcego', 0.3), tone_glide(0.09, 2600, 2050, 0.14, tau=0.03))
+add_at(cap_start(3, 'morcego', 0.1), noise_whoosh(0.5, 0.1))
 # Banho de lenço: esfregadas, tanque enchendo, café reciclado
 for _off in (0.1, 0.55, 1.0):
     add_at(cap_start(4, 'lenço', _off), noise_whoosh(0.14, 0.28 * (_off + 0.4)))
@@ -148,8 +160,18 @@ while _bt < cap_start(4, 'ontem era café'):
     _bt += 0.33; _bi += 1
 add_at(cap_start(4, 'café de novo', 0.3), tone_glide(0.35, 950, 420, 0.26, tau=0.1))
 add_at(cap_start(4, 'nota dez'), tone_glide(0.16, 1250, 900, 0.2, tau=0.05))
+add_at(cap_start(4, 'Nem pensar', 0.08), tone_glide(0.22, 165, 150, 0.26, tau=0.08, square=True))
+add_at(cap_start(4, 'ontem era café', 0.15), noise_whoosh(0.18, 0.28))
+add_at(cap_start(4, 'ontem era café', 0.45), tone_glide(0.2, 300, 175, 0.18, tau=0.07))
+add_at(cap_start(4, 'café de novo', 0.02), noise_whoosh(0.3, 0.26))
+add_at(cap_start(4, 'nota dez', 0.12), tone_glide(0.16, 1568, 1568, 0.16, tau=0.06))
+add_at(cap_start(4, 'nota dez', 0.28), tone_glide(0.2, 2093, 2093, 0.16, tau=0.08))
 # Janela/ Terra: brilho e rangidos do exercício
 add_at(cap_start(5, 'janela'), tone_glide(0.35, 900, 1450, 0.2, tau=0.1))
+add_at(cap_start(5, '16 vezes', 0.05), noise_whoosh(0.6, 0.28))
+add_at(cap_start(5, 'gelatina', 0.05), tone_glide(0.16, 480, 300, 0.24, tau=0.06))
+add_at(cap_start(5, 'gelatina', 0.22), tone_glide(0.16, 300, 480, 0.22, tau=0.06))
+add_at(cap_start(5, 'gelatina', 0.39), tone_glide(0.16, 480, 320, 0.2, tau=0.06))
 _et = cap_start(5, 'duas horas')
 _alt = False
 while _et < cap_start(5, 'flutuando amarrado') + 1.9:
@@ -159,6 +181,10 @@ while _et < cap_start(5, 'flutuando amarrado') + 1.9:
 # Passeio espacial: bipes de rádio, deriva e enjoo
 for _off in (0.1, 0.5, 0.9):
     add_at(cap_start(6, 'Capacete', _off), tone_glide(0.09, 1500, 1500, 0.12, tau=0.03, square=True))
+add_at(cap_start(6, 'Capacete', 0.02), tone_glide(0.12, 280, 880, 0.32, tau=0.04))
+_ct = cap_start(6, 'friozinho', 0.08)
+for _i in range(9):
+    add_at(_ct + _i * 0.07, tone_glide(0.03, 2200, 1750, 0.09, tau=0.012, square=True))
 add_at(cap_start(6, 'corda no corpo'), noise_whoosh(0.6, 0.4))
 add_at(cap_start(6, 'friozinho'), tone_glide(0.3, 500, 300, 0.2, tau=0.1))
 add_at(cap_start(6, 'Comenta'), tone_glide(0.5, 880, 880, 0.28, tau=0.18))
