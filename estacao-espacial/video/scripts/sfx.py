@@ -148,6 +148,7 @@ add_at(cap_start(3, 'Saco de dormir', 0.05), tone_glide(0.22, 850, 380, 0.2, tau
 add_at(cap_start(3, 'morcego'), tone_glide(0.4, 660, 520, 0.18, tau=0.15))
 add_at(cap_start(3, 'morcego', 0.45), tone_glide(0.5, 587, 440, 0.16, tau=0.18))
 add_at(cap_start(3, 'Dormir?', 0.1), tone_glide(0.5, 520, 230, 0.2, tau=0.16))
+add_at(cap_start(3, 'Dormir?', 0.3), noise_whoosh(0.45, 0.3))
 add_at(cap_start(3, 'morcego', 0.05), tone_glide(0.09, 2400, 1850, 0.14, tau=0.03))
 add_at(cap_start(3, 'morcego', 0.3), tone_glide(0.09, 2600, 2050, 0.14, tau=0.03))
 add_at(cap_start(3, 'morcego', 0.1), noise_whoosh(0.5, 0.1))
