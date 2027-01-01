@@ -122,7 +122,7 @@ add_at(cap_start(0, 'O problema', 0.15), tone_glide(0.18, 500, 340, 0.2, tau=0.0
 add_at(cap_start(0, 'passo em falso', 0.05), noise_whoosh(1.3, 0.42))
 add_at(cap_start(0, 'passo em falso', 0.55), noise_whoosh(0.22, 0.28))
 # Flutuando: plinks dos itens, whoosh da travessia e pop da lágrima
-add_at(cap_start(1, 'Tudo flutua', 0.15), noise_whoosh(0.5, 0.3))
+add_at(cap_start(1, 'Tudo flutua', 0.15), noise_whoosh(4.5, 0.2))
 add_at(cap_start(1, 'a comida, a chave', 0.15), tone_glide(0.12, 1100, 800, 0.2, tau=0.05))
 add_at(cap_start(1, 'a comida, a chave', 0.75), tone_glide(0.12, 900, 650, 0.18, tau=0.05))
 add_at(cap_start(1, 'água do café'), tone_glide(0.3, 300, 540, 0.22, tau=0.1))
@@ -148,7 +148,7 @@ add_at(cap_start(3, 'Saco de dormir', 0.05), tone_glide(0.22, 850, 380, 0.2, tau
 add_at(cap_start(3, 'morcego'), tone_glide(0.4, 660, 520, 0.18, tau=0.15))
 add_at(cap_start(3, 'morcego', 0.45), tone_glide(0.5, 587, 440, 0.16, tau=0.18))
 add_at(cap_start(3, 'Dormir?', 0.1), tone_glide(0.5, 520, 230, 0.2, tau=0.16))
-add_at(cap_start(3, 'Dormir?', 0.3), noise_whoosh(0.45, 0.3))
+add_at(cap_start(3, 'Dormir?', 0.25), noise_whoosh(1.6, 0.24))
 add_at(cap_start(3, 'morcego', 0.05), tone_glide(0.09, 2400, 1850, 0.14, tau=0.03))
 add_at(cap_start(3, 'morcego', 0.3), tone_glide(0.09, 2600, 2050, 0.14, tau=0.03))
 add_at(cap_start(3, 'morcego', 0.1), noise_whoosh(0.5, 0.1))
