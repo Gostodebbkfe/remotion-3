@@ -250,7 +250,7 @@ function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll 
   const effYaw = mix(mix(yaw, 0.5, pAmt), -0.5, sAmt);
   return <>
     <group position={[p[0], p[1] + jump, p[2]]} rotation={[0, effYaw, lean]} scale={[1, 1 - squash, 1]}>
-      <group position={[0, hip, 0]} rotation={[-0.95 * fly, 0, 0.18 * fly * Math.sin(frame * 0.06)]}>
+      <group position={[0, hip, 0]} rotation={[-1.45 * fly, 0, 0.1 * fly * Math.sin(frame * 0.06)]}>
         <WalkerModel variant={variant} position={[0, -hip, 0]} frame={frame} scale={scale} yaw={0} speech={0} face={face}
           curious={curious} headYawDeg={effLook} headPitchDeg={effPitch} headRollDeg={effRoll} walkAmp={walk} walkPhase={frame * 0.14}
           pointSky={point} pointShip={pointShip} airPose={air} landingPose={land} freefallPose={free} sitting={sitting} yawn={yawn} icePose={ice} inspectHand={inspect} bathTowel={towel} showGroundShadow={shadow && jump < 0.02} />
@@ -278,7 +278,7 @@ function Teo({p = [0,0,0], frame, scale = 1, yaw = 0, look = 0, pitch = 0, roll 
 // Chapéu preso à cabeça do Téo (mesma cadeia de transformações do capacete da Teo).
 function HeadHat({p, frame, yaw, lean, pitch, look, roll, fly}: {p: V; frame: number; yaw: number; lean: number; pitch: number; look: number; roll: number; fly: number}) {
   return <group position={p} rotation={[0, yaw, lean]}>
-    <group position={[0, 0.82, 0]} rotation={[-0.95 * fly, 0, 0.18 * fly * Math.sin(frame * 0.06)]}>
+    <group position={[0, 0.82, 0]} rotation={[-1.45 * fly, 0, 0.1 * fly * Math.sin(frame * 0.06)]}>
       <group position={[0, 0.72, 0]} rotation={[-pitch * Math.PI / 180, look * Math.PI / 180, roll * Math.PI / 180]}>
         <group position={[0, 0.5, 0]} rotation={[0, 0.15, 0.06]}>
           <mesh castShadow><cylinderGeometry args={[0.37, 0.39, 0.05, 14]}/><M c="#4a3421"/></mesh>
@@ -443,22 +443,30 @@ function Food({frame, line, progress}: {frame: number; line: number; progress: n
   </>;
 }
 
-function HammockSegs({cx, cy, cz, len, wid, cols}: {cx: number; cy: number; cz: number; len: number; wid: number; cols: string[]}) {
+function HammockSegs({cx, cy, cz, len, wid, cols, dip = 0}: {cx: number; cy: number; cz: number; len: number; wid: number; cols: string[]; dip?: number}) {
   const n = 5;
   return <>{Array.from({length: n}, (_, i) => {
     const k = i - (n - 1) / 2;
-    return <Box key={i} p={[cx + k * (len / n), cy + Math.abs(k) * Math.abs(k) * 0.045, cz]} size={[len / n + 0.03, 0.07, wid]} c={cols[i % cols.length]} r={[0, 0, k * 0.17]}/>;
+    return <Box key={i} p={[cx + k * (len / n), cy + Math.abs(k) * Math.abs(k) * 0.045 - dip * Math.pow(1 - Math.abs(k) / 2.5, 2), cz]} size={[len / n + 0.03, 0.07, wid]} c={cols[i % cols.length]} r={[0, 0, k * 0.17]}/>;
   })}</>;
 }
 
 function Sleep({frame, line, progress}: {frame: number; line: number; progress: number}) {
   const lu = line + progress;
   const roll = -(0.03 + 0.02 * sm((lu - 2) * 1.2) + 0.09 * sm((lu - 4) * 1.5)) + Math.sin(frame * 0.04) * (0.03 + 0.05 * sm((lu - 4) * 1.5));
-  const flyAmt = 0.74 * sm((lu - 2.25) * 2.2) * (1 - sm((lu - 3.1) * 2.2)) + (0.28 + 0.46 * sm((lu - 3.9) * 2)) * sm((lu - 3.1) * 2.2);
-  const climbT = sm((lu - 2.05) * 1.8);
   const walkT = sm((lu - 1) * 1.8);
-  const sitSink = sm((lu - 3.05) * 2.5) * (1 - sm((lu - 3.95) * 2));
-  const teoPos: V = [mix(mix(-1.45, -0.95, walkT), 0.15, climbT), 0.6 * climbT - 0.18 * sitSink, mix(mix(0.65, 0.1, walkT), -0.35, climbT)];
+  const toEdge = sm((lu - 1.85) * 2.4);
+  const lieAmt = sm((lu - 2.55) * 2.2);
+  const sitAmt = sm((lu - 1.95) * 2.4);
+  const flyAmt = lieAmt;
+  const dip = 0.055 * lieAmt + 0.012 * Math.sin(frame * 0.09) * lieAmt;
+  const hop = Math.sin(clamp01((lu - 1.85) / 0.8) * Math.PI) * toEdge * (1 - lieAmt);
+  let teoPos: V = [mix(-1.45, -0.95, walkT), 0, mix(0.65, 0.05, walkT)];
+  teoPos = [mix(teoPos[0], -0.15, toEdge), mix(teoPos[1], 0.18, toEdge) + hop * 0.16, mix(teoPos[2], 0.02, toEdge)];
+  teoPos = [mix(teoPos[0], 0.05, lieAmt), mix(teoPos[1], 0.20 - dip * 0.6, lieAmt), mix(teoPos[2], -0.35, lieAmt)];
+  const teoYaw = mix(mix(0.45, 0.12, toEdge), 1.52, lieAmt) + (line === 5 ? Math.sin(progress * Math.PI * 2) * 0.16 * lieAmt : 0);
+  const sitPose = sitAmt * (1 - lieAmt) + lieAmt * 0.22;
+  const airPose = 0.5 * sitAmt * (1 - lieAmt) + 0.38 * lieAmt;
   const onHammock = sm((lu - 2.15) * 2);
   const zzzOn = flyAmt > 0.5 ? 1 : 0;
   const face: Face = line === 3 ? 'surprised' : line >= 4 ? (line === 4 ? 'worried' : 'tired') : line === 2 ? 'tired' : line === 0 ? 'tired' : 'smile';
@@ -500,7 +508,7 @@ function Sleep({frame, line, progress}: {frame: number; line: number; progress: 
       ))}
       <Box p={[0, 3.35, -0.35]} size={[3.5, 0.18, 0.2]} c="#6b4a2f"/>
       {/* rede principal */}
-      <HammockSegs cx={0} cy={0.92} cz={-0.35} len={3.0} wid={1.0} cols={['#c96f4a', '#f2ead8', '#c96f4a', '#f2ead8', '#c96f4a']}/>
+      <HammockSegs cx={0} cy={0.92} cz={-0.35} len={3.0} wid={1.0} cols={['#c96f4a', '#f2ead8', '#c96f4a', '#f2ead8', '#c96f4a']} dip={dip}/>
       {[-1, 1].map(sd => (
         <group key={sd}>
           <Rope a={[sd * 1.5, 1.16, -0.35]} b={[sd * 1.55, 1.72, -0.35]} r={0.028}/>
@@ -510,16 +518,16 @@ function Sleep({frame, line, progress}: {frame: number; line: number; progress: 
       <Lantern p={[0.85, 3.3, -1.5]} swing={0.4 * Math.sin(frame * 0.04) * (1 + sm((lu - 4) * 1.5))} hang={0.95}/>
       <Barrel p={[2.5, 0, -1.6]} ry={0.5}/>
       <Crate p={[-2.55, 0, -1.2]} ry={0.4}/>
-      <Zzz p={[-0.85, 2.05, -0.3]} frame={frame} on={zzzOn}/>
-      <Teo frame={frame} p={teoPos} yaw={0.45 + flyAmt * 1.15} curious={0.14}
+      <Zzz p={[-0.95, 1.5, -0.35]} frame={frame} on={zzzOn}/>
+      <Teo frame={frame} p={teoPos} yaw={teoYaw} curious={0.14}
         face={face} point={line === 0 ? 1 : 0}
         look={line === 3 ? Math.sin(frame * 0.35) * 28 : line <= 1 ? 14 : 0}
         pitch={line <= 1 ? -10 : 4}
         yawn={line === 0 ? sm((progress - 0.45) * 6) * (1 - sm((progress - 0.78) * 6)) : 0}
         inspect={line === 1 ? sm(progress * 3) * (1 - sm((progress - 0.7) * 3)) : 0}
         walk={line === 1 ? 0.5 * sm(progress * 2.5) * (1 - sm((progress - 0.8) * 4)) : 0}
-        fly={flyAmt} sitting={sitSink} air={onHammock * 0.45}
-        lean={Math.sin(frame * 0.05) * 0.16 * onHammock + (line === 5 ? Math.sin(frame * 0.3) * 0.1 : 0)}/>
+        fly={flyAmt} sitting={sitPose} air={airPose}
+        lean={Math.sin(frame * 0.05) * 0.05 * onHammock * (1 - lieAmt) + Math.sin(frame * 0.04) * 0.1 * lieAmt + (line === 5 ? Math.sin(frame * 0.3) * 0.06 * lieAmt : 0)}/>
     </group>
   </>;
 }
