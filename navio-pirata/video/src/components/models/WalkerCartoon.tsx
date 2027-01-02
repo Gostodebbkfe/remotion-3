@@ -191,33 +191,48 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
   const cur = clamp(curious, 0, 1);
   const amp = clamp(walkAmp, 0, 1.25);
 
-  // Ciclo articulado de caminhada (quadril, joelho, ombro, cotovelo, bob vertical)
-  const strideL = Math.sin(walkPhase) * 0.58 * amp;
+  const p = walkPhase;
+  const sL = Math.sin(p);
+
+  // Ciclo de caminhada v2: joelho flexiona no balanço + absorve no impacto; tornozelo
+  // articulado pisa plano, aponta no toe-off e levanta a ponta no contato; bob físico
+  // cai exatamente o encurtamento da geometria da passada (pé de apoio colado no chão).
+  const strideL = sL * 0.58 * amp;
   const strideR = -strideL;
-  const kneeL = Math.max(0, -Math.cos(walkPhase)) * 0.52 * amp;
-  const kneeR = Math.max(0, Math.cos(walkPhase)) * 0.52 * amp;
-  const bob = Math.abs(Math.sin(walkPhase)) * 0.055 * amp;
+  const kneeL = (Math.pow(Math.max(0, -Math.cos(p)), 1.25) * 0.85 + Math.pow(Math.max(0, -sL), 3) * 0.18) * amp;
+  const kneeR = (Math.pow(Math.max(0, Math.cos(p)), 1.25) * 0.85 + Math.pow(Math.max(0, sL), 3) * 0.18) * amp;
+  const ankleL = -strideL * 0.8 + amp * (0.55 * Math.pow(Math.max(0, sL), 1.5) - 0.18 * Math.pow(Math.max(0, -sL), 2));
+  const ankleR = -strideR * 0.8 + amp * (0.55 * Math.pow(Math.max(0, -sL), 1.5) - 0.18 * Math.pow(Math.max(0, sL), 2));
+  const bob = -0.78 * (1 - Math.cos(Math.abs(strideL))) - 0.012 * amp * (1 - Math.abs(Math.cos(p)));
   const breath = Math.sin(frame * 0.09) * 0.012 + yawn * .018;
-  const torsoTwist = Math.sin(walkPhase) * 0.08 * amp;
-  const torsoLean = lerp(0.06 * amp, -0.09, cur); // no gancho, inclina levemente para trás admirando a Lua!
+  // Pelve gira/rola com a passada e o peso muda de lado; tronco contra-roda com atraso
+  const pelvisYaw = sL * 0.09 * amp;
+  const pelvisRoll = Math.sin(p + 0.4) * 0.045 * amp + Math.sin(frame * 0.032) * 0.01 * (1 - amp);
+  const swayX = Math.cos(p) * 0.035 * amp;
+  const torsoTwist = -Math.sin(p - 0.35) * 0.12 * amp + cur * 0.03 * Math.sin(frame * 0.03);
+  const torsoRoll = -pelvisRoll * 0.55;
+  const torsoLean = lerp(0.05 + 0.10 * amp, -0.09, cur);
   const blinkPhase=frame%144;const blink=blinkPhase>=98&&blinkPhase<=104?Math.sin((blinkPhase-98)/6*Math.PI)*.9:0;
   const scarfSway = Math.sin(frame * 0.11 + 0.6) * 0.09 + 0.14 * amp;
 
-  // Braço esquerdo (x = +0.29): balança andando ou relaxado ligeiramente aberto no gancho
-  const armLShoulderX = lerp(strideR * 0.85, -0.22, cur);
-  const armLShoulderZ = lerp(0.11, 0.22, cur) + yawn*.10 + airPose*1.05;
-  const armLElbowX = lerp(-0.18 - Math.max(0, -strideR) * 0.4, -0.45, cur);
+  // Braços: balanço oposto às pernas com atraso de follow-through + respiro quando parado
+  const lagSwing = Math.sin(p - 0.35);
+  const idleSway = Math.sin(frame * 0.045) * 0.02 + Math.sin(frame * 0.11) * 0.008;
+  const armLShoulderX = lerp(-lagSwing * 0.5 * amp + idleSway * (1 - amp), -0.22, cur);
+  const armLShoulderZ = lerp(0.11, 0.22, cur) + yawn*.10 + airPose*1.05 + amp * 0.02 * lagSwing;
+  const armLElbowX = lerp(-0.18 - Math.max(0, -lagSwing) * 0.35 * amp + Math.sin(p * 2 - 0.6) * 0.05 * amp, -0.45, cur);
 
   // Braço direito (x = -0.29): no gancho (cur=1), ergue a mão perto do queixo pensando!
-  const armRShoulderX = lerp(strideL * 0.85, -1.32, cur);
-  const armRShoulderZ = lerp(-0.11, 0.28, cur) - yawn*.10 - airPose*1.05;
+  const armRShoulderX = lerp(lagSwing * 0.5 * amp - idleSway * (1 - amp), -1.32, cur);
+  const armRShoulderZ = lerp(-0.11, 0.28, cur) - yawn*.10 - airPose*1.05 - amp * 0.02 * lagSwing;
   const armRShoulderY = lerp(0, 0.36, cur);
-  const armRElbowX = lerp(-0.18 - Math.max(0, -strideL) * 0.4, -1.18, cur);
+  const armRElbowX = lerp(-0.18 - Math.max(0, lagSwing) * 0.35 * amp + Math.sin(p * 2 - 0.6 + Math.PI) * 0.05 * amp, -1.18, cur);
 
   // Cabeça (+headPitchDeg olha pra cima => rotação X negativa)
-  const headRx = -headPitchDeg * DEG;
-  const headRy = headYawDeg * DEG;
-  const headRz = headRollDeg * DEG + cur * 0.035 * Math.sin(frame * 0.045) + .008*Math.sin(frame*.025);
+  // Cabeça estabilizada: compensa tronco/pelve pra manter o olhar firme na caminhada
+  const headRx = -headPitchDeg * DEG - torsoLean * 0.55;
+  const headRy = headYawDeg * DEG - torsoTwist * 0.65;
+  const headRz = headRollDeg * DEG + cur * 0.035 * Math.sin(frame * 0.045) + .008*Math.sin(frame*.025) - pelvisRoll * 0.5;
 
   // Posição levemente afastada dos pés quando parado curioso
   const stanceX = lerp(0.125, 0.145, cur);
@@ -232,7 +247,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
       </mesh>}
 
       {/* Raiz do corpo com bob da caminhada */}
-      <group position={[0, bob, 0]}>
+      <group position={[swayX, bob, 0]} rotation={[0, pelvisYaw, pelvisRoll]}>
         {/* ==================== PERNA ESQUERDA ==================== */}
         <group position={[stanceX, 0.78, 0]} rotation={[lerp(strideL, -1.40, sitting) - .50*landingPose - .18*freefallPose, 0, lerp(0, 0.04, cur) + .20*freefallPose]}>
           {/* Coxa */}
@@ -258,7 +273,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <meshStandardMaterial color={pantsCuff} roughness={0.88} />
             </mesh>
             {/* Tênis detalhado */}
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]} rotation={[ankleL, 0, 0]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[ankleL, 0, 0]}>
               {/* Sola branca */}
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
@@ -308,7 +323,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
               <cylinderGeometry args={[0.082, 0.082, 0.06, 7]} />
               <meshStandardMaterial color={pantsCuff} roughness={0.88} />
             </mesh>
-            {bathTowel ? <group position={[0,-.36,.05]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]}>
+            {bathTowel ? <group position={[0,-.36,.05]} rotation={[ankleR, 0, 0]}><mesh position={[0,-.035,.02]}><boxGeometry args={[.16,.045,.29]}/><meshStandardMaterial color="#66b9bd" roughness={.9}/></mesh><mesh position={[0,.006,.00]}><boxGeometry args={[.14,.07,.22]}/><meshStandardMaterial color={skin} roughness={.9} flatShading/></mesh><mesh position={[0,.045,.03]}><boxGeometry args={[.145,.024,.055]}/><meshStandardMaterial color="#eaf8f5" roughness={.9}/></mesh></group> : <group position={[0, -0.36, 0.05]} rotation={[ankleR, 0, 0]}>
               <mesh position={[0, -0.025, 0.01]} castShadow receiveShadow>
                 <boxGeometry args={[0.155, 0.05, 0.31]} />
                 <meshStandardMaterial color="#f1f5f9" roughness={0.75} />
@@ -363,7 +378,7 @@ export const WalkerModel: React.FC<WalkerModelProps> = ({
         </group>}
         {beachOutfit && <mesh position={[0,.76,0]}><cylinderGeometry args={[.23,.24,.18,10]}/><meshStandardMaterial color="#245c87" flatShading/></mesh>}
         {/* ==================== TORSO + JAQUETA + MOCHILA + BRAÇOS + CABEÇA ==================== */}
-        <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, 0]}>
+        <group position={[0, 0.88 + breath, 0]} rotation={[torsoLean, torsoTwist, torsoRoll]}>
           {beachOutfit ? <group><mesh position={[0,.29,0]}><cylinderGeometry args={[.255,.27,.48,10]}/><meshStandardMaterial color="#64c5cf" roughness={.9} flatShading/></mesh><mesh position={[0,.44,0]}><boxGeometry args={[.5,.17,.29]}/><meshStandardMaterial color="#64c5cf" roughness={.9}/></mesh><mesh position={[0,.33,.28]}><circleGeometry args={[.075,16]}/><meshBasicMaterial color="#ffdd8c"/></mesh><mesh position={[0,.07,0]}><cylinderGeometry args={[.27,.27,.035,10]}/><meshStandardMaterial color="#419eaf"/></mesh></group> : bathTowel ? <group>
             <mesh position={[0,.29,0]} castShadow><cylinderGeometry args={[.24,.25,.46,10]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>
             <mesh position={[0,.44,0]} castShadow><boxGeometry args={[.49,.18,.28]}/><meshStandardMaterial color={skin} roughness={.92} flatShading/></mesh>

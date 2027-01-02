@@ -325,7 +325,7 @@ function Intro({frame, line, progress}: {frame: number; line: number; progress: 
         roll={punchT * Math.sin(frame * 0.85) * 7}
         lean={-roll * 0.9 - bump * 0.3 - punchT * 0.3 + Math.sin(frame * 0.07) * 0.05 + (line === 4 ? Math.sin(frame * 0.11) * 0.16 * (0.4 + 0.6 * progress) : 0)}
         squash={bump * 0.14}
-        walk={line === 4 ? 0.55 : line === 5 ? Math.sin(slide * Math.PI) * 0.5 : 0}
+        walk={line === 4 ? 0.55 * sm(progress * 2.5) * (1 - sm((progress - 0.85) * 5)) : line === 5 ? Math.sin(slide * Math.PI) * 0.5 : 0}
         air={line === 4 ? 0.95 : line === 5 ? 0.6 : 0.15}/>
     </group>
   </>;
@@ -363,7 +363,7 @@ function Balanco({frame, line, progress}: {frame: number; line: number; progress
         roll={line === 3 ? Math.sin(frame * 0.55) * 7 * (1 - progress * 0.6) : 0}
         lean={-roll * 0.7 + Math.sin(frame * 0.16) * 0.16 * (lu < 3.4 ? 1 : 0.4) - sm((lu - 4) * 1.5) * 0.3 - bump * 0.32}
         squash={bump * 0.14}
-        walk={lu < 4 ? 0.85 : 0.3} air={lu >= 3 ? 0.65 : 0.3}/>
+        walk={0.3 + 0.55 * sm(lu * 2) * (1 - sm((lu - 3.8) * 2.5))} air={lu >= 3 ? 0.65 : 0.3}/>
     </group>
   </>;
 }
@@ -517,7 +517,7 @@ function Sleep({frame, line, progress}: {frame: number; line: number; progress: 
         pitch={line <= 1 ? -10 : 4}
         yawn={line === 0 ? sm((progress - 0.45) * 6) * (1 - sm((progress - 0.78) * 6)) : 0}
         inspect={line === 1 ? sm(progress * 3) * (1 - sm((progress - 0.7) * 3)) : 0}
-        walk={line === 1 ? 0.5 : 0}
+        walk={line === 1 ? 0.5 * sm(progress * 2.5) * (1 - sm((progress - 0.8) * 4)) : 0}
         fly={flyAmt} sitting={sitSink} air={onHammock * 0.45}
         lean={Math.sin(frame * 0.05) * 0.16 * onHammock + (line === 5 ? Math.sin(frame * 0.3) * 0.1 : 0)}/>
     </group>
@@ -671,7 +671,7 @@ function Storm({frame, line, progress}: {frame: number; line: number; progress: 
         look={teoLook} pitch={teoPitch}
         lean={teoLean}
         inspect={line === 4 ? sm((lu - 4) * 2) * (1 - sm((lu - 4.7) * 3)) : 0}
-        walk={line === 1 ? 0.65 : 0}
+        walk={line === 1 ? 0.65 * sm(progress * 2.5) * (1 - sm((progress - 0.85) * 4)) : 0}
         air={line === 5 ? 0.7 : line === 1 ? 0.6 : 0.35}/>
       {/* chapéu: na cabeça até voar; depois seguro em cima */}
       {lu < 1.25 && landT < 1 ? freeHat(hatFlyPos, (1 - landT) * frame * 0.06)
@@ -774,7 +774,7 @@ function Treasure({frame, line, progress}: {frame: number; line: number; progres
         jump={line === 6 && progress > 0.45 && progress < 0.9 ? Math.sin((progress - 0.45) / 0.45 * Math.PI) * 0.13 : 0}
         squash={line === 2 ? Math.abs(Math.sin(frame * 0.3)) * 0.12 : 0}
         lean={line === 2 ? Math.sin(frame * 0.3) * 0.14 : line === 6 ? Math.sin(frame * 0.09) * 0.12 : 0}
-        walk={digT ? 0.3 : lu < 2 ? 0.5 : 0}
+        walk={digT ? 0.3 : 0.5 * sm(lu * 1.8) * (1 - sm((lu - 1.8) * 3))}
         air={line === 4 ? 0.85 : line === 6 ? 0.5 : 0.2} fly={line === 5 ? 0.3 : 0}/>
     </group>
   </>;
