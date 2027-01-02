@@ -76,20 +76,50 @@ function Lantern({p, swing, hang = 1.2}: {p: V; swing: number; hang?: number}) {
 }
 
 function Sea({frame, dark = false, big = false, dim = 0}: {frame: number; dark?: boolean; big?: boolean; dim?: number}) {
-  const ocean = mixHex(dark ? '#17557f' : '#1b6fe5', '#17557f', dim);
-  const waveC = mixHex(dark ? '#1d6a9e' : '#2b84e8', '#1d6a9e', dim);
-  return <group>
-    <Box p={[0, -1.75, -2]} size={[60, 0.2, 40]} c={ocean}/>
-    {Array.from({length: 16}, (_, i) => {
-      const wx = -8 + ((i * 1.37) % 16);
-      const wz = -4.5 - (i % 4) * 2.1;
-      const s = (big ? 1.5 : 1) * (0.8 + 0.3 * Math.sin(frame * 0.03 + i * 1.7));
-      return <group key={i} position={[wx, -1.65 + Math.sin(frame * 0.025 + i * 2.1) * 0.12, wz]} scale={[1, s, 1]} rotation={[0, i * 0.7, 0]}>
-        <mesh><coneGeometry args={[0.55, 1.1, 6]}/><M c={waveC} rough={0.6}/></mesh>
-        <mesh position={[0, 0.55, 0]} scale={[0.5, 0.25, 0.5]}><sphereGeometry args={[0.4, 8, 6]}/><M c="#eaf6ff" rough={0.6}/></mesh>
-      </group>;
-    })}
-  </group>;
+  const geoRef = React.useRef<THREE.PlaneGeometry | null>(null);
+  if (!geoRef.current) {
+    const g = new THREE.PlaneGeometry(70, 55, 84, 64);
+    g.rotateX(-Math.PI / 2);
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    geoRef.current = g;
+  }
+  const geo = geoRef.current;
+  const dimF = dark ? 1 : dim;
+  const amp = (big ? 1.75 : 1) * (1 + dim * 0.7);
+  const t = frame / 30;
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  const col = geo.attributes.color as THREE.BufferAttribute;
+  const deep = new THREE.Color(mixHex('#0d5fae', '#0d3a5f', dimF));
+  const crest = new THREE.Color(mixHex('#2f8fe8', '#1c5a8c', dimF));
+  const foamC = new THREE.Color(mixHex('#eaf7ff', '#cfe4f5', dimF));
+  const hor = new THREE.Color(mixHex('#7fb2dd', '#1e3049', dimF));
+  const foamAmt = big ? 0.95 : 0.55 + dim * 0.3;
+  const tmp = new THREE.Color();
+  const hAt = (x: number, z: number) => {
+    let h = Math.sin(z * 0.55 - t * 1.7 + Math.sin(x * 0.22 + t * 0.4) * 0.8) * 0.16
+      + Math.sin(x * 0.35 + z * 0.75 - t * 2.4) * 0.11
+      + Math.sin(x * 1.15 + z * 0.3 - t * 2.9) * 0.05
+      + Math.sin(x * 2.3 - t * 4.2) * Math.sin(z * 1.9 + t * 3.3) * 0.02;
+    const dx = Math.max(0, Math.abs(x) - 8), dz = Math.max(0, -5.5 - z);
+    return h * amp * (0.35 + 0.65 * clamp01((dx + dz) / 3));
+  };
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const h = hAt(x, z);
+    pos.setY(i, h);
+    const hn = clamp01(0.5 + h / (0.6 * amp));
+    tmp.copy(deep).lerp(crest, sm(hn));
+    const foam = sm((hn - 0.74) / 0.26) * foamAmt * (1 - 0.5 * sm((-z - 10) / 25));
+    tmp.lerp(foamC, foam);
+    tmp.lerp(hor, sm((-z - 16) / 30) * 0.9);
+    col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+  }
+  pos.needsUpdate = true;
+  col.needsUpdate = true;
+  geo.computeVertexNormals();
+  return <mesh geometry={geo} position={[0, -1.62, -21.5]} receiveShadow>
+    <meshStandardMaterial vertexColors roughness={0.5} metalness={0.05}/>
+  </mesh>;
 }
 
 function Clouds({frame, shade = 0}: {frame: number; shade?: number}) {
@@ -615,10 +645,14 @@ function Storm({frame, line, progress}: {frame: number; line: number; progress: 
     <group rotation={[0.045 * Math.sin(frame * 0.031) * stormAmt, 0, roll]}>
       <Deck frame={frame} flap={1}/>
       {/* onda gigante */}
-      {waveAmt > 0.02 && <group position={[1.35, 0.05 - (1 - waveAmt) * 1.9, -3.0]} rotation={[0.25, 0.3, -0.5]} scale={[1.35, waveAmt * 1.12, 1.1]}>
-        <mesh><coneGeometry args={[1.3, 4.6, 8]}/><M c="#2b84e8" rough={0.5}/></mesh>
+      {waveAmt > 0.02 && <group position={[1.35, 0.05 - (1 - waveAmt) * 1.9, mix(-5.4, -3.0, waveAmt)]} rotation={[0.25 + Math.sin(frame * 0.037) * 0.05, 0.3, -0.5 + Math.sin(frame * 0.05) * 0.07]} scale={[1.35 + Math.sin(frame * 0.07) * 0.05, waveAmt * 1.12, 1.1]}>
+        <mesh><coneGeometry args={[1.3, 4.6, 8]}/><M c="#1d6fc0" rough={0.45}/></mesh>
+        <mesh position={[0.3, 1.5, 0.4]} rotation={[0.95, 0, 0.35]} scale={[0.8, 1.15, 0.8]}><coneGeometry args={[0.85, 2.6, 8]}/><M c="#2b84e8" rough={0.45}/></mesh>
         {[0, 1, 2].map(i => (
-          <mesh key={i} position={[-0.4 + i * 0.4, 1.95, 0]} scale={[0.65, 0.3, 0.65]}><sphereGeometry args={[0.45, 8, 6]}/><M c="#eaf6ff"/></mesh>
+          <mesh key={i} position={[-0.4 + i * 0.4, 1.95 + Math.sin(frame * 0.18 + i * 2.1) * 0.09, 0.15]} scale={[0.65 + Math.sin(frame * 0.15 + i * 1.7) * 0.08, 0.3, 0.65]}><sphereGeometry args={[0.45, 8, 6]}/><M c="#eaf6ff"/></mesh>
+        ))}
+        {[0, 1, 2, 3, 4].map(i => (
+          <mesh key={`b${i}`} position={[-1 + i * 0.5, -2.0 + Math.sin(frame * 0.22 + i * 1.3) * 0.07, 0.55]} scale={[0.55, 0.22, 0.4]}><sphereGeometry args={[0.4, 7, 6]}/><M c="#dff2ff"/></mesh>
         ))}
       </group>}
       {line === 2 && waveAmt > 0.05 && [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
