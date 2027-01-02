@@ -46,7 +46,7 @@ export const Film: React.FC = () => {
     </ThreeCanvas>
     {s === 0 && u < 3.6 && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color: '#ffffff', WebkitTextStroke: '10px #0d1c2c', paintOrder: 'stroke fill', textShadow: '0 8px 20px rgba(0,0,0,0.45)'}}>MORAR NUM NAVIO<br/><span style={{color: '#ffd166'}}>PIRATA?</span></div>}
 
-    {s > 0 && <div style={{position: 'absolute', top: 110, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontSize: 30}}>
+    {s > 0 && !(s === 6 && line >= 5) && <div style={{position: 'absolute', top: 110, left: 20, right: 20, textAlign: 'center', fontFamily: FONT, fontSize: 30}}>
       <span style={chip}>{DATA.titles[s]}</span>
     </div>}
 

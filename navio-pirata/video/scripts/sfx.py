@@ -174,8 +174,10 @@ for _i in range(9):
     add_at(_ct + _i * 0.07, tone_glide(0.03, 2200, 1750, 0.09, tau=0.012, square=True))
 for _off, _f in ((0.1, 1319), (0.28, 1568), (0.46, 2093)):
     add_at(cap_start(4, 'nota dez', _off), tone_glide(0.22, _f, _f, 0.16, tau=0.09))
+wind(cap_start(4, 'Salgada', 0.2), cap_start(5, 'vem a tormenta'), 0.13)
 # Tormenta: vento, chuva, onda gigante e chapéu voador
 add_at(cap_start(5, 'escurece', 0.1), tone_glide(0.8, 95, 55, 0.3, tau=0.3))
+add_at(cap_start(5, 'escurece', 0.7), noise_whoosh(0.55, 0.4))
 wind(cap_start(5, 'vem a tormenta'), SECS[6] - 0.2, 0.34)
 _rt = cap_start(5, 'vem a tormenta')
 while _rt < cap_start(5, 'chapéu'):

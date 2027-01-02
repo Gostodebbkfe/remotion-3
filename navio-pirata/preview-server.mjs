@@ -7,7 +7,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 4294;
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const file = url.pathname === '/health' ? null : path.join(dir, 'navio-pirata-v1.mp4');
+  const file = url.pathname === '/health' ? null : path.join(dir, 'navio-pirata-v2.mp4');
   if (!file || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
   const size = fs.statSync(file).size;
   const range = req.headers.range;
